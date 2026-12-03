@@ -3,6 +3,7 @@ import { gameCatalogue, type GameSummary, type GameId } from '../app/gameCatalog
 import { shouldHandleLinkClick, utilityRoutes, type AppNavigation } from '../app/navigation'
 import { GameCard } from '../components/GameCard'
 import { GameShell } from '../components/GameShell'
+import { InstallHelp } from '../components/InstallHelp'
 import { gameContent, gameTips } from './publicContent'
 
 export const AppFrame = ({ solitaire = false, workspace = false, children }: { solitaire?: boolean; workspace?: boolean; children: ReactNode }) => <>
@@ -46,11 +47,12 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect }: {
 
 export const GameLoading = () => <p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>
 
-export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, children = <GameLoading /> }: {
+export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, installationHelp, children = <GameLoading /> }: {
   gameId: GameId
   onBack?: () => void
   onGameNavigate?: (id: GameId) => void
   onPreferences?: () => void
+  installationHelp?: ReactNode
   children?: ReactNode
 }) => {
   const content = gameContent[gameId]
@@ -61,6 +63,7 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, 
       {content.rules.map(({ heading, text }) => <section key={heading}><h3 className="font-bold">{heading}</h3><p>{text}</p></section>)}
       <section><h3 className="font-bold">Tips</h3><p>{gameTips[gameId]}</p></section>
       {game.supportsContinue && gameId !== 'solitaire' ? <p>Your unfinished game is saved on this device when browser storage is available. Choose Continue {game.name} in the library to resume. Play offline after ZenPlay is ready for offline use.</p> : null}
+      {installationHelp ?? <InstallHelp identity={game.identity} />}
       <nav aria-label="Related games" className="flex flex-wrap gap-4">
         <a href="/" onClick={onBack ? event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onBack() } } : undefined} className="underline">Game library</a>
         {content.related.map(id => <a key={id} href={gameCatalogue.find(entry => entry.id === id)!.target} className="underline" onClick={onGameNavigate ? event => {

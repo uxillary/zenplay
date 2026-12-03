@@ -1,17 +1,6 @@
 import type { MouseEvent } from 'react'
 import type { GameSummary } from '../app/gameCatalogue'
 
-const gameMotif: Record<GameSummary['id'], string> = {
-  solitaire: '♠  ♥  ♦  ♣',
-  sudoku: '1  2  3',
-  pairs: '●  ○',
-  'word-search': 'A  B  C',
-  'noughts-crosses': '×  ○  ×',
-  fifteen: '1  2  3  4',
-  mahjong: '🀙  🀐  🀀',
-  flags: '⚑  ⚑  ⚑',
-}
-
 type Props = {
   game: GameSummary
   href?: string
@@ -22,7 +11,7 @@ type Props = {
 
 export const GameCard = ({ game, href, onSelect, canContinue = false, onContinue }: Props) => {
   const content = <>
-    <span className="zen-game-card__motif" aria-hidden="true">{gameMotif[game.id]}</span>
+    <img className="zen-game-card__artwork" src={game.identity.icons.artwork} width="64" height="64" alt="" decoding="async" />
     <span className="text-2xl font-semibold">{game.name}</span>
     <span className="zen-game-card__description text-lg leading-snug text-zinc-700 dark:text-zinc-200">{game.description}</span>
   </>

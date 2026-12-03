@@ -6,6 +6,8 @@ ZenPlay is a calm collection of familiar games: Solitaire, Sudoku, Pairs, Word S
 
 Use **Install ZenPlay** when your browser offers it, or follow the browser-specific instructions in the app. On iPhone and iPad, open ZenPlay in Safari, tap **Share**, then **Add to Home Screen**.
 
+Each game's **Help & rules** also includes **Add to home screen** guidance. Individual game manifests and icons launch directly into that game where the browser supports them. Some browsers offer only shortcuts or suppress a game's install option when ZenPlay is already installed. iOS Home Screen copies may have saves/settings separate from Safari; check continuity before switching. Clearing shared site data during removal can affect other games. See [game identity and device acceptance notes](context/M21A_GAME_IDENTITIES_AND_INSTALLATION.md).
+
 After the app has loaded successfully and its offline copy is ready, the app and all games work without a network connection. Saved games, statistics, local profiles, and accessibility settings stay on this device. Optional account features require a connection and never block play. A new version waits for you to choose **Update now**; it does not refresh an active game automatically.
 
 ## Development
@@ -20,6 +22,8 @@ npm run dev
 ```
 
 Build and preview the production app with `npm run build` and `npm run preview`. Service workers are enabled for the production build; use `localhost` or HTTPS to test installation and offline behaviour.
+
+Game icon assets are checked in. To regenerate them from the preserved source sheet, use `npm run generate:game-icons` with Python 3/Pillow available (or set `ZENPLAY_ICON_PYTHON`). See the milestone notes for crop/full-bleed decisions. After building, run `npm run verify:game-identities` for final manifest, icon and identity metadata checks.
 
 ## Optional online account development
 

@@ -1,6 +1,8 @@
 import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import { notFoundNavigation, parseAppPath } from '../app/navigation'
 import { PublicShell } from './PublicShell'
+import { identityLinks, identityMeta } from '../app/applicationIdentity'
+import { identityForNavigation } from '../app/routeIdentity'
 import { metadataForNavigation, metadataTags, serializeStructuredData, structuredDataForNavigation } from './publicContent'
 
 export const renderDocument = (template: string, path: string, options: { noindex?: boolean } = {}): string => {
@@ -10,12 +12,17 @@ export const renderDocument = (template: string, path: string, options: { noinde
   const navigation = parseAppPath(path) ?? notFoundNavigation
   const page = metadataForNavigation(navigation)
   const data = structuredDataForNavigation(navigation)
+  const identity = identityForNavigation(navigation)
   const head = renderToStaticMarkup(<>
+    {identityLinks(identity).map((attributes, index) => <link key={`identity-link-${index}`} {...attributes} />)}
+    {identityMeta(identity).map(attributes => <meta key={attributes.name} {...attributes} />)}
     {page.canonical ? <link rel="canonical" href={page.canonical} /> : null}
     {metadataTags(page, page.noindex || options.noindex).filter(tag => tag.key !== 'description').map(({ attribute, key, content }) => <meta key={key} {...{ [attribute]: key }} content={content} />)}
     {data ? <script id="zenplay-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(data) }} /> : null}
   </>)
   return template
+    .replace(/<link\b[^>]*rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g, '')
+    .replace(/<meta\b[^>]*name="(?:theme-color|application-name|apple-mobile-web-app-title)"[^>]*>/g, '')
     .replace('<html lang="en">', `<html lang="en" data-indexing="${options.noindex ? 'noindex' : 'public'}">`)
     .replace(/<title>[^<]*<\/title>/, renderToStaticMarkup(<title>{page.title}</title>))
     .replace(/<meta name="description"[^>]*\/>/, renderToStaticMarkup(<meta name="description" content={page.description} />))

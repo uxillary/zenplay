@@ -257,15 +257,7 @@ main.zen-app-frame {
   outline-offset: 2px;
 }
 
-.zen-game-card__motif {
-  min-height: 2.25rem;
-  color: var(--zen-card-accent);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.55rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.25;
-}
+.zen-game-card__artwork { width: 4rem; height: 4rem; object-fit: contain; }
 
 /* Game pages are workspaces: the familiar boards sit directly on the page. */
 main.zen-app-frame--workspace {

@@ -8,6 +8,10 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { preview } from 'vite'
 import { gameCases, pageCases, utilityCases } from './seoCases.mjs'
+import { gameCatalogue } from '../src/app/gameCatalogue.ts'
+import { rootIdentity } from '../src/app/applicationIdentity.ts'
+
+const screenshots = process.env.ZENPLAY_TEST_SCREENSHOTS === '1'
 
 const executable = process.env.ZENPLAY_TEST_BROWSER ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 assert.ok(existsSync(executable), 'Set ZENPLAY_TEST_BROWSER to a Chromium/Edge executable')
@@ -56,6 +60,18 @@ const navigate = async (path) => {
 const gameReady = () => waitFor(`!!document.querySelector('.zen-solitaire-table')`, 'interactive Solitaire')
 const homeReady = () => waitFor(`document.querySelector('h1')?.textContent === 'Choose a game' && !!document.querySelector('.zen-game-card--solitaire a.zen-game-button--primary')`, 'interactive library')
 const click = (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`)
+const verifyIdentity = async (path) => {
+  const app = gameCatalogue.find(game => game.target === path)?.identity ?? rootIdentity
+  assert.equal(await evaluate(`document.querySelector('link[rel=manifest]').getAttribute('href')`), app.manifest)
+  assert.equal(await evaluate(`document.querySelectorAll('link[rel=manifest]').length`), 1)
+  assert.equal(await evaluate(`document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')`), app.icons.apple)
+  assert.equal(await evaluate(`document.querySelector('link[rel=icon]').getAttribute('href')`), app.icons.favicon)
+  assert.equal(await evaluate(`document.querySelector('meta[name=application-name]').content`), app.name)
+  assert.equal(await evaluate(`document.querySelector('meta[name=apple-mobile-web-app-title]').content`), app.shortName)
+  const result = await send('Page.getAppManifest')
+  assert.deepEqual(result.errors, [], `${path}: native manifest parsing`)
+  assert.equal(JSON.parse(result.data).id, app.id)
+}
 const storeOperation = (store, key, value) => evaluate(`new Promise((done, fail) => {
   const opening = indexedDB.open('zenplay-local', 1)
   opening.onerror = () => fail(opening.error)
@@ -99,6 +115,7 @@ try {
   await send('Emulation.setScriptExecutionDisabled', { value: true })
   for (const { path, heading } of pageCases) {
     await navigate(path)
+    await verifyIdentity(path)
     assert.equal(await evaluate(`document.querySelector('h1').textContent`), heading)
     assert.equal(await evaluate(`document.querySelectorAll('main').length`), 1)
     assert.equal(await evaluate(`document.querySelectorAll('h1').length`), 1)
@@ -121,6 +138,27 @@ try {
   await send('Emulation.setScriptExecutionDisabled', { value: false })
   await send('Page.reload')
   await gameReady()
+  await verifyIdentity('/games/solitaire/')
+  // These synthetic events test our UI handling, not native OS installation.
+  await evaluate(`(() => {
+    window.__installCalls=0
+    const event=new Event('beforeinstallprompt',{cancelable:true})
+    event.prompt=async()=>{window.__installCalls++}
+    event.userChoice=Promise.resolve({outcome:'accepted'})
+    window.dispatchEvent(event)
+  })()`)
+  await click('.zen-game-help summary')
+  await waitFor(`!![...document.querySelectorAll('button')].find(x=>x.textContent==='Install Solitaire')`)
+  await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent==='Install Solitaire').click()`)
+  await waitFor(`document.querySelector('.zen-game-help').textContent.includes('Installation requested.')`)
+  assert.equal(await evaluate('window.__installCalls'), 1)
+  assert.equal(await evaluate(`document.body.textContent.includes('Solitaire is installed')`), false)
+  await evaluate(`window.dispatchEvent(new Event('appinstalled'))`)
+  await waitFor(`document.querySelector('.zen-game-help').textContent.includes('browser reports installation complete')`)
+  // Defer another document-bound event, then leave the document identity in the
+  // subsequent Home/Continue sequence. It must never be offered after that.
+  await evaluate(`(() => { const event=new Event('beforeinstallprompt',{cancelable:true});event.prompt=async()=>{window.__installCalls++};event.userChoice=Promise.resolve({outcome:'dismissed'});window.dispatchEvent(event) })()`)
+  await click('.zen-game-help summary')
   await waitFor(`new Promise(done => { const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result;const q=d.transaction('gameSaves').objectStore('gameSaves').get('solitaire');q.onsuccess=()=>{d.close();done(!!q.result)}}})`)
   assert.equal(await evaluate(`document.title`), 'Free Solitaire, No Adverts — ZenPlay')
   assert.equal(await evaluate(`document.querySelector('link[rel=canonical]').href`), 'https://playadfree.games/games/solitaire/')
@@ -131,21 +169,47 @@ try {
   const documentMarker = await evaluate(`window.__m20document = 'same document'`)
   await click('a[aria-label="Back to Games"]')
   await homeReady()
+  await verifyIdentity('/')
   assert.equal(await evaluate(`location.pathname`), '/')
   assert.equal(await evaluate(`window.__m20document`), documentMarker)
   await waitFor(`!![...document.querySelectorAll('a')].find(x => x.textContent === 'Continue Solitaire')`)
   await evaluate(`[...document.querySelectorAll('a')].find(x => x.textContent === 'Continue Solitaire').click()`)
   await gameReady()
+  await verifyIdentity('/games/solitaire/')
+  await click('.zen-game-help summary')
+  assert.equal(await evaluate(`!![...document.querySelectorAll('button')].find(x=>x.textContent==='Install Solitaire')`), false)
+  assert.ok(await evaluate(`document.querySelector('.zen-game-help').textContent.includes('Open a fresh Solitaire page')`))
+  await click('.zen-game-help summary')
+  console.log('PASS document-bound install events, truthful accepted/completed status, stale prompt rejection and root identity restoration (synthetic events only)')
   assert.equal((await readSave()).sessionId, existing.sessionId)
   await evaluate('history.back()')
   await homeReady()
   await evaluate('history.forward()')
   await gameReady()
   assert.equal(await evaluate(`window.__m20document`), documentMarker)
-  await send('Page.reload')
+  const historyBeforeFresh = (await readSave()).state.gameState.history.length
+  await evaluate(`(() => {
+    window.__freshDocument='before';window.__freshSavePending=false
+    const descriptor=Object.getOwnPropertyDescriptor(IDBTransaction.prototype,'oncomplete')
+    Object.defineProperty(IDBTransaction.prototype,'oncomplete',{...descriptor,set(handler){
+      if(this.mode==='readwrite'&&this.objectStoreNames.contains('gameSaves')) {
+        window.__freshSavePending=true
+        descriptor.set.call(this,function(event){setTimeout(()=>handler.call(this,event),900)})
+      } else descriptor.set.call(this,handler)
+    }})
+  })()`)
+  await click('button[aria-label^="Stock,"]')
+  await waitFor(`window.__freshSavePending`)
+  await click('.zen-game-help summary')
+  await click('.zen-game-help a[href="/games/solitaire/"]')
+  await pause(100)
+  assert.equal(await evaluate('window.__freshDocument'), 'before', 'Fresh-page link must await the queued save')
+  await waitFor(`!window.__freshDocument && !!document.querySelector('.zen-solitaire-table')`)
   await gameReady()
   assert.equal((await readSave()).sessionId, existing.sessionId)
-  console.log('PASS direct entry, hydration, explicit Home, Continue, refresh, native history and same-document navigation')
+  assert.equal((await readSave()).state.gameState.history.length, historyBeforeFresh+1)
+  await verifyIdentity('/games/solitaire/')
+  console.log('PASS direct entry, hydration, Home/Continue/history, and fresh install page waits for delayed save before reloading')
 
   // Complete catalogue: use normal library links, make real moves, resume all
   // six save formats, then exercise native Back/Forward and direct refresh.
@@ -156,6 +220,7 @@ try {
     await click(`.zen-game-card a[href="${game.path}"]`)
     await waitFor(`!!document.querySelector(${JSON.stringify(game.selector)}) && history.state?.zenplayNavigationVersion === 2`, game.heading)
     assert.equal(await evaluate('location.pathname'), game.path)
+    await verifyIdentity(game.path)
     assert.equal(await evaluate('window.__catalogueDocument'), true)
     assert.equal(await evaluate(`document.querySelector('h1').textContent`), game.heading)
     assert.equal(await evaluate(`document.querySelectorAll('h1').length`), 1)
@@ -171,7 +236,7 @@ try {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true })
       assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), `${game.id}: page overflow at ${width}`)
       assert.ok(await evaluate(`document.querySelector('.zen-game-stage').getBoundingClientRect().top < 180`), `${game.id}: workspace header at ${width}`)
-      if (game.id === 'word-search' && width === 1440) await writeFile(resolve('node_modules/.tmp/m21b1-word-search-1440.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
+      if (screenshots && game.id === 'word-search' && width === 1440) await writeFile(resolve('node_modules/.tmp/m21b1-word-search-1440.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
     }
     await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
     let seed, expectedStatistics
@@ -242,7 +307,7 @@ try {
     const boardSelector = game.id === 'flags' ? '.flags-screen' : game.id === 'fifteen' ? '.fifteen-board' : game.selector
     if (game.id === 'solitaire') {
       await click('.zen-card-draggable')
-      await writeFile(resolve('node_modules/.tmp/m21b1-solitaire-390.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
+      if (screenshots) await writeFile(resolve('node_modules/.tmp/m21b1-solitaire-390.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
     }
     await evaluate(`void (window.__workspaceBoard = document.querySelector(${JSON.stringify(boardSelector)}))`)
     const progressExpression = game.id === 'solitaire' ? `JSON.stringify([...document.querySelectorAll('.zen-card-row, .zen-tableau')].map(x=>x.innerHTML))` : `window.__workspaceBoard.innerHTML`
@@ -253,7 +318,7 @@ try {
     assert.equal(await evaluate(`!!document.querySelector('.zen-game-help [aria-label="Related games"]')`), true)
     assert.equal(await evaluate(`document.querySelector(${JSON.stringify(boardSelector)}) === window.__workspaceBoard`), true, `${game.id}: Help remounted board`)
     assert.equal(await evaluate(progressExpression), progress, `${game.id}: Help changed progress or selection`)
-    if (game.id === 'solitaire') await writeFile(resolve('node_modules/.tmp/m21b1-help-390.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
+    if (screenshots && game.id === 'solitaire') await writeFile(resolve('node_modules/.tmp/m21b1-help-390.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
     await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent==='Close Help').click()`)
     await waitFor(`!document.querySelector('.zen-game-help').open`)
     assert.equal(await evaluate(`document.activeElement === document.querySelector('.zen-game-help summary')`), true)
@@ -488,11 +553,25 @@ try {
     }
     return false
   })()`))
+  for (const game of gameCatalogue) {
+    // Large artwork must not be downloaded by ordinary gameplay/precache. Warm
+    // one icon on demand to verify that installed artwork remains usable offline.
+    for (const icon of [game.identity.icons.pwa512, game.identity.icons.maskable512]) assert.equal(await evaluate(`caches.match(${JSON.stringify(icon)}).then(Boolean)`), false)
+  }
+  assert.equal(await evaluate(`fetch('/icons/games/solitaire/icon-512.png').then(r=>r.ok)`), true)
+  await waitFor(`caches.match('/icons/games/solitaire/icon-512.png').then(Boolean)`)
   await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 })
+  assert.equal(await evaluate(`fetch('/icons/games/solitaire/icon-512.png').then(r=>r.ok)`), true)
   for (const page of [...gameCases,...utilityCases]) {
     await navigate(page.path)
     await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
     if(page.selector) await waitFor(`!!document.querySelector(${JSON.stringify(page.selector)})`)
+    await verifyIdentity(page.path)
+    const identity = gameCatalogue.find(game=>game.target===page.path)?.identity
+    if (identity) {
+      assert.equal(await evaluate(`fetch(${JSON.stringify(identity.manifest)}).then(r=>r.json()).then(m=>m.start_url)`), page.path)
+      for (const icon of [identity.icons.pwa192,identity.icons.maskable192]) assert.equal(await evaluate(`fetch(${JSON.stringify(icon)}).then(r=>r.ok)`), true)
+    }
     assert.equal(await evaluate(`document.querySelectorAll('h1').length`),1)
     assert.equal(await evaluate(`document.querySelectorAll('main').length`),1)
     assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth`))
@@ -535,15 +614,15 @@ try {
   console.log('PASS waiting worker: no active-game reload, Later, explicit Update now and retained local data')
 
   const screenshot = resolve('node_modules/.tmp/m21b1-accessibility.png')
-  await writeFile(screenshot, Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
+  if (screenshots) await writeFile(screenshot, Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
   assert.deepEqual(errors, [], 'Browser runtime exceptions')
   assert.deepEqual(consoleWarnings, [], 'Browser console/hydration warnings')
-  console.log(JSON.stringify({ browser: await send('Browser.getVersion'), viewport: '390×844', runtimeErrors: errors, consoleWarnings, screenshot, disposableProfile: profile }, null, 2))
+  console.log(JSON.stringify({ browser: await send('Browser.getVersion'), viewport: '390×844', runtimeErrors: errors, consoleWarnings, screenshot: screenshots ? screenshot : null, disposableProfile: profile }, null, 2))
 } catch (error) {
   console.error(JSON.stringify({ runtimeErrors: errors, consoleWarnings }))
   if (socket?.readyState === WebSocket.OPEN) {
     console.error(await evaluate(`JSON.stringify([...document.querySelectorAll('.zen-game-shell__header, .zen-game-shell__header > *, .zen-game-help__content, .zen-game-stage')].map(x=>({tag:x.tagName,class:x.className,open:x.open,display:getComputedStyle(x).display,rect:{top:x.getBoundingClientRect().top,width:x.getBoundingClientRect().width,height:x.getBoundingClientRect().height}})))`))
-    await writeFile(resolve('node_modules/.tmp/m21b1-failure.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
+    if (screenshots) await writeFile(resolve('node_modules/.tmp/m21b1-failure.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
   }
   throw error
 } finally {

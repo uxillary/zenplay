@@ -6,6 +6,7 @@ import { renderToString } from 'react-dom/server'
 import { createServer, type ViteDevServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import { pageRoutes } from '../app/navigation.ts'
+import { identityForNavigation } from '../app/routeIdentity.ts'
 
 let server: ViteDevServer
 let renderDocument: typeof import('./render.tsx').renderDocument
@@ -16,6 +17,22 @@ before(async () => {
   renderDocument = (await server.ssrLoadModule('/src/seo/render.tsx')).renderDocument
 })
 after(async () => { await server?.close() })
+
+test('each prerendered route exposes exactly its own application identity before JavaScript', () => {
+  for (const { path, navigation } of pageRoutes) {
+    const identity = identityForNavigation(navigation)
+    const html = renderDocument(template, path)
+    assert.equal((html.match(/rel="manifest"/g) ?? []).length, 1)
+    assert.ok(html.includes(`rel="manifest" href="${identity.manifest}"`), path)
+    assert.ok(html.includes(`rel="apple-touch-icon" href="${identity.icons.apple}"`), path)
+    assert.ok(html.includes(`rel="icon" href="${identity.icons.favicon}"`), path)
+    assert.ok(html.includes(`name="apple-mobile-web-app-title" content="${identity.shortName.replaceAll('&', '&amp;')}"`))
+    if (navigation.screen === 'game') {
+      assert.ok(!html.includes('href="/manifest.webmanifest"'))
+      assert.match(html, /home-screen apps can have separate saves/)
+    }
+  }
+})
 
 test('public HTML is deterministic, distinct and contains useful content without a board or private state', () => {
   const home = renderDocument(template, '/')

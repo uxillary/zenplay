@@ -10,7 +10,9 @@ import { GameDialog } from '../components/GameDialog'
 import { ProfilePanel } from '../components/ProfilePanel'
 import { LocalDataPanel } from '../components/LocalDataPanel'
 import { SupportZenPlayPanel } from '../components/SupporterExperience'
-import { getInstallExperience, isStandaloneMode } from '../lib/pwa'
+import { useInstallation } from '../lib/useInstallation'
+import { identityForNavigation } from './routeIdentity'
+import { InstallHelp } from '../components/InstallHelp'
 import { appPathForNavigation, createAppHistoryState, resolveAppNavigation, shouldHandleLinkClick, type AppNavigation, type AppScreen } from './navigation'
 
 const SolitaireScreen = lazy(() => import('../games/solitaire/ui/SolitaireScreen').then(({ SolitaireScreen }) => ({ default: SolitaireScreen })))
@@ -40,19 +42,6 @@ class GameScreenErrorBoundary extends Component<{ children: ReactNode }, { faile
 
 const knownGameIds = new Set(games.map((game) => game.id))
 
-type InstallPromptEvent = Event & {
-  prompt: () => Promise<void>
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
-}
-
-const detectStandaloneMode = () => isStandaloneMode(
-  window.matchMedia('(display-mode: standalone)').matches,
-  (navigator as Navigator & { standalone?: boolean }).standalone === true,
-)
-
-const detectIos = () => /iPhone|iPad|iPod/i.test(navigator.userAgent)
-  || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
-
 const availableGames = games.filter((game) => game.status === 'available')
 
 const Application = () => {
@@ -60,10 +49,6 @@ const Application = () => {
   const { screen, gameId } = navigation
   const previousNavigation = useRef(navigation)
   const [continueAvailability, setContinueAvailability] = useState<Record<string, boolean>>({})
-  const [standalone, setStandalone] = useState(detectStandaloneMode)
-  const [installed, setInstalled] = useState(false)
-  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null)
-  const [installMessage, setInstallMessage] = useState('')
   const [updateReady, setUpdateReady] = useState(false)
   const [offlineReady, setOfflineReady] = useState(false)
   const [saveWarning, setSaveWarning] = useState(false)
@@ -71,8 +56,8 @@ const Application = () => {
   const [showGamePreferences, setShowGamePreferences] = useState(false)
   const updateServiceWorker = useRef<((reloadPage?: boolean) => Promise<void>) | null>(null)
   const { settings, effectiveSettings, setSetting, resetSettings } = useAccessibility()
-  const ios = detectIos()
-  const installExperience = getInstallExperience(standalone || installed, Boolean(installPrompt), ios)
+  const identity = identityForNavigation(navigation)
+  const installation = useInstallation(identity, gameId)
 
   useEffect(() => {
     if (previousNavigation.current.screen === screen && previousNavigation.current.gameId === gameId) return
@@ -144,20 +129,6 @@ const Application = () => {
   }, [reportSaveRecovery, screen])
 
   useEffect(() => {
-    const displayMode = window.matchMedia('(display-mode: standalone)')
-    const syncStandalone = () => setStandalone(isStandaloneMode(displayMode.matches, (navigator as Navigator & { standalone?: boolean }).standalone === true))
-    const onBeforeInstallPrompt = (event: Event) => {
-      event.preventDefault()
-      setInstallPrompt(event as InstallPromptEvent)
-    }
-    const onInstalled = () => {
-      setInstalled(true)
-      setInstallPrompt(null)
-      setInstallMessage('ZenPlay is installed. You can keep playing here.')
-    }
-    displayMode.addEventListener('change', syncStandalone)
-    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt)
-    window.addEventListener('appinstalled', onInstalled)
     try {
       updateServiceWorker.current = registerSW({
         immediate: true,
@@ -168,28 +139,9 @@ const Application = () => {
       // The app remains usable in the browser when service-worker registration is unavailable.
     }
     return () => {
-      displayMode.removeEventListener('change', syncStandalone)
-      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt)
-      window.removeEventListener('appinstalled', onInstalled)
       updateServiceWorker.current = null
     }
   }, [])
-
-  const installZenPlay = async () => {
-    if (!installPrompt) return
-    try {
-      await installPrompt.prompt()
-      const choice = await installPrompt.userChoice
-      setInstallPrompt(null)
-      if (choice.outcome === 'accepted') {
-        setInstalled(true)
-        setInstallMessage('ZenPlay is installed. You can keep playing here.')
-      } else setInstallMessage('No problem. You can keep playing in this tab.')
-    } catch {
-      setInstallPrompt(null)
-      setInstallMessage('The install prompt is unavailable right now. You can keep playing in this tab.')
-    }
-  }
 
   return (
     <AppFrame workspace={screen === 'game'} solitaire={screen === 'game' && gameId === 'solitaire'}>
@@ -213,11 +165,11 @@ const Application = () => {
         }} actions={<div className="flex flex-wrap gap-2">
                 <a href="/profile/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }} className="zen-game-button">Profile</a>
                 <a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('settings') } }} className="zen-game-button">Settings</a>
-                {installExperience !== 'installed' ? <a href="/install/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('install') } }} className="zen-game-button">Install ZenPlay</a> : null}
+                {installation.experience !== 'installed' ? <a href="/install/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('install') } }} className="zen-game-button">Install ZenPlay</a> : null}
               </div>} /> : null}
 
         {screen === 'game' && selectedGame ? (
-          <PublicGamePage key={selectedGame.id} gameId={selectedGame.id} onBack={returnHome} onGameNavigate={id => navigateTo('game', id)} onPreferences={() => setShowGamePreferences(true)}>
+          <PublicGamePage key={selectedGame.id} gameId={selectedGame.id} onBack={returnHome} onGameNavigate={id => navigateTo('game', id)} onPreferences={() => setShowGamePreferences(true)} installationHelp={<InstallHelp identity={identity} installation={installation} />}>
             {saveWarning ? <p role="alert" className="my-3 rounded-lg border border-amber-700 p-3 text-base">Your progress could not be saved on this device. Keep this page open to avoid losing it. <button type="button" className="underline" onClick={() => setSaveWarning(false)}>Dismiss</button></p> : null}
             <GameScreenErrorBoundary key={selectedGame.id}>
               <Suspense fallback={<p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>}>
@@ -270,12 +222,7 @@ const Application = () => {
           <section className="mx-auto max-w-2xl space-y-4 text-lg" aria-labelledby="install-title">
             <a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); returnHome() } }} className="zen-game-button zen-game-button--back">Back to Games</a>
             <h1 id="install-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Install ZenPlay</h1>
-            <p>Keep ZenPlay with your other apps and play offline after it has loaded once.</p>
-            {installExperience === 'installed' ? <p role="status">ZenPlay is already installed and ready to use.</p> : null}
-            {installExperience === 'prompt' ? <button type="button" onClick={() => void installZenPlay()} className="zen-game-button zen-game-button--primary">Install ZenPlay</button> : null}
-            {installExperience === 'ios-manual' ? <p>In Safari, tap Share, then choose “Add to Home Screen”.</p> : null}
-            {installExperience === 'browser-manual' ? <p>If your browser offers installation, look for “Install ZenPlay” in its menu. Otherwise, you can keep playing in this tab.</p> : null}
-            {installMessage && installExperience !== 'installed' ? <p role="status" aria-live="polite">{installMessage}</p> : null}
+            <InstallHelp identity={identity} installation={installation} />
           </section>
         ) : null}
     </AppFrame>

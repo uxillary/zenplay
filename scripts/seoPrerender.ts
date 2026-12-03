@@ -6,6 +6,8 @@ import type { Plugin, ResolvedConfig } from 'vite'
 import { canonicalPathForRequest, pageRoutes } from '../src/app/navigation'
 import { allowIndexing, headersTxt, redirectsTxt, robotsTxt, sitemapXml } from '../src/seo/discovery'
 import type { renderDocument as renderDocumentType } from '../src/seo/render'
+import { gameCatalogue } from '../src/app/gameCatalogue'
+import { manifestForGame } from '../src/app/applicationIdentity'
 
 const redirectAlias = (request: IncomingMessage, response: ServerResponse): boolean => {
   const url = new URL(request.url ?? '/', 'http://localhost')
@@ -25,6 +27,12 @@ export const seoPrerender = (): Plugin => {
       server.middlewares.use((request, response, next) => {
         if (redirectAlias(request, response)) return
         const url = new URL(request.url ?? '/', 'http://localhost')
+        const game = gameCatalogue.find(game => game.identity.manifest === url.pathname)
+        if (game) {
+          response.writeHead(200, { 'Content-Type': 'application/manifest+json' })
+          response.end(JSON.stringify(manifestForGame(game)))
+          return
+        }
         if (canonicalPathForRequest(url.pathname)) request.url = `/index.html${url.search}`
         next()
       })
@@ -61,6 +69,10 @@ export const seoPrerender = (): Plugin => {
           await mkdir(resolve(output, `.${path}`), { recursive: true })
           await writeFile(destination, renderDocument(template, path, { noindex: !indexing }))
         }),
+          ...gameCatalogue.map(async game => {
+            await mkdir(resolve(output, `.${game.target}`), { recursive: true })
+            await writeFile(resolve(output, `.${game.identity.manifest}`), JSON.stringify(manifestForGame(game), null, 2) + '\n')
+          }),
           writeFile(resolve(output, '404.html'), renderDocument(template, '/404.html', { noindex: !indexing })),
           writeFile(resolve(output, '_redirects'), redirectsTxt()),
           writeFile(resolve(output, '_headers'), headersTxt(indexing)),

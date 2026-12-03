@@ -1,9 +1,23 @@
 import type { AppNavigation } from '../app/navigation'
+import { identityLinks, identityMeta } from '../app/applicationIdentity'
+import { identityForNavigation } from '../app/routeIdentity'
 import { metadataForNavigation, metadataTags, serializeStructuredData, structuredDataForNavigation } from './publicContent'
 
 export const updatePageMetadata = (navigation: AppNavigation) => {
   const page = metadataForNavigation(navigation)
   document.title = page.title
+  const identity = identityForNavigation(navigation)
+  document.querySelectorAll('link[rel="manifest"], link[rel="icon"], link[rel="apple-touch-icon"]').forEach(link => link.remove())
+  for (const attributes of identityLinks(identity)) {
+    const link = document.createElement('link')
+    for (const [key, value] of Object.entries(attributes)) link.setAttribute(key, value)
+    document.head.append(link)
+  }
+  for (const { name, content } of identityMeta(identity)) {
+    let meta = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)
+    if (!meta) { meta = document.createElement('meta'); meta.name = name; document.head.append(meta) }
+    meta.content = content
+  }
   for (const { attribute, key, content } of metadataTags(page, page.noindex || document.documentElement.dataset.indexing === 'noindex')) {
     let element = document.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
     if (!element) {
