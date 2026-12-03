@@ -38,6 +38,17 @@ export const solitaireContent = {
   ],
 }
 
+export const gameTips: Record<GameId, string> = {
+  solitaire: 'Look for moves that uncover face-down cards. Empty suit symbols show suits still needed; any Ace may start any empty foundation. Use Hint when you would like a suggestion.',
+  sudoku: 'Start with rows, columns or boxes that have only a few gaps. Use Notes to keep track of possible numbers.',
+  pairs: 'Work through the board in a familiar order and remember the cards you have already seen.',
+  'word-search': 'Look for the first letter of a word, then check each straight direction. Remember to look backwards too.',
+  'noughts-crosses': 'Check whether either player has two marks in a line before choosing your next square.',
+  fifteen: 'Try placing the top row in order first, then work through the remaining rows without disturbing the tiles already placed.',
+  mahjong: 'Look for matches that uncover other tiles or open a long side. Removing a pair can reveal new choices on the layers below.',
+  flags: 'Compare colours, shapes and symbols. In Practice, take a moment to read the feedback before trying the flag again.',
+}
+
 export const gameContent = {
   solitaire: { ...solitaireContent, heading: 'Solitaire', title: publicPages.solitaire.title, description: publicPages.solitaire.description, related: ['mahjong', 'sudoku'] },
   sudoku: {

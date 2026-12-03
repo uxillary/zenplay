@@ -4,6 +4,8 @@ import { createSessionId } from '../../../persistence/gameSave'
 import { readStatistics, recordGameCompleted, recordGameStarted } from '../../../persistence/statistics'
 import type { GameStatistics } from '../../../persistence/types'
 import { GameDialog } from '../../../components/GameDialog'
+import { GameHelpExtras } from '../../../components/GameHelpExtras'
+import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
 import { chooseComputerMove, createNoughtsState, makeNoughtsMove } from '../model/engine'
 import type { Difficulty, GameMode, Mark, NoughtsState } from '../model/types'
@@ -16,7 +18,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
   const [state, setState] = useState<NoughtsState>(createNoughtsState)
   const [mode, setMode] = useState<GameMode>('two-players')
   const [difficulty, setDifficulty] = useState<Difficulty>('standard')
-  const [showRules, setShowRules] = useState(false)
+  const { isOpen: showRules } = useGameHelp()
   const [showNewRound, setShowNewRound] = useState(false)
   const [statistics, setStatistics] = useState<GameStatistics | null>(null)
   const computerPending = mode === 'computer' && state.status === 'playing' && state.currentPlayer === 'O'
@@ -115,7 +117,6 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
           <option value="easy">Easy</option><option value="standard">Standard</option>
         </select>
       </label> : null}
-      <button type="button" onClick={() => setShowRules(true)} className="zen-game-button">Rules</button>
     </GameToolbar>
     <p className="noughts-turn" aria-live="polite" aria-atomic="true">{computerPending ? 'Computer is choosing a square.' : announcement}</p>
     <div className={`noughts-board ${settings.gamePieceScale === 'large' || settings.simpleMode ? 'noughts-board--large' : ''}`} role="group" aria-label="Noughts and Crosses board">
@@ -142,10 +143,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
       <div className="flex flex-wrap gap-3"><button type="button" onClick={() => setShowNewRound(false)} className="zen-game-button">Keep current round</button><button type="button" onClick={() => { setShowNewRound(false); startAgain() }} className="zen-game-button">New Round</button></div>
     </GameDialog> : null}
 
-    {showRules ? <GameDialog title="How to play Noughts & Crosses" description="Players take turns placing a nought or a cross in an empty square. The first to make three in a row wins: across, down, or diagonally. The round is a draw when all nine squares are filled without a winner. Choose Two Players to share the device, or Play Computer for a local game. It is also known as Tic-Tac-Toe." onDismiss={() => setShowRules(false)}>
-      <div className="space-y-2 text-lg"><p>Use Tab to reach a square, then press Enter or Space to place your mark.</p>{!settings.simpleMode ? <><p>{statistics ? `${statistics.gamesStarted} rounds played · ${statistics.gamesCompleted} completed.` : 'Statistics are stored on this device.'}</p><p>{statistics ? `Crosses wins: ${statistics.completionBreakdown['crosses-win'] ?? 0} · Noughts wins: ${statistics.completionBreakdown['noughts-win'] ?? 0} · Player wins: ${statistics.completionBreakdown['player-win'] ?? 0} · Computer wins: ${statistics.completionBreakdown['computer-win'] ?? 0} · Draws: ${statistics.completionBreakdown.draw ?? 0}.` : null}</p></> : null}</div>
-      <button type="button" onClick={() => setShowRules(false)} className="zen-game-button">Close Rules</button>
-    </GameDialog> : null}
+    {showRules ? <GameHelpExtras>{!settings.simpleMode ? <><p>{statistics ? `${statistics.gamesStarted} rounds played · ${statistics.gamesCompleted} completed.` : 'Statistics are stored on this device.'}</p><p>{statistics ? `Crosses wins: ${statistics.completionBreakdown['crosses-win'] ?? 0} · Noughts wins: ${statistics.completionBreakdown['noughts-win'] ?? 0} · Player wins: ${statistics.completionBreakdown['player-win'] ?? 0} · Computer wins: ${statistics.completionBreakdown['computer-win'] ?? 0} · Draws: ${statistics.completionBreakdown.draw ?? 0}.` : null}</p></> : null}</GameHelpExtras> : null}
     {state.status !== 'playing' ? <GameDialog title={completeMessage} description={mode === 'computer' && state.winner === 'X' ? 'A well played round.' : 'The round is complete.'}>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={startAgain} className="zen-game-button zen-game-button--primary">Play Again</button><button type="button" onClick={onBack} className="zen-game-button">Back to Games</button></div>
     </GameDialog> : null}

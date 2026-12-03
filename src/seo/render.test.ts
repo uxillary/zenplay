@@ -45,8 +45,30 @@ test('public HTML is deterministic, distinct and contains useful content without
 test('the client boundary produces exactly the same first-render markup as the static shell', async () => {
   const { PublicShell } = await server.ssrLoadModule('/src/seo/PublicShell.tsx')
   const { Bootstrap } = await server.ssrLoadModule('/src/seo/Bootstrap.tsx')
-  for (const navigation of [pageRoutes]) {
-    assert.equal(renderToString(createElement(Bootstrap, { navigation })), renderToString(createElement(PublicShell, { navigation })))
+  for (const { navigation } of pageRoutes) {
+    const client = renderToString(createElement(Bootstrap, { navigation }))
+    assert.equal(client, renderToString(createElement(PublicShell, { navigation })))
+    if (navigation.screen === 'game') assert.match(client, /zen-game-stage/)
+    else if (navigation.screen === 'home') assert.match(client, /Choose a game/)
+    else assert.doesNotMatch(client, /Page not found/)
+  }
+})
+
+test('all eight game pages put real teaching and related links inside a closed native disclosure', () => {
+  for (const { path, navigation } of pageRoutes.filter(route => route.navigation.screen === 'game')) {
+    const html = renderDocument(template, path)
+    const help = html.match(/<details\b[^>]*>([\s\S]*?)<\/details>/)
+    assert.ok(help, path)
+    assert.doesNotMatch(help[0].slice(0, help[0].indexOf('>')), /\bopen\b/)
+    assert.match(help[1], /<summary[^>]*aria-label="Help and rules"/)
+    assert.match(help[1], /How to play|Controls/)
+    assert.match(help[1], /Tips/)
+    assert.match(help[1], /aria-label="Related games"/)
+    assert.match(html, /aria-label="Accessibility preferences"/)
+    const outsideHelp = html.replace(help[0], '')
+    assert.doesNotMatch(outsideHelp, /game-rules-title|Related games|how-to-play/)
+    assert.match(outsideHelp, /zen-game-stage/)
+    assert.equal(navigation.screen, 'game')
   }
 })
 

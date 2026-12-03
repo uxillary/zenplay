@@ -104,8 +104,17 @@ try {
     assert.equal(await evaluate(`document.querySelectorAll('h1').length`), 1)
     assert.equal(await evaluate(`!!document.querySelector('.zen-solitaire-table')`), false)
     assert.ok(await evaluate(`document.body.innerText.includes('Playing games needs JavaScript')`))
+    if (gameCases.some(game=>game.path===path)) {
+      assert.equal(await evaluate(`document.querySelector('.zen-game-help').open`), false)
+      assert.equal(await evaluate(`getComputedStyle(document.querySelector('.zen-game-help__content')).display`), 'none')
+      await click('.zen-game-help summary')
+      assert.ok(await evaluate(`document.querySelector('.zen-game-help').open && document.querySelector('#game-rules-title').getBoundingClientRect().height>0`))
+    }
   }
   await navigate('/games/solitaire/')
+  assert.equal(await evaluate(`document.querySelector('.zen-game-help').open`), false)
+  await click('.zen-game-help summary')
+  assert.ok(await evaluate(`document.querySelector('.zen-game-help').open && document.querySelector('#game-rules-title').getBoundingClientRect().height > 0`))
   assert.ok(await evaluate(`document.body.innerText.includes('Only a King may start an empty column')`))
   console.log('PASS JS disabled: all 13 page shells, useful rules, no fake board, one H1/main')
 
@@ -155,12 +164,16 @@ try {
     assert.equal(await evaluate(`JSON.parse(document.getElementById('zenplay-structured-data').textContent)['@graph'].find(x=>x['@type']==='VideoGame').name`), game.heading)
     const ax = await send('Accessibility.getFullAXTree')
     assert.deepEqual(ax.nodes.filter(node => !node.ignored && ['button','link'].includes(node.role?.value) && !node.name?.value).map(node=>node.nodeId), [], `${game.id}: unnamed control`)
+    assert.ok(ax.nodes.some(node=>!node.ignored && node.name?.value==='Help and rules' && node.properties?.some(property=>property.name==='expanded' && property.value.value===false)), `${game.id}: native Help expansion state missing`)
     await click('a[href="#main-content"]')
     assert.equal(await evaluate('document.activeElement.id'), 'main-content')
-    for (const width of [320, 390]) {
+    for (const width of [320, 390, 768, 1440]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true })
       assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), `${game.id}: page overflow at ${width}`)
+      assert.ok(await evaluate(`document.querySelector('.zen-game-stage').getBoundingClientRect().top < 180`), `${game.id}: workspace header at ${width}`)
+      if (game.id === 'word-search' && width === 1440) await writeFile(resolve('node_modules/.tmp/m21b1-word-search-1440.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
     }
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
     let seed, expectedStatistics
     if (game.resume) {
       await waitFor(`new Promise(done=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result,q=d.transaction('gameSaves').objectStore('gameSaves').get(${JSON.stringify(game.id)});q.onsuccess=()=>{d.close();done(!!q.result)}}})`)
@@ -223,6 +236,51 @@ try {
       await click('.flags-screen__choice')
       await waitFor(`document.querySelector('.flags-screen__choice').disabled`)
     }
+    // A real move/answer must survive Help, and the same board DOM must stay mounted.
+    // Let game-owned post-move focus frames finish before opening another surface.
+    await evaluate(`new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))`)
+    const boardSelector = game.id === 'flags' ? '.flags-screen' : game.id === 'fifteen' ? '.fifteen-board' : game.selector
+    if (game.id === 'solitaire') {
+      await click('.zen-card-draggable')
+      await writeFile(resolve('node_modules/.tmp/m21b1-solitaire-390.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
+    }
+    await evaluate(`void (window.__workspaceBoard = document.querySelector(${JSON.stringify(boardSelector)}))`)
+    const progressExpression = game.id === 'solitaire' ? `JSON.stringify([...document.querySelectorAll('.zen-card-row, .zen-tableau')].map(x=>x.innerHTML))` : `window.__workspaceBoard.innerHTML`
+    const progress = await evaluate(progressExpression)
+    await click('.zen-game-help summary')
+    await waitFor(`document.querySelector('.zen-game-help').open`)
+    assert.ok(await evaluate(`document.querySelector('#game-rules-title').getBoundingClientRect().height > 0`))
+    assert.equal(await evaluate(`!!document.querySelector('.zen-game-help [aria-label="Related games"]')`), true)
+    assert.equal(await evaluate(`document.querySelector(${JSON.stringify(boardSelector)}) === window.__workspaceBoard`), true, `${game.id}: Help remounted board`)
+    assert.equal(await evaluate(progressExpression), progress, `${game.id}: Help changed progress or selection`)
+    if (game.id === 'solitaire') await writeFile(resolve('node_modules/.tmp/m21b1-help-390.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
+    await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent==='Close Help').click()`)
+    await waitFor(`!document.querySelector('.zen-game-help').open`)
+    assert.equal(await evaluate(`document.activeElement === document.querySelector('.zen-game-help summary')`), true)
+    assert.equal(await evaluate(progressExpression), progress, `${game.id}: closing Help changed progress or selection`)
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 })
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
+    await waitFor(`document.querySelector('.zen-game-help').open`)
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
+    await waitFor(`!document.querySelector('.zen-game-help').open`)
+    await evaluate(`document.querySelector('button[aria-label="Accessibility preferences"]').focus()`)
+    await click('button[aria-label="Accessibility preferences"]')
+    await waitFor(`!!document.querySelector('[role="dialog"]')`)
+    assert.equal(await evaluate(`document.querySelectorAll('h1').length`), 1)
+    await evaluate(`[...document.querySelectorAll('label')].find(x=>x.textContent==='Simple Mode').querySelector('input').click()`)
+    await waitFor(`document.documentElement.classList.contains('simple-mode')`)
+    for (const width of [320, 390, 768, 1440]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width < 768 })
+      assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth`), `${game.id}: Simple Mode overflow at ${width}`)
+    }
+    await evaluate(`[...document.querySelectorAll('label')].find(x=>x.textContent==='Simple Mode').querySelector('input').click()`)
+    await waitFor(`!document.documentElement.classList.contains('simple-mode')`)
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+    await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent==='Return to game').click()`)
+    await waitFor(`!document.querySelector('[role="dialog"]')`)
+    assert.equal(await evaluate(`document.querySelector(${JSON.stringify(boardSelector)}) === window.__workspaceBoard`), true, `${game.id}: preferences remounted board`)
+    assert.equal(await evaluate(`document.activeElement === document.querySelector('button[aria-label="Accessibility preferences"]')`), true)
     await pause(40)
     await click('.zen-game-shell__header a[href="/"]')
     await homeReady()
@@ -335,6 +393,34 @@ try {
   assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth`))
   console.log('PASS mobile-emulated touch drag and large-piece page width')
 
+  await send('Emulation.setTouchEmulationEnabled', { enabled: false })
+  const mouseSource = await point('[data-solitaire-drop="tableau:1"] .zen-card-draggable')
+  const mouseDestination = await point('[data-solitaire-drop="tableau:0"]')
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...mouseSource })
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...mouseSource, button: 'left', buttons: 1, clickCount: 1 })
+  for (let i = 1; i <= 8; i++) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: mouseSource.x+(mouseDestination.x-mouseSource.x)*i/8, y: mouseSource.y+(mouseDestination.y-mouseSource.y)*i/8, button: 'left', buttons: 1 })
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...mouseDestination, button: 'left', buttons: 0, clickCount: 1 })
+  await waitFor(`[...document.querySelectorAll('.zen-game-stat')].some(x=>x.textContent==='Moves 4')`, 'mouse-dragged stack')
+  await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Undo').click()`)
+  await waitFor(`[...document.querySelectorAll('.zen-game-stat')].some(x=>x.textContent==='Moves 3')`, 'Undo after mouse drag')
+  await pause(350)
+  assert.equal((await readSave()).state.gameState.tableau[1].length, 13)
+  for (const [width,height] of [[844,390],[640,450],[320,225]]) {
+    // 1280px-wide desktop at 200%/400% zoom has 640px/320px CSS viewports.
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })
+    assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth`), `landscape/zoom overflow at ${width}`)
+    assert.ok(await evaluate(`[...document.querySelectorAll('.zen-game-shell__header > .zen-game-button, .zen-game-help > summary')].every(x=>{const r=x.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=44})`), `header controls at ${width}`)
+    await evaluate(`document.querySelector('button[aria-label="Accessibility preferences"]').focus()`)
+    await click('button[aria-label="Accessibility preferences"]')
+    await waitFor(`!!document.querySelector('[role=dialog]')`)
+    assert.ok(await evaluate(`(()=>{const d=document.querySelector('[role=dialog]');const close=[...d.querySelectorAll('button')].find(x=>x.textContent==='Return to game');close.scrollIntoView();return close.getBoundingClientRect().bottom<=innerHeight})()`), `zoomed dialog close at ${width}`)
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
+    await waitFor(`!document.querySelector('[role=dialog]')`)
+  }
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+  console.log('PASS mouse drag/Undo, landscape, 200%/400% CSS viewport reflow and scrollable preferences')
+
   // Native modifiers must leave the current SPA screen alone. Cancellation of
   // default here avoids opening extra tabs; a separate fresh entry tests new-tab semantics.
   await click('a[aria-label="Back to Games"]')
@@ -413,10 +499,6 @@ try {
     await send('Page.reload')
     await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
     if(page.selector) await waitFor(`!!document.querySelector(${JSON.stringify(page.selector)})`)
-    if(page.id) {
-      await pause(100)
-      await writeFile(resolve(`node_modules/.tmp/m20b2-${page.id}.png`),Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'))
-    }
     await send('Page.navigate',{url:`${origin}${page.path.slice(0,-1)}?source=offline`})
     await waitFor(`location.pathname===${JSON.stringify(page.path)} && history.state?.zenplayNavigationVersion===2`)
   }
@@ -452,13 +534,17 @@ try {
   assert.deepEqual(await evaluate(`JSON.parse(localStorage.getItem('zenplay-settings')).settings`), preferences)
   console.log('PASS waiting worker: no active-game reload, Later, explicit Update now and retained local data')
 
-  const screenshot = resolve('node_modules/.tmp/m20b2-solitaire.png')
+  const screenshot = resolve('node_modules/.tmp/m21b1-accessibility.png')
   await writeFile(screenshot, Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
   assert.deepEqual(errors, [], 'Browser runtime exceptions')
   assert.deepEqual(consoleWarnings, [], 'Browser console/hydration warnings')
   console.log(JSON.stringify({ browser: await send('Browser.getVersion'), viewport: '390×844', runtimeErrors: errors, consoleWarnings, screenshot, disposableProfile: profile }, null, 2))
 } catch (error) {
   console.error(JSON.stringify({ runtimeErrors: errors, consoleWarnings }))
+  if (socket?.readyState === WebSocket.OPEN) {
+    console.error(await evaluate(`JSON.stringify([...document.querySelectorAll('.zen-game-shell__header, .zen-game-shell__header > *, .zen-game-help__content, .zen-game-stage')].map(x=>({tag:x.tagName,class:x.className,open:x.open,display:getComputedStyle(x).display,rect:{top:x.getBoundingClientRect().top,width:x.getBoundingClientRect().width,height:x.getBoundingClientRect().height}})))`))
+    await writeFile(resolve('node_modules/.tmp/m21b1-failure.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
+  }
   throw error
 } finally {
   socket?.close()

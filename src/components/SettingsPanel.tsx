@@ -3,6 +3,7 @@ import type { AppSettings } from '../lib/settings'
 type Props = {
   settings: AppSettings
   onChange: <K extends keyof AppSettings>(key: K, value: AppSettings[K]) => void
+  embedded?: boolean
 }
 
 const ChoiceGroup = <T extends string>({
@@ -49,9 +50,9 @@ const ToggleRow = ({
   </label>
 )
 
-export const SettingsPanel = ({ settings, onChange }: Props) => (
-  <section className="zen-settings-panel space-y-6 p-4 md:p-6">
-    <h1 data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Settings</h1>
+export const SettingsPanel = ({ settings, onChange, embedded = false }: Props) => (
+  <section className={embedded ? 'space-y-6' : 'zen-settings-panel space-y-6 p-4 md:p-6'}>
+    {!embedded ? <h1 data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Settings</h1> : null}
 
     <section aria-labelledby="display-heading" className="space-y-4">
       <h2 id="display-heading" className="text-xl font-semibold">Display</h2>

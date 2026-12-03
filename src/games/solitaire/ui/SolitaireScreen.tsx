@@ -28,7 +28,7 @@ type Props = {
   onSettingChange: <K extends keyof AppSettings>(key: K, value: AppSettings[K]) => void
 }
 
-type SolitaireDialog = 'menu' | 'rules' | 'appearance' | 'options' | null
+type SolitaireDialog = 'menu' | 'appearance' | 'options' | null
 
 type DragState = {
   location: Location
@@ -680,26 +680,12 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
       {activeDialog === 'menu' ? (
         <GameDialog title="Solitaire menu" onDismiss={() => setActiveDialog(null)}>
           <div className="zen-solitaire-menu">
-            <button type="button" onClick={() => setActiveDialog('rules')} className="zen-game-button">How to Play</button>
             <button type="button" onClick={() => setActiveDialog('appearance')} className="zen-game-button">Appearance</button>
             <button type="button" onClick={() => setActiveDialog('options')} className="zen-game-button">Game Options</button>
             {autoFinishPlan ? <button type="button" onClick={autoFinish} className="zen-game-button">Auto-finish cards</button> : null}
             {selected ? <button type="button" onClick={() => { clearSelection(); setActiveDialog(null) }} className="zen-game-button">Cancel selection</button> : null}
           </div>
           <button type="button" onClick={() => setActiveDialog(null)} className="zen-solitaire-dialog-close">Close menu</button>
-        </GameDialog>
-      ) : null}
-
-      {activeDialog === 'rules' ? (
-        <GameDialog title="How to Play" onDismiss={() => setActiveDialog(null)} focusHeading>
-          <div className="zen-solitaire-dialog-content space-y-3 text-base leading-relaxed">
-            <section><h3 className="font-bold">Goal</h3><p>Move all 52 cards to the four foundations, building each suit from Ace to King.</p></section>
-            <section><h3 className="font-bold">Tableau</h3><p>Build columns down in alternating red and black. Move a face-up card or a correctly ordered face-up stack. Only a King may start an empty column.</p></section>
-            <section><h3 className="font-bold">Foundations</h3><p>Build each foundation up by suit, starting with an Ace. Empty suit symbols show suits still needed; any Ace may start any empty foundation.</p></section>
-            <section><h3 className="font-bold">Stock and waste</h3><p>Tap the stock to draw {gameDrawMode === 'three' ? 'up to three cards' : 'one card'}. When it is empty, tap it again to turn the waste back over.</p></section>
-            <section><h3 className="font-bold">Controls</h3><p>Drag a face-up card or stack to a destination, or tap it and then tap a destination. With a keyboard, use Tab to reach a card or pile and Enter or Space to select it and a destination. Select it again to cancel. Double-tap a suitable card to send it to a foundation. Use Undo to take back your last move or stock action.</p></section>
-          </div>
-          <button type="button" onClick={() => setActiveDialog(null)} className="zen-game-button">Close How to Play</button>
         </GameDialog>
       ) : null}
 

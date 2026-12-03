@@ -6,6 +6,7 @@ import { games } from './gameRegistry'
 import { AppFrame, HomePage, NotFoundPage, PublicGamePage } from '../seo/PublicShell'
 import { updatePageMetadata } from '../seo/metadata'
 import { SettingsPanel } from '../components/SettingsPanel'
+import { GameDialog } from '../components/GameDialog'
 import { ProfilePanel } from '../components/ProfilePanel'
 import { LocalDataPanel } from '../components/LocalDataPanel'
 import { SupportZenPlayPanel } from '../components/SupporterExperience'
@@ -67,6 +68,7 @@ const Application = () => {
   const [offlineReady, setOfflineReady] = useState(false)
   const [saveWarning, setSaveWarning] = useState(false)
   const [saveRecoveryWarning, setSaveRecoveryWarning] = useState(false)
+  const [showGamePreferences, setShowGamePreferences] = useState(false)
   const updateServiceWorker = useRef<((reloadPage?: boolean) => Promise<void>) | null>(null)
   const { settings, effectiveSettings, setSetting, resetSettings } = useAccessibility()
   const ios = detectIos()
@@ -124,6 +126,7 @@ const Application = () => {
   const navigateTo = (nextScreen: AppScreen, nextGameId: string | null = null) => {
     const next = { screen: nextScreen, gameId: nextGameId }
     if (next.screen === screen && next.gameId === gameId) return
+    setShowGamePreferences(false)
     window.history.pushState(createAppHistoryState(window.history.state, next), '', appPathForNavigation(next))
     setNavigation(next)
   }
@@ -189,7 +192,7 @@ const Application = () => {
   }
 
   return (
-    <AppFrame solitaire={screen === 'game' && gameId === 'solitaire'}>
+    <AppFrame workspace={screen === 'game'} solitaire={screen === 'game' && gameId === 'solitaire'}>
         {updateReady && screen !== 'game' ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
           <span role="status" aria-live="polite">A ZenPlay update is ready.</span>
           <button type="button" onClick={() => void updateServiceWorker.current?.(true)} className="zen-game-button zen-game-button--small">Update now</button>
@@ -214,7 +217,7 @@ const Application = () => {
               </div>} /> : null}
 
         {screen === 'game' && selectedGame ? (
-          <PublicGamePage gameId={selectedGame.id} onBack={returnHome} onGameNavigate={id => navigateTo('game', id)}>
+          <PublicGamePage key={selectedGame.id} gameId={selectedGame.id} onBack={returnHome} onGameNavigate={id => navigateTo('game', id)} onPreferences={() => setShowGamePreferences(true)}>
             {saveWarning ? <p role="alert" className="my-3 rounded-lg border border-amber-700 p-3 text-base">Your progress could not be saved on this device. Keep this page open to avoid losing it. <button type="button" className="underline" onClick={() => setSaveWarning(false)}>Dismiss</button></p> : null}
             <GameScreenErrorBoundary key={selectedGame.id}>
               <Suspense fallback={<p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>}>
@@ -228,6 +231,10 @@ const Application = () => {
                 {selectedGame.id === 'flags' ? <FlagsScreen onBack={returnHome} /> : null}
               </Suspense>
             </GameScreenErrorBoundary>
+            {showGamePreferences ? <GameDialog title="Accessibility preferences" onDismiss={() => setShowGamePreferences(false)} focusHeading>
+              <SettingsPanel settings={settings} onChange={setSetting} embedded />
+              <button type="button" className="zen-game-button" onClick={() => setShowGamePreferences(false)}>Return to game</button>
+            </GameDialog> : null}
           </PublicGamePage>
         ) : null}
 

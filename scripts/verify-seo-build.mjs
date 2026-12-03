@@ -45,6 +45,10 @@ for (const name of documentNames) {
       assert.equal(game.url, `https://playadfree.games${path}`)
       assert.equal(game.isAccessibleForFree, true)
       assert.ok(html.includes('aria-label="Related games"'))
+      const help = html.match(/<details\b[^>]*>([\s\S]*?)<\/details>/)
+      assert.ok(help && !/\bopen\b/.test(help[0].slice(0, help[0].indexOf('>'))), `Native closed Help: ${path}`)
+      assert.match(help[1], /aria-label="Related games"/)
+      assert.doesNotMatch(html.replace(help[0], ''), /game-rules-title|Related games|how-to-play/)
     }
   } else assert.equal(json, undefined)
 

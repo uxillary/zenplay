@@ -3,9 +3,9 @@ import { gameCatalogue, type GameSummary, type GameId } from '../app/gameCatalog
 import { shouldHandleLinkClick, utilityRoutes, type AppNavigation } from '../app/navigation'
 import { GameCard } from '../components/GameCard'
 import { GameShell } from '../components/GameShell'
-import { gameContent } from './publicContent'
+import { gameContent, gameTips } from './publicContent'
 
-export const AppFrame = ({ solitaire = false, children }: { solitaire?: boolean; children: ReactNode }) => <>
+export const AppFrame = ({ solitaire = false, workspace = false, children }: { solitaire?: boolean; workspace?: boolean; children: ReactNode }) => <>
   <a href="#main-content" onClick={(event) => {
     if (!shouldHandleLinkClick(event)) return
     event.preventDefault()
@@ -14,8 +14,8 @@ export const AppFrame = ({ solitaire = false, children }: { solitaire?: boolean;
     main?.focus()
     main?.scrollIntoView()
   }} className="sr-only focus:not-sr-only focus:absolute focus:z-50 zen-game-button">Skip to content</a>
-  <main id="main-content" tabIndex={-1} className={`zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6 ${solitaire ? 'zen-app-frame--solitaire' : ''}`}>
-    <div className={`zen-app-panel mx-auto min-h-[calc(100dvh-1.5rem)] max-w-7xl p-4 md:min-h-[calc(100dvh-3rem)] md:p-8 ${solitaire ? 'zen-app-panel--solitaire' : ''}`}>
+  <main id="main-content" tabIndex={-1} className={`zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6 ${workspace ? 'zen-app-frame--workspace' : ''} ${solitaire ? 'zen-app-frame--solitaire' : ''}`}>
+    <div className={`zen-app-panel mx-auto min-h-[calc(100dvh-1.5rem)] max-w-7xl p-4 md:min-h-[calc(100dvh-3rem)] md:p-8 ${workspace ? 'zen-app-panel--workspace' : ''} ${solitaire ? 'zen-app-panel--solitaire' : ''}`}>
       {children}
     </div>
   </main>
@@ -46,20 +46,20 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect }: {
 
 export const GameLoading = () => <p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>
 
-export const PublicGamePage = ({ gameId, onBack, onGameNavigate, children = <GameLoading /> }: {
+export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, children = <GameLoading /> }: {
   gameId: GameId
   onBack?: () => void
   onGameNavigate?: (id: GameId) => void
+  onPreferences?: () => void
   children?: ReactNode
 }) => {
   const content = gameContent[gameId]
   const game = gameCatalogue.find(entry => entry.id === gameId)!
-  return <GameShell title={content.heading} onBack={onBack} compactBack={gameId === 'solitaire'}>
-    <p className="text-base">{content.introduction} <a href="#how-to-play" className="underline">How to play</a></p>
-    <section aria-label={`${content.heading} game`}>{children}</section>
-    <section id="how-to-play" aria-labelledby="game-rules-title" className="mt-8 space-y-3 text-base leading-relaxed">
+  return <GameShell title={content.heading} onBack={onBack} onPreferences={onPreferences} help={<>
       <h2 id="game-rules-title" className="text-xl font-semibold">How to play {content.heading}</h2>
+      <p>{content.introduction}</p>
       {content.rules.map(({ heading, text }) => <section key={heading}><h3 className="font-bold">{heading}</h3><p>{text}</p></section>)}
+      <section><h3 className="font-bold">Tips</h3><p>{gameTips[gameId]}</p></section>
       {game.supportsContinue && gameId !== 'solitaire' ? <p>Your unfinished game is saved on this device when browser storage is available. Choose Continue {game.name} in the library to resume. Play offline after ZenPlay is ready for offline use.</p> : null}
       <nav aria-label="Related games" className="flex flex-wrap gap-4">
         <a href="/" onClick={onBack ? event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onBack() } } : undefined} className="underline">Game library</a>
@@ -67,7 +67,8 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, children = <Gam
           if (shouldHandleLinkClick(event)) { event.preventDefault(); onGameNavigate(id) }
         } : undefined}>{gameContent[id].heading}</a>)}
       </nav>
-    </section>
+    </>}>
+    <section className="zen-game-stage" aria-label={`${content.heading} game`}>{children}</section>
   </GameShell>
 }
 
@@ -90,7 +91,7 @@ export const NotFoundPage = () => <section className="space-y-4">
 // The renderer never imports the browser application, providers or game engines.
 export const PublicShell = ({ navigation }: { navigation: AppNavigation }) => {
   const game = gameCatalogue.find(entry => navigation.screen === 'game' && entry.id === navigation.gameId)
-  return <AppFrame solitaire={game?.id === 'solitaire'}>
+  return <AppFrame workspace={Boolean(game)} solitaire={game?.id === 'solitaire'}>
     {navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />
       : utilityRoutes.some(route => route.screen === navigation.screen) ? <UtilityShell screen={navigation.screen} /> : <NotFoundPage />}
   </AppFrame>
