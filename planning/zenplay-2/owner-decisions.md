@@ -1,10 +1,10 @@
 # Outstanding owner decisions
 
-ZP01 stops here. These are review choices, not requests to approve changes that have already been made. No production action or next milestone is authorised by this document.
+**ZP02 update — 9 December 2026:** D01 is resolved: Classic Premium is primary, with Modern Calm interaction/accessibility and Cosy Arcade atmosphere retained as inspiration. The owner authorised the homepage/shared-foundation scope now implemented in [ZP02](ZP02.md); G2 visual acceptance is pending. Daily/progression and gameplay overhauls remain deferred. The historical choices below remain reference material where not superseded. No production action or subsequent milestone is authorised by this document.
 
 | ID / gate | Decision | Recommendation | What it unlocks |
 | --- | --- | --- | --- |
-| D01 · G1 | Primary visual direction | Classic Premium as the leading candidate; select Modern Calm or Cosy Arcade if preferred. Name one primary direction and specific elements to retain. | ZP02 representative artwork |
+| D01 · G1 | Resolved: primary visual direction | Classic Premium selected. Preserve Modern Calm and Cosy Arcade for future themes. | ZP02 homepage/shared visual foundation implemented locally; owner acceptance pending |
 | D02 · G1 | Programme order and first-release scope | Comfortable games → coherent shell/discovery → optional daily/keepsakes. Defer sync/commerce/wrappers if needed. | Milestone sizing and acceptance plan |
 | D03 · G1/G10 | Public search indexing | Confirm whether the live site should now be indexable. It currently declares noindex and robots disallow. Any fix requires an authorised configuration review/rebuild. | Release-blocker resolution; no automatic hosted change |
 | D04 · G1/G10 | Cloudflare analytics versus privacy promise | Remove hosted beacon injection through a separately authorised change, then verify served pages. Otherwise revise the promise transparently after privacy review. | Truthful product positioning |

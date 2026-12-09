@@ -31,7 +31,7 @@ export const SETTINGS_VERSION = 5
 const STORAGE_KEY = 'zenplay-settings'
 
 export const defaultSettings: AppSettings = {
-  theme: 'dark',
+  theme: 'light',
   uiScale: 'normal',
   gamePieceScale: 'normal',
   highContrast: false,

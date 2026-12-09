@@ -58,7 +58,7 @@ const navigate = async (path) => {
   await waitFor(`location.pathname === ${JSON.stringify(path.split('?')[0])} && document.readyState === 'complete'`)
 }
 const gameReady = () => waitFor(`!!document.querySelector('.zen-solitaire-table')`, 'interactive Solitaire')
-const homeReady = () => waitFor(`document.querySelector('h1')?.textContent === 'Choose a game' && !!document.querySelector('.zen-game-card--solitaire a.zen-game-button--primary')`, 'interactive library')
+const homeReady = () => waitFor(`!!document.querySelector('#home-title') && !!document.querySelector('.zen-game-card--solitaire a.zen-game-button--primary')`, 'interactive library')
 const click = (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`)
 const verifyIdentity = async (path) => {
   const app = gameCatalogue.find(game => game.target === path)?.identity ?? rootIdentity
@@ -604,7 +604,7 @@ try {
   await homeReady()
   await waitFor(`!![...document.querySelectorAll('button')].find(x=>x.textContent==='Update now')`)
   await evaluate(`window.__m20BeforeUpdate=true;[...document.querySelectorAll('button')].find(x=>x.textContent==='Update now').click()`)
-  await waitFor(`!window.__m20BeforeUpdate && document.querySelector('h1')?.textContent==='Choose a game'`, 'accepted update reload')
+  await waitFor(`!window.__m20BeforeUpdate && !!document.querySelector('#home-title')`, 'accepted update reload')
   await homeReady()
   await waitFor(`!![...document.querySelectorAll('a')].find(x=>x.textContent==='Continue Solitaire')`)
   await evaluate(`[...document.querySelectorAll('a')].find(x=>x.textContent==='Continue Solitaire').click()`)

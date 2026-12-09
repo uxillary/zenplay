@@ -66,7 +66,7 @@ test('the client boundary produces exactly the same first-render markup as the s
     const client = renderToString(createElement(Bootstrap, { navigation }))
     assert.equal(client, renderToString(createElement(PublicShell, { navigation })))
     if (navigation.screen === 'game') assert.match(client, /zen-game-stage/)
-    else if (navigation.screen === 'home') assert.match(client, /Choose a game/)
+    else if (navigation.screen === 'home') assert.match(client, /A little time.*A lovely game/)
     else assert.doesNotMatch(client, /Page not found/)
   }
 })

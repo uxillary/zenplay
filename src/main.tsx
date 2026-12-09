@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/tailwind.css'
+import './styles/brand.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 

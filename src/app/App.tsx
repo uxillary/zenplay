@@ -162,11 +162,11 @@ const Application = () => {
           event.preventDefault()
           setSaveWarning(false)
           navigateTo('game', game.id)
-        }} actions={<div className="flex flex-wrap gap-2">
-                <a href="/profile/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }} className="zen-game-button">Profile</a>
-                <a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('settings') } }} className="zen-game-button">Settings</a>
-                {installation.experience !== 'installed' ? <a href="/install/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('install') } }} className="zen-game-button">Install ZenPlay</a> : null}
-              </div>} /> : null}
+        }} actions={<nav aria-label="ZenPlay options" className="zp-home-options">
+                <a href="/profile/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }}>Profile</a>
+                <a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('settings') } }}>Settings</a>
+                {installation.experience !== 'installed' ? <a href="/install/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('install') } }}>Install ZenPlay</a> : null}
+              </nav>} /> : null}
 
         {screen === 'game' && selectedGame ? (
           <PublicGamePage key={selectedGame.id} gameId={selectedGame.id} onBack={returnHome} onGameNavigate={id => navigateTo('game', id)} onPreferences={() => setShowGamePreferences(true)} installationHelp={<InstallHelp identity={identity} installation={installation} />}>

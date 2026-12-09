@@ -1,6 +1,6 @@
 # ZenPlay 2.0 — prioritised ZP01–ZP12 programme
 
-**Only ZP01 is authorised and delivered here.** ZP02 onward is a proposal. This programme supersedes M20–M24 as the proposed sequencing, while preserving their implementation, decision history and unresolved release gates. No calendar promises or invented estimates are attached; size the selected direction after owner review.
+**ZP01 delivered; ZP02 implemented locally, awaiting owner visual acceptance (9 December 2026).** The owner selected Classic Premium and authorised the homepage/shared-foundation transformation, bringing that work forward from ZP03/ZP06. ZP03 onward remains proposed except for the specific progress recorded below. No deployment, publication or merge is authorised. See [ZP02 delivery and indexing findings](ZP02.md).
 
 ## Dependency and priority map
 
@@ -14,13 +14,19 @@ The arrows show the default acceptance order, not a requirement to block harmles
 
 **Acceptance:** all eight games inspected in a real browser, desktop/320/360/390/tablet captures, production versus source distinguished, limitations stated, prior work preserved. **Gate G1:** owner reviews direction, priorities and conflicts. Stop here. Physical-device and user-study acceptance remains future work rather than a fabricated ZP01 result.
 
-## ZP02 — Brand and artwork
+## ZP02 — Visual identity and homepage transformation
 
-**Priority:** P1. **Depends:** G1 direction selection. Establish art bible, palette, local typography, wordmark, game artwork, phone/desktop deck specimen, representative Mahjong/Pairs assets and completion emblem. Preserve all existing masters and provenance.
+**Status:** Implemented locally; **G2 owner visual acceptance pending**. Approved scope supersedes the earlier artwork-only proposal. Classic Premium is the primary brand; Modern Calm informs uncluttered interaction and accessibility; Modern Calm/Cosy Arcade prototypes remain preserved for future themes.
 
-**Reusable outputs:** materials, suit/shape grammar, icon family, export rules, artwork budgets. **Acceptance:** selected art works in real game layouts at 320/390/1440, small icons/OS masks remain recognisable, symbol accuracy and licences verified, contrast alternatives designed. **Gate G2:** owner approves representative set before full asset production. Do not commission a large pack before this gate.
+**Delivered:** semantic brand colour/type tokens, serif editorial homepage, eight illustrated game tiles adapted from ZP01, actual instant-play/Continue links, refined homepage navigation, light/dark/high-contrast treatments, text-size/reduced-motion/Simple Mode support, subtle feedback and responsive composition. New visitors default to warm light; stored preferences retain precedence. Game engines, save schemas, offline policy, individual application identities, accounts and payments are preserved. Daily Table/progression are omitted.
+
+**Verified:** 235 regression tests, lint, production build, SEO/build checks, targeted homepage browser checks and the existing all-game browser suite. Responsive widths 320/360/390/768/1024/1440; enlarged-text reflow; keyboard skip/focus/Back; touch launching; six real saved-game continuations; offline catalogue/game reloads and worker update safety. Six final representative captures in `evidence/zp02/`.
+
+**Remaining:** owner visual acceptance; physical-device/screen-reader review remains a later release gate. Full gameplay art/deck/completion packs and all-game redesign remain future work. Public indexing is still restricted: exact source policy and previously authenticated missing Production branch flag documented in ZP02; current public noindex/disallow reconfirmed. Fresh provider-settings read returned HTTP 403. Correction needs separate hosted approval and rebuild. **Stop after ZP02.**
 
 ## ZP03 — Shared experience design system
+
+**ZP02 progress:** brand tokens, display typography, homepage interaction states and appearance integration are implemented. Shared modal/toolbar/settings consolidation and all-board acceptance remain future work; this milestone is not complete.
 
 **Priority:** P1. **Depends:** ZP02 representative approval. Implement semantic tokens, type/spacing/target rules, game frame, action controls, Help, settings, save/offline notices, completion and modal patterns. Consolidate appearance versus display preferences without changing their storage semantics.
 
@@ -39,6 +45,8 @@ The arrows show the default acceptance order, not a requirement to block harmles
 **Reuse:** existing engines, puzzle/save IDs, tile/flag data and accessibility semantics. **Acceptance:** per-game criteria in the assessment; all difficulties/board sizes/modes and mid-game states; responsive target/occlusion checks; at least one real completion per game plus persistence regressions. Curated Sudoku has unique solutions and technique-based grades. No silently replaced saved Mahjong layout. **Gate G5:** owner signs off each game; unresolved comfort defects block its release claim.
 
 ## ZP06 — Homepage and discovery
+
+**ZP02 progress:** the Classic Premium homepage, compact eight-game catalogue, honest Continue, native launch links and offline guidance are implemented and browser-verified. Owner/player discovery acceptance and any subsequent refinements remain open; no analytics or favourites system was added.
 
 **Priority:** P1. **Depends:** ZP03 and honest artwork from ZP04/05. Lead with play, exact Continue and a compact visual catalogue. Explain the ad-free promise without administrative clutter. Add contextual favourites only if useful; installation/bookmark guidance follows demonstrated value. No forced onboarding.
 
@@ -82,4 +90,4 @@ The arrows show the default acceptance order, not a requirement to block harmles
 
 ## Programme guardrails
 
-Every implementation milestone should name its changed surfaces, preserve baseline fixtures, capture the same five viewports, exercise affected real interactions and record owner decisions. Full suites run when relevant to changed behaviour, not as a substitute for experience review. First release can omit sync, commerce and store wrappers; it cannot omit comfortable play, accessibility, offline continuity or trust.
+Every implementation milestone should name its changed surfaces, preserve baseline fixtures, exercise affected real interactions and record owner decisions. Prefer automated viewport checks; ZP02 limits evidence to six representative captures. Full suites run when relevant to changed behaviour, not as a substitute for experience review. First release can omit sync, commerce and store wrappers; it cannot omit comfortable play, accessibility, offline continuity or trust.

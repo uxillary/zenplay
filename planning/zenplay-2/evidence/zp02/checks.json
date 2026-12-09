@@ -1,0 +1,111 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "scale": 1,
+      "scroll": 1425,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 1024,
+      "scale": 1,
+      "scroll": 1009,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 768,
+      "scale": 1,
+      "scroll": 753,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 390,
+      "scale": 1,
+      "scroll": 390,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 360,
+      "scale": 1,
+      "scroll": 360,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "scroll": 320,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 1280,
+      "scale": 1.25,
+      "scroll": 1265,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 390,
+      "scale": 1.25,
+      "scroll": 390,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 320,
+      "scale": 1.25,
+      "scroll": 320,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scroll": 320,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 1440,
+      "scale": 1,
+      "scroll": 1425,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 768,
+      "scale": 1,
+      "scroll": 753,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 390,
+      "scale": 1,
+      "scroll": 390,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 390,
+      "scale": 1,
+      "scroll": 390,
+      "cards": 8,
+      "overflow": []
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "scroll": 320,
+      "cards": 8,
+      "overflow": []
+    }
+  ],
+  "captures": 6,
+  "errors": []
+}

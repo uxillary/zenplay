@@ -12,7 +12,7 @@ import {
 } from './settings.ts'
 
 test('settings have readable, safe defaults', () => {
-  assert.equal(defaultSettings.theme, 'dark')
+  assert.equal(defaultSettings.theme, 'light')
   assert.equal(defaultSettings.uiScale, 'normal')
   assert.equal(defaultSettings.gamePieceScale, 'normal')
   assert.equal(defaultSettings.simpleMode, false)

@@ -4,7 +4,10 @@ import { shouldHandleLinkClick, utilityRoutes, type AppNavigation } from '../app
 import { GameCard } from '../components/GameCard'
 import { GameShell } from '../components/GameShell'
 import { InstallHelp } from '../components/InstallHelp'
+import { CardFan } from '../components/GameArtwork'
 import { gameContent, gameTips } from './publicContent'
+
+const homeGameOrder: readonly GameId[] = ['solitaire', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
 
 export const AppFrame = ({ solitaire = false, workspace = false, children }: { solitaire?: boolean; workspace?: boolean; children: ReactNode }) => <>
   <a href="#main-content" onClick={(event) => {
@@ -26,24 +29,46 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect }: {
   actions?: ReactNode
   continueAvailability?: Record<string, boolean>
   onSelect?: (game: GameSummary, event: MouseEvent<HTMLElement>) => void
-}) => <>
-  <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-    <div>
-      <p className="zen-wordmark">ZenPlay</p>
-      <h1 data-screen-heading tabIndex={-1} className="zen-home-title mt-2">Choose a game</h1>
-      <p className="mt-2 text-lg">Classic games. Easy to see. Easy to understand. No adverts. No online account needed.</p>
-    </div>
-    {actions ?? <nav aria-label="ZenPlay options" className="flex flex-wrap gap-2">{utilityRoutes.filter(route => route.screen !== 'support').map(route => <a key={route.path} href={route.path} className="zen-game-button">{route.heading}</a>)}</nav>}
-  </header>
-  <div className="zen-game-library grid grid-cols-1 gap-4 sm:grid-cols-2">
-    {gameCatalogue.filter((game) => game.status === 'available').map((game) => <GameCard key={game.id} game={game}
+}) => {
+  const available = gameCatalogue.filter(game => game.status === 'available').sort((a, b) => homeGameOrder.indexOf(a.id) - homeGameOrder.indexOf(b.id))
+  const resume = available.find(game => game.supportsContinue && continueAvailability[game.id])
+  const featured = resume ?? available[0]
+  return <div className="zen-home" data-brand-theme="classic">
+    <header className="zp-home-header">
+      <a href="/" className="zp-brand" aria-label="ZenPlay home"><span aria-hidden="true">♠</span>ZenPlay</a>
+      <a className="zp-nav-games" href="#games">Games</a>
+      {actions ?? <nav aria-label="ZenPlay options" className="zp-home-options">{utilityRoutes.filter(route => route.screen !== 'support').map(route => <a key={route.path} href={route.path}>{route.heading}</a>)}</nav>}
+    </header>
+    <div className="zp-home-content">
+      <section className="zp-home-hero" aria-labelledby="home-title">
+        <div className="zp-hero-copy">
+          <p className="zp-eyebrow">The pleasure of a familiar game</p>
+          <h1 id="home-title" data-screen-heading tabIndex={-1}>A little time.<br />A lovely game.</h1>
+          <p className="zp-home-intro">Settle in with the classics you love.<br className="zp-desktop-break" /> Always ad-free. Always at your pace.</p>
+          <div className="zp-hero-actions">
+            <a className="zp-primary-link" href={featured.target} onClick={onSelect ? event => onSelect(featured, event) : undefined}>{resume ? `Continue ${resume.name}` : 'Play Solitaire'}<span aria-hidden="true"> →</span></a>
+            <p>{resume ? 'Your game is just as you left it.' : 'No sign-up. Just a good moment.'}</p>
+          </div>
+          <a className="zp-browse-link" href="#games">Find your favourite <span aria-hidden="true">↓</span></a>
+        </div>
+        <div className="zp-hero-art"><CardFan /></div>
+      </section>
+      <section id="games" className="zp-library" aria-labelledby="games-heading" tabIndex={-1}>
+        <div className="zp-section-title"><div><p className="zp-eyebrow">Eight timeless classics</p><h2 id="games-heading">The games room</h2></div><span>Pick up &amp; play</span></div>
+        <div className="zen-game-library">
+    {available.map((game) => <GameCard key={game.id} game={game}
       href={game.target}
       canContinue={continueAvailability[game.id] ?? false}
       onSelect={onSelect ? (event) => onSelect(game, event) : undefined}
       onContinue={onSelect ? (event) => onSelect(game, event) : undefined}
     />)}
+        </div>
+      </section>
+      <aside className="zp-home-invitation"><span aria-hidden="true">♧</span><div><h2>A little play. A little peace.</h2><p>No adverts, no rush, no account needed. Make yourself at home.</p></div><a href="/install/">Enjoy ZenPlay offline <span aria-hidden="true">↗</span></a></aside>
+    </div>
+    <footer className="zp-home-footer"><span>♠ ZenPlay · A good place to play.</span><span>Games save on this device. Play offline once your browser’s copy is ready.</span></footer>
   </div>
-</>
+}
 
 export const GameLoading = () => <p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>
 
