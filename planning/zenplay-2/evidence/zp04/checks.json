@@ -1,0 +1,71 @@
+{
+  "browser": "Edg/158.0.4370.61",
+  "mode": "production",
+  "checks": [
+    "Fresh deal, stock touch, same-session restoration and Undo",
+    {
+      "width": 320,
+      "cardWidth": 41.359375,
+      "target": {
+        "width": 59.84375,
+        "height": 58.28125
+      }
+    },
+    {
+      "width": 360,
+      "cardWidth": 47.078125,
+      "target": {
+        "width": 67.84375,
+        "height": 58.28125
+      }
+    },
+    {
+      "width": 390,
+      "cardWidth": 51.296875,
+      "target": {
+        "width": 73.75,
+        "height": 46.53125
+      }
+    },
+    {
+      "width": 768,
+      "cardWidth": 88,
+      "target": {
+        "width": 120.3125,
+        "height": 44
+      }
+    },
+    {
+      "width": 1024,
+      "cardWidth": 88,
+      "target": {
+        "width": 120.3125,
+        "height": 44
+      }
+    },
+    {
+      "width": 1440,
+      "cardWidth": 88,
+      "target": {
+        "width": 120.3125,
+        "height": 44
+      }
+    },
+    "Visual appearance previews, persistence, defaults, modal Escape/focus and unchanged hand",
+    "Touch tap move/Undo, touch and mouse drag, cancelled drag, exposed overlap selection and Hint",
+    "Portrait/landscape, 125/200/400% text reflow, large print and vector high contrast alternatives",
+    "Engine-safe auto-finish and victory presentation",
+    "Development-only/noindex studio, all twelve fallback courts, four exact CSS widths and real tableau piles; module absent from production"
+  ],
+  "captures": [
+    "solitaire-appearance"
+  ],
+  "representativeScreenshots": [
+    "solitaire-appearance.png",
+    "solitaire-artwork-studio.png",
+    "solitaire-dark-large-print.png",
+    "solitaire-desktop.png",
+    "solitaire-phone.png",
+    "solitaire-victory.png"
+  ]
+}

@@ -158,7 +158,8 @@ try {
   // Defer another document-bound event, then leave the document identity in the
   // subsequent Home/Continue sequence. It must never be offered after that.
   await evaluate(`(() => { const event=new Event('beforeinstallprompt',{cancelable:true});event.prompt=async()=>{window.__installCalls++};event.userChoice=Promise.resolve({outcome:'dismissed'});window.dispatchEvent(event) })()`)
-  await click('.zen-game-help summary')
+  await click('.zen-game-help button:last-child')
+  await waitFor(`!document.querySelector('dialog:modal')`)
   await waitFor(`new Promise(done => { const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result;const q=d.transaction('gameSaves').objectStore('gameSaves').get('solitaire');q.onsuccess=()=>{d.close();done(!!q.result)}}})`)
   assert.equal(await evaluate(`document.title`), 'Free Solitaire, No Adverts — ZenPlay')
   assert.equal(await evaluate(`document.querySelector('link[rel=canonical]').href`), 'https://playadfree.games/games/solitaire/')
@@ -179,7 +180,8 @@ try {
   await click('.zen-game-help summary')
   assert.equal(await evaluate(`!![...document.querySelectorAll('button')].find(x=>x.textContent==='Install Solitaire')`), false)
   assert.ok(await evaluate(`document.querySelector('.zen-game-help').textContent.includes('Open a fresh Solitaire page')`))
-  await click('.zen-game-help summary')
+  await click('.zen-game-help button:last-child')
+  await waitFor(`!document.querySelector('dialog:modal')`)
   console.log('PASS document-bound install events, truthful accepted/completed status, stale prompt rejection and root identity restoration (synthetic events only)')
   assert.equal((await readSave()).sessionId, existing.sessionId)
   await evaluate('history.back()')

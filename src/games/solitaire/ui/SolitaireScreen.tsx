@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
-import type { AppSettings, SolitaireCardBack, SolitaireCardFaces, SolitaireCardStyle, SolitaireTableTheme } from '../../../lib/settings'
+import type { AppSettings } from '../../../lib/settings'
 import { deleteActiveSave, saveActiveGame, createSessionId } from '../../../persistence/gameSave'
 import { readStatistics, recordGameCompleted, recordGameStarted } from '../../../persistence/statistics'
 import type { GameStatistics } from '../../../persistence/types'
@@ -11,6 +11,8 @@ import { loadSolitaireSave, trackSolitaireWrites, type SolitaireSaveState } from
 import { findFoundationMove, findHint, getAutoFinishPlan, getTopCard, isValidMove, isWin, sameLocation, type SolitaireHint } from '../model/rules'
 import type { Card, Location, Move, SolitaireState, StockDrawCount } from '../model/types'
 import { CardView } from './CardView'
+import { AppearancePanel } from './AppearancePanel'
+import { SolitaireActionButton } from './SolitaireActionButton'
 import { PileView } from './PileView'
 import { describeSelectedSolitaireCard, describeSolitaireCard } from './cardAccessibility'
 import { foundationGuideSuits } from './cardArtwork'
@@ -42,6 +44,7 @@ type DragState = {
 } | null
 
 type PointerGesture = {
+  target: HTMLElement
   pointerId: number
   startX: number
   startY: number
@@ -83,11 +86,12 @@ const reducer = (state: SolitaireState, action: Action): SolitaireState => {
 
 const cardCount = (count: number): string => `${count} ${count === 1 ? 'card' : 'cards'}`
 
-const ToolbarIcon = ({ name }: { name: 'new' | 'undo' | 'hint' | 'menu' }) => (
+const ToolbarIcon = ({ name }: { name: 'new' | 'undo' | 'hint' | 'menu' | 'appearance' }) => (
   <svg className="zen-solitaire-action__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     {name === 'new' ? <><rect x="7" y="3" width="13" height="17" rx="2" /><path d="M4 7v12a2 2 0 0 0 2 2h10M11 8h5m-2.5-2.5v5" /></> : null}
     {name === 'undo' ? <><path d="M9 6 4 11l5 5" /><path d="M4 11h10a6 6 0 1 1-5.2 9" /></> : null}
     {name === 'hint' ? <><path d="M9 17h6m-5 3h4M9 14c-1.2-1.1-2-2.4-2-4a5 5 0 0 1 10 0c0 1.6-.8 2.9-2 4l-.8 2h-4.4z" /></> : null}
+    {name === 'appearance' ? <><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7c-.8-.6-.3-1.8.7-1.8H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z" /><circle cx="7.5" cy="10" r=".7" /><circle cx="11" cy="7" r=".7" /><circle cx="16" cy="8.5" r=".7" /></> : null}
     {name === 'menu' ? <><path d="M4 6h16M4 12h16M4 18h16" /></> : null}
   </svg>
 )
@@ -114,6 +118,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
   const dragFrame = useRef<number | null>(null)
   const latestPointer = useRef<{ x: number; y: number } | null>(null)
   const suppressNextClick = useRef(false)
+  const clickSuppressionTarget = useRef<HTMLElement | null>(null)
   const clickSuppressionTimeout = useRef<number | null>(null)
   const motionEnabled = !settings.reducedMotion
   const autoFinishPlan = useMemo(() => getAutoFinishPlan(state), [state])
@@ -184,7 +189,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
 
   useEffect(() => {
     const suppressDraggedClick = (event: MouseEvent) => {
-      if (shouldSuppressDraggedClick(event.detail, suppressNextClick.current)) {
+      if (shouldSuppressDraggedClick(event.detail, suppressNextClick.current) && event.target instanceof Node && clickSuppressionTarget.current?.contains(event.target)) {
         suppressNextClick.current = false
         event.preventDefault()
         event.stopPropagation()
@@ -303,6 +308,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
     const rect = event.currentTarget.getBoundingClientRect()
     const step = getComputedStyle(event.currentTarget).getPropertyValue('--zen-faceup-step').trim()
     pointerGesture.current = {
+      target: event.currentTarget,
       pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
       grabX: event.clientX - rect.left, grabY: event.clientY - rect.top,
       location, cardId, cards, width: rect.width, height: rect.height, step, started: false,
@@ -310,7 +316,8 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
-  const suppressCompatibilityClick = () => {
+  const suppressCompatibilityClick = (target: HTMLElement) => {
+    clickSuppressionTarget.current = target
     suppressNextClick.current = true
     if (clickSuppressionTimeout.current !== null) clearTimeout(clickSuppressionTimeout.current)
     clickSuppressionTimeout.current = window.setTimeout(() => { suppressNextClick.current = false }, 80)
@@ -350,7 +357,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
     latestPointer.current = null
     if (!gesture.started) {
       if (!cancelled && event.pointerType === 'touch') {
-        suppressCompatibilityClick()
+        suppressCompatibilityClick(gesture.target)
         if (gesture.location.type === 'waste') toggleWasteSelection()
         else if (gesture.location.type === 'tableau') {
           const card = state.tableau[gesture.location.index].find((item) => item.id === gesture.cardId)
@@ -359,10 +366,11 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
       }
       return
     }
-    suppressCompatibilityClick()
+    suppressCompatibilityClick(gesture.target)
     const to = cancelled ? null : dropLocationAt(event.clientX, event.clientY)
     const move = legalDropMove(state, gesture.location, gesture.cardId, to)
     if (move) applyLegalMove(move)
+    else if (!cancelled && to) setInvalidMove(true)
     setDragging(null)
     setDropHover(null)
   }
@@ -479,25 +487,26 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
 
   return (
     <div
-      className={`zen-solitaire-table relative flex min-h-0 flex-col ${dragging ? 'zen-is-dragging' : ''} ${(settings.gamePieceScale === 'large') ? 'zen-large-cards' : ''} ${settings.reducedMotion ? 'motion-reduce' : ''}`}
+      className={`zen-solitaire-table relative flex min-h-0 flex-col ${dragging ? 'zen-is-dragging' : ''} ${invalidMove ? 'zen-invalid-move' : ''} ${(settings.gamePieceScale === 'large') ? 'zen-large-cards' : ''} ${settings.reducedMotion ? 'motion-reduce' : ''}`}
       data-table-theme={settings.solitaireTableTheme}
       data-card-style={settings.solitaireCardStyle}
       data-card-faces={settings.solitaireCardFaces}
       data-card-back={settings.solitaireCardBack}
     >
       <GameToolbar className={`zen-solitaire-toolbar ${settings.handedness === 'left' ? 'zen-solitaire-toolbar--left' : ''}`}>
-        <button type="button" onClick={requestNewGame} className="zen-game-button zen-solitaire-action">
+        <SolitaireActionButton onClick={requestNewGame} title="Start a new game" className="zen-game-button zen-solitaire-action">
           <ToolbarIcon name="new" /><span>New Game</span>
-        </button>
-        <button type="button" onClick={undoMove} disabled={state.history.length === 0} className="zen-game-button zen-solitaire-action">
+        </SolitaireActionButton>
+        <SolitaireActionButton onClick={undoMove} title="Undo the last move" disabled={state.history.length === 0} className="zen-game-button zen-solitaire-action">
           <ToolbarIcon name="undo" /><span>Undo</span>
-        </button>
-        <button type="button" onClick={showHint} className="zen-game-button zen-solitaire-action">
+        </SolitaireActionButton>
+        <SolitaireActionButton onClick={showHint} title="Suggest a move" className="zen-game-button zen-solitaire-action">
           <ToolbarIcon name="hint" /><span>Hint</span>
-        </button>
-        <button type="button" onClick={() => setActiveDialog('menu')} className="zen-game-button zen-solitaire-action" aria-haspopup="dialog" aria-expanded={activeDialog === 'menu'}>
+        </SolitaireActionButton>
+        <SolitaireActionButton title="Choose cards and playing surface" onClick={() => setActiveDialog('appearance')} className="zen-game-button zen-solitaire-action" aria-haspopup="dialog" aria-expanded={activeDialog === 'appearance'}><ToolbarIcon name="appearance" /><span>Appearance</span></SolitaireActionButton>
+        <SolitaireActionButton onClick={() => setActiveDialog('menu')} title="Game options and statistics" className="zen-game-button zen-solitaire-action" aria-haspopup="dialog" aria-expanded={activeDialog === 'menu'}>
           <ToolbarIcon name="menu" /><span>Menu</span>
-        </button>
+        </SolitaireActionButton>
         <div className={`zen-solitaire-context ${feedback.mode !== 'stats' ? 'zen-solitaire-context--feedback' : ''}`}>
           {feedback.mode === 'invalid' ? (
             <>
@@ -655,7 +664,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
       ), document.body) : null}
 
       {isWin(state) ? (
-        <GameDialog title="You did it." description="All cards are safely in the foundations.">
+        <GameDialog completion title="You did it." description="All cards are safely in the foundations.">
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={startNewGame} className="zen-game-button">New Game</button>
             <button type="button" onClick={onBack} className="zen-game-button">Back to Games</button>
@@ -691,50 +700,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
 
       {activeDialog === 'appearance' ? (
         <GameDialog title="Appearance" onDismiss={() => setActiveDialog(null)}>
-          <div className="space-y-3">
-            <div className="zen-appearance-controls">
-              <label>Table colour
-                <select value={settings.solitaireTableTheme} onChange={(event) => onSettingChange('solitaireTableTheme', event.target.value as SolitaireTableTheme)}>
-                  <option value="classic-green">Classic Green</option>
-                  <option value="midnight-blue">Midnight Blue</option>
-                  <option value="burgundy">Burgundy</option>
-                </select>
-              </label>
-              <label>Card style
-                <select value={settings.solitaireCardStyle} onChange={(event) => onSettingChange('solitaireCardStyle', event.target.value as SolitaireCardStyle)}>
-                  <option value="classic">Classic</option>
-                  <option value="large-print">Large Print</option>
-                </select>
-              </label>
-              <label>Card faces
-                <select value={settings.solitaireCardFaces} onChange={(event) => onSettingChange('solitaireCardFaces', event.target.value as SolitaireCardFaces)}>
-                  <option value="simplified">Simplified</option>
-                  <option value="traditional">Traditional</option>
-                </select>
-              </label>
-              <label>Card back
-                <select value={settings.solitaireCardBack} onChange={(event) => onSettingChange('solitaireCardBack', event.target.value as SolitaireCardBack)}>
-                  <option value="classic-blue">Classic Blue</option>
-                  <option value="traditional-red">Traditional Red</option>
-                  <option value="high-contrast">Simple High Contrast</option>
-                </select>
-              </label>
-            </div>
-            <div
-              className="zen-appearance-preview"
-              data-table-theme={settings.solitaireTableTheme}
-              data-card-style={settings.solitaireCardStyle}
-              data-card-faces={settings.solitaireCardFaces}
-              data-card-back={settings.solitaireCardBack}
-              role="img"
-              aria-label="Preview of Queen of Hearts, 10 of Spades and selected card back"
-            >
-              <CardView card={{ id: 'preview-queen', rank: 'Q', suit: 'hearts', faceUp: true }} cardFaces={settings.solitaireCardFaces} />
-              <CardView card={{ id: 'preview-ten', rank: '10', suit: 'spades', faceUp: true }} cardFaces={settings.solitaireCardFaces} />
-              <CardView card={{ id: 'preview-back', rank: 'A', suit: 'clubs', faceUp: false }} />
-            </div>
-            <p className="text-sm">Changes apply immediately and are saved on this device. High contrast is in Settings.</p>
-          </div>
+          <AppearancePanel settings={settings} onSettingChange={onSettingChange} />
           <button type="button" onClick={() => setActiveDialog(null)} className="zen-game-button">Close Appearance</button>
         </GameDialog>
       ) : null}

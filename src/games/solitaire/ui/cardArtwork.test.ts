@@ -33,9 +33,34 @@ test('only authentic court ranks map to the retained English-pattern assets', ()
   assert.equal(courtCardAsset(card('A', 'spades')), null)
 })
 
+test('partial artwork packs resolve individual courts independently and retain numbered vectors', () => {
+  const pack = { courtRoot: '/cards/heritage', courtFormat: 'webp', available: ['queen_of_hearts'], artOnly: true, revision: 'delivery-2' } as const
+  assert.equal(courtCardAsset(card('Q', 'hearts'), pack), '/cards/heritage/queen_of_hearts.webp?v=delivery-2')
+  assert.equal(courtCardAsset(card('K', 'hearts'), pack), '/cards/english-pattern/king_of_hearts.svg')
+  assert.equal(courtCardAsset(card('10', 'hearts'), pack), null)
+})
+
 test('empty foundation guides follow missing suits without binding an Ace to a slot', () => {
   assert.deepEqual(foundationGuideSuits([[], [], [], []]), ['clubs', 'diamonds', 'hearts', 'spades'])
   assert.deepEqual(foundationGuideSuits([[], [card('A', 'spades')], [], []]), ['clubs', null, 'diamonds', 'hearts'])
+})
+
+test('art-only courts keep live indices and incomplete-pack Classic rendering in the same hand', async () => {
+  const vite = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true }, appType: 'custom' })
+  try {
+    const { CardView } = await vite.ssrLoadModule('/src/games/solitaire/ui/CardView.tsx')
+    const { ArtworkContext } = await vite.ssrLoadModule('/src/games/solitaire/ui/artworkContext.ts')
+    const value = { courtRoot: '/cards/heritage', courtFormat: 'webp', available: ['queen_of_hearts'], artOnly: true, revision: 'test' }
+    const render = (rank: Card['rank'], suit: Suit) => renderToStaticMarkup(createElement(ArtworkContext.Provider, { value }, createElement(CardView, { card: card(rank, suit), cardFaces: 'traditional' })))
+    const supplied = render('Q', 'hearts'), missing = render('K', 'spades')
+    assert.match(supplied, /zen-card-art--heritage/)
+    assert.match(supplied, /src="\/cards\/heritage\/queen_of_hearts.webp\?v=test"/)
+    assert.match(supplied, /zen-card-corner--top/)
+    assert.match(supplied, /zen-card-corner--bottom/)
+    assert.doesNotMatch(supplied, /zen-card-portrait|M70 0H/)
+    assert.match(missing, /src="\/cards\/english-pattern\/king_of_spades.svg"/)
+    assert.doesNotMatch(missing, /zen-card-art--heritage/)
+  } finally { await vite.close() }
 })
 
 test('placeholder rendering shows a guide suit or small King without exposing decorative text', async () => {

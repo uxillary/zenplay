@@ -1,6 +1,6 @@
 # ZenPlay 2.0 — ZP01 owner review
 
-Prepared 9 December 2026 (Europe/London). **Planning only. Stop here for owner review.**
+**Current — 9 December 2026 (Europe/London):** ZP02 accepted; ZP03 implemented; [ZP04A gameplay and artwork foundations ready for owner review](ZP04.md). See the [updated roadmap](roadmap.md) and [artwork handoff/processing command](../../assets/README.md). Start `npm run dev -- --host 127.0.0.1 --port 4184 --strictPort` for gameplay and the development artwork studio. ZP04B awaits supplied and approved original artwork. The ZP01 review below is historical reference; no new standalone review website has been created.
 
 Open [the visual review](index.html), or run this from the repository root:
 

@@ -24,6 +24,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
   const [announcement, setAnnouncement] = useState('Select any free tile to begin.')
   const [focusId, setFocusId] = useState<string | null>(null)
   const [showWin, setShowWin] = useState(false)
+  const [showFreeTiles, setShowFreeTiles] = useState(false)
   const session = useRef<{ sessionId: string; createdAt: string } | null>(null)
   const queue = useRef<Promise<void>>(Promise.resolve())
   const hintTimer = useRef<number | null>(null)
@@ -34,8 +35,8 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     : state.tiles.find((tile) => isMahjongTileFree(tile, state.tiles))?.id ?? null
 
   useEffect(() => {
-    if (focusId) document.getElementById(`mahjong-${focusId}`)?.focus()
-  }, [focusId])
+    if (focusId) document.getElementById(`${showFreeTiles ? 'mahjong-free-' : 'mahjong-'}${focusId}`)?.focus()
+  }, [focusId, showFreeTiles])
 
   useEffect(() => {
     let mounted = true
@@ -81,7 +82,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     setState(next); setSelected(null); setHinted([]); setShowWin(false); setShowNew(false)
     const firstFreeTile = next.tiles.find((tile) => isMahjongTileFree(tile, next.tiles))
     setFocusId(firstFreeTile?.id ?? null)
-    if (firstFreeTile) window.requestAnimationFrame(() => document.getElementById(`mahjong-${firstFreeTile.id}`)?.focus())
+    if (firstFreeTile) window.requestAnimationFrame(() => document.getElementById(`${showFreeTiles ? 'mahjong-free-' : 'mahjong-'}${firstFreeTile.id}`)?.focus())
     setAnnouncement('New Turtle board. Select any free tile to begin.')
     queue.current = queue.current.then(async () => { await recordGameStarted('mahjong') })
   }
@@ -132,7 +133,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
       .sort((a, b) => Math.hypot(a.x - origin.x, a.y - origin.y) - Math.hypot(b.x - origin.x, b.y - origin.y))[0]
     const destination = next ?? candidates[0]
     setFocusId(destination.id)
-    document.getElementById(`mahjong-${destination.id}`)?.focus()
+    document.getElementById(`${showFreeTiles ? 'mahjong-free-' : 'mahjong-'}${destination.id}`)?.focus()
   }
 
   if (!ready) return <p role="status">Loading Mahjong…</p>
@@ -145,12 +146,23 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
         {state.freeHints ? `Hint · ${state.freeHints} free` : 'Hint'}
       </button>
       <label className="mahjong-accessible-toggle"><input type="checkbox" checked={state.accessibleLabels} onChange={(event) => setState((current) => ({ ...current, accessibleLabels: event.target.checked }))} /> Tile labels</label>
+      <button type="button" className="zen-game-button" aria-pressed={showFreeTiles} onClick={() => setShowFreeTiles(value => !value)}>Large free tiles</button>
       {!settings.calmStats ? <span className="ml-auto text-base font-semibold">{getMahjongPairCountLabel(state.moves)}</span> : null}
     </GameToolbar>
     <div className="flex flex-wrap justify-between gap-2 text-base" aria-label="Board status">
       <span>{state.tiles.filter((tile) => !tile.removed).length} tiles remaining</span><span>{pairs.length} available matches</span>
     </div>
-    <div className="mahjong-table">
+    {showFreeTiles ? <section className="mahjong-free-tiles" aria-label="Large free tiles">
+      <p>Choose a matching pair. Only tiles that are free on the board appear here.</p>
+      <div className="mahjong-free-tiles__grid" role="group" aria-label="Free tiles" onKeyDown={onBoardKeyDown}>
+        {state.tiles.filter(tile => isMahjongTileFree(tile, state.tiles)).map(tile => <button type="button" key={tile.id} id={`mahjong-free-${tile.id}`}
+          className={`mahjong-free-tile ${selected === tile.id ? 'is-selected' : ''} ${hinted.includes(tile.id) ? 'is-hinted' : ''}`}
+          tabIndex={focusTileId === tile.id ? 0 : -1} aria-pressed={selected === tile.id}
+          aria-label={`${getMahjongAccessibleName(tile)}, row ${tile.y + 1}, column ${tile.x + 1}, layer ${tile.z + 1}`}
+          onFocus={() => setFocusId(tile.id)} onClick={() => chooseTile(tile)}><MahjongTileFace tile={tile} labels /></button>)}
+      </div>
+    </section> : null}
+    <div className="mahjong-table" inert={showFreeTiles} aria-hidden={showFreeTiles || undefined}>
       <div className="mahjong-board" role="group" aria-label="Classic Turtle Mahjong board" onKeyDown={onBoardKeyDown}>
         {state.tiles.map((tile) => {
           if (tile.removed) return null
@@ -173,6 +185,6 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     <p role="status" aria-live="polite" aria-atomic="true" className="min-h-6">{announcement}</p>
     {!pairs.length && !complete ? <div className="mahjong-no-moves" role="status"><p>No available matches. You can undo a pair or start a new game.</p><button type="button" onClick={undo} disabled={!state.removedPairs.length} className="zen-game-button">Undo</button><button type="button" onClick={startNew} className="zen-game-button">New Game</button></div> : null}
     {showNew ? <GameDialog title="Start a new Mahjong game?" description="Your current board will be replaced." onDismiss={() => setShowNew(false)}><div className="flex gap-3"><button type="button" className="zen-game-button" onClick={() => setShowNew(false)}>Keep current game</button><button type="button" className="zen-game-button" onClick={startNew}>Start new game</button></div></GameDialog> : null}
-    {showWin ? <GameDialog title="Board cleared" description={`You removed all 144 tiles in ${state.moves} pairs.`}><div className="flex gap-3"><button type="button" className="zen-game-button" onClick={startNew}>New Game</button><button type="button" className="zen-game-button" onClick={() => setShowWin(false)}>Close</button></div></GameDialog> : null}
+    {showWin ? <GameDialog completion title="Board cleared" description={`You removed all 144 tiles in ${state.moves} pairs.`}><div className="flex gap-3"><button type="button" className="zen-game-button" onClick={startNew}>New Game</button><button type="button" className="zen-game-button" onClick={() => setShowWin(false)}>Close</button></div></GameDialog> : null}
   </div>
 }

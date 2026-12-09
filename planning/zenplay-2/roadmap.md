@@ -1,6 +1,6 @@
 # ZenPlay 2.0 — prioritised ZP01–ZP12 programme
 
-**ZP01 delivered; ZP02 implemented locally, awaiting owner visual acceptance (9 December 2026).** The owner selected Classic Premium and authorised the homepage/shared-foundation transformation, bringing that work forward from ZP03/ZP06. ZP03 onward remains proposed except for the specific progress recorded below. No deployment, publication or merge is authorised. See [ZP02 delivery and indexing findings](ZP02.md).
+**ZP01 delivered; ZP02 accepted; ZP03 implemented locally; ZP04A implemented for owner review (9 December 2026).** Classic Premium is the foundation, informed by Modern Calm and the retained Cosy Arcade references. The owner authorised ZP04A continuation; ZP03 visual acceptance remains recorded. ZP04B requires supplied and approved Heritage artwork. No deployment, publication or merge is authorised. See [ZP04 delivery](ZP04.md), [ZP03 delivery and checks](ZP03.md) and [ZP02 indexing findings](ZP02.md).
 
 ## Dependency and priority map
 
@@ -16,31 +16,35 @@ The arrows show the default acceptance order, not a requirement to block harmles
 
 ## ZP02 — Visual identity and homepage transformation
 
-**Status:** Implemented locally; **G2 owner visual acceptance pending**. Approved scope supersedes the earlier artwork-only proposal. Classic Premium is the primary brand; Modern Calm informs uncluttered interaction and accessibility; Modern Calm/Cosy Arcade prototypes remain preserved for future themes.
+**Status:** Accepted by the owner as the initial visual foundation in the ZP03 brief. Approved scope supersedes the earlier artwork-only proposal. Classic Premium is the primary brand; Modern Calm informs uncluttered interaction and accessibility; Modern Calm/Cosy Arcade prototypes remain preserved for future themes.
 
 **Delivered:** semantic brand colour/type tokens, serif editorial homepage, eight illustrated game tiles adapted from ZP01, actual instant-play/Continue links, refined homepage navigation, light/dark/high-contrast treatments, text-size/reduced-motion/Simple Mode support, subtle feedback and responsive composition. New visitors default to warm light; stored preferences retain precedence. Game engines, save schemas, offline policy, individual application identities, accounts and payments are preserved. Daily Table/progression are omitted.
 
 **Verified:** 235 regression tests, lint, production build, SEO/build checks, targeted homepage browser checks and the existing all-game browser suite. Responsive widths 320/360/390/768/1024/1440; enlarged-text reflow; keyboard skip/focus/Back; touch launching; six real saved-game continuations; offline catalogue/game reloads and worker update safety. Six final representative captures in `evidence/zp02/`.
 
-**Remaining:** owner visual acceptance; physical-device/screen-reader review remains a later release gate. Full gameplay art/deck/completion packs and all-game redesign remain future work. Public indexing is still restricted: exact source policy and previously authenticated missing Production branch flag documented in ZP02; current public noindex/disallow reconfirmed. Fresh provider-settings read returned HTTP 403. Correction needs separate hosted approval and rebuild. **Stop after ZP02.**
+**Remaining:** physical-device/screen-reader review remains a later release gate. Full gameplay art/deck packs and all-game redesign remain future work. Public indexing remains the separately documented hosted issue in ZP02; no hosted configuration was changed in ZP03.
 
-## ZP03 — Shared experience design system
+## ZP03 — Premium shared gameplay experience
 
-**ZP02 progress:** brand tokens, display typography, homepage interaction states and appearance integration are implemented. Shared modal/toolbar/settings consolidation and all-board acceptance remain future work; this milestone is not complete.
+**Status:** Implemented locally; **G3 owner visual acceptance pending**. [Delivery, evidence and preview](ZP03.md). Reuses `GameShell`, `GameToolbar`, `GameDialog`, the current accessibility provider and settings/storage contracts.
 
-**Priority:** P1. **Depends:** ZP02 representative approval. Implement semantic tokens, type/spacing/target rules, game frame, action controls, Help, settings, save/offline notices, completion and modal patterns. Consolidate appearance versus display preferences without changing their storage semantics.
+**Delivered:** premium shared frame/controls, native Help/settings/confirmation modals with background isolation and focus return, restrained completion presentation, corrected pointer heading focus, substantial light/dark Sudoku board and responsive keypad redesign, mobile Sudoku clipping fix, optional large free-tile Mahjong view, lightweight artwork boundary and [exact ZP04 owner asset brief](../../assets/README.md). Existing game-specific timers, scores and settings remain authoritative.
 
-**Reuse:** existing `GameShell`, `GameToolbar`, `GameDialog`, accessibility provider and settings readers. **Acceptance:** keyboard/focus/background isolation, high contrast, reduced motion, handedness, Simple Mode, 200%/400% reflow; all eight shell previews; no document-clipping workaround hiding content. Existing save/settings fixtures survive. **Gate G3:** owner accepts shell and two representative boards before catalogue rollout.
+**Verified:** 235 tests, lint, production and SEO builds; all-eight-game browser suite (saves/statistics, controls, touch/drag, preferences, offline/PWA update safety); targeted Sudoku keyboard/touch, completion, handedness, responsive/reflow and modal checks. Six representative captures. **Remaining:** owner visual acceptance, physical-device/assistive-technology review and the spatial mobile Mahjong work recorded for ZP05. Stop at G3; no ZP04 artwork overhaul, deployment, publication or merge.
 
 ## ZP04 — Flagship Solitaire overhaul
 
-**Priority:** P1 flagship. **Depends:** ZP03 and card art. Refine phone/desktop table composition, rank/corner legibility, reachable frequent actions, selection/destinations, drag/tap cancellation, dealing and restrained completion. Clarify random versus future validated solvable play. Keep appearance changes safe during a hand.
+**ZP04A — implemented locally, awaiting owner review.** Incremental Heritage source validation/optimisation/manifest command, development-only artwork studio, refined cards/felt/placeholders, compact direct Appearance control, thumb-reachable phone actions, visual appearance previews/swatches/back thumbnails/defaults, independent high-contrast vector courts and responsive reflow. The 1:1.4 gameplay card frame, engines, existing preference/save/statistics formats and Classic default are retained. [Delivery, URLs and checks](ZP04.md). Stop for owner review.
 
-**Reuse:** existing engine, persistence, drag gesture logic, Undo, safe auto-finish, pip vectors and courts. **Acceptance:** opening/middle/long-stack/win/no-useful-move states across all requested widths; tap, mouse, keyboard and physical touch; left/right handed; offline/resume/update continuity; no obscured piles or accidental page gestures. **Gate G4:** owner and representative players accept the flagship's feel, not only screenshot polish.
+**ZP04B — not started.** All twelve original court masters and two backs, provenance and owner approval remain outstanding. Only then process the complete collection, review real phone/desktop readability, integrate approved selection, and accept accessibility alternatives, combined budgets and actual Heritage offline availability. Missing artwork is never fabricated or silently made the default.
+
+**Reuse:** existing engine, persistence, drag gesture logic, Undo, safe auto-finish, pip vectors and courts, plus ZP03's [exact owner artwork brief and pack boundary](../../assets/README.md). **Acceptance:** opening/middle/long-stack/win/no-useful-move states across all requested widths; tap, mouse, keyboard and physical touch; left/right handed; offline/resume/update continuity; no obscured piles or accidental page gestures. **Gate G4:** owner and representative players accept the flagship's feel, not only screenshot polish.
+
+**Release gates retained:** physical iOS/Android and assistive-technology/older-player comfort; artwork approval and actual complete-pack acceptance; G3/G4 owner visual acceptance; production indexing/privacy decisions; stable-origin two-release PWA acceptance. Browser touch emulation and text-size checks do not substitute for physical devices or real browser zoom. ZP05 onward remains proposed.
 
 ## ZP05 — Remaining seven games
 
-**Priority:** P1 Sudoku/Mahjong comfort, then P2 others. **Depends:** ZP03, ZP04 shared interaction lessons, relevant ZP02 assets. First fix Sudoku edge clipping and entry placement; prototype a usable mobile Mahjong view before scaling artwork. Then improve Pairs board proportions, Word Search target placement, Fifteen feedback, Noughts rematch and Flags setup/learning flow.
+**Priority:** P1 Mahjong spatial play, then P2 others. **Depends:** accepted ZP03, ZP04 shared interaction lessons, relevant ZP02 assets. Sudoku edge clipping and entry placement are implemented in ZP03, pending owner acceptance. Mahjong now offers large free-tile targets using the original rules, but the spatial Turtle still has sub-44px phone targets. ZP05 must investigate a magnified/pannable spatial view and physical-device comfort without silently changing saved layouts. Then improve Pairs board proportions, Word Search target placement, Fifteen feedback, Noughts rematch and Flags setup/learning flow.
 
 **Reuse:** existing engines, puzzle/save IDs, tile/flag data and accessibility semantics. **Acceptance:** per-game criteria in the assessment; all difficulties/board sizes/modes and mid-game states; responsive target/occlusion checks; at least one real completion per game plus persistence regressions. Curated Sudoku has unique solutions and technique-based grades. No silently replaced saved Mahjong layout. **Gate G5:** owner signs off each game; unresolved comfort defects block its release claim.
 

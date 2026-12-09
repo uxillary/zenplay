@@ -2,6 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/tailwind.css'
 import './styles/brand.css'
+import './styles/gameplay.css'
+import './styles/solitaire.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 
@@ -13,5 +15,11 @@ const application = (
   </StrictMode>
 )
 
-if (root.dataset.page) hydrateRoot(root, application)
+if (import.meta.env.DEV && window.location.pathname === '/dev/solitaire-artwork/') {
+  document.title = 'Solitaire artwork studio · development only'
+  const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement('meta'))
+  robots.setAttribute('name', 'robots')
+  robots.setAttribute('content', 'noindex,nofollow')
+  void import('./games/solitaire/ui/ArtworkPreview').then(({ ArtworkPreview }) => createRoot(root).render(<StrictMode><ArtworkPreview /></StrictMode>))
+} else if (root.dataset.page) hydrateRoot(root, application)
 else createRoot(root).render(application)

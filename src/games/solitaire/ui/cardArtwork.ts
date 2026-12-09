@@ -1,4 +1,5 @@
 import { SUITS, type Card, type Rank, type Suit } from '../model/types.ts'
+import { classicArtwork, type SolitaireArtworkPack } from './artworkPack.ts'
 
 // One set of vector silhouettes serves the centre pips, corner indices and empty foundations.
 export const suitPaths: Record<Suit, string> = {
@@ -25,9 +26,13 @@ export const numberedPips: Record<Exclude<Rank, 'J' | 'Q' | 'K'>, readonly PipPl
   '10': [p(115, 115), p(245, 115), p(180, 180), p(115, 215), p(245, 215), p(115, 325, true), p(245, 325, true), p(180, 360, true), p(115, 425, true), p(245, 425, true)],
 }
 
-export const courtCardAsset = (card: Card): string | null => {
+export const courtCardAsset = (card: Card, artwork: SolitaireArtworkPack = classicArtwork): string | null => {
   const rank = card.rank === 'J' ? 'jack' : card.rank === 'Q' ? 'queen' : card.rank === 'K' ? 'king' : null
-  return rank ? `/cards/english-pattern/${rank}_of_${card.suit}.svg` : null
+  if (!rank) return null
+  const id = `${rank}_of_${card.suit}`
+  return artwork.available && !artwork.available.includes(id)
+    ? courtCardAsset(card, classicArtwork)
+    : `${artwork.courtRoot}/${id}.${artwork.courtFormat}${artwork.revision ? `?v=${artwork.revision}` : ''}`
 }
 
 // An empty foundation accepts any Ace. Symbols are guides for missing suits and

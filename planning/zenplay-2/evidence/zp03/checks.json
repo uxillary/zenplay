@@ -1,0 +1,243 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "height": 844,
+      "scale": 1,
+      "scroll": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "width": 304,
+        "height": 304
+      },
+      "controlsBottom": 681.546875,
+      "numberWidth": 55.6875,
+      "numberHeight": 48,
+      "clipping": "visible"
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "scale": 1,
+      "scroll": 360,
+      "board": {
+        "x": 8,
+        "right": 352,
+        "width": 344,
+        "height": 344
+      },
+      "controlsBottom": 723.953125,
+      "numberWidth": 63.6875,
+      "numberHeight": 48,
+      "clipping": "visible"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "scroll": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "width": 374,
+        "height": 374
+      },
+      "controlsBottom": 753.953125,
+      "numberWidth": 69.6875,
+      "numberHeight": 48,
+      "clipping": "visible"
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "scale": 1,
+      "scroll": 753,
+      "board": {
+        "x": 120.5,
+        "right": 632.5,
+        "width": 512,
+        "height": 512
+      },
+      "controlsBottom": 899.953125,
+      "numberWidth": 97.28125,
+      "numberHeight": 48,
+      "clipping": "visible"
+    },
+    {
+      "width": 1024,
+      "height": 1000,
+      "scale": 1,
+      "scroll": 1009,
+      "board": {
+        "x": 24.5,
+        "right": 671.546875,
+        "width": 647.046875,
+        "height": 647.046875
+      },
+      "controlsBottom": 714.359375,
+      "numberWidth": 84.265625,
+      "numberHeight": 64,
+      "clipping": "visible"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "scale": 1,
+      "scroll": 1425,
+      "board": {
+        "x": 232.5,
+        "right": 864.5,
+        "width": 632,
+        "height": 632
+      },
+      "controlsBottom": 714.359375,
+      "numberWidth": 84.265625,
+      "numberHeight": 64,
+      "clipping": "visible"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scale": 1,
+      "scroll": 829,
+      "board": {
+        "x": 24,
+        "right": 549,
+        "width": 525,
+        "height": 525
+      },
+      "controlsBottom": 773.140625,
+      "numberWidth": 107.203125,
+      "numberHeight": 48,
+      "clipping": "visible"
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "scale": 1.25,
+      "scroll": 390,
+      "board": {
+        "x": 10,
+        "right": 380,
+        "width": 370,
+        "height": 370
+      },
+      "controlsBottom": 914.875,
+      "numberWidth": 67.59375,
+      "numberHeight": 60,
+      "clipping": "visible"
+    },
+    {
+      "width": 320,
+      "height": 1000,
+      "scale": 2,
+      "scroll": 320,
+      "board": {
+        "x": 16,
+        "right": 304,
+        "width": 288,
+        "height": 288
+      },
+      "controlsBottom": 2228.078125,
+      "numberWidth": 288,
+      "numberHeight": 96,
+      "clipping": "visible"
+    },
+    {
+      "width": 320,
+      "height": 1000,
+      "scale": 4,
+      "scroll": 320,
+      "board": {
+        "x": 32,
+        "right": 288,
+        "width": 256,
+        "height": 256
+      },
+      "controlsBottom": 5553,
+      "numberWidth": 256,
+      "numberHeight": 192,
+      "clipping": "visible"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "scale": 1,
+      "scroll": 1425,
+      "board": {
+        "x": 232.5,
+        "right": 864.5,
+        "width": 632,
+        "height": 632
+      },
+      "controlsBottom": 714.359375,
+      "numberWidth": 84.265625,
+      "numberHeight": 64,
+      "clipping": "visible"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "scroll": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "width": 374,
+        "height": 374
+      },
+      "controlsBottom": 753.953125,
+      "numberWidth": 69.6875,
+      "numberHeight": 48,
+      "clipping": "visible"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "scale": 1,
+      "scroll": 1425,
+      "board": {
+        "x": 232.5,
+        "right": 864.5,
+        "width": 632,
+        "height": 632
+      },
+      "controlsBottom": 714.359375,
+      "numberWidth": 84.265625,
+      "numberHeight": 64,
+      "clipping": "visible"
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "scale": 1,
+      "scroll": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "width": 304,
+        "height": 304
+      },
+      "controlsBottom": 683.109375,
+      "numberWidth": 55.6875,
+      "numberHeight": 48,
+      "clipping": "visible"
+    }
+  ],
+  "captures": [
+    "sudoku-dark"
+  ],
+  "errors": [],
+  "checks": [
+    "touch and keyboard Sudoku",
+    "schema-1 save/continue/completion/statistics",
+    "modal isolation and focus",
+    "handedness",
+    "responsive/reflow",
+    "dark/contrast/reduced motion",
+    "Mahjong touch alternative",
+    "all eight shells",
+    "offline reload/play"
+  ]
+}

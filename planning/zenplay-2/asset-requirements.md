@@ -1,5 +1,7 @@
 # Asset requirements
 
+**ZP03 handoff:** use the [current asset conventions and exact ZP04 Solitaire artwork specifications](../../assets/README.md). The following is the preserved ZP01 research brief.
+
 Preserve existing sources. Do not replace assets before selecting a direction and approving a representative mobile/desktop set.
 
 | Priority / owner | Asset family | Required output and acceptance | Reuse / dependency |

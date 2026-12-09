@@ -262,7 +262,7 @@ main.zen-app-frame {
 /* Game pages are workspaces: the familiar boards sit directly on the page. */
 main.zen-app-frame--workspace {
   padding: max(0.25rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
-  overflow-x: clip;
+  overflow: visible;
 }
 
 .zen-app-panel.zen-app-panel--workspace {
@@ -379,7 +379,7 @@ button:focus-visible,
   box-shadow: 0 0 0 2px #ffffff;
 }
 
-[data-screen-heading]:focus {
+[data-screen-heading]:focus-visible {
   outline: 3px solid var(--zp-focus);
   outline-offset: 4px;
   border-radius: 2px;

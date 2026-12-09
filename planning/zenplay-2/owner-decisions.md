@@ -1,16 +1,16 @@
 # Outstanding owner decisions
 
-**ZP02 update — 9 December 2026:** D01 is resolved: Classic Premium is primary, with Modern Calm interaction/accessibility and Cosy Arcade atmosphere retained as inspiration. The owner authorised the homepage/shared-foundation scope now implemented in [ZP02](ZP02.md); G2 visual acceptance is pending. Daily/progression and gameplay overhauls remain deferred. The historical choices below remain reference material where not superseded. No production action or subsequent milestone is authorised by this document.
+**ZP03 update — 9 December 2026:** The owner accepted ZP02 as the initial foundation and authorised the premium shared gameplay implementation. [ZP03 is implemented locally](ZP03.md), awaiting G3 visual acceptance. Classic Premium remains primary, informed by Modern Calm. Sudoku is the reference board; ZP04's full Solitaire artwork overhaul and later milestones remain deferred. No deployment, publication or merge is authorised.
 
 | ID / gate | Decision | Recommendation | What it unlocks |
 | --- | --- | --- | --- |
-| D01 · G1 | Resolved: primary visual direction | Classic Premium selected. Preserve Modern Calm and Cosy Arcade for future themes. | ZP02 homepage/shared visual foundation implemented locally; owner acceptance pending |
+| D01 · G1 | Resolved: primary visual direction | Classic Premium selected; ZP02 accepted as the foundation. Preserve Modern Calm and Cosy Arcade for future themes. | ZP03 implemented locally; G3 owner acceptance pending |
 | D02 · G1 | Programme order and first-release scope | Comfortable games → coherent shell/discovery → optional daily/keepsakes. Defer sync/commerce/wrappers if needed. | Milestone sizing and acceptance plan |
 | D03 · G1/G10 | Public search indexing | Confirm whether the live site should now be indexable. It currently declares noindex and robots disallow. Any fix requires an authorised configuration review/rebuild. | Release-blocker resolution; no automatic hosted change |
 | D04 · G1/G10 | Cloudflare analytics versus privacy promise | Remove hosted beacon injection through a separately authorised change, then verify served pages. Otherwise revise the promise transparently after privacy review. | Truthful product positioning |
 | D05 · G2 | Brand name/mark and artwork budget | Keep ZenPlay; approve representative artwork before commissioning full packs. Review current tiny icon lettering/provenance. | Production art scope |
 | D06 · G3/G4 | Default atmosphere and information | Proposed untimed presentation for new players, sound off, visible Undo/Hint, accessible labels. Returning stored preferences retain precedence. | Defaults and settings design |
-| D07 · G5 | Mobile Mahjong strategy | Compare magnified/pannable Turtle with an optional smaller phone board; do not shrink or replace current saved games silently. | Usable phone layout and final tile art |
+| D07 · G5 | Mobile Mahjong strategy | ZP03 adds large free-tile targets using existing rules; spatial phone targets remain small. Review magnified/pannable Turtle and physical-device comfort in ZP05; preserve saved layouts. | Comfortable spatial play and final tile art |
 | D08 · G7 | Daily and achievement rules | Permanent available archive, no streak loss, private/hideable keepsakes, achievements independent of money. Decide archive size and date/travel policy. | Content and local progression design |
 | D09 · G9 | Sync and profile scope | Optional private sync only if worth its complexity. Reopen historical public-by-default profiles, Featured Players and leaderboards explicitly; exclude from first release. | Privacy/schema review |
 | D10 · G11 | Existing commercial ambitions | Reconfirm recorded Stripe and one-off £2/£5/£10; keep prices untouched in ZP01. Decide whether paid Aura is still wanted or a simpler permanent cosmetic/support offer is preferable. | Future monetisation brief, not payment activation |

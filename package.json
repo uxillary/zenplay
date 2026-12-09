@@ -12,8 +12,12 @@
     "typecheck": "tsc --noEmit",
     "verify:seo": "node scripts/verify-seo-build.mjs",
     "test:seo-browser": "node scripts/verify-seo-browser.mjs",
+    "test:gameplay": "node --experimental-strip-types scripts/verify-gameplay.mjs",
     "generate:game-icons": "node --experimental-strip-types scripts/generate-game-icons.mjs",
-    "verify:game-identities": "node --experimental-strip-types scripts/verify-game-identities.mjs"
+    "verify:game-identities": "node --experimental-strip-types scripts/verify-game-identities.mjs",
+    "assets:solitaire": "node scripts/process-solitaire-artwork.mjs",
+    "test:solitaire-artwork": "node --test scripts/process-solitaire-artwork.test.mjs",
+    "test:solitaire": "node --experimental-strip-types scripts/verify-solitaire.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.100.0",
@@ -31,6 +35,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "sharp": "^0.35.6",
     "supabase": "^2.118.0",
     "tailwindcss": "^4.2.0",
     "typescript": "~5.9.3",

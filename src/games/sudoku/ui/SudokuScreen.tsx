@@ -9,6 +9,7 @@ import { GameDialog } from '../../../components/GameDialog'
 import { GameHelpExtras } from '../../../components/GameHelpExtras'
 import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
+import { GameIcon } from '../../../components/GameIcon'
 import { createSudokuState, enterValue, eraseCell, fillHint, setShowMistakes, toggleNote, undoSudoku } from '../model/engine'
 import { findSudokuPuzzle, getPuzzleForNewGame } from '../model/puzzles'
 import { getConflictingCells, isSudokuComplete } from '../model/rules'
@@ -191,6 +192,17 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
   }
 
   const onGridKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key.toLowerCase() === 'n' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault()
+      setNotesMode(active => !active)
+      return
+    }
+    if (event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault()
+      dispatch({ type: 'undo' }); setHintCell(null); setMessage('Undid the last change.')
+      return
+    }
+    if (event.ctrlKey || event.metaKey || event.altKey) return
     const row = Math.floor(selectedCell / 9)
     const column = selectedCell % 9
     const arrows: Record<string, [number, number]> = {
@@ -225,21 +237,21 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     && (conflicts.has(index) || state.values[index] !== puzzle.solution[index])
 
   return (
-    <div className={`sudoku-screen -mx-4 flex flex-col gap-3 sm:mx-0 ${settings.reducedMotion ? 'motion-reduce' : ''}`}>
-      <GameToolbar>
-        <button type="button" onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }} className="zen-game-button">New Puzzle</button>
-        <button type="button" onClick={() => { dispatch({ type: 'undo' }); setHintCell(null); setMessage('Undid the last change.') }} disabled={state.history.length === 0} className="zen-game-button">Undo</button>
-        <button type="button" onClick={requestHint} className="zen-game-button">Hint</button>
-        {!settings.calmStats ? <span className="ml-auto text-lg font-semibold">{difficultyName(state.difficulty)}</span> : null}
+    <div className={`sudoku-screen ${settings.reducedMotion ? 'motion-reduce' : ''}`}>
+      <GameToolbar className="sudoku-toolbar">
+        <button type="button" onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }} className="zen-game-button zen-game-button--primary"><GameIcon name="new" />New Puzzle</button>
+        <button type="button" onClick={() => { dispatch({ type: 'undo' }); setHintCell(null); setMessage('Undid the last change.') }} disabled={state.history.length === 0} className="zen-game-button"><GameIcon name="undo" />Undo</button>
+        <button type="button" onClick={requestHint} className="zen-game-button"><GameIcon name="hint" />Hint</button>
       </GameToolbar>
 
-      <div className="grid w-full grid-cols-1 gap-3 lg:grid-cols-[minmax(0,40rem)_minmax(15rem,1fr)] lg:items-start">
-        <div className={`min-w-0 order-1 ${settings.handedness === 'left' ? 'lg:order-2' : 'lg:order-1'}`}>
+      <div className="sudoku-context"><span className="sudoku-difficulty">{difficultyName(state.difficulty)}</span>{!settings.calmStats ? <span>{state.values.filter(value => value === 0).length} cells to fill</span> : null}</div>
+      <div className={`sudoku-layout ${settings.handedness === 'left' ? 'sudoku-layout--left' : ''}`}>
+        <div className="sudoku-playing-area">
           <div
             role="grid"
             aria-label={`${difficultyName(state.difficulty)} Sudoku puzzle`}
             onKeyDown={onGridKeyDown}
-            className={`sudoku-board mx-auto flex aspect-square w-full max-w-[40rem] flex-col ${settings.gamePieceScale === 'large' ? 'sudoku-board--large' : ''}`}
+            className={`sudoku-board flex aspect-square w-full flex-col ${settings.gamePieceScale === 'large' ? 'sudoku-board--large' : ''}`}
           >
             {Array.from({ length: 9 }, (_, row) => (
               <div role="row" key={`row-${row}`} className="grid min-h-0 flex-1 grid-cols-9">
@@ -286,23 +298,24 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
               </div>
             ))}
           </div>
-          <p className="mt-2 min-h-7 text-base" role="status" aria-live="polite">{message}</p>
         </div>
 
-        <section className={`space-y-3 order-2 ${settings.handedness === 'left' ? 'lg:order-1' : 'lg:order-2'}`} aria-label="Sudoku controls">
-          <p className="text-lg font-semibold">Selected: row {selectedRow + 1}, column {selectedColumn + 1}</p>
-          <div className={`grid grid-cols-3 gap-2 ${settings.gamePieceScale === 'large' ? 'sudoku-number-pad--large' : ''}`} role="group" aria-label="Number pad">
+        <section className="sudoku-controls" aria-label="Sudoku controls">
+          <div className="sudoku-selection"><p>Row {selectedRow + 1} <span aria-hidden="true">/</span> Column {selectedColumn + 1}</p><span>{puzzle.givens[selectedCell] ? 'Given number' : notesMode ? 'Pencil notes' : 'Your entry'}</span></div>
+          <div className={`sudoku-number-pad ${settings.gamePieceScale === 'large' ? 'sudoku-number-pad--large' : ''}`} role="group" aria-label="Number pad">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
               <button key={digit} type="button" onClick={() => updateCell(digit)} className="zen-game-button sudoku-number-button" aria-label={`${notesMode ? 'Toggle note' : 'Enter'} ${digit}`}>{digit}</button>
             ))}
+            <button type="button" onClick={eraseSelected} className="zen-game-button sudoku-erase" aria-label="Erase"><GameIcon name="erase" /><span>Erase</span></button>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setNotesMode((active) => !active)} aria-pressed={notesMode} className={`zen-game-button ${notesMode ? 'sudoku-mode-on' : ''}`}>Notes{notesMode ? ' on' : ''}</button>
-            <button type="button" onClick={eraseSelected} className="zen-game-button">Erase</button>
+          <div className="sudoku-tools">
+            <button type="button" onClick={() => setNotesMode((active) => !active)} aria-pressed={notesMode} className={`zen-game-button ${notesMode ? 'sudoku-mode-on' : ''}`}><GameIcon name="notes" />Notes{notesMode ? ' on' : ''}</button>
+            <button type="button" onClick={() => dispatch({ type: 'show-mistakes', value: !state.showMistakes })} aria-pressed={state.showMistakes} className="zen-game-button">Mistakes: {state.showMistakes ? 'On' : 'Off'}</button>
           </div>
-          <button type="button" onClick={() => dispatch({ type: 'show-mistakes', value: !state.showMistakes })} aria-pressed={state.showMistakes} className="zen-game-button w-full">Show mistakes: {state.showMistakes ? 'On' : 'Off'}</button>
+          <p className="sudoku-keyboard-guide">Arrow keys to move · 1–9 to enter<br />N for notes · Delete to erase · Ctrl/⌘ Z to undo</p>
         </section>
       </div>
+      <p className="sudoku-feedback" role="status" aria-live="polite">{message}</p>
 
       {showNewPuzzle ? (
         <GameDialog title="New Sudoku puzzle" description="Choose a difficulty. Your current puzzle stays available until you start the new one." onDismiss={() => setShowNewPuzzle(false)}>
@@ -331,7 +344,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
       ) : null}
 
       {complete ? (
-        <GameDialog title="You did it." description="The Sudoku puzzle is complete." >
+        <GameDialog completion title="Beautifully solved." description="Every number in its place. Take a moment, or enjoy another puzzle." >
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => startNewPuzzle(state.difficulty)} className="zen-game-button">New Puzzle</button>
             <button type="button" onClick={onBack} className="zen-game-button">Back to Games</button>

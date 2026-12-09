@@ -275,7 +275,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
       ) : null}
 
       {complete && showCompletion ? (
-        <GameDialog title="You did it." description={settings.calmStats ? 'Every pair is found.' : `Every pair is found in ${state.turns} ${state.turns === 1 ? 'turn' : 'turns'}.`}>
+        <GameDialog completion title="You did it." description={settings.calmStats ? 'Every pair is found.' : `Every pair is found in ${state.turns} ${state.turns === 1 ? 'turn' : 'turns'}.`}>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowCompletion(false); setShowNewGame(true) }} className="zen-game-button">New Game</button>
             <button type="button" onClick={onBack} className="zen-game-button">Back to Games</button>

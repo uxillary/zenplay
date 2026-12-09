@@ -1,0 +1,196 @@
+/* ZP03: the ZP02 paper/forest identity on the existing shared game surfaces.
+   Game-specific tables, engines and stored appearance choices remain independent. */
+.zen-app-frame--workspace, .zen-dialog {
+  --zp-panel: var(--zp-brand-panel);
+  --zp-panel-alt: var(--zp-brand-paper);
+  --zp-text: var(--zp-brand-ink);
+  --zp-muted: var(--zp-brand-muted);
+  --zp-border: var(--zp-brand-rule);
+  --zp-border-strong: var(--zp-brand-rule);
+  --zp-focus: var(--zp-brand-focus);
+  color: var(--zp-text);
+  font-family: var(--zp-font-body);
+}
+main.zen-app-frame--workspace {
+  background: var(--zp-brand-paper);
+  background-image: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--zp-brand-panel) 65%, transparent), transparent 70%);
+  overflow: visible;
+}
+.zen-app-panel--workspace { max-width: 80rem; }
+.zen-game-shell { gap: 1rem; container-type: inline-size; }
+.zen-game-shell__header { padding-block: .25rem .75rem; border-color: var(--zp-brand-rule); }
+.zen-game-shell__header .zen-game-title { font-size: clamp(1.25rem, 2.8vw, 1.875rem); letter-spacing: -.035em; }
+.zen-game-shell__header .zen-game-button--back { color: var(--zp-muted); }
+.zen-game-help__content:has(> dialog) { display: contents; }
+.zen-game-stage > :not(.zen-solitaire-table) { min-width: 0; }
+.zen-game-toolbar { border: 0; }
+.zen-game-stage .zen-game-toolbar { gap: .5rem; padding: 0; }
+.zen-game-toolbar > :is(span,label) { color: var(--zp-muted); font-size: .875rem; }
+:is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 2.75rem; border-radius: var(--zp-brand-radius);
+  padding: .6rem .85rem; font-size: .875rem; font-weight: 600;
+  background: var(--zp-panel); color: var(--zp-text);
+  border-color: var(--zp-border); box-shadow: 0 1px 1px #30291812;
+  transition: background .15s, box-shadow .15s;
+  max-width: 100%; min-width: 0; overflow-wrap: anywhere;
+}
+:is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button:hover { background: var(--zp-green-soft); }
+:is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button--primary {
+  background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); border-color: var(--zp-brand-accent);
+}
+:is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button--primary:hover { filter: brightness(1.1); }
+:is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button:disabled { opacity: .5; border-style: solid; box-shadow: none; cursor: default; }
+.zen-game-shell__header .zen-game-button { background: transparent; border-color: transparent; box-shadow: none; }
+.zen-game-shell__header .zen-game-button:hover { background: var(--zp-green-soft); }
+.zen-control-icon { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
+/* Solitaire's controls are still tailored to its felt and existing drag surface. */
+.zen-solitaire-table .zen-game-button { background: var(--zp-panel-alt); color: var(--zp-text); }
+.zen-solitaire-table .zen-solitaire-action { color: #fff; background: rgb(0 0 0 / .16); border-color: #ffffff70; }
+.zen-solitaire-table .zen-solitaire-action:hover { background: rgb(0 0 0 / .28); }
+.dark :is(.zen-app-frame--workspace,.zen-dialog) :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible {
+  outline-color: var(--zp-brand-focus); box-shadow: 0 0 0 2px var(--zp-brand-paper);
+}
+[data-screen-heading]:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+/* Native top layer provides background isolation; no click-through dismissals. */
+html:has(dialog[open]) { overflow-y: hidden; }
+dialog.zen-dialog {
+  position: fixed; inset: 0; margin: auto;
+  width: min(34rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem);
+  padding: clamp(1.25rem, 4vw, 2rem); overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--zp-brand-rule); border-radius: 10px;
+  background: var(--zp-brand-panel); color: var(--zp-brand-ink);
+  box-shadow: 0 24px 90px #0005; line-height: 1.6;
+}
+dialog.zen-dialog::backdrop { background: #12251fcc; }
+.zen-dialog h2 { font: 400 1.875rem/1.15 var(--zp-font-display); letter-spacing: -.025em; }
+.zen-dialog-description { color: var(--zp-muted); font-size: 1rem; }
+.zen-dialog .zen-settings-panel { padding: 0; border: 0; box-shadow: none; background: transparent; }
+.zen-dialog :is(.zen-choice-button,.zen-toggle-row) { border: 1px solid var(--zp-border); color: var(--zp-text); background: var(--zp-panel-alt); border-radius: var(--zp-brand-radius); }
+.zen-dialog .zen-choice-button.is-selected { border-color: var(--zp-brand-accent); background: var(--zp-green-soft); box-shadow: inset 3px 0 var(--zp-brand-accent); }
+.zen-dialog .zen-toggle-row input { accent-color: var(--zp-brand-accent); }
+.zen-dialog > div.flex { flex-wrap: wrap; }
+.zen-dialog--completion { text-align: center; border-top: 3px solid var(--zp-brand-gold); }
+.zen-dialog--completion > div.flex { justify-content: center; }
+.zen-completion-mark { display: grid; place-items: center; margin: 0 auto 1.5rem; width: 4rem; height: 4rem; border: 1px solid var(--zp-brand-gold); border-radius: 50%; color: var(--zp-brand-accent); background: var(--zp-green-soft); }
+.zen-completion-mark svg { width: 2rem; height: 2rem; }
+
+/* Sudoku: paper, a precise 3x3 rhythm, and a separate ink for the player's work. */
+.sudoku-screen {
+  --sdk-paper: #fffdf6; --sdk-ink: #293c32; --sdk-entry: #255f86;
+  --sdk-line: #d8d6c8; --sdk-rule: #7d897a; --sdk-related: #eff1e6;
+  --sdk-matching: #dce7d5; --sdk-selected: #d5e4ce; --sdk-selection: #315e44;
+  --sdk-error: #a52a44;
+  width: min(100%, 60rem); margin: .5rem auto 0; display: grid; gap: .85rem;
+}
+.dark .sudoku-screen {
+  --sdk-paper: #262f2b; --sdk-ink: #f1eddd; --sdk-entry: #9acfe9;
+  --sdk-line: #48554b; --sdk-rule: #95a28b; --sdk-related: #323e35;
+  --sdk-matching: #40563f; --sdk-selected: #3e563c; --sdk-selection: #d2dfb0;
+  --sdk-error: #ffafbb;
+}
+.sudoku-toolbar { justify-content: flex-end; }
+.sudoku-toolbar > :first-child { margin-right: auto; }
+.sudoku-screen > * { min-width: 0; }
+.sudoku-context { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; color: var(--zp-muted); font-size: .8125rem; overflow-wrap: anywhere; }
+.sudoku-difficulty { display: inline-flex; align-items: center; gap: .5rem; color: var(--zp-text); font-weight: 600; }
+.sudoku-difficulty::before { content: ''; width: .35rem; height: .35rem; border-radius: 50%; background: var(--zp-brand-gold); }
+.sudoku-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; align-items: start; }
+.sudoku-playing-area { min-width: 0; }
+.sudoku-screen .sudoku-board { border: 2px solid var(--sdk-rule); background: var(--sdk-paper); box-shadow: 0 4px 0 color-mix(in srgb, var(--zp-brand-rule) 55%, transparent), 0 12px 28px #1425180c; overflow: visible; container-type: inline-size; }
+.sudoku-screen .sudoku-cell { background: var(--sdk-paper); border-color: var(--sdk-line); color: var(--sdk-ink); font-family: var(--zp-font-body); font-size: min(2rem, 6cqw); transition: background .12s; touch-action: manipulation; }
+.sudoku-screen .sudoku-given { font-weight: 650; }
+.sudoku-screen .sudoku-entry { color: var(--sdk-entry); font-weight: 400; }
+.sudoku-screen .sudoku-box-right { border-right: 2px solid var(--sdk-rule); }
+.sudoku-screen .sudoku-box-bottom { border-bottom: 2px solid var(--sdk-rule); }
+.sudoku-screen .sudoku-cell:nth-child(9) { border-right: 0; }
+.sudoku-screen [role=row]:last-child .sudoku-cell { border-bottom: 0; }
+.sudoku-screen .sudoku-related-cell { background: var(--sdk-related) !important; }
+.sudoku-screen .sudoku-matching-value { background: var(--sdk-matching) !important; box-shadow: inset 0 -3px var(--sdk-selection); }
+.sudoku-screen .sudoku-selected-cell { background: var(--sdk-selected) !important; outline: 2px solid var(--sdk-selection); outline-offset: -2px; text-decoration: none; }
+.sudoku-screen .sudoku-cell:focus-visible { outline: 3px solid var(--zp-brand-focus); outline-offset: -4px; box-shadow: none; }
+.sudoku-screen .sudoku-mistake { color: var(--sdk-error); text-decoration: underline wavy var(--sdk-error); text-underline-offset: .13em; }
+.sudoku-screen .sudoku-hinted-cell { outline: 3px dashed var(--zp-brand-gold); outline-offset: -4px; }
+.sudoku-screen .sudoku-notes { font-family: var(--zp-font-body); font-weight: 500; font-size: min(1rem, 2.8cqw); color: var(--sdk-entry); padding: 1px; }
+.sudoku-screen .sudoku-board--large .sudoku-cell { font-size: min(2.3rem, 7cqw); }
+.sudoku-screen .sudoku-notes--large { font-size: min(1.125rem, 3.1cqw); }
+.sudoku-controls { min-width: 0; display: grid; gap: .65rem; container-type: inline-size; }
+.sudoku-selection { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem .5rem; font-size: .8125rem; }
+.sudoku-selection p { font-weight: 600; }
+.sudoku-selection p span { margin-inline: .2rem; color: var(--zp-brand-gold); }
+.sudoku-selection > span { color: var(--zp-muted); font-size: .75rem; }
+.sudoku-number-pad { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .4rem; }
+.sudoku-number-pad .sudoku-number-button { min-height: 3rem; padding: .4rem; font: 400 1.5rem/1 var(--zp-font-display); color: var(--sdk-entry); background: var(--sdk-paper); border-color: var(--sdk-line); box-shadow: 0 2px 0 color-mix(in srgb,var(--zp-brand-rule) 65%,transparent); touch-action: manipulation; }
+.sudoku-number-pad .sudoku-erase { padding: .4rem; flex-direction: column; gap: .15rem; font-size: .625rem; min-height: 3rem; }
+.sudoku-number-pad--large .sudoku-number-button { min-height: 3.5rem; font-size: 1.75rem; }
+.sudoku-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.sudoku-tools .zen-game-button { flex: 1; background: transparent; border-color: transparent; box-shadow: none; padding-inline: .4rem; }
+.sudoku-tools .sudoku-mode-on { background: var(--zp-green-soft); border-color: var(--zp-brand-accent); outline: none; text-decoration: underline; }
+.sudoku-keyboard-guide { display: none; color: var(--zp-muted); font-size: .75rem; line-height: 1.8; }
+.sudoku-feedback { min-height: 1.5em; color: var(--zp-muted); font-size: .8125rem; }
+@media (min-width: 800px) {
+  .sudoku-screen { margin-top: clamp(.5rem, 3dvh, 2rem); gap: 1rem; }
+  .sudoku-layout { grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .sudoku-playing-area { grid-column: 1; grid-row: 1; }
+  .sudoku-controls { grid-column: 2; grid-row: 1; gap: 1rem; padding-top: .25rem; }
+  .sudoku-layout--left { grid-template-columns: minmax(13rem,17rem) minmax(0,1fr); }
+  .sudoku-layout--left .sudoku-playing-area { grid-column: 2; }
+  .sudoku-layout--left .sudoku-controls { grid-column: 1; }
+  .sudoku-selection { display: grid; gap: .4rem; }
+  .sudoku-number-pad { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; }
+  .sudoku-number-pad .sudoku-number-button { min-height: 4rem; font-size: 2rem; }
+  .sudoku-number-pad .sudoku-erase { grid-column: 1 / -1; flex-direction: row; gap: .5rem; font-size: .8125rem; min-height: 2.75rem; }
+  .sudoku-tools { flex-wrap: wrap; }
+  .sudoku-tools .zen-game-button { flex-basis: 100%; justify-content: flex-start; }
+  .sudoku-keyboard-guide { display: block; }
+}
+@media (min-width: 800px) and (max-height: 760px) {
+  .sudoku-screen { width: min(100%, 53rem); margin-top: 0; }
+  .sudoku-layout { grid-template-columns: minmax(0,1fr) 14rem; gap: 2rem; }
+  .sudoku-layout--left { grid-template-columns: 14rem minmax(0,1fr); }
+  .sudoku-number-pad .sudoku-number-button { min-height: 3rem; }
+}
+@media (max-width: 799px) { .sudoku-screen { max-width: 32rem; }.sudoku-toolbar .zen-game-button { padding-inline: .65rem; } }
+@media (max-width: 359px) { .sudoku-screen { gap: .65rem; }.sudoku-toolbar { gap: .3rem !important; }.sudoku-toolbar .zen-game-button { gap: .25rem; padding-inline: .5rem; font-size: .8125rem; }.sudoku-tools .zen-game-button { font-size: .8125rem; } }
+/* Text can grow independently of the fixed 9x9 board. Controls reflow, never clip. */
+@container (max-width: 18rem) {
+  .zen-game-shell__header { display: flex; flex-wrap: wrap; }
+  .zen-game-shell__header .zen-game-title { order: -1; flex-basis: 100%; }
+  .zen-game-shell__header .zen-game-button, .sudoku-toolbar .zen-game-button { flex-wrap: wrap; }
+  .sudoku-number-pad { grid-template-columns: repeat(auto-fit,minmax(min(100%,4.5rem),1fr)); }
+  .sudoku-selection { overflow-wrap: anywhere; }
+}
+
+/* An optional large-target view uses the very same free-tile and match rules. */
+.mahjong-table { margin-inline: 0; width: 100%; }
+.mahjong-free-tiles { padding: 1rem; border-radius: 6px; background: var(--zp-green-soft); }
+.mahjong-free-tiles > p { font-size: .875rem; margin-bottom: .75rem; }
+.mahjong-free-tiles__grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(3.5rem,1fr)); gap: .75rem; }
+.mahjong-free-tile { width: 100%; min-width: 44px; height: 5.5rem; padding: 3px; background: linear-gradient(135deg,#fffef7,#e8dfc9); border: 1px solid #a49676; border-radius: 5px; box-shadow: 0 3px 0 #a69570; color: #293c32; font-size: 1.25rem; touch-action: manipulation; }
+.mahjong-free-tile.is-selected { outline: 3px solid var(--zp-brand-accent); outline-offset: 3px; }
+.mahjong-free-tile.is-hinted { outline: 3px dashed var(--zp-brand-gold); outline-offset: 3px; }
+.mahjong-free-tile .mahjong-face__label--full { display: block; }
+.mahjong-free-tile .mahjong-face__label--compact { display: none; }
+.mahjong-table[inert] { opacity: .65; }
+.dark .mahjong-no-moves { color: var(--zp-text); background: var(--zp-green-soft); }
+
+.high-contrast :is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button { border: 2px solid currentColor; opacity: 1; }
+.high-contrast .sudoku-screen { --sdk-paper: #fff; --sdk-ink: #000; --sdk-entry: #000; --sdk-line: #000; --sdk-rule: #000; --sdk-related: #eee; --sdk-matching: #ddd; --sdk-selected: #ccc; --sdk-selection: #000; --sdk-error: #000; }
+.high-contrast .sudoku-screen .sudoku-entry { font-style: italic; }
+.high-contrast .sudoku-screen .sudoku-selected-cell { outline: 4px double #000; text-decoration: underline; }
+.high-contrast .sudoku-screen .sudoku-matching-value { box-shadow: inset 0 0 0 2px #000; }
+.high-contrast .sudoku-screen .sudoku-board { box-shadow: none; }
+.high-contrast .zen-dialog::backdrop { background: #000d; }
+.high-contrast .zen-dialog .zen-choice-button.is-selected { text-decoration: underline; }
+.high-contrast :is(.zen-app-frame--workspace,.zen-dialog) :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible { outline: 5px solid #000; box-shadow: 0 0 0 3px #fff; }
+.simple-mode .zen-completion-mark { display: none; }
+.simple-mode :is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button { border-width: 2px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { :is(.zen-game-shell,.zen-dialog) *, :is(.zen-game-shell,.zen-dialog) *::before { animation: none !important; transition: none !important; } }
+.reduced-motion :is(.zen-game-shell,.zen-dialog) * { animation: none !important; transition: none !important; }
+@media (forced-colors: active) {
+  .sudoku-screen { --sdk-paper: Canvas; --sdk-ink: CanvasText; --sdk-entry: LinkText; --sdk-line: CanvasText; --sdk-rule: CanvasText; --sdk-selection: Highlight; }
+  .sudoku-screen .sudoku-selected-cell { outline: 4px double Highlight; }
+  .sudoku-screen .sudoku-entry { font-style: italic; }
+  .zen-dialog { border: 2px solid CanvasText; }
+  .mahjong-free-tile { border: 2px solid ButtonText; }
+}

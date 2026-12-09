@@ -1,10 +1,12 @@
 import type { PointerEvent, TouchEvent } from 'react'
-import { useRef } from 'react'
+import { useContext, useRef, useState } from 'react'
 import type { SolitaireCardFaces } from '../../../lib/settings'
 import type { Card, Rank, Suit } from '../model/types'
 import { describeSolitaireCard } from './cardAccessibility'
 import { courtCardAsset, numberedPips, suitPaths } from './cardArtwork'
 import { crossedDragThreshold, isRepeatedCardTap } from './dragGesture'
+import { ArtworkContext } from './artworkContext'
+import { classicArtwork } from './artworkPack'
 
 const SuitMark = ({ suit, className = '' }: { suit: Suit; className?: string }) => (
   <svg className={className} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -66,6 +68,8 @@ export const CardView = ({
   animate,
   cardFaces = 'simplified',
 }: Props) => {
+  const artwork = useContext(ArtworkContext)
+  const [failedAsset, setFailedAsset] = useState<string | null>(null)
   const lastTap = useRef<{ cardId: string; at: number } | null>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const touchDragged = useRef(false)
@@ -124,12 +128,16 @@ export const CardView = ({
 
   const red = card.suit === 'hearts' || card.suit === 'diamonds'
   const suitColour = red ? 'zen-card-suit--red' : 'zen-card-suit--black'
-  const courtAsset = courtCardAsset(card)
+  const requestedAsset = courtCardAsset(card, artwork)
+  const courtAsset = failedAsset === requestedAsset ? courtCardAsset(card) : requestedAsset
+  const artOnly = artwork.artOnly && courtAsset !== courtCardAsset(card, classicArtwork)
   const simplified = cardFaces === 'simplified'
   const faceLayoutClass = simplified ? `zen-card-face--simplified ${courtAsset ? 'zen-card-face--simplified-court' : ''}` : ''
   const content = (
     <>
-      {courtAsset ? (simplified ? (
+      {courtAsset ? (artOnly ? (
+        <img className="zen-card-art zen-card-art--heritage" src={courtAsset} alt="" draggable="false" aria-hidden="true" onError={() => setFailedAsset(requestedAsset)} />
+      ) : simplified ? (
         <svg className="zen-card-portrait" viewBox="70 0 280 345" aria-hidden="true" focusable="false">
           <image href={courtAsset} x="0" y="0" width="360" height="540" />
           <path d={`M70 0H${courtIndexMaskRight[card.suit]}V145H70Z`} fill="#fff" />
@@ -149,6 +157,7 @@ export const CardView = ({
         </svg>
       )}
       <CornerIndex rank={card.rank} suit={card.suit} position="top" colour={suitColour} />
+      {courtAsset ? <SuitMark suit={card.suit} className={`zen-card-accessible-suit ${suitColour}`} /> : null}
       {!simplified ? <CornerIndex rank={card.rank} suit={card.suit} position="bottom" colour={suitColour} /> : null}
     </>
   )

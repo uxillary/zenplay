@@ -10,6 +10,17 @@ export default defineConfig(({ isSsrBuild }) => ({
   appType: 'mpa',
   build: isSsrBuild ? { copyPublicDir: false } : undefined,
   plugins: [
+    {
+      name: 'development-artwork-preview',
+      configureServer(server) {
+        server.middlewares.use(async (request, response, next) => {
+          if (request.url?.split('?')[0] !== '/dev/solitaire-artwork/') return next()
+          response.setHeader('X-Robots-Tag', 'noindex, nofollow')
+          response.setHeader('Content-Type', 'text/html')
+          response.end(await server.transformIndexHtml('/dev/solitaire-artwork/', '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>'))
+        })
+      },
+    },
     react(),
     tailwindcss(),
     ...(isSsrBuild ? [] : [seoPrerender()]),
@@ -57,7 +68,7 @@ export default defineConfig(({ isSsrBuild }) => ({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,webmanifest}', 'cards/heritage/manifest.json'],
         // Installation-size artwork is fetched only when a browser needs it.
         // Smaller icons, manifests and all existing game assets stay precached.
         globIgnores: ['icons/games/**/icon-512*.png'],

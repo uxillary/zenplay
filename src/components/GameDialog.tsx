@@ -1,4 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { GameIcon } from './GameIcon'
 
 type Props = {
   title: string
@@ -6,62 +7,59 @@ type Props = {
   alert?: boolean
   onDismiss?: () => void
   focusHeading?: boolean
+  open?: boolean
+  completion?: boolean
+  id?: string
+  returnFocusSelector?: string
   children: ReactNode
 }
 
-export const GameDialog = ({ title, description, alert = false, onDismiss, focusHeading = false, children }: Props) => {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const previousFocus = useRef<HTMLElement | null>(null)
+// Native modal isolation covers pointer, touch, keyboard and assistive technology.
+// Keep the board mounted and return focus to the actual invoking control.
+export const GameDialog = ({ title, description, alert = false, onDismiss, focusHeading = false, open = true, completion = false, id = 'game-dialog', returnFocusSelector, children }: Props) => {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  // Stable across the prerender shell and the lazy client boundary.
+  const titleId = `${id}-title`
+  const descriptionId = `${id}-description`
 
   useEffect(() => {
-    previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    dialogRef.current?.querySelector<HTMLElement>(focusHeading ? '[data-game-dialog-heading]' : 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')?.focus()
+    const dialog = dialogRef.current
+    if (!dialog || !open) return
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    dialog.showModal()
+    dialog.querySelector<HTMLElement>(focusHeading ? '[data-game-dialog-heading]' : 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled])')?.focus()
     return () => {
-      const fallback = document.querySelector<HTMLElement>('.zen-game-button')
-      if (previousFocus.current?.isConnected) previousFocus.current.focus()
-      else fallback?.focus()
+      dialog.close()
+      const target = returnFocusSelector ? document.querySelector<HTMLElement>(returnFocusSelector) : previous
+      if (target?.isConnected) target.focus()
     }
-  }, [focusHeading])
+  }, [focusHeading, open, returnFocusSelector])
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
+    event.stopPropagation()
     if (event.key === 'Escape' && onDismiss) {
-      event.preventDefault()
-      onDismiss()
-      return
+      event.preventDefault(); onDismiss(); return
     }
     if (event.key !== 'Tab') return
-    const controls = [...(dialogRef.current?.querySelectorAll<HTMLElement>(
+    const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(
       'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    ) ?? [])]
-    if (controls.length === 0) return
-    const first = controls[0]
-    const last = controls[controls.length - 1]
-    if (focusHeading && event.shiftKey && document.activeElement === dialogRef.current?.querySelector('[data-game-dialog-heading]')) {
-      event.preventDefault()
-      last.focus()
-    } else if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault()
-      last.focus()
+    ) ?? []).filter(control => control.getClientRects().length > 0)
+    const first = controls[0], last = controls.at(-1)
+    if (!first || !last) return
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current?.querySelector('[data-game-dialog-heading]'))) {
+      event.preventDefault(); last.focus()
     } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault()
-      first.focus()
+      event.preventDefault(); first.focus()
     }
   }
 
-  return (
-    <div className="zen-dialog-backdrop fixed inset-0 z-50 flex items-center justify-center p-4" onKeyDown={handleKeyDown}>
-      <section
-        ref={dialogRef}
-        role={alert ? 'alertdialog' : 'dialog'}
-        aria-modal="true"
-        aria-labelledby="game-dialog-title"
-        aria-describedby={description ? 'game-dialog-description' : undefined}
-        className="zen-dialog max-h-[calc(100dvh-2rem)] w-full max-w-lg space-y-4 overflow-y-auto p-6"
-      >
-        <h2 id="game-dialog-title" data-game-dialog-heading tabIndex={-1} className="text-2xl font-semibold">{title}</h2>
-        {description ? <p id="game-dialog-description" className="text-lg">{description}</p> : null}
-        {children}
-      </section>
-    </div>
-  )
+  return <dialog ref={dialogRef} role={open ? (alert ? 'alertdialog' : 'dialog') : undefined} aria-modal="true"
+    aria-labelledby={titleId} aria-describedby={description ? descriptionId : undefined}
+    className={`zen-dialog space-y-4 ${completion ? 'zen-dialog--completion' : ''}`}
+    onKeyDown={handleKeyDown} onCancel={event => { event.preventDefault(); onDismiss?.() }}>
+    {completion ? <div className="zen-completion-mark" aria-hidden="true"><GameIcon name="check" /></div> : null}
+    <h2 id={titleId} data-game-dialog-heading tabIndex={-1}>{title}</h2>
+    {description ? <p id={descriptionId} className="zen-dialog-description">{description}</p> : null}
+    {children}
+  </dialog>
 }
