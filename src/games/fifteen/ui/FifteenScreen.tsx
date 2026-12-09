@@ -1,9 +1,12 @@
+import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useRef, useState } from 'react'
 import type { AppSettings } from '../../../lib/settings'
 import { createSessionId, deleteActiveSave, saveActiveGame } from '../../../persistence/gameSave'
 import { readStatistics, recordGameCompleted, recordGameStarted } from '../../../persistence/statistics'
 import type { GameStatistics } from '../../../persistence/types'
 import { GameDialog } from '../../../components/GameDialog'
+import { GameHelpExtras } from '../../../components/GameHelpExtras'
+import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
 import { createShuffledFifteenState, isFifteenSolved, moveFifteenTile } from '../model/engine'
 import { restoreFifteenState, serializeFifteenState } from '../model/persistence'
@@ -17,7 +20,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
   const [state, setState] = useState<FifteenState>(createShuffledFifteenState)
   const [ready, setReady] = useState(false)
   const [showNewPuzzle, setShowNewPuzzle] = useState(false)
-  const [showRules, setShowRules] = useState(false)
+  const { isOpen: showRules } = useGameHelp()
   const [showCompletion, setShowCompletion] = useState(false)
   const [statistics, setStatistics] = useState<GameStatistics | null>(null)
   const [announcement, setAnnouncement] = useState('Slide a tile into the empty space.')
@@ -69,6 +72,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
       if (await saveActiveGame('fifteen', snapshot, currentSession)) onSaveAvailabilityChange(true)
       else onSaveFailure()
     })
+    trackGameWrites('fifteen', persistenceQueue.current)
   }, [onSaveAvailabilityChange, onSaveFailure, ready, state])
 
   useEffect(() => {
@@ -125,7 +129,6 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
   return <div className="fifteen-screen space-y-3">
     <GameToolbar>
       <button type="button" onClick={requestNewPuzzle} className="zen-game-button">New Puzzle</button>
-      <button type="button" onClick={() => setShowRules(true)} className="zen-game-button">Rules</button>
       {!settings.calmStats ? <span className="ml-auto text-lg font-semibold">Moves: {state.moves}</span> : null}
     </GameToolbar>
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
@@ -145,16 +148,11 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
         >{tile ?? <span aria-hidden="true">·</span>}</button>
       })}
     </div>
-    <p className="fifteen-instructions">Slide a numbered tile into the empty space.</p>
 
     {showNewPuzzle ? <GameDialog title="Start a new puzzle?" description="Starting a new puzzle replaces your unfinished arrangement." onDismiss={() => setShowNewPuzzle(false)}>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={startNewPuzzle} className="zen-game-button zen-game-button--primary">New Puzzle</button><button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">Keep Current Puzzle</button></div>
     </GameDialog> : null}
-    {showRules ? <GameDialog title="How to play Fifteen Puzzle" description="Slide a numbered tile into the empty space. Only a tile next to the empty space can move. Arrange tiles from 1 to 15, with the empty space in the bottom-right corner. Every new puzzle can be solved." onDismiss={() => setShowRules(false)}>
-      <p className="text-lg">Use Tab to focus tiles and Enter or Space to move a focused tile. The empty space is labelled but cannot be moved.</p>
-      {!settings.simpleMode ? <p className="text-lg">{statistics ? `${formatFifteenStartedCount(statistics.gamesStarted)} · ${statistics.gamesCompleted} completed · best: ${statistics.bestMoves ?? 'not yet set'} moves.` : 'Statistics are stored on this device.'}</p> : null}
-      <button type="button" onClick={() => setShowRules(false)} className="zen-game-button">Close Rules</button>
-    </GameDialog> : null}
+    {showRules ? <GameHelpExtras>{!settings.simpleMode ? <p className="text-lg">{statistics ? `${formatFifteenStartedCount(statistics.gamesStarted)} · ${statistics.gamesCompleted} completed · best: ${statistics.bestMoves ?? 'not yet set'} moves.` : 'Statistics are stored on this device.'}</p> : null}</GameHelpExtras> : null}
     {complete && showCompletion ? <GameDialog title="You did it." description={settings.calmStats ? 'Puzzle solved.' : `Puzzle solved in ${state.moves} moves.`}>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={startNewPuzzle} className="zen-game-button zen-game-button--primary">New Puzzle</button><button type="button" onClick={onBack} className="zen-game-button">Back to Games</button></div>
     </GameDialog> : null}

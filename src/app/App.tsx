@@ -3,14 +3,17 @@ import { registerSW } from 'virtual:pwa-register'
 import { AccessibilityProvider } from './AccessibilityProvider'
 import { useAccessibility } from './accessibilityContext'
 import { games } from './gameRegistry'
-import { GameCard } from '../components/GameCard'
-import { GameShell } from '../components/GameShell'
+import { AppFrame, HomePage, NotFoundPage, PublicGamePage } from '../seo/PublicShell'
+import { updatePageMetadata } from '../seo/metadata'
 import { SettingsPanel } from '../components/SettingsPanel'
+import { GameDialog } from '../components/GameDialog'
 import { ProfilePanel } from '../components/ProfilePanel'
 import { LocalDataPanel } from '../components/LocalDataPanel'
 import { SupportZenPlayPanel } from '../components/SupporterExperience'
-import { getInstallExperience, isStandaloneMode } from '../lib/pwa'
-import { createAppHistoryState, readAppNavigation, type AppNavigation, type AppScreen } from './navigation'
+import { useInstallation } from '../lib/useInstallation'
+import { identityForNavigation } from './routeIdentity'
+import { InstallHelp } from '../components/InstallHelp'
+import { appPathForNavigation, createAppHistoryState, resolveAppNavigation, shouldHandleLinkClick, type AppNavigation, type AppScreen } from './navigation'
 
 const SolitaireScreen = lazy(() => import('../games/solitaire/ui/SolitaireScreen').then(({ SolitaireScreen }) => ({ default: SolitaireScreen })))
 const SudokuScreen = lazy(() => import('../games/sudoku/ui/SudokuScreen').then(({ SudokuScreen }) => ({ default: SudokuScreen })))
@@ -38,62 +41,50 @@ class GameScreenErrorBoundary extends Component<{ children: ReactNode }, { faile
 }
 
 const knownGameIds = new Set(games.map((game) => game.id))
-const homeNavigation: AppNavigation = { screen: 'home', gameId: null }
-
-type InstallPromptEvent = Event & {
-  prompt: () => Promise<void>
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
-}
-
-const detectStandaloneMode = () => isStandaloneMode(
-  window.matchMedia('(display-mode: standalone)').matches,
-  (navigator as Navigator & { standalone?: boolean }).standalone === true,
-)
-
-const detectIos = () => /iPhone|iPad|iPod/i.test(navigator.userAgent)
-  || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
 
 const availableGames = games.filter((game) => game.status === 'available')
 
 const Application = () => {
-  const initialNavigation = readAppNavigation(window.history.state, knownGameIds) ?? homeNavigation
-  const [navigation, setNavigation] = useState<AppNavigation>(initialNavigation)
+  const [navigation, setNavigation] = useState<AppNavigation>(() => resolveAppNavigation(window.location.pathname, window.history.state, knownGameIds))
   const { screen, gameId } = navigation
   const previousNavigation = useRef(navigation)
   const [continueAvailability, setContinueAvailability] = useState<Record<string, boolean>>({})
-  const [standalone, setStandalone] = useState(detectStandaloneMode)
-  const [installed, setInstalled] = useState(false)
-  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null)
-  const [installMessage, setInstallMessage] = useState('')
   const [updateReady, setUpdateReady] = useState(false)
   const [offlineReady, setOfflineReady] = useState(false)
   const [saveWarning, setSaveWarning] = useState(false)
   const [saveRecoveryWarning, setSaveRecoveryWarning] = useState(false)
+  const [showGamePreferences, setShowGamePreferences] = useState(false)
   const updateServiceWorker = useRef<((reloadPage?: boolean) => Promise<void>) | null>(null)
   const { settings, effectiveSettings, setSetting, resetSettings } = useAccessibility()
-  const ios = detectIos()
-  const installExperience = getInstallExperience(standalone || installed, Boolean(installPrompt), ios)
+  const identity = identityForNavigation(navigation)
+  const installation = useInstallation(identity, gameId)
 
   useEffect(() => {
     if (previousNavigation.current.screen === screen && previousNavigation.current.gameId === gameId) return
     previousNavigation.current = navigation
-    window.requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-screen-heading]')?.focus())
+    window.requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('[data-screen-heading]')?.focus()
+      window.scrollTo(0, 0)
+    })
   }, [gameId, navigation, screen])
 
   useEffect(() => {
-    if (!readAppNavigation(window.history.state, knownGameIds)) {
-      window.history.replaceState(createAppHistoryState(window.history.state, homeNavigation), '', window.location.href)
+    const restoreNavigation = (state: unknown) => {
+      const next = resolveAppNavigation(window.location.pathname, state, knownGameIds)
+      const url = next.screen === 'not-found' ? window.location.href
+        : `${appPathForNavigation(next)}${window.location.search}${window.location.hash}`
+      window.history.replaceState(createAppHistoryState(state, next), '', url)
+      return next
     }
+    restoreNavigation(window.history.state)
     const onPopState = (event: PopStateEvent) => {
-      const next = readAppNavigation(event.state, knownGameIds) ?? homeNavigation
-      if (!readAppNavigation(event.state, knownGameIds)) {
-        window.history.replaceState(createAppHistoryState(event.state, next), '', window.location.href)
-      }
-      setNavigation(next)
+      setNavigation(restoreNavigation(event.state))
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  useEffect(() => { updatePageMetadata(navigation) }, [navigation])
 
   const updateSolitaireSaveAvailability = useCallback((hasSave: boolean) => {
     setContinueAvailability((current) => ({ ...current, solitaire: hasSave }))
@@ -119,10 +110,12 @@ const Application = () => {
   const selectedGame = games.find((game) => game.id === gameId)
   const navigateTo = (nextScreen: AppScreen, nextGameId: string | null = null) => {
     const next = { screen: nextScreen, gameId: nextGameId }
-    window.history.pushState(createAppHistoryState(window.history.state, next), '', window.location.href)
+    if (next.screen === screen && next.gameId === gameId) return
+    setShowGamePreferences(false)
+    window.history.pushState(createAppHistoryState(window.history.state, next), '', appPathForNavigation(next))
     setNavigation(next)
   }
-  const returnHome = () => window.history.back()
+  const returnHome = () => navigateTo('home')
 
   useEffect(() => {
     if (screen !== 'home' && screen !== 'settings') return
@@ -136,20 +129,6 @@ const Application = () => {
   }, [reportSaveRecovery, screen])
 
   useEffect(() => {
-    const displayMode = window.matchMedia('(display-mode: standalone)')
-    const syncStandalone = () => setStandalone(isStandaloneMode(displayMode.matches, (navigator as Navigator & { standalone?: boolean }).standalone === true))
-    const onBeforeInstallPrompt = (event: Event) => {
-      event.preventDefault()
-      setInstallPrompt(event as InstallPromptEvent)
-    }
-    const onInstalled = () => {
-      setInstalled(true)
-      setInstallPrompt(null)
-      setInstallMessage('ZenPlay is installed. You can keep playing here.')
-    }
-    displayMode.addEventListener('change', syncStandalone)
-    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt)
-    window.addEventListener('appinstalled', onInstalled)
     try {
       updateServiceWorker.current = registerSW({
         immediate: true,
@@ -160,32 +139,12 @@ const Application = () => {
       // The app remains usable in the browser when service-worker registration is unavailable.
     }
     return () => {
-      displayMode.removeEventListener('change', syncStandalone)
-      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt)
-      window.removeEventListener('appinstalled', onInstalled)
       updateServiceWorker.current = null
     }
   }, [])
 
-  const installZenPlay = async () => {
-    if (!installPrompt) return
-    try {
-      await installPrompt.prompt()
-      const choice = await installPrompt.userChoice
-      setInstallPrompt(null)
-      if (choice.outcome === 'accepted') {
-        setInstalled(true)
-        setInstallMessage('ZenPlay is installed. You can keep playing here.')
-      } else setInstallMessage('No problem. You can keep playing in this tab.')
-    } catch {
-      setInstallPrompt(null)
-      setInstallMessage('The install prompt is unavailable right now. You can keep playing in this tab.')
-    }
-  }
-
   return (
-    <main className={`zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6 ${screen === 'game' && gameId === 'solitaire' ? 'zen-app-frame--solitaire' : ''}`}>
-      <div className={`zen-app-panel mx-auto min-h-[calc(100dvh-1.5rem)] max-w-7xl p-4 md:min-h-[calc(100dvh-3rem)] md:p-8 ${screen === 'game' && gameId === 'solitaire' ? 'zen-app-panel--solitaire' : ''}`}>
+    <AppFrame workspace={screen === 'game'} solitaire={screen === 'game' && gameId === 'solitaire'}>
         {updateReady && screen !== 'game' ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
           <span role="status" aria-live="polite">A ZenPlay update is ready.</span>
           <button type="button" onClick={() => void updateServiceWorker.current?.(true)} className="zen-game-button zen-game-button--small">Update now</button>
@@ -197,38 +156,22 @@ const Application = () => {
         {saveRecoveryWarning ? <p role="alert" className="my-3 rounded-lg border border-amber-700 p-3 text-base">
           A saved game couldn’t be restored. You can start a new game. <button type="button" className="underline" onClick={() => setSaveRecoveryWarning(false)}>Dismiss</button>
         </p> : null}
-        {screen === 'home' ? (
-          <>
-            <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="zen-wordmark">ZenPlay</p>
-                <h1 data-screen-heading tabIndex={-1} className="zen-home-title mt-2">Choose a game</h1>
-                <p className="mt-2 text-lg">Classic games. Easy to see. Easy to understand. No adverts. No online account needed.</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => navigateTo('profile')} className="zen-game-button">Profile</button>
-                <button type="button" onClick={() => navigateTo('settings')} className="zen-game-button">Settings</button>
-                {installExperience !== 'installed' ? <button type="button" onClick={() => navigateTo('install')} className="zen-game-button">Install ZenPlay</button> : null}
-              </div>
-            </header>
-            <div className="zen-game-library grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {availableGames.map((game) => (
-                <GameCard
-                  key={game.id}
-                  game={game}
-                  canContinue={continueAvailability[game.id] ?? false}
-                  onSelect={() => { setSaveWarning(false); navigateTo('game', game.id) }}
-                  onContinue={() => { setSaveWarning(false); navigateTo('game', game.id) }}
-                />
-              ))}
-            </div>
-          </>
-        ) : null}
+        {screen === 'not-found' ? <NotFoundPage /> : null}
+        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} onSelect={(game, event) => {
+          if (!shouldHandleLinkClick(event)) return
+          event.preventDefault()
+          setSaveWarning(false)
+          navigateTo('game', game.id)
+        }} actions={<div className="flex flex-wrap gap-2">
+                <a href="/profile/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }} className="zen-game-button">Profile</a>
+                <a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('settings') } }} className="zen-game-button">Settings</a>
+                {installation.experience !== 'installed' ? <a href="/install/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('install') } }} className="zen-game-button">Install ZenPlay</a> : null}
+              </div>} /> : null}
 
         {screen === 'game' && selectedGame ? (
-          <GameShell title={selectedGame.name} onBack={returnHome} compactBack={selectedGame.id === 'solitaire'}>
+          <PublicGamePage key={selectedGame.id} gameId={selectedGame.id} onBack={returnHome} onGameNavigate={id => navigateTo('game', id)} onPreferences={() => setShowGamePreferences(true)} installationHelp={<InstallHelp identity={identity} installation={installation} />}>
             {saveWarning ? <p role="alert" className="my-3 rounded-lg border border-amber-700 p-3 text-base">Your progress could not be saved on this device. Keep this page open to avoid losing it. <button type="button" className="underline" onClick={() => setSaveWarning(false)}>Dismiss</button></p> : null}
-            <GameScreenErrorBoundary>
+            <GameScreenErrorBoundary key={selectedGame.id}>
               <Suspense fallback={<p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>}>
                 {selectedGame.id === 'solitaire' ? <SolitaireScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateSolitaireSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} onSettingChange={setSetting} /> : null}
                 {selectedGame.id === 'sudoku' ? <SudokuScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateSudokuSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
@@ -240,12 +183,16 @@ const Application = () => {
                 {selectedGame.id === 'flags' ? <FlagsScreen onBack={returnHome} /> : null}
               </Suspense>
             </GameScreenErrorBoundary>
-          </GameShell>
+            {showGamePreferences ? <GameDialog title="Accessibility preferences" onDismiss={() => setShowGamePreferences(false)} focusHeading>
+              <SettingsPanel settings={settings} onChange={setSetting} embedded />
+              <button type="button" className="zen-game-button" onClick={() => setShowGamePreferences(false)}>Return to game</button>
+            </GameDialog> : null}
+          </PublicGamePage>
         ) : null}
 
         {screen === 'settings' ? (
           <section className="mx-auto max-w-2xl space-y-4">
-            <button type="button" onClick={returnHome} className="zen-game-button zen-game-button--back">Back to Games</button>
+            <a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); returnHome() } }} className="zen-game-button zen-game-button--back">Back to Games</a>
             <SettingsPanel settings={settings} onChange={setSetting} />
             <LocalDataPanel
               onSavedGamesCleared={() => {
@@ -262,29 +209,23 @@ const Application = () => {
 
         {screen === 'profile' ? (
           <section className="mx-auto max-w-2xl space-y-4">
-            <button type="button" onClick={returnHome} className="zen-game-button zen-game-button--back">Back to Games</button>
+            <a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); returnHome() } }} className="zen-game-button zen-game-button--back">Back to Games</a>
             <ProfilePanel games={availableGames} onOpenSupport={() => navigateTo('support')} />
           </section>
         ) : null}
 
         {screen === 'support' ? (
-          <SupportZenPlayPanel onBack={() => window.history.back()} />
+          <SupportZenPlayPanel onBack={() => navigateTo('profile')} />
         ) : null}
 
         {screen === 'install' ? (
           <section className="mx-auto max-w-2xl space-y-4 text-lg" aria-labelledby="install-title">
-            <button type="button" onClick={returnHome} className="zen-game-button zen-game-button--back">Back to Games</button>
+            <a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); returnHome() } }} className="zen-game-button zen-game-button--back">Back to Games</a>
             <h1 id="install-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Install ZenPlay</h1>
-            <p>Keep ZenPlay with your other apps and play offline after it has loaded once.</p>
-            {installExperience === 'installed' ? <p role="status">ZenPlay is already installed and ready to use.</p> : null}
-            {installExperience === 'prompt' ? <button type="button" onClick={() => void installZenPlay()} className="zen-game-button zen-game-button--primary">Install ZenPlay</button> : null}
-            {installExperience === 'ios-manual' ? <p>In Safari, tap Share, then choose “Add to Home Screen”.</p> : null}
-            {installExperience === 'browser-manual' ? <p>If your browser offers installation, look for “Install ZenPlay” in its menu. Otherwise, you can keep playing in this tab.</p> : null}
-            {installMessage && installExperience !== 'installed' ? <p role="status" aria-live="polite">{installMessage}</p> : null}
+            <InstallHelp identity={identity} installation={installation} />
           </section>
         ) : null}
-      </div>
-    </main>
+    </AppFrame>
   )
 }
 

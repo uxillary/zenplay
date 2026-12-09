@@ -1,3 +1,4 @@
+import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import type { AppSettings } from '../../../lib/settings'
@@ -5,6 +6,8 @@ import { createSessionId, deleteActiveSave, saveActiveGame } from '../../../pers
 import { readStatistics, recordGameCompleted, recordGameStarted } from '../../../persistence/statistics'
 import type { GameStatistics } from '../../../persistence/types'
 import { GameDialog } from '../../../components/GameDialog'
+import { GameHelpExtras } from '../../../components/GameHelpExtras'
+import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
 import { createSudokuState, enterValue, eraseCell, fillHint, setShowMistakes, toggleNote, undoSudoku } from '../model/engine'
 import { findSudokuPuzzle, getPuzzleForNewGame } from '../model/puzzles'
@@ -71,7 +74,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
   const [message, setMessage] = useState('')
   const [hintCell, setHintCell] = useState<number | null>(null)
   const [showNewPuzzle, setShowNewPuzzle] = useState(false)
-  const [showRules, setShowRules] = useState(false)
+  const { isOpen: showRules } = useGameHelp()
   const [newDifficulty, setNewDifficulty] = useState<SudokuDifficulty>('easy')
   const [statistics, setStatistics] = useState<GameStatistics | null>(null)
   const session = useRef<{ sessionId: string; createdAt: string } | null>(null)
@@ -124,6 +127,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
       if (await saveActiveGame('sudoku', snapshot, currentSession)) onSaveAvailabilityChange(true)
       else onSaveFailure()
     })
+    trackGameWrites('sudoku', persistenceQueue.current)
   }, [onSaveAvailabilityChange, onSaveFailure, puzzle, ready, state])
 
   useEffect(() => {
@@ -226,7 +230,6 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
         <button type="button" onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }} className="zen-game-button">New Puzzle</button>
         <button type="button" onClick={() => { dispatch({ type: 'undo' }); setHintCell(null); setMessage('Undid the last change.') }} disabled={state.history.length === 0} className="zen-game-button">Undo</button>
         <button type="button" onClick={requestHint} className="zen-game-button">Hint</button>
-        <button type="button" onClick={() => setShowRules(true)} className="zen-game-button">Rules</button>
         {!settings.calmStats ? <span className="ml-auto text-lg font-semibold">{difficultyName(state.difficulty)}</span> : null}
       </GameToolbar>
 
@@ -298,7 +301,6 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
             <button type="button" onClick={eraseSelected} className="zen-game-button">Erase</button>
           </div>
           <button type="button" onClick={() => dispatch({ type: 'show-mistakes', value: !state.showMistakes })} aria-pressed={state.showMistakes} className="zen-game-button w-full">Show mistakes: {state.showMistakes ? 'On' : 'Off'}</button>
-          <p className="text-base">Tap an editable square, then choose a number. Arrow keys move between squares; number keys enter values.</p>
         </section>
       </div>
 
@@ -322,19 +324,10 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
         </GameDialog>
       ) : null}
 
-      {showRules ? (
-        <GameDialog title="How to play Sudoku" description="Fill the grid so every row, column, and 3 × 3 box contains each number from 1 to 9 once." onDismiss={() => setShowRules(false)}>
-          <div className="max-h-[60vh] space-y-3 overflow-y-auto">
-            <p>Select an empty square, then tap a number or press its number key. Arrow keys move the selection. Given numbers are fixed.</p>
-            <p>Turn on Notes to toggle small candidate numbers in a square. Erase clears your entry or notes. Undo reverses your last change.</p>
-            <p>Hint fills one unsolved square. Show mistakes is optional and can highlight incorrect entries.</p>
-            {!settings.simpleMode ? <section aria-label="Sudoku statistics">
+      {showRules ? (<GameHelpExtras>{!settings.simpleMode ? <section aria-label="Sudoku statistics">
               <h3 className="font-bold">Statistics</h3>
               {statistics ? <p>{statistics.gamesStarted} puzzles started · {statistics.gamesCompleted} completed · Easy {statistics.completionBreakdown.easy ?? 0}, Medium {statistics.completionBreakdown.medium ?? 0}, Hard {statistics.completionBreakdown.hard ?? 0}</p> : <p>Statistics are stored on this device.</p>}
-            </section> : null}
-          </div>
-          <button type="button" onClick={() => setShowRules(false)} className="zen-game-button">Close Rules</button>
-        </GameDialog>
+            </section> : null}</GameHelpExtras>
       ) : null}
 
       {complete ? (

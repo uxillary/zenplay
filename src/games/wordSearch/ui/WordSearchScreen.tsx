@@ -1,3 +1,4 @@
+import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import type { AppSettings } from '../../../lib/settings'
@@ -5,6 +6,8 @@ import { createSessionId, deleteActiveSave, saveActiveGame } from '../../../pers
 import { readStatistics, recordGameCompleted, recordGameStarted } from '../../../persistence/statistics'
 import type { GameStatistics } from '../../../persistence/types'
 import { GameDialog } from '../../../components/GameDialog'
+import { GameHelpExtras } from '../../../components/GameHelpExtras'
+import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
 import { createWordSearchState, getWordPath, getWordSearchHint, isWordSearchComplete, selectWord } from '../model/engine'
 import { WORD_SEARCH_PUZZLES, findWordSearchPuzzle } from '../model/puzzles'
@@ -26,7 +29,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
   const [focusedIndex, setFocusedIndex] = useState(0)
   const [message, setMessage] = useState('Choose a first letter, then an end letter. You can also drag across a word.')
   const [showNewPuzzle, setShowNewPuzzle] = useState(false)
-  const [showRules, setShowRules] = useState(false)
+  const { isOpen: showRules } = useGameHelp()
   const [showCompletion, setShowCompletion] = useState(false)
   const [statistics, setStatistics] = useState<GameStatistics | null>(null)
   const gridRef = useRef<HTMLDivElement>(null)
@@ -87,6 +90,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
       if (await saveActiveGame('word-search', snapshot, currentSession)) onSaveAvailabilityChange(true)
       else onSaveFailure()
     })
+    trackGameWrites('word-search', persistenceQueue.current)
   }, [onSaveAvailabilityChange, onSaveFailure, puzzle, ready, state])
 
   useEffect(() => {
@@ -194,11 +198,10 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
   const hasProgress = !complete && state.foundWords.length > 0
   const gridLarge = settings.gamePieceScale === 'large' || settings.simpleMode
 
-  return <div className="word-search-screen -mx-4 space-y-3 sm:mx-0">
+  return <div className="word-search-screen space-y-3">
     <GameToolbar>
       <button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button">New Puzzle</button>
       <button type="button" onClick={requestHint} disabled={complete} className="zen-game-button">Hint</button>
-      <button type="button" onClick={() => setShowRules(true)} className="zen-game-button">Rules</button>
       <span className="ml-auto text-lg font-semibold">{state.foundWords.length} of {puzzle.words.length} found</span>
     </GameToolbar>
     <div className="word-search-layout">
@@ -239,10 +242,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
       </div>
       <button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">Keep current puzzle</button>
     </GameDialog> : null}
-    {showRules ? <GameDialog title="How to play Word Search" description="Find each listed word in the letter grid. Words run in a straight line horizontally, vertically, or diagonally. Some run backwards." onDismiss={() => setShowRules(false)}>
-      <div className="max-h-[60vh] space-y-3 overflow-y-auto text-lg"><p>Tap a first letter, then tap the last letter. Or press and drag across a word. Press Escape to clear a selection.</p><p>Use arrow keys to move around the grid. Press Enter or Space to choose a first or last letter. Hint gives you the first letter of an unfound word.</p>{!settings.simpleMode ? <section aria-label="Word Search statistics"><h3 className="font-bold">Statistics</h3>{statistics ? <p>{statistics.gamesStarted} puzzles started · {statistics.gamesCompleted} completed across {Object.keys(statistics.completionBreakdown).length} themes.</p> : <p>Statistics are stored on this device.</p>}</section> : null}</div>
-      <button type="button" onClick={() => setShowRules(false)} className="zen-game-button">Close Rules</button>
-    </GameDialog> : null}
+    {showRules ? <GameHelpExtras>{!settings.simpleMode ? <section aria-label="Word Search statistics"><h3 className="font-bold">Statistics</h3>{statistics ? <p>{statistics.gamesStarted} puzzles started · {statistics.gamesCompleted} completed across {Object.keys(statistics.completionBreakdown).length} themes.</p> : <p>Statistics are stored on this device.</p>}</section> : null}</GameHelpExtras> : null}
     {complete && showCompletion && !showNewPuzzle ? <GameDialog title="You did it." description={`You found every word in ${puzzle.theme}.`}><div className="flex flex-wrap gap-3"><button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button">New Puzzle</button><button type="button" onClick={onBack} className="zen-game-button">Back to Games</button></div></GameDialog> : null}
   </div>
 }

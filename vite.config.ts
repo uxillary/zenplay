@@ -2,12 +2,19 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { pageRoutes } from './src/app/navigation'
+import { gameCatalogue } from './src/app/gameCatalogue'
+import { seoPrerender } from './scripts/seoPrerender'
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
+  appType: 'mpa',
+  build: isSsrBuild ? { copyPublicDir: false } : undefined,
   plugins: [
     react(),
     tailwindcss(),
+    ...(isSsrBuild ? [] : [seoPrerender()]),
     VitePWA({
+      disable: isSsrBuild,
       registerType: 'prompt',
       includeAssets: [
         'icons/icon-192.svg',
@@ -50,12 +57,30 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
-        navigateFallback: 'index.html',
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        // Installation-size artwork is fetched only when a browser needs it.
+        // Smaller icons, manifests and all existing game assets stay precached.
+        globIgnores: ['icons/games/**/icon-512*.png'],
+        navigateFallback: null,
+        // These precached files are public static resources and never vary by
+        // query. This does not cache unrelated API/account requests.
+        ignoreURLParametersMatching: [/.*/],
+        // Only exact static-page aliases use a network fallback. No API URL or
+        // wildcard navigation rule is cached; canonical pages use precache routing.
+        runtimeCaching: [{
+          urlPattern: new RegExp(`^https?://[^/]+/icons/games/(?:${gameCatalogue.map(game => game.id).join('|')})/icon-512(?:-maskable)?\\.png$`),
+          // Prefer refreshed artwork after updates; retain the last copy offline.
+          handler: 'NetworkFirst' as const,
+          options: { cacheName: 'zenplay-game-install-icons', cacheableResponse: { statuses: [200] } },
+        }, ...pageRoutes.filter(route => route.path !== '/').map(({ path }) => ({
+          urlPattern: new RegExp(`^https?://[^/]+${path.slice(0, -1)}(?:/index\\.html)?(?:\\?.*)?$`),
+          handler: 'NetworkOnly' as const,
+          options: { precacheFallback: { fallbackURL: `${path.slice(1)}index.html` } },
+        }))],
         skipWaiting: false,
         clientsClaim: false,
         cleanupOutdatedCaches: true,
       },
     }),
   ],
-})
+}))

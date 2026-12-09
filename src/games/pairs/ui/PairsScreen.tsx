@@ -1,9 +1,12 @@
+import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useReducer, useRef, useState } from 'react'
 import type { AppSettings } from '../../../lib/settings'
 import { createSessionId, deleteActiveSave, saveActiveGame } from '../../../persistence/gameSave'
 import { readStatistics, recordGameCompleted, recordGameStarted } from '../../../persistence/statistics'
 import type { GameStatistics } from '../../../persistence/types'
 import { GameDialog } from '../../../components/GameDialog'
+import { GameHelpExtras } from '../../../components/GameHelpExtras'
+import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
 import { createPairsState, getHintCardId, hideMismatchedCards, isPairsComplete, revealPairCard } from '../model/engine'
 import { restorePairsState, serializePairsState } from '../model/persistence'
@@ -43,7 +46,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
   const [ready, setReady] = useState(false)
   const [selectedBoardSize, setSelectedBoardSize] = useState<PairsBoardSize>('easy')
   const [showNewGame, setShowNewGame] = useState(false)
-  const [showRules, setShowRules] = useState(false)
+  const { isOpen: showRules } = useGameHelp()
   const [showCompletion, setShowCompletion] = useState(false)
   const [mismatchPending, setMismatchPending] = useState(false)
   const [hintCardId, setHintCardId] = useState<string | null>(null)
@@ -99,6 +102,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
       if (await saveActiveGame('pairs', snapshot, currentSession)) onSaveAvailabilityChange(true)
       else onSaveFailure()
     })
+    trackGameWrites('pairs', persistenceQueue.current)
   }, [onSaveAvailabilityChange, onSaveFailure, ready, state])
 
   useEffect(() => {
@@ -196,11 +200,10 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
   const isMatched = (pairId: PairFaceId): boolean => state.matchedPairIds.includes(pairId)
 
   return (
-    <div className={`pairs-screen -mx-4 space-y-3 sm:mx-0 ${settings.reducedMotion ? 'motion-reduce' : 'pairs-screen--animated'}`}>
+    <div className={`pairs-screen space-y-3 ${settings.reducedMotion ? 'motion-reduce' : 'pairs-screen--animated'}`}>
       <GameToolbar>
         <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowNewGame(true) }} className="zen-game-button">New Game</button>
         <button type="button" onClick={requestHint} disabled={complete || mismatchPending || Boolean(hintCardId)} className="zen-game-button">Hint</button>
-        <button type="button" onClick={() => setShowRules(true)} className="zen-game-button">Rules</button>
         {!settings.calmStats ? <span className="ml-auto text-lg font-semibold">Turns: {state.turns}</span> : null}
       </GameToolbar>
 
@@ -265,18 +268,10 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
         </GameDialog>
       ) : null}
 
-      {showRules ? (
-        <GameDialog title="How to play Pairs" description="Turn over two cards at a time. Matching cards stay face up; non-matching cards turn back over after a short look. Find every pair to finish." onDismiss={() => setShowRules(false)}>
-          <div className="max-h-[60vh] space-y-3 overflow-y-auto">
-            <p>Choose Easy for 6 pairs, Standard for 8, or More for 12 pairs. A turn is two cards.</p>
-            <p>Hint briefly shows one unmatched card. It turns face down again shortly, so take a moment to look.</p>
-            {!settings.simpleMode ? <section aria-label="Pairs statistics">
+      {showRules ? (<GameHelpExtras>{!settings.simpleMode ? <section aria-label="Pairs statistics">
               <h3 className="font-bold">Statistics</h3>
               {statistics ? <p>{statistics.gamesStarted} games started · {statistics.gamesCompleted} completed · 6 pairs: {statistics.completionBreakdown.easy ?? 0}, 8 pairs: {statistics.completionBreakdown.standard ?? 0}, 12 pairs: {statistics.completionBreakdown.more ?? 0}</p> : <p>Statistics are stored on this device.</p>}
-            </section> : null}
-          </div>
-          <button type="button" onClick={() => setShowRules(false)} className="zen-game-button">Close Rules</button>
-        </GameDialog>
+            </section> : null}</GameHelpExtras>
       ) : null}
 
       {complete && showCompletion ? (

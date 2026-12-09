@@ -1,3 +1,4 @@
+import { trackGameWrites, waitForGameWrites } from '../../persistence/pendingWrites.ts'
 import { deleteActiveSave, loadActiveSave, type ActiveSaveLoadResult, type ContinueAvailability } from '../../persistence/gameSave.ts'
 import { recordGameCompleted } from '../../persistence/statistics.ts'
 import { isResumableSolitaireState, isSolitaireState } from './model/persistence.ts'
@@ -6,6 +7,12 @@ import type { SolitaireState } from './model/types.ts'
 import type { DrawMode } from '../../lib/settings.ts'
 
 export type SolitaireSaveState = { gameState: SolitaireState; drawMode: DrawMode }
+
+// The screen's queue can outlive its component during in-app navigation.
+// Readers must wait for every queued snapshot before offering/resuming Continue.
+export const trackSolitaireWrites = (writes: Promise<void>): void => {
+  trackGameWrites('solitaire', writes)
+}
 
 export const isSolitaireSaveState = (value: unknown): value is SolitaireSaveState =>
   typeof value === 'object'
@@ -16,6 +23,7 @@ export const isSolitaireSaveState = (value: unknown): value is SolitaireSaveStat
   && isSolitaireState(value.gameState)
 
 export const loadSolitaireSave = async (): Promise<ActiveSaveLoadResult<SolitaireSaveState>> => {
+  await waitForGameWrites('solitaire')
   const result = await loadActiveSave<SolitaireSaveState>('solitaire', isSolitaireSaveState)
   if (result.status !== 'loaded') return result
   const save = result.save
