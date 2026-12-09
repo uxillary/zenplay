@@ -1,0 +1,62 @@
+// ZP01 evidence tooling. Real Edge, isolated temporary profile; never a user profile.
+import { spawn } from 'node:child_process'
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+export const pause = ms => new Promise(r => setTimeout(r, ms))
+export async function openBrowser() {
+  const profile = await mkdtemp(join(tmpdir(), 'zenplay-zp01-'))
+  const process = spawn(globalThis.process.env.ZENPLAY_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-background-networking', 'about:blank'],
+    { windowsHide: true, stdio: 'ignore' })
+  let port
+  for (let i=0; i<100; i++) { try { port=Number((await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]); break } catch { await pause(100) } }
+  if (!port) throw Error('Edge debug port unavailable')
+  const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {method:'PUT'})).json()
+  const socket = new WebSocket(target.webSocketDebuggerUrl)
+  await new Promise((r,j)=>{socket.onopen=r;socket.onerror=j})
+  let serial=0
+  const pending=new Map(), events=[]
+  socket.onmessage=({data})=>{
+    const m=JSON.parse(data), p=pending.get(m.id)
+    if (!p) { if(m.method) events.push(m); return }
+    pending.delete(m.id); clearTimeout(p.timer)
+    m.error ? p.reject(Error(JSON.stringify(m.error))) : p.resolve(m.result)
+  }
+  const send=(method,params={})=>new Promise((resolve,reject)=>{
+    const id=++serial, timer=setTimeout(()=>{pending.delete(id);reject(Error(`CDP timeout ${method}`))},25000)
+    pending.set(id,{resolve,reject,timer});socket.send(JSON.stringify({id,method,params}))
+  })
+  const evaluate=async expression=>{
+    const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true})
+    if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails))
+    return r.result.value
+  }
+  const waitFor=async expr=>{for(let i=0;i<150;i++){try{if(await evaluate(expr))return}catch{}await pause(100)}throw Error(`Not ready: ${expr}`)}
+  const navigate=async url=>{await send('Page.navigate',{url});await waitFor(`document.readyState==='complete' && location.href!== 'about:blank'`);await pause(250)}
+  const viewport=async(width,height,mobile=width<768)=>{
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
+    await send('Emulation.setTouchEmulationEnabled',{enabled:mobile})
+    await pause(120)
+  }
+  const screenshot=async(path,full=false)=>{
+    const params={format:'png',captureBeyondViewport:full}
+    if(full){const m=await send('Page.getLayoutMetrics');params.clip={x:0,y:0,width:m.cssContentSize.width,height:m.cssContentSize.height,scale:1}}
+    await writeFile(path,Buffer.from((await send('Page.captureScreenshot',params)).data,'base64'))
+  }
+  const point=async selector=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing selector');e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`)
+  const click=async(selector,touch=false)=>{
+    const p=await point(selector)
+    if(touch){await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...p,id:1}]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})}
+    else {await send('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1})}
+    await pause(160)
+  }
+  const clickText=async(text,touch=false)=>{
+    await evaluate(`(()=>{const e=[...document.querySelectorAll('button,a,summary')].find(e=>e.textContent.trim()===${JSON.stringify(text)});if(!e)throw Error('No text control');e.setAttribute('data-zp01-target','true')})()`)
+    await click('[data-zp01-target]',touch)
+    await evaluate(`document.querySelector('[data-zp01-target]')?.removeAttribute('data-zp01-target')`)
+  }
+  for(const method of ['Page.enable','Runtime.enable','Network.enable','Performance.enable'])await send(method)
+  return {send,evaluate,waitFor,navigate,viewport,screenshot,click,clickText,point,events,profile,version:await send('Browser.getVersion'),close(){socket.close();process.kill()}}
+}

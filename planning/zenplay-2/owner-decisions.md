@@ -1,0 +1,24 @@
+# Outstanding owner decisions
+
+ZP01 stops here. These are review choices, not requests to approve changes that have already been made. No production action or next milestone is authorised by this document.
+
+| ID / gate | Decision | Recommendation | What it unlocks |
+| --- | --- | --- | --- |
+| D01 · G1 | Primary visual direction | Classic Premium as the leading candidate; select Modern Calm or Cosy Arcade if preferred. Name one primary direction and specific elements to retain. | ZP02 representative artwork |
+| D02 · G1 | Programme order and first-release scope | Comfortable games → coherent shell/discovery → optional daily/keepsakes. Defer sync/commerce/wrappers if needed. | Milestone sizing and acceptance plan |
+| D03 · G1/G10 | Public search indexing | Confirm whether the live site should now be indexable. It currently declares noindex and robots disallow. Any fix requires an authorised configuration review/rebuild. | Release-blocker resolution; no automatic hosted change |
+| D04 · G1/G10 | Cloudflare analytics versus privacy promise | Remove hosted beacon injection through a separately authorised change, then verify served pages. Otherwise revise the promise transparently after privacy review. | Truthful product positioning |
+| D05 · G2 | Brand name/mark and artwork budget | Keep ZenPlay; approve representative artwork before commissioning full packs. Review current tiny icon lettering/provenance. | Production art scope |
+| D06 · G3/G4 | Default atmosphere and information | Proposed untimed presentation for new players, sound off, visible Undo/Hint, accessible labels. Returning stored preferences retain precedence. | Defaults and settings design |
+| D07 · G5 | Mobile Mahjong strategy | Compare magnified/pannable Turtle with an optional smaller phone board; do not shrink or replace current saved games silently. | Usable phone layout and final tile art |
+| D08 · G7 | Daily and achievement rules | Permanent available archive, no streak loss, private/hideable keepsakes, achievements independent of money. Decide archive size and date/travel policy. | Content and local progression design |
+| D09 · G9 | Sync and profile scope | Optional private sync only if worth its complexity. Reopen historical public-by-default profiles, Featured Players and leaderboards explicitly; exclude from first release. | Privacy/schema review |
+| D10 · G11 | Existing commercial ambitions | Reconfirm recorded Stripe and one-off £2/£5/£10; keep prices untouched in ZP01. Decide whether paid Aura is still wanted or a simpler permanent cosmetic/support offer is preferable. | Future monetisation brief, not payment activation |
+| D11 · G10/G12 | Languages, devices and distribution | Agree priority locales and physical Android/iOS/tablet/reference hardware. Ship PWA first; evaluate stores later. | Content scope and release matrix |
+| D12 · G4–G6 | Owner/player acceptance | Recruit a small consented mix of everyday players and older adults; review real tasks and feel. | Evidence beyond engineering checks |
+
+## A useful review response
+
+Record: chosen direction; strongest/weakest elements; whether the proposed milestone order is accepted; intended indexing/privacy policy; any first-release exclusions. D01–D04 are the immediate programme decisions. The remaining decisions can be taken at their named gates before dependent work begins.
+
+Historical M17A.2 public-profile/Aura ambitions and older project-context bans on daily rewards pull in different directions. The new vision permits rewarding optional play, but does not authorise manipulative mechanics, public profiles or a paid progression system. Resolve those distinctions explicitly; do not infer approval from an attractive prototype.

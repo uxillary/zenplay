@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fifteen-adjacent-slide",
+    "result": {
+      "before": "4\n2\n·\n14\n1\n5\n6\n13\n10\n15\n8\n3\n11\n9\n7\n12",
+      "after": "4\n·\n2\n14\n1\n5\n6\n13\n10\n15\n8\n3\n11\n9\n7\n12"
+    }
+  },
+  {
+    "id": "word-search-complete-word-by-touch-endpoints",
+    "result": {
+      "word": "RABBIT",
+      "found": "✓RABBITfound"
+    }
+  },
+  {
+    "id": "mahjong-remove-pair-undo",
+    "result": {
+      "matches": [
+        "Five Circles, free",
+        "Five Circles, free"
+      ],
+      "before": 144,
+      "after": 142,
+      "undo": 144
+    }
+  },
+  {
+    "id": "flags-complete-ten-question-round",
+    "result": "Skip to content\nGames\nFlags Quiz\n?\nHelp\nRound complete\n\n4 of 10 correct\n\nThanks for playing. You can start another round whenever you like.\n\nPlay again\nBack to setup\nBack to Games"
+  }
+]

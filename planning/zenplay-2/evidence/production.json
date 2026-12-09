@@ -1,0 +1,1713 @@
+{
+  "date": "2026-12-09",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.61",
+    "revision": "@933a6f1fcbadb6aa7d2048f66b7228145e38e68d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.5"
+  },
+  "scope": "Read-only public pages, fresh disposable profile; run outside restricted network sandbox.",
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "url": "https://playadfree.games/",
+      "title": "Free Classic Games, No Adverts — ZenPlay",
+      "heading": "Choose a game",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/",
+      "manifest": "/manifest.webmanifest",
+      "workspace": false,
+      "icons": true,
+      "text": "Skip to content\n\nZENPLAY\n\nChoose a game\n\nClassic games. Easy to see. Easy to understand. No adverts. No online account needed.\n\nProfile\nSettings\nInstall ZenPlay\nSolitaire\nA familiar game of patience with a standard deck of cards.\nSudoku\nA familiar number puzzle with clear, readable controls.\nPairs\nFind the matching cards by turning over two at a time.\nWord Search\nFind familiar words hidden in a letter grid.\nNoughts & Crosses\nTake turns placing noughts and crosses in a familiar 3 × 3 grid.\nFifteen Puzzle\nSlide numbered tiles into the empty space to put them in order.\nMahjong Solitaire\nMatch free tiles and clear the board.\nFlags\nRecognise flags from around the world, one at a time.",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/icons/games/solitaire/artwork-128.png",
+        "https://playadfree.games/icons/games/sudoku/artwork-128.png",
+        "https://playadfree.games/icons/games/word-search/artwork-128.png",
+        "https://playadfree.games/icons/games/pairs/artwork-128.png",
+        "https://playadfree.games/icons/games/noughts-crosses/artwork-128.png",
+        "https://playadfree.games/icons/games/fifteen/artwork-128.png",
+        "https://playadfree.games/icons/games/mahjong/artwork-128.png",
+        "https://playadfree.games/icons/games/flags/artwork-128.png",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/manifest.webmanifest",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/icons/icon-192.svg",
+        "https://playadfree.games/icons/icon-192.png",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/manifest.webmanifest",
+        "https://playadfree.games/icons/icon-192.png"
+      ]
+    },
+    {
+      "id": "solitaire",
+      "path": "/games/solitaire/",
+      "url": "https://playadfree.games/games/solitaire/",
+      "title": "Free Solitaire, No Adverts — ZenPlay",
+      "heading": "Solitaire",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/games/solitaire/",
+      "manifest": "/games/solitaire/manifest.webmanifest",
+      "workspace": true,
+      "icons": false,
+      "text": "Skip to content\nGames\nSolitaire\n?\nHelp & rules\nDisplay\nNew Game\nUndo\nHint\nMenu\nMoves 0\nTime 0:01\n7\nK\nJ\nA\n3\nJ\n9",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/games/solitaire/manifest.webmanifest",
+        "https://playadfree.games/icons/games/solitaire/favicon.ico",
+        "https://playadfree.games/assets/SolitaireScreen-BQuX4k9f.js",
+        "https://playadfree.games/assets/index-AhdKNgMH.js",
+        "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/icons/games/solitaire/favicon.ico",
+        "https://playadfree.games/icons/games/solitaire/icon-192.png",
+        "https://playadfree.games/cards/english-pattern/jack_of_diamonds.svg",
+        "https://playadfree.games/cards/english-pattern/king_of_spades.svg",
+        "https://playadfree.games/cards/english-pattern/jack_of_clubs.svg",
+        "https://playadfree.games/cards/english-pattern/back.svg"
+      ]
+    },
+    {
+      "id": "sudoku",
+      "path": "/games/sudoku/",
+      "url": "https://playadfree.games/games/sudoku/",
+      "title": "Free Sudoku, No Adverts — ZenPlay",
+      "heading": "Sudoku",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/games/sudoku/",
+      "manifest": "/games/sudoku/manifest.webmanifest",
+      "workspace": true,
+      "icons": false,
+      "text": "Skip to content\nGames\nSudoku\n?\nHelp\nNew Puzzle\nUndo\nHint\nEasy\n5\n3\n4\n6\n7\n8\n9\n1\n2\n6\n7\n2\n1\n9\n5\n3\n4\n8\n1\n9\n8\n3\n4\n2\n5\n6\n7\n8\n5\n9\n7\n6\n1\n4\n2\n3\n4\n2\n8\n3\n1\n7\n2\n6\n6\n2\n8\n4\n1\n9\n5\n8\n7\n9\n\nSelected: row 5, column 3\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\nNotes\nErase\nShow mistakes: On",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/assets/SudokuScreen-FCnrzB6c.js",
+        "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+        "https://playadfree.games/assets/index-AhdKNgMH.js",
+        "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/games/sudoku/manifest.webmanifest",
+        "https://playadfree.games/icons/games/sudoku/favicon.ico",
+        "https://playadfree.games/icons/games/sudoku/favicon.ico",
+        "https://playadfree.games/icons/games/sudoku/icon-192.png"
+      ]
+    },
+    {
+      "id": "pairs",
+      "path": "/games/pairs/",
+      "url": "https://playadfree.games/games/pairs/",
+      "title": "Free Pairs Matching Game — ZenPlay",
+      "heading": "Pairs",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/games/pairs/",
+      "manifest": "/games/pairs/manifest.webmanifest",
+      "workspace": true,
+      "icons": false,
+      "text": "Skip to content\nGames\nPairs\n?\nHelp\nNew Game\nHint\nTurns: 0\n\nEasy · 6 pairs\n\n0 of 6 pairs found\n\n?\n?\n?\n?\n?\n?\n?\n?\n?\n?\n?\n?",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/games/pairs/manifest.webmanifest",
+        "https://playadfree.games/assets/PairsScreen-C0gsKIq_.js",
+        "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+        "https://playadfree.games/assets/index-AhdKNgMH.js",
+        "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/icons/games/pairs/favicon.ico",
+        "https://playadfree.games/icons/games/pairs/favicon.ico",
+        "https://playadfree.games/icons/games/pairs/icon-192.png"
+      ]
+    },
+    {
+      "id": "word-search",
+      "path": "/games/word-search/",
+      "url": "https://playadfree.games/games/word-search/",
+      "title": "Free Word Search, No Adverts — ZenPlay",
+      "heading": "Word Search",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/games/word-search/",
+      "manifest": "/games/word-search/manifest.webmanifest",
+      "workspace": true,
+      "icons": false,
+      "text": "Skip to content\nGames\nWord Search\n?\nHelp\nNew Puzzle\nHint\n0 of 6 found\nAnimals\nFind each word\nB\nD\nU\nC\nK\nC\nK\nK\nY\nG\nS\nU\nR\nV\nI\nW\nM\nC\nS\nH\nE\nE\nP\nR\nH\nO\nT\nI\nB\nB\nA\nR\nQ\nO\nU\nI\nZ\nO\nA\nY\nR\nS\nR\nS\nG\nK\nB\nF\nI\nU\nK\nS\nE\nE\nS\nC\nT\nF\nB\nB\nE\nG\nR\nM\n\nChoose a first letter, then an end letter. You can also drag across a word.\n\nWords to find\n○\nRABBIT\n○\nHORSE\n○\nMOUSE\n○\nSHEEP\n○\nTIGER\n○\nDUCK",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/games/word-search/manifest.webmanifest",
+        "https://playadfree.games/assets/WordSearchScreen-DpfEpklK.js",
+        "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+        "https://playadfree.games/assets/index-AhdKNgMH.js",
+        "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/icons/games/word-search/favicon.ico",
+        "https://playadfree.games/icons/games/word-search/favicon.ico",
+        "https://playadfree.games/icons/games/word-search/icon-192.png"
+      ]
+    },
+    {
+      "id": "noughts-crosses",
+      "path": "/games/noughts-crosses/",
+      "url": "https://playadfree.games/games/noughts-crosses/",
+      "title": "Free Noughts & Crosses — ZenPlay",
+      "heading": "Noughts & Crosses",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/games/noughts-crosses/",
+      "manifest": "/games/noughts-crosses/manifest.webmanifest",
+      "workspace": true,
+      "icons": false,
+      "text": "Skip to content\nGames\nNoughts & Crosses\n?\nHelp\nTwo Players\nPlay Computer\n\nCrosses’ turn.\n\n0 moves\nNew Round",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/assets/NoughtsCrossesScreen-QSB1eBmu.js",
+        "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+        "https://playadfree.games/assets/index-AhdKNgMH.js",
+        "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/games/noughts-crosses/manifest.webmanifest",
+        "https://playadfree.games/icons/games/noughts-crosses/favicon.ico",
+        "https://playadfree.games/icons/games/noughts-crosses/favicon.ico",
+        "https://playadfree.games/icons/games/noughts-crosses/icon-192.png"
+      ]
+    },
+    {
+      "id": "fifteen",
+      "path": "/games/fifteen/",
+      "url": "https://playadfree.games/games/fifteen/",
+      "title": "Free Fifteen Puzzle — ZenPlay",
+      "heading": "Fifteen Puzzle",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/games/fifteen/",
+      "manifest": "/games/fifteen/manifest.webmanifest",
+      "workspace": true,
+      "icons": false,
+      "text": "Skip to content\nGames\nFifteen Puzzle\n?\nHelp\nNew Puzzle\nMoves: 0\n\nSlide a tile into the empty space.\n\n5\n3\n8\n9\n13\n2\n10\n1\n·\n6\n12\n7\n4\n11\n15\n14",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/games/fifteen/manifest.webmanifest",
+        "https://playadfree.games/assets/FifteenScreen-D1YLTuf5.js",
+        "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+        "https://playadfree.games/assets/index-AhdKNgMH.js",
+        "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/icons/games/fifteen/favicon.ico",
+        "https://playadfree.games/icons/games/fifteen/favicon.ico",
+        "https://playadfree.games/icons/games/fifteen/icon-192.png"
+      ]
+    },
+    {
+      "id": "mahjong",
+      "path": "/games/mahjong/",
+      "url": "https://playadfree.games/games/mahjong/",
+      "title": "Free Mahjong Solitaire, No Adverts — ZenPlay",
+      "heading": "Mahjong Solitaire",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/games/mahjong/",
+      "manifest": "/games/mahjong/manifest.webmanifest",
+      "workspace": true,
+      "icons": false,
+      "text": "Skip to content\nGames\nMahjong Solitaire\n?\nHelp\nNew Game\nUndo\nHint\nTile labels\n0 pairs matched\n144 tiles remaining\n8 available matches\nTwo Bamboo, blocked\n中\nRed Dragon, blocked\nThree Bamboo, blocked\n五\n萬\nFive Characters, blocked\nEight Circles, blocked\nFour Bamboo, blocked\nOne Bamboo, free\n九\n萬\nNine Characters, free\nSpring Season, blocked\nSummer Season, blocked\n三\n萬\nThree Characters, blocked\nNine Circles, blocked\nSeven Circles, blocked\n南\nSouth Wind, blocked\n八\n萬\nEight Characters, blocked\n九\n萬\nNine Characters, blocked\n六\n萬\nSix Characters, free\nWhite Dragon, free\nSeven Circles, blocked\n東\nEast Wind, blocked\nOne Circle, free\n六\n萬\nSix Characters, blocked\n九\n萬\nNine Characters, blocked\nEight Circles, blocked\nOrchid Flower, blocked\n南\nSouth Wind, blocked\nTwo Bamboo, blocked\nSeven Circles, blocked\n九\n萬\nNine Characters, blocked\nTwo Circles, blocked\nTwo Circles, blocked\nThree Bamboo, blocked\nSeven Bamboo, blocked\n東\nEast Wind, blocked\nNine Bamboo, blocked\n三\n萬\nThree Characters, free\nOne Bamboo, blocked\nWhite Dragon, free\n北\nNorth Wind, free\nFive Bamboo, blocked\nFour Circles, blocked\nNine Circles, blocked\nSummer Season, blocked\nOne Bamboo, free\nSix Circles, blocked\nEight Bamboo, blocked\n六\n萬\nSix Characters, free\n西\nWest Wind, blocked\nNine Bamboo, blocked\nThree Circles, blocked\n西\nWest Wind, blocked\nWhite Dragon, blocked\nEight Bamboo, blocked\nThree Circles, blocked\n三\n萬\nThree Characters, free\nFour Circles, blocked\n二\n萬\nTwo Characters, blocked\nTwo Bamboo, free\nThree Bamboo, free\nThree Circles, blocked\nFive Bamboo, blocked\nFour Circles, blocked\n北\nNorth Wind, blocked\nSix Bamboo, blocked\n七\n萬\nSeven Characters, blocked\n北\nNorth Wind, blocked\n四\n萬\nFour Characters, free\nTwo Bamboo, blocked\n五\n萬\nFive Characters, blocked\nEight Bamboo, blocked\nFive Bamboo, blocked\nTwo Circles, blocked\nFour Bamboo, blocked\n一\n萬\nOne Character, blocked\nTwo Circles, blocked\nSix Bamboo, blocked\nOrchid Flower, blocked\nSeven Bamboo, blocked\nThree Bamboo, blocked\n二\n萬\nTwo Characters, blocked\nNine Bamboo, blocked\nSeven Circles, blocked\nWhite Dragon, free\n東\nEast Wind, blocked\n五\n萬\nFive Characters, blocked\n五\n萬\nFive Characters, blocked\n四\n萬\nFour Characters, blocked\nNine Circles, blocked\nFive Circles, free\n發\nGreen Dragon, blocked\n東\nEast Wind, blocked\nFour Bamboo, free\n北\nNorth Wind, blocked\n西\nWest Wind, blocked\n西\nWest Wind, blocked\nSeven Bamboo, blocked\nOne Circle, free\n中\nRed Dragon, blocked\nThree Circles, blocked\n八\n萬\nEight Characters, blocked\n發\nGreen Dragon, blocked\nOne Circle, blocked\n三\n萬\nThree Characters, blocked\n發\nGreen Dragon, blocked\nFive Circles, blocked\n南\nSouth Wind, blocked\n發\nGreen Dragon, blocked\nFour Circles, free\nSpring Season, blocked\n二\n萬\nTwo Characters, free\nFour Bamboo, blocked\nSix Bamboo, blocked\n南\nSouth Wind, blocked\nSix Circles, blocked\nEight Bamboo, free\nFive Circles, free\n一\n萬\nOne Character, blocked\nSix Circles, blocked\n四\n萬\nFour Characters, blocked\nOne Circle, blocked\nSix Circles, free\nOne Bamboo, blocked\nNine Circles, free\nSix Bamboo, blocked\nEight Circles, free\n七\n萬\nSeven Characters, blocked\nPlum Flower, blocked\n七\n萬\nSeven Characters, blocked\nNine Bamboo, blocked\nFive Circles, blocked\nSeven Bamboo, blocked\n二\n萬\nTwo Characters, blocked\n六\n萬\nSix Characters, blocked\nEight Circles, blocked\n中\nRed Dragon, blocked\n中\nRed Dragon, blocked\n七\n萬\nSeven Characters, free\n八\n萬\nEight Characters, free\n一\n萬\nOne Character, free\nFive Bamboo, blocked\n四\n萬\nFour Characters, blocked\n一\n萬\nOne Character, blocked\nPlum Flower, blocked\n八\n萬\nEight Characters, blocked\n\nSelect any free tile to begin.",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/games/mahjong/manifest.webmanifest",
+        "https://playadfree.games/assets/MahjongScreen-DN8jH4yx.js",
+        "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/icons/games/mahjong/favicon.ico",
+        "https://playadfree.games/icons/games/mahjong/favicon.ico",
+        "https://playadfree.games/icons/games/mahjong/icon-192.png"
+      ]
+    },
+    {
+      "id": "flags",
+      "path": "/games/flags/",
+      "url": "https://playadfree.games/games/flags/",
+      "title": "Free Flags Quiz — ZenPlay",
+      "heading": "Flags Quiz",
+      "indexing": "noindex",
+      "robots": "noindex,follow",
+      "canonical": "https://playadfree.games/games/flags/",
+      "manifest": "/games/flags/manifest.webmanifest",
+      "workspace": true,
+      "icons": false,
+      "text": "Skip to content\nGames\nFlags Quiz\n?\nHelp\nChoose how to play\nMode\nClassic\nSee a flag, choose the country.\nPractice\nLearn flags and retry missed answers.\nReverse\nSee a country, choose the flag.\nRegion\nAll countries\nEurope\nAsia\nAfrica\nAmericas\nOceania\nStart game",
+      "scripts": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://static.cloudflareinsights.com/beacon.min.js"
+      ],
+      "resources": [
+        "https://playadfree.games/assets/index-DTkIqguW.js",
+        "https://playadfree.games/assets/index-DvKb78x5.css",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://playadfree.games/assets/App-CDLEk_EU.js",
+        "https://cloudflareinsights.com/cdn-cgi/rum",
+        "https://playadfree.games/games/flags/manifest.webmanifest",
+        "https://playadfree.games/assets/FlagsScreen-u2nYMJ8f.js",
+        "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+        "https://playadfree.games/icons/games/flags/favicon.ico",
+        "https://playadfree.games/icons/games/flags/favicon.ico",
+        "https://playadfree.games/icons/games/flags/icon-192.png"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=14400, must-revalidate",
+        "content-type": "text/plain; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      },
+      "body": "User-agent: *\nDisallow: /\n"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/xml",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      },
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://playadfree.games/</loc></url>\n  <url><loc>https://playadfree.games/games/solitaire/</loc></url>\n  <url><loc>https://playadfree.games/games/sudoku/</loc></url>\n  <url><loc>https://playadfree.games/games/pairs/</loc></url>\n  <url><loc>https://playadfree.games/games/word-search/</loc></url>\n  <url><loc>https://playadfree.games/games/noughts-crosses/</loc></url>\n  <url><loc>https://playadfree.games/games/fifteen/</loc></url>\n  <url><loc>https://playadfree.games/games/mahjong/</loc></url>\n  <url><loc>https://playadfree.games/games/flags/</loc></url>\n</urlset>\n"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/manifest+json",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      },
+      "body": "{\"name\":\"ZenPlay\",\"short_name\":\"ZenPlay\",\"description\":\"Familiar games. No adverts. Accounts are optional.\",\"start_url\":\"/\",\"display\":\"standalone\",\"background_color\":\"#f1ede2\",\"theme_color\":\"#1e4e37\",\"lang\":\"en\",\"scope\":\"/\",\"id\":\"/\",\"orientation\":\"any\",\"icons\":[{\"src\":\"icons/icon-192.png\",\"sizes\":\"192x192\",\"type\":\"image/png\",\"purpose\":\"any\"},{\"src\":\"icons/icon-512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\",\"purpose\":\"any\"},{\"src\":\"icons/icon-512-maskable.png\",\"sizes\":\"512x512\",\"type\":\"image/png\",\"purpose\":\"maskable\"}]}\n"
+    },
+    {
+      "path": "/manifests/solitaire.webmanifest",
+      "status": 404,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      },
+      "body": "<!doctype html>\n<html lang=\"en\" data-indexing=\"noindex\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n    \n    <meta name=\"description\" content=\"This page is not available. Return to the ZenPlay game library.\"/>\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    \n    \n    \n    <title>Page not found — ZenPlay</title>\n    <link rel=\"manifest\" href=\"/manifest.webmanifest\"/><link rel=\"icon\" href=\"/icons/icon-192.svg\" type=\"image/svg+xml\"/><link rel=\"apple-touch-icon\" href=\"/icons/apple-touch-icon.png\" sizes=\"180x180\"/><meta name=\"theme-color\" content=\"#1e4e37\"/><meta name=\"application-name\" content=\"ZenPlay\"/><meta name=\"apple-mobile-web-app-title\" content=\"ZenPlay\"/><meta name=\"robots\" content=\"noindex,follow\"/><meta property=\"og:type\" content=\"website\"/><meta property=\"og:site_name\" content=\"ZenPlay\"/><meta property=\"og:title\" content=\"Page not found — ZenPlay\"/><meta property=\"og:description\" content=\"This page is not available. Return to the ZenPlay game library.\"/><meta property=\"og:image\" content=\"https://playadfree.games/icons/icon-512.png\"/><meta property=\"og:image:type\" content=\"image/png\"/><meta property=\"og:image:width\" content=\"512\"/><meta property=\"og:image:height\" content=\"512\"/><meta property=\"og:image:alt\" content=\"ZenPlay: a cream Z on a deep green background\"/><meta name=\"twitter:card\" content=\"summary\"/><meta name=\"twitter:title\" content=\"Page not found — ZenPlay\"/><meta name=\"twitter:description\" content=\"This page is not available. Return to the ZenPlay game library.\"/><meta name=\"twitter:image\" content=\"https://playadfree.games/icons/icon-512.png\"/><meta name=\"twitter:image:alt\" content=\"ZenPlay: a cream Z on a deep green background\"/>\n    <script type=\"module\" crossorigin src=\"/assets/index-DTkIqguW.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DvKb78x5.css\">\n  </head>\n  <body>\n    <div id=\"root\" data-page=\"/404.html\"><a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:absolute focus:z-50 zen-game-button\">Skip to content</a><main id=\"main-content\" tabindex=\"-1\" class=\"zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  \"><div class=\"zen-app-panel mx-auto min-h-[calc(100dvh-1.5rem)] max-w-7xl p-4 md:min-h-[calc(100dvh-3rem)] md:p-8  \"><section class=\"space-y-4\"><h1 data-screen-heading=\"true\" tabindex=\"-1\" class=\"text-2xl font-semibold\">Page not found</h1><p>This page is not available.</p><a href=\"/\" class=\"zen-game-button\">Back to Games</a></section></div></main></div>\n    <noscript><p class=\"p-4 text-lg\">Playing games needs JavaScript. You can still read the game information and rules on these pages.</p></noscript>\n  </body>\n</html>\n"
+    }
+  ],
+  "responses": [
+    {
+      "url": "https://playadfree.games/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/mahjong/artwork-128.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/solitaire/artwork-128.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/word-search/artwork-128.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/flags/artwork-128.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/sudoku/artwork-128.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/noughts-crosses/artwork-128.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/pairs/artwork-128.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/fifteen/artwork-128.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/icon-192.svg",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/svg+xml",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/solitaire/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-AhdKNgMH.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/solitaire/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/SolitaireScreen-BQuX4k9f.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/solitaire/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/solitaire/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/solitaire/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/cards/english-pattern/back.svg",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/svg+xml",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/cards/english-pattern/jack_of_diamonds.svg",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/svg+xml",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/cards/english-pattern/jack_of_clubs.svg",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/svg+xml",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/cards/english-pattern/king_of_spades.svg",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/svg+xml",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/sudoku/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-AhdKNgMH.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/sudoku/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/sudoku/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/SudokuScreen-FCnrzB6c.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/sudoku/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/sudoku/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/pairs/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-AhdKNgMH.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/PairsScreen-C0gsKIq_.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/pairs/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/pairs/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/pairs/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/pairs/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/word-search/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-AhdKNgMH.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/word-search/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/word-search/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/word-search/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/word-search/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/WordSearchScreen-DpfEpklK.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/noughts-crosses/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-AhdKNgMH.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/noughts-crosses/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/noughts-crosses/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/NoughtsCrossesScreen-QSB1eBmu.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/noughts-crosses/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/noughts-crosses/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/fifteen/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameHelpExtras-CcfSnsZB.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-AhdKNgMH.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/FifteenScreen-D1YLTuf5.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/fifteen/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/fifteen/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/fifteen/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/fifteen/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/mahjong/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/GameToolbar-D31LIkwK.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/mahjong/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/mahjong/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/mahjong/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/mahjong/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/MahjongScreen-DN8jH4yx.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/flags/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DTkIqguW.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/index-DvKb78x5.css",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "text/css; charset=utf-8",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/App-CDLEk_EU.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/flags/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "status": 204,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/flags/favicon.ico",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/vnd.microsoft.icon",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/games/flags/manifest.webmanifest",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/manifest+json",
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/icons/games/flags/icon-192.png",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "image/png",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    },
+    {
+      "url": "https://playadfree.games/assets/FlagsScreen-u2nYMJ8f.js",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, follow",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/javascript",
+        "cache-control": "public, max-age=14400, must-revalidate"
+      }
+    }
+  ],
+  "errors": []
+}

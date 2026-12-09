@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-09",
+  "links": 171,
+  "broken": [],
+  "pages": [
+    {
+      "path": "index.html",
+      "width": 1440,
+      "documentWidth": 1425,
+      "h1": "A quieter kindof play.",
+      "brokenImages": []
+    },
+    {
+      "path": "index.html",
+      "width": 320,
+      "documentWidth": 320,
+      "h1": "A quieter kindof play.",
+      "brokenImages": []
+    },
+    {
+      "path": "gallery.html",
+      "width": 390,
+      "documentWidth": 390,
+      "h1": "Look closely.",
+      "brokenImages": []
+    },
+    {
+      "path": "reports/roadmap.html",
+      "width": 390,
+      "documentWidth": 390,
+      "h1": "ZenPlay 2.0 — prioritised ZP01–ZP12 programme",
+      "brokenImages": []
+    },
+    {
+      "path": "classic-premium-sudoku-final",
+      "width": 390,
+      "documentWidth": 390,
+      "padWidths": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+      ]
+    },
+    {
+      "path": "modern-calm-sudoku-final",
+      "width": 390,
+      "documentWidth": 390,
+      "padWidths": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+      ]
+    },
+    {
+      "path": "cosy-arcade-sudoku-final",
+      "width": 390,
+      "documentWidth": 390,
+      "padWidths": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "gallery-filter",
+      "text": "11 captures"
+    },
+    {
+      "id": "classic-premium-toggle",
+      "on": "true"
+    },
+    {
+      "id": "modern-calm-toggle",
+      "on": "true"
+    },
+    {
+      "id": "cosy-arcade-toggle",
+      "on": "true"
+    }
+  ],
+  "errors": []
+}
