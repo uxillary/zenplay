@@ -8,6 +8,7 @@ import { GameDialog } from '../../../components/GameDialog'
 import { GameHelpExtras } from '../../../components/GameHelpExtras'
 import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
+import { GameIcon } from '../../../components/GameIcon'
 import { createPairsState, getHintCardId, hideMismatchedCards, isPairsComplete, revealPairCard } from '../model/engine'
 import { restorePairsState, serializePairsState } from '../model/persistence'
 import { PAIR_FACES, PAIRS_PER_BOARD_SIZE, type PairFaceId, type PairsBoardSize, type PairsState } from '../model/types'
@@ -202,20 +203,22 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
   return (
     <div className={`pairs-screen space-y-3 ${settings.reducedMotion ? 'motion-reduce' : 'pairs-screen--animated'}`}>
       <GameToolbar>
-        <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowNewGame(true) }} className="zen-game-button">New Game</button>
-        <button type="button" onClick={requestHint} disabled={complete || mismatchPending || Boolean(hintCardId)} className="zen-game-button">Hint</button>
+        <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowNewGame(true) }} className="zen-game-button"><GameIcon name="new" />New Game</button>
+        <button type="button" onClick={requestHint} disabled={complete || mismatchPending || Boolean(hintCardId)} className="zen-game-button"><GameIcon name="hint" />Hint</button>
         {!settings.calmStats ? <span className="ml-auto text-lg font-semibold">Turns: {state.turns}</span> : null}
       </GameToolbar>
 
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="pairs-playing-area">
+        <div className="pairs-board-heading">
           <p className="text-lg font-semibold">{boardSizeLabel[state.boardSize]} · {PAIRS_PER_BOARD_SIZE[state.boardSize]} pairs</p>
           <p className="text-base">{state.matchedPairIds.length} of {PAIRS_PER_BOARD_SIZE[state.boardSize]} pairs found</p>
         </div>
+        <div className="pairs-progress" aria-hidden="true"><span style={{ width: `${state.matchedPairIds.length / PAIRS_PER_BOARD_SIZE[state.boardSize] * 100}%` }} /></div>
         <div
           role="group"
           aria-label={`${boardSizeLabel[state.boardSize]} Pairs cards`}
-          className={`pairs-table-surface pairs-grid grid w-full grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6 ${settings.gamePieceScale === 'large' ? 'pairs-grid--large' : ''}`}
+          data-size={state.boardSize}
+          className={`pairs-table-surface pairs-grid ${settings.gamePieceScale === 'large' ? 'pairs-grid--large' : ''}`}
         >
           {state.cards.map((card, index) => {
             const matched = isMatched(card.pairId)
@@ -238,7 +241,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
                 className={classes}
                 onClick={() => onReveal(card.id)}
               >
-                {revealed ? <PairFaceIcon face={card.pairId} /> : <span aria-hidden="true" className="pairs-card-back-mark">?</span>}
+                {revealed ? <PairFaceIcon face={card.pairId} /> : <span aria-hidden="true" className="pairs-card-back-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M24 5 43 24 24 43 5 24Z" /><path d="m24 13 11 11-11 11-11-11Z" /><circle cx="24" cy="24" r="3" /></svg></span>}
                 {matched ? <span className="pairs-matched-label">Matched</span> : null}
                 {hinted ? <span className="sr-only">Shown by hint</span> : null}
               </button>
@@ -275,9 +278,9 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
       ) : null}
 
       {complete && showCompletion ? (
-        <GameDialog completion title="You did it." description={settings.calmStats ? 'Every pair is found.' : `Every pair is found in ${state.turns} ${state.turns === 1 ? 'turn' : 'turns'}.`}>
+        <GameDialog completion title="A perfect collection." description={settings.calmStats ? 'Every pair has found its partner.' : `Every pair found in ${state.turns} ${state.turns === 1 ? 'turn' : 'turns'}. Take a moment to enjoy the full collection.`}>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowCompletion(false); setShowNewGame(true) }} className="zen-game-button">New Game</button>
+            <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowCompletion(false); setShowNewGame(true) }} className="zen-game-button zen-game-button--primary">New Game</button>
             <button type="button" onClick={onBack} className="zen-game-button">Back to Games</button>
           </div>
         </GameDialog>

@@ -21,7 +21,9 @@
     "test:heritage": "node --experimental-strip-types scripts/verify-solitaire-heritage.mjs",
     "test:mahjong": "node --experimental-strip-types scripts/verify-mahjong.mjs",
     "test:visual-polish": "node --experimental-strip-types scripts/verify-visual-polish.mjs",
-    "test:puzzles": "node --experimental-strip-types scripts/verify-puzzles.mjs"
+    "test:puzzles": "node --experimental-strip-types scripts/verify-puzzles.mjs",
+    "test:remaining": "node --experimental-strip-types scripts/verify-remaining-games.mjs",
+    "test:zp05c": "node scripts/verify-zp05c.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.100.0",

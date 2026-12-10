@@ -110,6 +110,8 @@ try {
   assert.ok(occlusion>0)
   await clickText('Hint'); assert.equal(await evaluate(`document.querySelectorAll('.mahjong-tile--hinted').length`),2)
   await waitFor(`document.activeElement.id.startsWith('mahjong-tile-')`)
+  await clickText('Hint')
+  await waitFor(`document.activeElement.id.startsWith('mahjong-tile-')`)
   await key('ArrowRight')
   assert.match(await evaluate(`document.activeElement.id`),/^mahjong-tile-/)
   await key('Enter')

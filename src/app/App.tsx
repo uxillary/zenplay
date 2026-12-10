@@ -204,7 +204,7 @@ const Application = () => {
                 {selectedGame.id === 'flags' ? <FlagsScreen onBack={returnHome} /> : null}
               </Suspense>
             </GameScreenErrorBoundary>
-            {showGamePreferences ? <GameDialog title="Accessibility preferences" onDismiss={() => setShowGamePreferences(false)} focusHeading>
+            {showGamePreferences ? <GameDialog title="Accessibility preferences" onDismiss={() => setShowGamePreferences(false)} returnFocusSelector="button[aria-label='Accessibility preferences']" focusHeading>
               <SettingsPanel settings={settings} onChange={setSetting} embedded />
               <button type="button" className="zen-game-button" onClick={() => setShowGamePreferences(false)}>Return to game</button>
             </GameDialog> : null}

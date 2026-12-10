@@ -1,0 +1,46 @@
+{
+  "origin": "http://127.0.0.1:4190",
+  "checks": [
+    {
+      "url": "http://127.0.0.1:4190/games/solitaire/",
+      "status": 200,
+      "game": "solitaire"
+    },
+    {
+      "url": "http://127.0.0.1:4190/games/mahjong/",
+      "status": 200,
+      "game": "mahjong"
+    },
+    {
+      "url": "http://127.0.0.1:4190/games/sudoku/",
+      "status": 200,
+      "game": "sudoku"
+    },
+    {
+      "url": "http://127.0.0.1:4190/games/word-search/",
+      "status": 200,
+      "game": "word-search"
+    },
+    {
+      "url": "http://127.0.0.1:4190/games/pairs/",
+      "status": 200,
+      "game": "pairs"
+    },
+    {
+      "url": "http://127.0.0.1:4190/games/fifteen/",
+      "status": 200,
+      "game": "fifteen"
+    },
+    {
+      "url": "http://127.0.0.1:4190/games/noughts-crosses/",
+      "status": 200,
+      "game": "noughts-crosses"
+    },
+    {
+      "url": "http://127.0.0.1:4190/games/flags/",
+      "status": 200,
+      "game": "flags"
+    }
+  ],
+  "checkedAt": "2026-12-10T05:19:41.1446622Z"
+}

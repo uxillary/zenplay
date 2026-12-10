@@ -1,5 +1,7 @@
 # Outstanding owner decisions
 
+**ZP05C update — 10 December 2026:** Explicit owner visual acceptance of ZP05B is recorded in the roadmap, ZP05B delivery notes and its polish backlog. [ZP05C is implemented and validated locally](ZP05C.md): Pairs, Fifteen Puzzle, Noughts & Crosses and Flags Quiz. Owner visual acceptance of these four games is now pending. Physical-device, artwork provenance, production indexing/privacy, PWA release gates and the unreproduced card-back thumbnail issue remain open. No commit, merge, deploy or publication.
+
 **ZP05B update — 10 December 2026:** Owner visual acceptance of ZP05A.1 is recorded. Carry its shared premium finish into Sudoku and Word Search, then stop at ZP05B for visual acceptance. Physical devices, artwork provenance, production indexing, release-level PWA acceptance and the unreproduced intermittent blank card-back thumbnails remain open. No deploy, publication or merge.
 
 **ZP03 update — 9 December 2026:** The owner accepted ZP02 as the initial foundation and authorised the premium shared gameplay implementation. [ZP03 is implemented locally](ZP03.md), awaiting G3 visual acceptance. Classic Premium remains primary, informed by Modern Calm. Sudoku is the reference board; ZP04's full Solitaire artwork overhaul and later milestones remain deferred. No deployment, publication or merge is authorised.

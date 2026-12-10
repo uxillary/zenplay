@@ -1,0 +1,11 @@
+
+> zenplay@0.0.0 test:remaining
+> node --experimental-strip-types scripts/verify-remaining-games.mjs
+
+(node:36272) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS pairs: geometry, both themes, text reflow, targets, contrast, focus
+PASS fifteen: geometry, both themes, text reflow, targets, contrast, focus
+PASS noughts-crosses: geometry, both themes, text reflow, targets, contrast, focus
+PASS flags: geometry, both themes, text reflow, targets, contrast, focus
+PASS 6 focused check groups, 96 layouts, no runtime exceptions

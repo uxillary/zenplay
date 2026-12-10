@@ -1,0 +1,18 @@
+
+> zenplay@0.0.0 test:solitaire-artwork
+> node --test scripts/process-solitaire-artwork.test.mjs
+
+✔ empty incremental delivery reports fourteen missing assets without inventing art (10.7646ms)
+✔ optimises masters, preserves originals and skips verified unchanged outputs and manifest (199.1446ms)
+✔ rejects wrong names, duplicates, invalid ratios and non-master dimensions; opt-in resizing is proportional (108.7345ms)
+✔ validates self-contained vectors, texture dimensions and backgrounds (200.7056ms)
+✔ oversized browser output fails its budget and is not made available (466.13ms)
+✔ explicit imports preserve named originals, fit/pad proportionally, reject uncleared corners and allow cropped derivations (189.5671ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1333.3421

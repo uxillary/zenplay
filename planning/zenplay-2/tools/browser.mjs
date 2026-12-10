@@ -33,8 +33,17 @@ export async function openBrowser() {
     if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails))
     return r.result.value
   }
-  const waitFor=async expr=>{for(let i=0;i<150;i++){try{if(await evaluate(expr))return}catch{}await pause(100)}throw Error(`Not ready: ${expr}`)}
-  const navigate=async url=>{await send('Page.navigate',{url});await waitFor(`document.readyState==='complete' && location.href!== 'about:blank'`);await pause(250)}
+  const waitFor=async expr=>{for(let i=0;i<150;i++){try{if(typeof expr==='function'?await expr():await evaluate(expr))return}catch{}await pause(100)}throw Error(`Not ready: ${expr}`)}
+  const navigate=async url=>{
+    const target=new URL(url).href
+    const navigation=await send('Page.navigate',{url:target})
+    if(navigation.errorText)throw Error(navigation.errorText)
+    // A prior document can still be complete when Page.navigate first returns.
+    // Wait for this loader, including same-URL reloads and offline worker replies.
+    if(navigation.loaderId)await waitFor(()=>events.some(e=>e.method==='Page.lifecycleEvent'&&e.params.loaderId===navigation.loaderId&&e.params.name==='load'))
+    await waitFor(`document.readyState==='complete' && location.href===${JSON.stringify(target)}`)
+    await pause(250)
+  }
   const viewport=async(width,height,mobile=width<768)=>{
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
     await send('Emulation.setTouchEmulationEnabled',{enabled:mobile})
@@ -58,5 +67,6 @@ export async function openBrowser() {
     await evaluate(`document.querySelector('[data-zp01-target]')?.removeAttribute('data-zp01-target')`)
   }
   for(const method of ['Page.enable','Runtime.enable','Network.enable','Performance.enable'])await send(method)
+  await send('Page.setLifecycleEventsEnabled',{enabled:true})
   return {send,evaluate,waitFor,navigate,viewport,screenshot,click,clickText,point,events,profile,version:await send('Browser.getVersion'),close(){socket.close();process.kill()}}
 }

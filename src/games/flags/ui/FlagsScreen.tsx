@@ -4,6 +4,7 @@ import { FLAG_REGIONS, getCountriesForRegion, type FlagRegion } from '../model/c
 import { getFlagMemoryHook } from '../model/memoryHooks'
 import { FlagCard } from './FlagCard'
 import { FlagLearningFeedback } from './FlagLearningFeedback'
+import { GameIcon } from '../../../components/GameIcon'
 
 type Props = { onBack: () => void }
 type Mode = 'classic' | 'practice' | 'reverse'
@@ -86,6 +87,7 @@ export const FlagsScreen = ({ onBack }: Props) => {
 
   if (!session) return (
     <section className="flags-screen flags-setup mx-auto w-full max-w-xl space-y-5" aria-labelledby="flags-setup-title">
+      <p className="flags-edition">The world in colour</p>
       <h2 ref={setupHeading} id="flags-setup-title" tabIndex={-1} data-screen-heading className="text-2xl font-semibold">Choose how to play</h2>
       <fieldset className="space-y-2">
         <legend className="font-semibold">Mode</legend>
@@ -110,7 +112,8 @@ export const FlagsScreen = ({ onBack }: Props) => {
   )
 
   if (complete) return (
-    <section className="flags-screen mx-auto w-full max-w-2xl space-y-5" aria-labelledby="flags-results-title">
+    <section className="flags-screen flags-results mx-auto w-full max-w-2xl space-y-5" aria-labelledby="flags-results-title">
+      <div className="zen-completion-mark" aria-hidden="true"><GameIcon name="check" /></div>
       <h2 ref={resultHeading} id="flags-results-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">{session.mode === 'practice' ? 'Practice complete' : 'Round complete'}</h2>
       {session.mode !== 'practice' ? <>
         <p className="text-2xl font-semibold" role="status">{session.game.correctCount} of {ROUND_LENGTH} correct</p>
@@ -142,14 +145,19 @@ export const FlagsScreen = ({ onBack }: Props) => {
       : 'Choose the country that matches the flag.'
 
   return (
-    <section className="flags-screen mx-auto w-full max-w-2xl space-y-4" aria-labelledby="flags-question-title">
+    <section className="flags-screen flags-question mx-auto w-full max-w-2xl space-y-4" aria-labelledby="flags-question-title">
       <div className="flags-screen__progress" role="group" aria-label={session.mode === 'practice' ? 'Practice progress' : progressLabel}>
+        <span>{regionOptions.find(option => option.value === session.region)?.label} · {modeOptions.find(option => option.value === session.mode)?.label}</span>
         {session.mode === 'practice' ? <span aria-live="polite">{progressLabel}</span> : <span aria-hidden="true">{session.game.index + 1} of {ROUND_LENGTH}</span>}
       </div>
+      <div className="flags-progress-track" aria-hidden="true"><span style={{width: `${(session.mode === 'practice' ? session.game.learnedIds.length : session.game.index) / ROUND_LENGTH * 100}%`}} /></div>
+      <div className="flags-question-layout">
+      <div className="flags-prompt-area">
       {question && session.mode !== 'reverse' ? <FlagCard src={question.country.flag} /> : null}
       <h2 ref={questionPrompt} id="flags-question-title" tabIndex={-1} className="text-xl font-semibold">
         {session.mode === 'reverse' && question ? `Which is the flag of ${question.country.name}?` : 'Which country is this?'}
       </h2>
+      </div>
       {session.mode === 'reverse' ? <div className="flags-reverse-choices" role="group" aria-label="Flag choices">
         {question?.choices.map((choice, index) => {
           const optionStatus = getReverseFlagOptionStatus(index, choice.id, feedback)
@@ -172,8 +180,8 @@ export const FlagsScreen = ({ onBack }: Props) => {
             </button>
           )
         })}
-      </div> : <div className="space-y-3" role="group" aria-label="Country choices">
-        {question?.choices.map((choice) => {
+      </div> : <div className="flags-country-choices" role="group" aria-label="Country choices">
+        {question?.choices.map((choice, index) => {
           const chosen = feedback?.selected.id === choice.id
           const isAnswer = feedback?.answer.id === choice.id
           let stateText = ''
@@ -188,24 +196,28 @@ export const FlagsScreen = ({ onBack }: Props) => {
               disabled={Boolean(feedback)}
               aria-pressed={chosen}
             >
+              <span className="flags-choice-number" aria-hidden="true">{feedback && isAnswer ? '✓' : feedback && chosen ? '↺' : index + 1}</span>
               <span className="flags-screen__choice-label">{choice.name}<span className="flags-screen__choice-state">{stateText}</span></span>
             </button>
           )
         })}
       </div>}
+      </div>
+      <div className="flags-answer-feedback">
       <p className={`flags-screen__feedback${feedback ? ` flags-screen__feedback--${feedback.correct ? 'correct' : 'incorrect'}` : ''}`} role="status" aria-live="polite" aria-atomic="true">
         {feedback ? <span className="flags-screen__feedback-icon" aria-hidden="true">{feedback.correct ? '✓' : '↺'}</span> : null}{feedbackText}
       </p>
-      {learningHook && feedback
-        ? session.mode === 'practice' && !feedback.correct
-          ? <FlagLearningFeedback hook={learningHook} prominent questionKey={questionToken} />
-          : <FlagLearningFeedback hook={learningHook} questionKey={questionToken} />
-        : null}
       {feedback ? <button ref={continueButton} type="button" className="zen-game-button zen-game-button--primary" onClick={next}>
         {session.mode !== 'practice'
           ? session.game.index === ROUND_LENGTH - 1 ? 'See results' : 'Next flag'
           : session.game.learnedIds.length === ROUND_LENGTH ? 'Finish practice' : 'Next flag'}
       </button> : null}
+      </div>
+      {learningHook && feedback
+        ? session.mode === 'practice' && !feedback.correct
+          ? <FlagLearningFeedback hook={learningHook} prominent questionKey={questionToken} />
+          : <FlagLearningFeedback hook={learningHook} questionKey={questionToken} />
+        : null}
       <button type="button" className="zen-game-button zen-game-button--small flags-screen__secondary-action" onClick={endSession}>End session and change setup</button>
     </section>
   )

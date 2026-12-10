@@ -27,12 +27,12 @@ test('Practice highlights hooks on mistakes and keeps correct-answer hooks optio
   assert.match(screen, /You’ll see this flag again later\./)
 })
 
-test('missing hooks render no learning card, and the continue action remains outside the disclosure', () => {
+test('missing hooks render no learning card, and continue precedes the separate optional learning content', () => {
   assert.match(screen, /\{learningHook && feedback[\s\S]*?: null\}/)
   const learningIndex = screen.indexOf('<FlagLearningFeedback')
   const continueIndex = screen.indexOf('{feedback ? <button ref={continueButton}')
-  assert.ok(learningIndex >= 0 && continueIndex > learningIndex)
-  assert.match(screen.slice(continueIndex), /Next flag/)
+  assert.ok(continueIndex >= 0 && learningIndex > continueIndex)
+  assert.match(screen.slice(continueIndex, learningIndex), /Next flag[\s\S]*?<\/button> : null\}[\s\S]*?<\/div>/)
 })
 
 test('feedback has text and an icon; disclosure styling preserves focus and uses no motion', () => {

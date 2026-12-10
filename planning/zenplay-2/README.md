@@ -1,6 +1,6 @@
 # ZenPlay 2.0 — ZP01 owner review
 
-**Current — 10 December 2026 (Europe/London):** ZP05A.1 is owner visually accepted. [ZP05B premium Sudoku and Word Search](ZP05B.md) is implemented locally for owner visual acceptance. See the [roadmap](roadmap.md), [polish backlog and release gates](ZP05B.md) and [exact Mahjong artwork handoff](../../assets/README.md). Run `npm run preview -- --host 127.0.0.1 --port 4187 --strictPort` after `npm run build`, then compare [Sudoku](http://127.0.0.1:4187/games/sudoku/) and [Word Search](http://127.0.0.1:4187/games/word-search/). The ZP01 review below is historical reference. Stop after ZP05B; do not deploy, publish or merge.
+**Current — 10 December 2026 (Europe/London):** ZP05A.1 and ZP05B are owner visually accepted. [ZP05C remaining-game polish](ZP05C.md) covers Pairs, Fifteen Puzzle, Noughts & Crosses and Flags Quiz for local owner visual review. See the [roadmap](roadmap.md), [current polish backlog and release gates](ZP05C.md) and [exact Mahjong artwork handoff](../../assets/README.md). Run `npm run preview -- --host 127.0.0.1 --port 4190 --strictPort` after `npm run build`; all eight game preview links and before/after evidence are in ZP05C. The ZP01 review below is historical reference. Stop after ZP05C for owner visual acceptance; do not commit, merge, deploy or publish.
 
 Open [the visual review](index.html), or run this from the repository root:
 

@@ -7,6 +7,7 @@ import { GameDialog } from '../../../components/GameDialog'
 import { GameHelpExtras } from '../../../components/GameHelpExtras'
 import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
+import { GameIcon } from '../../../components/GameIcon'
 import { chooseComputerMove, createNoughtsState, makeNoughtsMove } from '../model/engine'
 import type { Difficulty, GameMode, Mark, NoughtsState } from '../model/types'
 
@@ -118,7 +119,8 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
         </select>
       </label> : null}
     </GameToolbar>
-    <p className="noughts-turn" aria-live="polite" aria-atomic="true">{computerPending ? 'Computer is choosing a square.' : announcement}</p>
+    <div className="noughts-playing-area">
+    <p className="noughts-turn" aria-live="polite" aria-atomic="true"><span aria-hidden="true" className={`noughts-turn-mark ${state.currentPlayer === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'}`}>{state.currentPlayer === 'X' ? '×' : '○'}</span>{computerPending ? 'Computer is choosing a square.' : announcement}</p>
     <div className={`noughts-board ${settings.gamePieceScale === 'large' || settings.simpleMode ? 'noughts-board--large' : ''}`} role="group" aria-label="Noughts and Crosses board">
       {state.board.map((mark, index) => {
         const row = Math.floor(index / 3) + 1
@@ -131,13 +133,22 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
           className={`noughts-cell ${winning ? 'noughts-cell--winning' : ''}`}
           aria-label={`Row ${row}, column ${column}, ${label}${winning ? ', winning line' : ''}`}
           aria-disabled={mark !== null || state.status !== 'playing' || computerPending || mode === 'computer' && state.currentPlayer === 'O'}
+          onKeyDown={(event) => {
+            const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[event.key]
+            if (delta === undefined) return
+            event.preventDefault()
+            const next = index + delta
+            if (next < 0 || next > 8 || Math.abs(delta) === 1 && Math.floor(next / 3) !== Math.floor(index / 3)) return
+            event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')[next]?.focus()
+          }}
           onClick={() => play(index)}
         >
-          <span aria-hidden="true" className={mark === 'X' ? 'noughts-mark--cross' : mark === 'O' ? 'noughts-mark--nought' : ''}>{mark === 'X' ? '×' : mark === 'O' ? '○' : ''}</span>
+          {mark ? <span aria-hidden="true" className={mark === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'}><span className="sr-only">{mark === 'X' ? '×' : '○'}</span><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round">{mark === 'X' ? <path d="m20 20 40 40m0-40L20 60" /> : <circle cx="40" cy="40" r="24" />}</svg></span> : null}
         </button>
       })}
     </div>
-    <div className="noughts-bottom-row">{!settings.calmStats ? <span>{state.board.filter(Boolean).length} moves</span> : null}<button type="button" onClick={requestNewRound} className="zen-game-button">New Round</button></div>
+    <div className="noughts-bottom-row">{!settings.calmStats ? <span>{state.board.filter(Boolean).length} moves</span> : null}<button type="button" onClick={requestNewRound} className="zen-game-button"><GameIcon name="new" />New Round</button></div>
+    </div>
 
     {showNewRound ? <GameDialog title="Start a new round?" description="Starting a new round replaces the current board." onDismiss={() => setShowNewRound(false)}>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={() => setShowNewRound(false)} className="zen-game-button">Keep current round</button><button type="button" onClick={() => { setShowNewRound(false); startAgain() }} className="zen-game-button">New Round</button></div>

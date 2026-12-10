@@ -1,5 +1,7 @@
 # ZP05B — Premium Sudoku and Word Search
 
+**Owner visually accepted — 10 December 2026**, explicitly in the ZP05C brief. This supersedes the original stop/pending statements below. Physical-device testing, artwork provenance, production indexing/privacy and release-level PWA acceptance remain open. ZP05C is authorised locally; no commit, merge, deploy or publication is authorised.
+
 10 December 2026 · Europe/London. Implemented locally on the supplied `main` development checkout. **ZP05A.1 is owner visually accepted. Stop after ZP05B for owner visual acceptance.** No deployment, publication, merge, dependencies or backend changes.
 
 ## Local previews
@@ -24,8 +26,8 @@ Four representative views retained: [Sudoku desktop](evidence/zp05b/sudoku-deskt
 
 ## Outstanding polish and release gates
 
-- Owner visual acceptance of ZP05B, including light/dark paper, keypad balance, trail overlap and adjacent/mobile word-list composition.
+- Closed: owner visual acceptance of ZP05B, including its Sudoku and Word Search presentation, explicitly received on 10 December 2026. Release acceptance remains separate.
 - Physical iOS/Android portrait/landscape, one-handed reach, letter hit precision, pinch zoom, real browser zoom and assistive-technology/older-player comfort. Dense puzzle cells retain spatial board sizing; text and controls can grow and the page may scroll at enlarged sizes.
 - Artwork provenance confirmation; production indexing/privacy decisions; release-level installed-PWA acceptance, including stable-origin two-release update/save continuity.
 - Previously unreproduced intermittent blank card-back thumbnails: retain owner-browser follow-up from ZP05A.1.
-- Remaining game transformations, achievements/daily/progression, audio and any release work require their later milestones. No further milestone was started.
+- The four remaining game transformations now belong to the explicitly authorised [ZP05C delivery and backlog](ZP05C.md). Achievements/daily/progression, audio and release work remain later milestones; ZP05B visual acceptance does not close their gates.

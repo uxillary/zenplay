@@ -1,0 +1,96 @@
+{
+  "production": true,
+  "results": [
+    {
+      "script": "test",
+      "started": "2026-12-10T05:10:02.638Z",
+      "finished": "2026-12-10T05:10:06.721Z",
+      "exitCode": 0,
+      "log": "test.txt"
+    },
+    {
+      "script": "lint",
+      "started": "2026-12-10T05:10:06.721Z",
+      "finished": "2026-12-10T05:10:16.151Z",
+      "exitCode": 0,
+      "log": "lint.txt"
+    },
+    {
+      "script": "build",
+      "started": "2026-12-10T05:15:01.115Z",
+      "finished": "2026-12-10T05:15:14.259Z",
+      "exitCode": 0,
+      "log": "build.txt"
+    },
+    {
+      "script": "verify:seo",
+      "started": "2026-12-10T05:15:14.259Z",
+      "finished": "2026-12-10T05:15:18.453Z",
+      "exitCode": 0,
+      "log": "verify-seo.txt"
+    },
+    {
+      "script": "verify:game-identities",
+      "started": "2026-12-10T05:15:18.453Z",
+      "finished": "2026-12-10T05:15:19.066Z",
+      "exitCode": 0,
+      "log": "verify-game-identities.txt"
+    },
+    {
+      "script": "test:solitaire-artwork",
+      "started": "2026-12-10T05:15:19.067Z",
+      "finished": "2026-12-10T05:15:20.874Z",
+      "exitCode": 0,
+      "log": "test-solitaire-artwork.txt"
+    },
+    {
+      "script": "test:seo-browser",
+      "started": "2026-12-10T05:15:20.875Z",
+      "finished": "2026-12-10T05:15:57.376Z",
+      "exitCode": 0,
+      "log": "test-seo-browser.txt"
+    },
+    {
+      "script": "test:gameplay",
+      "started": "2026-12-10T05:15:57.376Z",
+      "finished": "2026-12-10T05:16:17.901Z",
+      "exitCode": 0,
+      "log": "test-gameplay.txt"
+    },
+    {
+      "script": "test:solitaire",
+      "started": "2026-12-10T05:16:17.902Z",
+      "finished": "2026-12-10T05:16:36.978Z",
+      "exitCode": 0,
+      "log": "test-solitaire.txt"
+    },
+    {
+      "script": "test:mahjong",
+      "started": "2026-12-10T05:16:36.979Z",
+      "finished": "2026-12-10T05:16:59.065Z",
+      "exitCode": 0,
+      "log": "test-mahjong.txt"
+    },
+    {
+      "script": "test:visual-polish",
+      "started": "2026-12-10T05:16:59.065Z",
+      "finished": "2026-12-10T05:17:20.010Z",
+      "exitCode": 0,
+      "log": "test-visual-polish.txt"
+    },
+    {
+      "script": "test:puzzles",
+      "started": "2026-12-10T05:17:20.011Z",
+      "finished": "2026-12-10T05:17:44.923Z",
+      "exitCode": 0,
+      "log": "test-puzzles.txt"
+    },
+    {
+      "script": "test:remaining",
+      "started": "2026-12-10T05:17:44.923Z",
+      "finished": "2026-12-10T05:19:07.385Z",
+      "exitCode": 0,
+      "log": "test-remaining.txt"
+    }
+  ]
+}

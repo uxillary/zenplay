@@ -6,6 +6,7 @@ import './styles/gameplay.css'
 import './styles/puzzles.css'
 import './styles/solitaire.css'
 import './styles/mahjong.css'
+import './styles/remaining-games.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 

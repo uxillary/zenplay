@@ -160,6 +160,9 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     setState(result.state)
     setSelected(null); setHinted(pair); setAnnouncement('Hint: two highlighted tiles match.');
     setFocusId(pair[0])
+    // A repeated hint can target the current focus ID, so its effect will not
+    // rerun after the Hint button takes focus. Return to the tile explicitly.
+    document.getElementById(`${showFreeTiles ? 'mahjong-free-' : 'mahjong-'}${pair[0]}`)?.focus()
     hintTimer.current = window.setTimeout(() => { setHinted([]); hintTimer.current = null }, settings.reducedMotion ? 2000 : 3000)
   }
   const undo = () => {

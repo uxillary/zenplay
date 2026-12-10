@@ -1,0 +1,552 @@
+{
+  "checks": [
+    "Both games: light/dark appearance dialogs reflow at 320/390/768/1280 and landscape; Escape returns focus; 320px enlarged-text/high-contrast/reduced-motion/left-handed preferences",
+    "Solitaire safe outer gutters ≥9px with cards ≥39px; Mahjong enlarged faces remain ≥52px",
+    "All five back thumbnails load and retain explicit painted dimensions through repeated selections and reopening; original assets unchanged",
+    "Homepage pointer return, keyboard heading focus and keyboard→pointer transitions: no stray heading frame; genuine keyboard indicators retained",
+    "Homepage and shared Display overlay inspected in light/dark; phone homepage has no horizontal overflow"
+  ],
+  "measurements": [
+    {
+      "game": "solitaire",
+      "theme": "light",
+      "w": 320,
+      "h": 720,
+      "modal": {
+        "width": 320,
+        "page": 320,
+        "dialogWidth": 296,
+        "content": 294,
+        "client": 294,
+        "backs": [
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "light",
+      "w": 390,
+      "h": 844,
+      "modal": {
+        "width": 390,
+        "page": 390,
+        "dialogWidth": 366,
+        "content": 364,
+        "client": 364,
+        "backs": [
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "light",
+      "w": 768,
+      "h": 1024,
+      "modal": {
+        "width": 768,
+        "page": 753,
+        "dialogWidth": 729,
+        "content": 727,
+        "client": 727,
+        "backs": [
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "light",
+      "w": 1280,
+      "h": 900,
+      "modal": {
+        "width": 1280,
+        "page": 1265,
+        "dialogWidth": 736,
+        "content": 734,
+        "client": 734,
+        "backs": [
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "light",
+      "w": 844,
+      "h": 390,
+      "modal": {
+        "width": 844,
+        "page": 829,
+        "dialogWidth": 736,
+        "content": 719,
+        "client": 719,
+        "backs": [
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "dark",
+      "w": 320,
+      "h": 720,
+      "modal": {
+        "width": 320,
+        "page": 320,
+        "dialogWidth": 296,
+        "content": 294,
+        "client": 294,
+        "backs": [
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "dark",
+      "w": 390,
+      "h": 844,
+      "modal": {
+        "width": 390,
+        "page": 390,
+        "dialogWidth": 366,
+        "content": 364,
+        "client": 364,
+        "backs": [
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          },
+          {
+            "w": 32,
+            "h": 48
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "dark",
+      "w": 768,
+      "h": 1024,
+      "modal": {
+        "width": 768,
+        "page": 753,
+        "dialogWidth": 729,
+        "content": 727,
+        "client": 727,
+        "backs": [
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "dark",
+      "w": 1280,
+      "h": 900,
+      "modal": {
+        "width": 1280,
+        "page": 1265,
+        "dialogWidth": 736,
+        "content": 734,
+        "client": 734,
+        "backs": [
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "solitaire",
+      "theme": "dark",
+      "w": 844,
+      "h": 390,
+      "modal": {
+        "width": 844,
+        "page": 829,
+        "dialogWidth": 736,
+        "content": 719,
+        "client": 719,
+        "backs": [
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          },
+          {
+            "w": 48,
+            "h": 72
+          }
+        ],
+        "packs": []
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "light",
+      "w": 320,
+      "h": 720,
+      "modal": {
+        "width": 320,
+        "page": 320,
+        "dialogWidth": 282,
+        "content": 280,
+        "client": 280,
+        "backs": [],
+        "packs": [
+          101.21875,
+          101.21875
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "light",
+      "w": 390,
+      "h": 844,
+      "modal": {
+        "width": 390,
+        "page": 390,
+        "dialogWidth": 352,
+        "content": 350,
+        "client": 350,
+        "backs": [],
+        "packs": [
+          129.8125,
+          129.8125
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "light",
+      "w": 768,
+      "h": 1024,
+      "modal": {
+        "width": 768,
+        "page": 768,
+        "dialogWidth": 640,
+        "content": 638,
+        "client": 638,
+        "backs": [],
+        "packs": [
+          263.09375,
+          263.09375
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "light",
+      "w": 1280,
+      "h": 900,
+      "modal": {
+        "width": 1280,
+        "page": 1280,
+        "dialogWidth": 640,
+        "content": 638,
+        "client": 638,
+        "backs": [],
+        "packs": [
+          261.8125,
+          261.8125
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "light",
+      "w": 844,
+      "h": 390,
+      "modal": {
+        "width": 844,
+        "page": 844,
+        "dialogWidth": 640,
+        "content": 623,
+        "client": 623,
+        "backs": [],
+        "packs": [
+          254.3125,
+          254.3125
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "dark",
+      "w": 320,
+      "h": 720,
+      "modal": {
+        "width": 320,
+        "page": 320,
+        "dialogWidth": 282,
+        "content": 280,
+        "client": 280,
+        "backs": [],
+        "packs": [
+          101.21875,
+          101.21875
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "dark",
+      "w": 390,
+      "h": 844,
+      "modal": {
+        "width": 390,
+        "page": 390,
+        "dialogWidth": 352,
+        "content": 350,
+        "client": 350,
+        "backs": [],
+        "packs": [
+          129.8125,
+          129.8125
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "dark",
+      "w": 768,
+      "h": 1024,
+      "modal": {
+        "width": 768,
+        "page": 768,
+        "dialogWidth": 640,
+        "content": 638,
+        "client": 638,
+        "backs": [],
+        "packs": [
+          263.09375,
+          263.09375
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "dark",
+      "w": 1280,
+      "h": 900,
+      "modal": {
+        "width": 1280,
+        "page": 1280,
+        "dialogWidth": 640,
+        "content": 638,
+        "client": 638,
+        "backs": [],
+        "packs": [
+          261.8125,
+          261.8125
+        ]
+      }
+    },
+    {
+      "game": "mahjong",
+      "theme": "dark",
+      "w": 844,
+      "h": 390,
+      "modal": {
+        "width": 844,
+        "page": 844,
+        "dialogWidth": 640,
+        "content": 623,
+        "client": 623,
+        "backs": [],
+        "packs": [
+          254.3125,
+          254.3125
+        ]
+      }
+    }
+  ],
+  "runtimeErrors": []
+}

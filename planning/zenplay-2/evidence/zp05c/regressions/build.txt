@@ -1,0 +1,47 @@
+
+> zenplay@0.0.0 build
+> tsc -b && vite build --ssr src/seo/render.tsx --outDir dist-ssr && vite build
+
+vite v7.3.1 building ssr environment for production...
+(node:2516) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+dist-ssr/render.js  48.15 kB
+✓ built in 141ms
+(node:28284) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+vite v7.3.1 building client environment for production...
+transforming...
+✓ 180 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/manifest.webmanifest                          0.52 kB
+dist/index.html                                    1.12 kB │ gzip:  0.54 kB
+dist/assets/index-OMcz9BRl.css                   156.54 kB │ gzip: 30.97 kB
+dist/assets/index-BqT7vlhw.js                      0.07 kB │ gzip:  0.08 kB
+dist/assets/GameToolbar-DO10gOnN.js                0.23 kB │ gzip:  0.20 kB
+dist/assets/GameHelpExtras-DVGPajzm.js             0.24 kB │ gzip:  0.21 kB
+dist/assets/workbox-window.prod.es5-BIl4cyR9.js    5.76 kB │ gzip:  2.37 kB
+dist/assets/FifteenScreen-CZEmiwEx.js              5.83 kB │ gzip:  2.44 kB
+dist/assets/NoughtsCrossesScreen-aIrENk5t.js       8.09 kB │ gzip:  2.89 kB
+dist/assets/PairsScreen-CBWsz0y_.js                9.86 kB │ gzip:  3.75 kB
+dist/assets/WordSearchScreen-CbVvMUaU.js          11.37 kB │ gzip:  4.11 kB
+dist/assets/SudokuScreen-BhOtnuzi.js              13.49 kB │ gzip:  4.87 kB
+dist/assets/MahjongScreen-BjrAvki9.js             24.15 kB │ gzip:  8.02 kB
+dist/assets/SolitaireScreen-DsEBtXV9.js           37.83 kB │ gzip: 11.81 kB
+dist/assets/FlagsScreen-D69rNZCS.js               47.36 kB │ gzip: 13.67 kB
+dist/assets/index-C-DT24TO.js                    228.60 kB │ gzip: 72.33 kB
+dist/assets/App-CdHE6quN.js                      277.20 kB │ gzip: 76.27 kB
+✓ built in 3.90s
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+PWA v1.2.0
+mode      generateSW
+precache  340 entries (7722.32 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-a04e4223.js

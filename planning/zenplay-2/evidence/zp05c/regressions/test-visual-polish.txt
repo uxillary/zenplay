@@ -1,0 +1,11 @@
+
+> zenplay@0.0.0 test:visual-polish
+> node --experimental-strip-types scripts/verify-visual-polish.mjs
+
+(node:32260) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS Both games: light/dark appearance dialogs reflow at 320/390/768/1280 and landscape; Escape returns focus; 320px enlarged-text/high-contrast/reduced-motion/left-handed preferences
+PASS Solitaire safe outer gutters ≥9px with cards ≥39px; Mahjong enlarged faces remain ≥52px
+PASS All five back thumbnails load and retain explicit painted dimensions through repeated selections and reopening; original assets unchanged
+PASS Homepage pointer return, keyboard heading focus and keyboard→pointer transitions: no stray heading frame; genuine keyboard indicators retained
+PASS Homepage and shared Display overlay inspected in light/dark; phone homepage has no horizontal overflow

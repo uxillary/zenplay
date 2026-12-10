@@ -347,7 +347,8 @@ try {
     await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent==='Return to game').click()`)
     await waitFor(`!document.querySelector('[role="dialog"]')`)
     assert.equal(await evaluate(`document.querySelector(${JSON.stringify(boardSelector)}) === window.__workspaceBoard`), true, `${game.id}: preferences remounted board`)
-    assert.equal(await evaluate(`document.activeElement === document.querySelector('button[aria-label="Accessibility preferences"]')`), true)
+    // React removes the dialog before its passive cleanup restores focus.
+    await waitFor(`document.activeElement === document.querySelector('button[aria-label="Accessibility preferences"]')`, `${game.id}: preferences focus restored`)
     await pause(40)
     await click('.zen-game-shell__header a[href="/"]')
     await homeReady()
@@ -623,6 +624,7 @@ try {
 } catch (error) {
   console.error(JSON.stringify({ runtimeErrors: errors, consoleWarnings }))
   if (socket?.readyState === WebSocket.OPEN) {
+    console.error(await evaluate(`JSON.stringify({activeElement:document.activeElement?.outerHTML})`))
     console.error(await evaluate(`JSON.stringify([...document.querySelectorAll('.zen-game-shell__header, .zen-game-shell__header > *, .zen-game-help__content, .zen-game-stage')].map(x=>({tag:x.tagName,class:x.className,open:x.open,display:getComputedStyle(x).display,rect:{top:x.getBoundingClientRect().top,width:x.getBoundingClientRect().width,height:x.getBoundingClientRect().height}})))`))
     if (screenshots) await writeFile(resolve('node_modules/.tmp/m21b1-failure.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'))
   }
