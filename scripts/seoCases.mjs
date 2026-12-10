@@ -15,4 +15,4 @@ export const utilityCases = [
   { path: '/support/', heading: 'Support ZenPlay' }, { path: '/install/', heading: 'Install ZenPlay' },
 ]
 
-export const pageCases = [{ path: '/', heading: 'A little time.A lovely game.' }, ...gameCases, ...utilityCases]
+export const pageCases = [{ path: '/', heading: 'Your games room.' }, ...gameCases, ...utilityCases]

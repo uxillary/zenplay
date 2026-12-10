@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-10",
+  "commands": [
+    {
+      "command": "npm test",
+      "passed": 243
+    },
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm run build",
+      "passed": true
+    },
+    {
+      "command": "npm run verify:seo",
+      "passed": true,
+      "log": "regression-seo.txt"
+    },
+    {
+      "command": "npm run verify:game-identities",
+      "passed": true
+    },
+    {
+      "command": "npm run test:seo-browser",
+      "passed": true,
+      "log": "regression-browser.txt"
+    },
+    {
+      "command": "npm run test:games-room",
+      "passed": true,
+      "evidence": "checks.json"
+    }
+  ],
+  "screenshots": 3,
+  "releaseAcceptance": false
+}

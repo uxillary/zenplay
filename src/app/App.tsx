@@ -13,6 +13,11 @@ import { SupportZenPlayPanel } from '../components/SupporterExperience'
 import { useInstallation } from '../lib/useInstallation'
 import { identityForNavigation } from './routeIdentity'
 import { InstallHelp } from '../components/InstallHelp'
+import { GAMES_ROOM_KEY, loadGamesRoom, saveGamesRoom, toggleFavourite, visitGame, type GamesRoom } from '../lib/gamesRoom'
+import type { GameId } from './gameCatalogue'
+import { readStatistics } from '../persistence/statistics'
+import { waitForGameWrites } from '../persistence/pendingWrites'
+import type { GameStatistics } from '../persistence/types'
 import { appPathForNavigation, createAppHistoryState, resolveAppNavigation, shouldHandleLinkClick, type AppNavigation, type AppScreen } from './navigation'
 
 const SolitaireScreen = lazy(() => import('../games/solitaire/ui/SolitaireScreen').then(({ SolitaireScreen }) => ({ default: SolitaireScreen })))
@@ -40,7 +45,7 @@ class GameScreenErrorBoundary extends Component<{ children: ReactNode }, { faile
   }
 }
 
-const knownGameIds = new Set(games.map((game) => game.id))
+const knownGameIds = new Set<string>(games.map((game) => game.id))
 
 const availableGames = games.filter((game) => game.status === 'available')
 
@@ -50,6 +55,10 @@ const Application = () => {
   const previousNavigation = useRef(navigation)
   const keyboardNavigation = useRef(false)
   const [continueAvailability, setContinueAvailability] = useState<Record<string, boolean>>({})
+  const [room, setRoom] = useState(loadGamesRoom)
+  const roomRef = useRef(room)
+  const [roomMessage, setRoomMessage] = useState('')
+  const [statistics, setStatistics] = useState<GameStatistics[]>()
   const [updateReady, setUpdateReady] = useState(false)
   const [offlineReady, setOfflineReady] = useState(false)
   const [saveWarning, setSaveWarning] = useState(false)
@@ -59,6 +68,39 @@ const Application = () => {
   const { settings, effectiveSettings, setSetting, resetSettings } = useAccessibility()
   const identity = identityForNavigation(navigation)
   const installation = useInstallation(identity, gameId)
+
+  const changeRoom = useCallback((change: (current: GamesRoom) => GamesRoom) => {
+    const next = change(roomRef.current)
+    roomRef.current = next
+    setRoom(next)
+    const saved = saveGamesRoom(next)
+    setRoomMessage(saved ? '' : 'Your library changes will last for this visit only. Browser storage is unavailable.')
+  }, [])
+
+  useEffect(() => {
+    if (screen === 'game' && gameId && knownGameIds.has(gameId)) changeRoom(current => visitGame(current, gameId as GameId))
+  }, [changeRoom, gameId, screen])
+
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key === GAMES_ROOM_KEY || event.key === null) {
+        roomRef.current = loadGamesRoom()
+        setRoom(roomRef.current)
+      }
+    }
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [])
+
+  useEffect(() => {
+    if (screen !== 'home') return
+    let active = true
+    void Promise.all(games.filter(game => game.id !== 'flags').map(async game => {
+      await waitForGameWrites(game.id)
+      return readStatistics(game.id)
+    })).then(records => { if (active) setStatistics(records) })
+    return () => { active = false }
+  }, [screen])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -178,7 +220,9 @@ const Application = () => {
           A saved game couldn’t be restored. You can start a new game. <button type="button" className="underline" onClick={() => setSaveRecoveryWarning(false)}>Dismiss</button>
         </p> : null}
         {screen === 'not-found' ? <NotFoundPage /> : null}
-        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} onSelect={(game, event) => {
+        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage}
+          onFavourite={id => changeRoom(current => toggleFavourite(current, id))}
+          onClearRecent={() => changeRoom(current => ({ ...current, recent: [] }))} onSelect={(game, event) => {
           if (!shouldHandleLinkClick(event)) return
           event.preventDefault()
           setSaveWarning(false)

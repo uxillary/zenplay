@@ -1,5 +1,7 @@
 # ZP05C — Remaining games: visual polish and interaction cohesion
 
+**ZP06 scope reconciliation — 10 December 2026:** Flags is already delivered and verified within this milestone. The originally planned ZP05D implementation is consolidated into that completed scope; no additional Flags transformation is required. ZP05C was explicitly owner visually accepted on 10 December 2026. Its visual gate is closed; physical-device and release gates remain open. [ZP06 games-room delivery and retained gates](ZP06.md).
+
 10 December 2026 · Europe/London. Local implementation on the supplied checkout. **ZP05B is explicitly owner visually accepted**, alongside ZP05A.1. ZP05C covers the four remaining ZP05 games identified in the roadmap and game assessment: Pairs, Fifteen Puzzle, Noughts & Crosses and Flags Quiz. **Stop for owner visual acceptance. No commit, merge, deploy or publication.**
 
 ## Local previews
@@ -68,7 +70,7 @@ Passed 13 distinct HTML documents, canonical/discovery/metadata/structured-data 
 ## Polish backlog and release gates
 
 - **Closed:** explicit ZP05B owner visual acceptance received 10 December 2026; recorded in roadmap, ZP05B delivery/backlog and owner decisions. This closes its visual gate, not release gates.
-- **Pending owner visual acceptance:** ZP05C Pairs proportions/back/face/matched balance, Fifteen materials/slide feedback, square Noughts marks/finish/rematch, Flags setup/flag/choices/learning composition, both themes and short landscape. No next milestone is authorised by passing automated checks.
+- **Closed — owner visual acceptance received 10 December 2026:** ZP05C Pairs proportions/back/face/matched balance, Fifteen materials/slide feedback, square Noughts marks/finish/rematch, Flags setup/flag/choices/learning composition, both themes and short landscape. No next milestone is authorised by passing automated checks.
 - **Retained physical-device gates:** iOS/Android portrait/landscape, comfortable touch and one-handed reach, real pinch/browser zoom, native installation, assistive-technology speech and older-player comfort. Automated Edge input/geometry is evidence of browser behaviour, not physical-device acceptance.
 - **Retained release gates:** artwork approval/provenance, production indexing/privacy decisions and release-level installed-PWA acceptance, including stable-origin two-release updates with genuinely different assets and exact save continuity. No hosted verification or configuration change was made here.
 - **Retained earlier follow-up:** intermittent blank Solitaire card-back thumbnails, previously unreproduced, need owner-browser confirmation. Mahjong partially exposed spatial targets and long Solitaire stacks still require physical comfort review.

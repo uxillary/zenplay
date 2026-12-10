@@ -1,6 +1,8 @@
 # ZenPlay 2.0 — ZP01 owner review
 
-**Current — 10 December 2026 (Europe/London):** ZP05A.1 and ZP05B are owner visually accepted. [ZP05C remaining-game polish](ZP05C.md) covers Pairs, Fifteen Puzzle, Noughts & Crosses and Flags Quiz for local owner visual review. See the [roadmap](roadmap.md), [current polish backlog and release gates](ZP05C.md) and [exact Mahjong artwork handoff](../../assets/README.md). Run `npm run preview -- --host 127.0.0.1 --port 4190 --strictPort` after `npm run build`; all eight game preview links and before/after evidence are in ZP05C. The ZP01 review below is historical reference. Stop after ZP05C for owner visual acceptance; do not commit, merge, deploy or publish.
+**Latest — ZP06, 10 December 2026:** [The personal games room](ZP06.md) is ready for local owner visual review: saved games first, favourites/recent games, the illustrated library and existing personal records. [Homepage preview](http://127.0.0.1:4173/). ZP05D implementation is consolidated into ZP05C; ZP05C owner visual acceptance is confirmed on 10 December 2026. The dated ZP05C/ZP01 notes below are historical. Stop after ZP06; retain release gates; no deploy, publish or merge.
+
+**Previous ZP05C handoff — 10 December 2026 (superseded above):** ZP05A.1 and ZP05B are owner visually accepted. [ZP05C remaining-game polish](ZP05C.md) covers Pairs, Fifteen Puzzle, Noughts & Crosses and Flags Quiz for local owner visual review. See the [roadmap](roadmap.md), [current polish backlog and release gates](ZP05C.md) and [exact Mahjong artwork handoff](../../assets/README.md). Run `npm run preview -- --host 127.0.0.1 --port 4190 --strictPort` after `npm run build`; all eight game preview links and before/after evidence are in ZP05C. The ZP01 review below is historical reference. Stop after ZP05C for owner visual acceptance; do not commit, merge, deploy or publish.
 
 Open [the visual review](index.html), or run this from the repository root:
 
