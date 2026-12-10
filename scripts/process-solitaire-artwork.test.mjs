@@ -84,3 +84,23 @@ test('oversized browser output fails its budget and is not made available', () =
   assert.match(result.manifest.errors[0], /budget/)
   assert.deepEqual(result.manifest.assets, {})
 }))
+
+test('explicit imports preserve named originals, fit/pad proportionally, reject uncleared corners and allow cropped derivations', () => fixture(async paths => {
+  const original = await png(1024,1536), name='Owner supplied.png'
+  await writeFile(join(paths.source,name),original)
+  const config={browserWidth:360,quality:78,selectableWhenComplete:true,assets:{queen_of_hearts:{source:name,inset:0,fit:'contain',reviewed:true}}}
+  await writeFile(join(paths.source,'imports.json'),JSON.stringify(config))
+  assert.equal((await processArtwork(paths)).ok,false,'full-bleed ink must fail corner clearance')
+  const paddedMaster=await sharp(original).resize(600,900).extend({left:212,right:212,top:318,bottom:318,background:'#fffdf6'}).png().toBuffer()
+  await writeFile(join(paths.source,name),paddedMaster)
+  config.assets.queen_of_hearts.inset=72
+  config.assets.queen_of_hearts.crop={left:20,top:30,width:984,height:1476}
+  await writeFile(join(paths.source,'imports.json'),JSON.stringify(config))
+  const result=await processArtwork(paths)
+  assert.equal(result.ok,true)
+  assert.equal(result.manifest.selectable,false,'one valid card must not advertise a complete collection')
+  assert.deepEqual([result.manifest.assets.queen_of_hearts.width,result.manifest.assets.queen_of_hearts.height],[360,540])
+  assert.equal(result.manifest.assets.queen_of_hearts.inspection.cornerInkPixels,0)
+  assert.deepEqual(await readFile(join(paths.source,name)),paddedMaster)
+  assert.deepEqual((await processArtwork(paths)).unchanged,[name])
+}))

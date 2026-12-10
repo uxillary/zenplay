@@ -18,10 +18,23 @@ test('settings have readable, safe defaults', () => {
   assert.equal(defaultSettings.simpleMode, false)
   assert.equal(defaultSettings.solitaireTableTheme, 'classic-green')
   assert.equal(defaultSettings.solitaireCardStyle, 'classic')
-  assert.equal(defaultSettings.solitaireCardFaces, 'simplified')
+  assert.equal(defaultSettings.solitaireCardFaces, 'traditional')
   assert.equal(defaultSettings.solitaireCardBack, 'classic-blue')
+  assert.equal(defaultSettings.solitaireCollection, 'classic')
   assert.equal(defaultSettings.solitaireVerboseFeedback, false)
   assert.equal(defaultSettings.solitaireShowPossibleMoves, false)
+})
+
+test('optional Heritage preferences persist without changing a legacy appearance or game variant', () => {
+  const legacy = parseSettings(JSON.stringify({version:5,settings:{solitaireCardBack:'traditional-red',solitaireCardFaces:'simplified',drawMode:'three'}}))
+  assert.equal(legacy.solitaireCollection,'classic')
+  assert.equal(legacy.solitaireCardBack,'traditional-red')
+  const heritage = parseSettings(serializeSettings({...legacy,solitaireCollection:'heritage',solitaireCardBack:'heritage-blue'}))
+  assert.equal(heritage.solitaireCollection,'heritage')
+  assert.equal(heritage.solitaireCardBack,'heritage-blue')
+  assert.equal(heritage.solitaireCardFaces,'simplified')
+  assert.equal(heritage.drawMode,'three')
+  assert.equal(parseSettings(JSON.stringify({solitaireCollection:'unknown'})).solitaireCollection,'classic')
 })
 
 test('legacy saved settings retain existing preferences and migrate card size', () => {
@@ -78,7 +91,7 @@ test('Solitaire card faces default, validate, persist and switch independently o
     getItem: () => stored,
     setItem: (_key: string, value: string) => { stored = value },
   }
-  assert.equal(loadSettings(storage).solitaireCardFaces, 'simplified')
+  assert.equal(loadSettings(storage).solitaireCardFaces, 'traditional')
   assert.equal(parseSettings(JSON.stringify({ solitaireCardFaces: 'invalid' })).solitaireCardFaces, 'simplified')
   const classic = { ...defaultSettings, solitaireCardStyle: 'large-print' as const, solitaireCardFaces: 'traditional' as const }
   assert.equal(saveSettings(classic, storage), true)

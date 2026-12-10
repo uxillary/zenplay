@@ -9,7 +9,7 @@ import { gameContent, gameTips } from './publicContent'
 
 const homeGameOrder: readonly GameId[] = ['solitaire', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
 
-export const AppFrame = ({ solitaire = false, workspace = false, children }: { solitaire?: boolean; workspace?: boolean; children: ReactNode }) => <>
+export const AppFrame = ({ solitaire = false, workspace = false, solitaireTableTheme = 'classic-green', children }: { solitaire?: boolean; workspace?: boolean; solitaireTableTheme?: string; children: ReactNode }) => <>
   <a href="#main-content" onClick={(event) => {
     if (!shouldHandleLinkClick(event)) return
     event.preventDefault()
@@ -18,7 +18,7 @@ export const AppFrame = ({ solitaire = false, workspace = false, children }: { s
     main?.focus()
     main?.scrollIntoView()
   }} className="sr-only focus:not-sr-only focus:absolute focus:z-50 zen-game-button">Skip to content</a>
-  <main id="main-content" tabIndex={-1} className={`zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6 ${workspace ? 'zen-app-frame--workspace' : ''} ${solitaire ? 'zen-app-frame--solitaire' : ''}`}>
+  <main id="main-content" tabIndex={-1} data-table-theme={solitaire?solitaireTableTheme:undefined} className={`zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6 ${workspace ? 'zen-app-frame--workspace' : ''} ${solitaire ? 'zen-app-frame--solitaire' : ''}`}>
     <div className={`zen-app-panel mx-auto min-h-[calc(100dvh-1.5rem)] max-w-7xl p-4 md:min-h-[calc(100dvh-3rem)] md:p-8 ${workspace ? 'zen-app-panel--workspace' : ''} ${solitaire ? 'zen-app-panel--solitaire' : ''}`}>
       {children}
     </div>

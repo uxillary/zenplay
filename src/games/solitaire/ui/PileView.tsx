@@ -1,4 +1,4 @@
-import type { PointerEvent } from 'react'
+import type { PointerEvent, CSSProperties } from 'react'
 import type { Card } from '../model/types'
 import type { SolitaireCardFaces } from '../../../lib/settings'
 import { CardView } from './CardView'
@@ -48,6 +48,9 @@ export const PileView = ({
   motionEnabled,
   cardFaces,
 }: Props) => {
+  const faceUpCount = cards.filter(card=>card.faceUp).length
+  const faceDownCount = cards.length-faceUpCount
+  const pileStyle = { '--zen-faceup-step': `clamp(var(--zen-min-step, 34px), calc((var(--zen-tableau-room, 560px) - var(--zen-card-height) - ${faceDownCount} * var(--zen-facedown-step)) / ${Math.max(1,faceUpCount-1)}), var(--zen-preferred-step, 60px))` } as CSSProperties
   const topOffsetFor = (index: number) => {
     const faceUpCount = cards.slice(0, index).filter((card) => card.faceUp).length
     return `calc(${faceUpCount} * var(--zen-faceup-step) + ${index - faceUpCount} * var(--zen-facedown-step))`
@@ -73,6 +76,7 @@ export const PileView = ({
       onClick={onPileClick}
       data-solitaire-drop={`tableau:${columnIndex}`}
       role="group"
+      style={pileStyle}
       aria-label={ariaLabel || `Tableau column ${columnIndex + 1}`}
     >
       {cards.map((card, index) => {
@@ -87,6 +91,7 @@ export const PileView = ({
           >
           <CardView
             card={card}
+            covered={index < cards.length-1}
             cardFaces={cardFaces}
             selected={selectedCardId === card.id}
             hinted={hintedCardId === card.id}

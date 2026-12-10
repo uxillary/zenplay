@@ -13,17 +13,17 @@
   --zp-brand-rule: #c7bea9;
   --zp-brand-gold: #92703c;
   --zp-brand-focus: #995218;
-  --zp-brand-radius: 5px;
+  --zp-brand-radius: 7px;
   font-family: var(--zp-font-body);
 }
 .dark {
-  --zp-brand-paper: #292b29;
-  --zp-brand-panel: #333831;
+  --zp-brand-paper: #192b27;
+  --zp-brand-panel: #253a32;
   --zp-brand-ink: #f5eddb;
   --zp-brand-muted: #c4c7b7;
   --zp-brand-accent: #d1dfbe;
   --zp-brand-on-accent: #21392d;
-  --zp-brand-rule: #646955;
+  --zp-brand-rule: #5e7160;
   --zp-brand-gold: #d7b77c;
   --zp-brand-focus: #ffe19a;
 }
@@ -128,4 +128,11 @@ main.zen-app-frame:has(.zen-home) { padding: 0; overflow: visible; background: v
 .high-contrast .zen-home .zp-primary-link { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .zen-home *, .zen-home *::before, .zen-home *::after { transition: none !important; animation: none !important; } }
 .reduced-motion .zen-home * { transition: none !important; animation: none !important; }
+/* A light falling across paper ties discovery to the games room. */
+.zen-home { background-image: radial-gradient(ellipse at 55% 0, #fff9e84d, transparent 65%); }
+.dark .zen-home { background-image: radial-gradient(ellipse at 55% 0, #c6aa6a0c, transparent 65%); }
+.zen-home .zen-game-card { border-color: color-mix(in srgb,var(--zp-brand-rule) 65%,transparent); box-shadow: 0 2px 3px #30291808; }
+.zen-home .zen-game-card__open:active { transform: translateY(1px); }
+.zen-home [data-screen-heading]:focus-visible { outline-color: var(--zp-brand-focus); }
+.high-contrast .zen-home { background-image: none; }
 @media (forced-colors: active) { .zen-home .zp-primary-link { border: 2px solid ButtonText; }.zen-home .zen-game-card { border: 1px solid CanvasText; } }

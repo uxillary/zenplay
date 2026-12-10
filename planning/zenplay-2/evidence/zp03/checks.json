@@ -225,9 +225,7 @@
       "clipping": "visible"
     }
   ],
-  "captures": [
-    "sudoku-dark"
-  ],
+  "captures": [],
   "errors": [],
   "checks": [
     "touch and keyboard Sudoku",

@@ -11,7 +11,7 @@
 .zen-card-corner { padding: 1px 2px; letter-spacing: -.025em; }
 .zen-card-face:not(.zen-card-face--simplified) .zen-card-corner { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
 .zen-card-corner__suit { width: .85em; height: .85em; }
-.zen-card-art--heritage { object-fit: fill; }
+.zen-card-art--heritage { object-fit: contain; background: #fffdf6; }
 .zen-card-accessible-suit { display: none; }
 .high-contrast .zen-card-face :is(img.zen-card-art,.zen-card-portrait) { display: none; }
 .high-contrast .zen-card-accessible-suit { display: block; position: absolute; width: 55%; height: 55%; right: 3%; bottom: 4%; }
@@ -51,7 +51,7 @@ dialog.zen-dialog:has(.zen-appearance-panel) { padding: clamp(12px,4vw,24px); wi
 .zen-appearance-choice { display: flex; min-height: 44px; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; border: 1px solid var(--zp-border); border-radius: 6px; padding: .6rem .35rem; font-size: .75rem; line-height: 1.3; background: var(--zp-panel); color: var(--zp-text); }
 .zen-appearance-choice[aria-pressed='true'] { border-color: var(--zp-brand-accent); box-shadow: inset 0 0 0 2px var(--zp-brand-accent); background-color: var(--zp-green-soft); }
 .zen-appearance-choice[aria-pressed='true'] > span:last-child::after { content: ' ✓'; font-weight: 800; }
-.zen-appearance-choice img { width: 39px; height: 55px; object-fit: fill; border-radius: 3px; box-shadow: 0 2px 4px #0002; }
+.zen-back-preview img { width: 39px; height: 55px; object-fit: contain; border-radius: 3px; box-shadow: 0 2px 4px #0002; }
 .zen-surface-swatch { display: block; width: 100%; height: 2.25rem; border-radius: 3px; box-shadow: inset 0 1px 5px #0003; background-image: repeating-linear-gradient(120deg,#fff1 0 1px,transparent 1px 4px); }
 .zen-deck-choice { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; padding-inline: .85rem; gap: .85rem; text-align: left; }
 .zen-deck-choice > span { min-width: 0; }
@@ -89,3 +89,141 @@ dialog.zen-dialog:has(.zen-appearance-panel) { padding: clamp(12px,4vw,24px); wi
 @media (prefers-reduced-motion: reduce) { .zen-invalid-move .zen-card-selected { animation: none; } }
 .reduced-motion .zen-invalid-move .zen-card-selected, .motion-reduce .zen-card-selected { animation: none; }
 @media (forced-colors: active) { .zen-appearance-choice[aria-pressed='true'] { outline: 3px solid Highlight; }.zen-card-face { border: 2px solid CanvasText; }.zen-card-suit--red { color: LinkText; }.zen-solitaire-stats { color: CanvasText; } }
+
+/* ZP04B/C: a continuous environment, with a composed seven-column playing area. */
+html:has(.zen-app-frame--solitaire) { --zp-app-bg:#194f3b; }
+html:has(.zen-app-frame--solitaire[data-table-theme='midnight-blue']) { --zp-app-bg:#182f48; }
+html:has(.zen-app-frame--solitaire[data-table-theme='burgundy']) { --zp-app-bg:#572d3d; }
+main.zen-app-frame--solitaire {
+  --zen-environment: #194f3b; --zen-environment-deep: #0e3026;
+  padding: 0; background-color: var(--zen-environment); color: #f7efdc;
+  background-image: radial-gradient(ellipse at 48% 22%,#dcc79312,transparent 64%),repeating-linear-gradient(115deg,#ffffff03 0 1px,#00000003 1px 2px,transparent 2px 5px),linear-gradient(165deg,var(--zen-environment),var(--zen-environment-deep));
+  background-size: 100% 100%,5px 5px,100% 100%; min-height: 100dvh;
+}
+main.zen-app-frame--solitaire[data-table-theme='midnight-blue'] { --zen-environment:#182f48; --zen-environment-deep:#0c1a2b; }
+main.zen-app-frame--solitaire[data-table-theme='burgundy'] { --zen-environment:#572d3d; --zen-environment-deep:#301a27; }
+.dark main.zen-app-frame--solitaire { --zen-environment:#123d30; --zen-environment-deep:#071f19; }
+.dark main.zen-app-frame--solitaire[data-table-theme='midnight-blue'] { --zen-environment:#12253b; --zen-environment-deep:#09131f; }
+.dark main.zen-app-frame--solitaire[data-table-theme='burgundy'] { --zen-environment:#412333; --zen-environment-deep:#23131f; }
+.zen-app-frame--solitaire .zen-app-panel--solitaire { max-width:none; padding:0; min-height:100dvh; }
+.zen-app-frame--solitaire .zen-game-shell { display:flex; flex-direction:column; gap:0; min-height:100dvh; }
+.zen-app-frame--solitaire .zen-game-shell__header { width:100%; max-width:1220px; margin-inline:auto; flex:0 0 auto; border:0; padding: max(.65rem,env(safe-area-inset-top)) clamp(.5rem,3vw,2.25rem) .6rem; color:#f7efdc; }
+.zen-app-frame--solitaire .zen-game-shell__header .zen-game-title { font-size:clamp(1.35rem,2.4vw,1.8rem); color:#f7efdc; }
+.zen-app-frame--solitaire .zen-game-shell__header .zen-game-button { color:#eee6ce; background:transparent; }
+.zen-app-frame--solitaire .zen-game-shell__header .zen-game-button:hover { background:#fff1; }
+.zen-app-frame--solitaire .zen-game-stage { display:flex; flex:1; min-width:0; }
+.zen-app-frame--solitaire .zen-solitaire-table {
+  --zen-felt:var(--zen-environment); max-width:none; width:100%; flex:1;
+  border:0; border-radius:0; box-shadow:none; background:transparent; margin:0;
+  min-height:0; padding:clamp(.65rem,1.5vw,1.3rem) max(clamp(.75rem,2.4vw,2.5rem),env(safe-area-inset-right)) 0 max(clamp(.75rem,2.4vw,2.5rem),env(safe-area-inset-left)); gap:clamp(1rem,3vh,2rem);
+}
+.zen-app-frame--solitaire .zen-solitaire-table > * {
+  --zen-card-gap:clamp(3px,1.8cqw,28px);
+  --zen-card-width:min(116px,calc((min(100cqw,1120px) - 6 * var(--zen-card-gap)) / 7));
+  --zen-card-height:calc(var(--zen-card-width) * 1.5);
+  --zen-facedown-step:clamp(9px,calc(var(--zen-card-width) * .17),19px);
+  --zen-min-step:clamp(28px,calc(var(--zen-card-width) * .26),34px);
+  --zen-preferred-step:clamp(32px,calc(var(--zen-card-width) * .48),60px);
+}
+.zen-app-frame--solitaire .zen-solitaire-table.zen-large-cards > * { --zen-card-width:min(132px,calc((min(100cqw,1120px) - 6 * var(--zen-card-gap)) / 7)); }
+.zen-app-frame--solitaire .zen-solitaire-table[data-card-style='large-print'] > *,
+.simple-mode .zen-app-frame--solitaire .zen-solitaire-table > * { --zen-min-step:clamp(38px,calc(var(--zen-card-width) * .38),52px); --zen-preferred-step:clamp(42px,calc(var(--zen-card-width) * .52),68px); }
+.zen-app-frame--solitaire .zen-card-row { width:calc(7 * var(--zen-card-width) + 6 * var(--zen-card-gap)); max-width:100%; margin-inline:auto; flex:0 0 auto; padding-bottom:3px; }
+.zen-app-frame--solitaire :is(.zen-top-card-row,.zen-card-grid) { display:grid; grid-template-columns:repeat(7,var(--zen-card-width)); gap:var(--zen-card-gap); justify-content:start; }
+.zen-app-frame--solitaire :is(.zen-top-card-group,.zen-foundation-grid) { display:contents; }
+.zen-app-frame--solitaire .zen-foundation-grid > button:first-child { grid-column:4; }
+.zen-app-frame--solitaire .zen-solitaire-table > .zen-solitaire-toolbar {
+  order:4; position:sticky; bottom:0; z-index:60; align-self:center; flex:0 0 auto;
+  width:min(100%,1024px); margin-top:auto; gap:.25rem; border-top:1px solid #d7b77c24;
+  background:var(--zen-felt); padding:.55rem .35rem max(.55rem,env(safe-area-inset-bottom));
+}
+.zen-app-frame--solitaire .zen-solitaire-action { font-size:.8125rem; min-height:48px; padding:.35rem .5rem; }
+.zen-app-frame--solitaire .zen-solitaire-context { min-height:1.5rem; }
+.zen-app-frame--solitaire .zen-solitaire-stats { font-variant-numeric:tabular-nums; font-size:.8125rem; opacity:.85; }
+.zen-app-frame--solitaire .zen-solitaire-action__icon { width:1.45rem; height:1.45rem; stroke-width:1.8; }
+.zen-app-frame--solitaire .zen-card-face { background:linear-gradient(135deg,#fffef9,#faf7ee); box-shadow:inset 0 1px #fff,0 1px 1px #0005,1px 4px 5px #00110b45,2px 8px 14px #00110b22; }
+.zen-app-frame--solitaire .zen-card-back { border:1px solid #e3dcc8; box-shadow:0 2px 3px #0004,0 4px 7px #0002; }
+.zen-card-covered .zen-card-corner--top { flex-direction:row; gap:.1em; align-items:center; }
+.zen-card-covered.zen-card-face .zen-card-corner--top { font-size:clamp(15px,calc(var(--zen-card-width) * .30),24px); }
+.zen-card-covered .zen-card-corner--top .zen-card-corner__suit { width:.72em; height:.72em; margin-top:0; }
+.zen-card-covered .zen-card-corner--bottom { visibility:hidden; }
+.zen-card-face:not(.zen-card-face--simplified) .zen-card-corner { font-size:clamp(15px,calc(var(--zen-card-width) * .25),24px); }
+.zen-playing-card:has(.zen-card-art--heritage) .zen-card-corner { background:#fffdf6; }
+:is(.zen-appearance-preview,.zen-deck-sample) { --zen-card-height:calc(var(--zen-card-width) * 1.5); }
+.zen-card-art--heritage { border-radius:inherit; }
+[data-card-style='large-print'] .zen-card-art--heritage { padding:4%; }
+.zen-app-frame--solitaire .zen-card-placeholder { border-color:#f3e4ba38; color:#f3e4ba65; background:#00130d12; box-shadow:inset 0 1px 4px #0002; }
+.zen-drag-layer .zen-playing-card { box-shadow:0 10px 22px #0006,0 2px 3px #0005; }
+.zen-card-position { transition:top 110ms ease-out,opacity 90ms ease-out; }
+.zen-card-enter { animation-duration:110ms; }
+.zen-card-flip { animation-duration:130ms; }
+@media(min-width:768px) { .zen-app-frame--solitaire .zen-solitaire-toolbar { justify-content:center; }.zen-app-frame--solitaire .zen-solitaire-context { flex:0 1 auto; margin-left:1rem; } }
+@media(max-width:767px) { html:has(.zen-app-frame--solitaire) { scrollbar-gutter:auto; overflow-y:auto; }.zen-app-frame--solitaire .zen-solitaire-table > * { --zen-card-gap:clamp(3px,.8cqw,5px); }.zen-app-frame--solitaire .zen-game-shell__header { padding-top:max(.3rem,env(safe-area-inset-top)); padding-bottom:.3rem; }.zen-app-frame--solitaire .zen-solitaire-action { flex-direction:column; font-size:.6875rem; padding:.25rem .05rem; }.zen-app-frame--solitaire .zen-solitaire-toolbar { grid-template-columns:repeat(5,minmax(0,1fr)); }.zen-app-frame--solitaire .zen-solitaire-context { grid-column:1/-1; }.zen-app-frame--solitaire .zen-solitaire-table { gap:.9rem; } }
+@media(max-height:500px) and (min-width:600px) { .zen-app-frame--solitaire .zen-game-shell__header { padding-block:.25rem; }.zen-app-frame--solitaire .zen-solitaire-table > * { --zen-card-width:min(84px,calc((100cqw - 6 * var(--zen-card-gap)) / 7)); }.zen-app-frame--solitaire .zen-solitaire-toolbar { padding-block:.2rem; }.zen-app-frame--solitaire .zen-solitaire-action { min-height:44px; } }
+@media(max-width:300px) { .zen-app-frame--solitaire .zen-solitaire-table > * { --zen-card-width:40px; --zen-card-gap:4px; }.zen-app-frame--solitaire .zen-card-row { width:100%; overflow-x:auto; }.zen-app-frame--solitaire .zen-top-card-row,.zen-app-frame--solitaire .zen-card-grid { width:max-content; } }
+.high-contrast main.zen-app-frame--solitaire { background-image:none; }
+.high-contrast .zen-card-covered .zen-card-corner--top { background:#fff; }
+.high-contrast .zen-app-frame--solitaire .zen-solitaire-table > * { --zen-min-step:38px; }
+.high-contrast .zen-app-frame--solitaire :is(.zen-card-face,.zen-card-back) { border-width:3px; }
+:is(.zen-solitaire-table,.zen-appearance-preview,.zen-drag-layer)[data-card-style='large-print'] .zen-card-face:not(.zen-card-face--simplified) .zen-card-corner { font-size:clamp(19px,calc(var(--zen-card-width) * .32),28px); }
+:is(.zen-solitaire-table,.zen-appearance-preview,.zen-drag-layer)[data-card-style='large-print'] .zen-card-covered .zen-card-corner--top { font-size:clamp(19px,calc(var(--zen-card-width) * .36),28px); }
+.high-contrast .zen-app-frame--solitaire :where(a,button,summary):focus-visible { outline:4px solid #ffe19a; outline-offset:-3px; box-shadow:0 0 0 2px #000; }
+@media(forced-colors:active) { main.zen-app-frame--solitaire { background:Canvas; color:CanvasText; }.zen-app-frame--solitaire .zen-game-shell__header .zen-game-title,.zen-app-frame--solitaire .zen-game-shell__header .zen-game-button { color:CanvasText; }.zen-app-frame--solitaire .zen-card-placeholder { border-color:CanvasText; }.zen-app-frame--solitaire .zen-solitaire-table > .zen-solitaire-toolbar { background:Canvas; }.zen-app-frame--solitaire .zen-solitaire-stats { color:CanvasText; } }
+
+/* Choosing a table: compact comparisons with a larger shared live sample. */
+dialog.zen-dialog:has(.zen-appearance-panel) { width:min(46rem,calc(100% - 24px)); }
+.zen-appearance-panel { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem 1rem; }
+.zen-appearance-panel > .zen-appearance-preview,.zen-decks,.zen-appearance-reading,.zen-appearance-footer { grid-column:1/-1; }
+.zen-appearance-panel .zen-appearance-preview { --zen-card-width:64px; padding:1rem; gap:1.15rem; }
+.zen-appearance-panel legend { font-size:.8125rem; padding-bottom:.35rem; }
+.zen-deck-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.65rem; }
+.zen-deck-choice { display:flex; flex-wrap:nowrap; padding:.65rem; gap:.75rem; }
+.zen-deck-choice small { font-size:.7rem; line-height:1.4; }
+.zen-deck-sample { --zen-card-width:43px; display:flex; gap:4px; flex:0 0 auto; }
+.zen-deck-choice .zen-deck-sample { width:auto; height:auto; }
+.zen-deck-sample .zen-card-corner { font-size:11px!important; padding:0 1px; }
+.zen-deck-sample .zen-card-corner__suit { width:.7em; height:.7em; }
+.zen-deck-choice[aria-pressed='true'] > span:last-child::after { content:' ✓ Selected'; display:block; font-size:.6875rem; }
+.zen-back-choices { grid-template-columns:repeat(auto-fit,minmax(min(100%,3.3rem),1fr)); gap:.3rem; }
+.zen-back-choices .zen-appearance-choice { font-size:.625rem; padding:.35rem .2rem; gap:.3rem; }
+.zen-back-choices img { display:block; width:100%; height:100%; object-fit:contain; }
+.zen-surface-choices { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; }
+.zen-surface-choices .zen-appearance-choice { font-size:.6875rem; padding:.35rem; }
+.zen-surface-swatch { height:2.8rem; }
+.zen-appearance-reading { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.4rem; }
+.zen-appearance-reading legend { grid-column:1/-1; }
+.zen-appearance-reading .zen-toggle-row { font-size:.75rem; padding:.45rem; gap:.3rem; }
+.zen-appearance-reading input { flex:0 0 auto; }
+.zen-appearance-footer { display:flex; align-items:center; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
+.zen-appearance-note { color:var(--zp-muted); font-size:.75rem; flex:1 1 12rem; }
+.zen-appearance-footer .zen-game-button { font-size:.75rem; }
+@media(max-width:600px) { .zen-appearance-panel { grid-template-columns:minmax(0,1fr); gap:.65rem; }.zen-deck-choices { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }.zen-deck-choice { flex-direction:column; gap:.35rem; text-align:center; padding:.45rem; }.zen-deck-choice small { display:none; }.zen-back-choices { grid-template-columns:repeat(5,minmax(0,1fr)); }.zen-appearance-reading { grid-template-columns:repeat(2,minmax(0,1fr)); }.zen-appearance-reading .zen-toggle-row:last-child { grid-column:1/-1; }.zen-appearance-footer { gap:.5rem; } }
+@media(max-width:300px) { .zen-deck-choices,.zen-surface-choices,.zen-back-choices,.zen-appearance-reading { grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr)); }.zen-deck-choice { flex-wrap:wrap; } }
+
+/* Collection shelves share the same treatment with Mahjong. */
+.zen-appearance-panel > .zen-appearance-backs { grid-column:1/-1; }
+.zen-appearance-panel > fieldset:has(.zen-surface-choices) { grid-column:1/-1; }
+.zen-appearance-choice { position:relative; border-color:color-mix(in srgb,var(--zp-border) 60%,transparent); border-radius:7px; background:color-mix(in srgb,var(--zp-panel) 80%,var(--zp-panel-alt)); transition:background 120ms,border-color 120ms; }
+.zen-appearance-choice:hover:not(:disabled) { border-color:var(--zp-brand-accent); background:var(--zp-panel-alt); }
+.zen-appearance-choice:active:not(:disabled) { translate:0 1px; }
+.zen-appearance-choice[aria-pressed='true'] { background:color-mix(in srgb,var(--zp-brand-accent) 9%,var(--zp-panel)); box-shadow:inset 0 0 0 1px var(--zp-brand-accent); }
+.zen-appearance-choice[aria-pressed='true']::before { content:'✓'; position:absolute; top:5px; right:5px; display:grid; place-items:center; width:1.15rem; height:1.15rem; border-radius:50%; font:700 .7rem/1 var(--zp-font-body); color:var(--zp-brand-on-accent); background:var(--zp-brand-accent); z-index:2; }
+.zen-appearance-choice[aria-pressed='true'] > span:last-child::after { content:none; }
+.zen-deck-choice[aria-pressed='true'] > span:last-child::after { content:none; }
+.zen-back-choices { grid-template-columns:repeat(5,minmax(0,1fr)); gap:.5rem; }
+.zen-back-choices .zen-appearance-choice { padding:.7rem .25rem .5rem; font-size:.7rem; justify-content:start; }
+.zen-back-preview { display:block; width:clamp(32px,7vw,48px); aspect-ratio:2/3; flex:0 0 auto; border-radius:4px; background:repeating-linear-gradient(45deg,#315164 0 2px,#ced4d1 2px 3px,#315164 3px 6px); box-shadow:1px 3px 5px #001a1930; }
+.zen-back-preview img { margin:0; flex:none; }
+.zen-deck-sample .zen-playing-card { flex-shrink:0; }
+.zen-surface-choices .zen-appearance-choice { padding:.45rem; font-size:.75rem; }
+.zen-app-frame--solitaire .zen-solitaire-table > .zen-solitaire-toolbar { background:linear-gradient(#ffffff05,#0000000c),var(--zen-felt); border-radius:10px 10px 0 0; box-shadow:0 -6px 24px #00130c0c; }
+.zen-app-frame--solitaire .zen-solitaire-action { border-color:transparent; background:transparent; }
+.zen-app-frame--solitaire .zen-solitaire-action:hover:not(:disabled) { background:#fff1; }
+.zen-card-selected { outline-color:#f2d38d; box-shadow:0 0 0 2px #ebcf83,1px 7px 13px #00110b66; }
+.high-contrast .zen-appearance-choice { border:2px solid currentColor; }
+.high-contrast .zen-app-frame--solitaire .zen-card-face { background:#fff; }
+.high-contrast .zen-app-frame--solitaire .zen-solitaire-action { border:1px solid white; }
+.high-contrast .zen-back-preview { background:#fff; }
+@media(max-width:600px) { .zen-back-choices { gap:.3rem; }.zen-back-choices .zen-appearance-choice { font-size:.625rem; }.zen-appearance-panel .zen-appearance-preview { --zen-card-width:58px; padding:.85rem; }.zen-deck-sample { --zen-card-width:40px; }.zen-appearance-choice[aria-pressed='true']::before { top:3px; right:3px; } }
+@media(max-width:359px) { .zen-app-frame--solitaire .zen-solitaire-table { padding-inline:max(.6rem,env(safe-area-inset-left)) max(.6rem,env(safe-area-inset-right)); } }
+@media(forced-colors:active) { .zen-appearance-choice[aria-pressed='true'] { outline:3px solid Highlight; outline-offset:-3px; }.zen-appearance-choice[aria-pressed='true']::before { color:HighlightText; background:Highlight; forced-color-adjust:none; } }

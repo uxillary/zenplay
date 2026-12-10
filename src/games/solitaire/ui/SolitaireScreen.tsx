@@ -13,6 +13,8 @@ import type { Card, Location, Move, SolitaireState, StockDrawCount } from '../mo
 import { CardView } from './CardView'
 import { AppearancePanel } from './AppearancePanel'
 import { SolitaireActionButton } from './SolitaireActionButton'
+import { ArtworkContext } from './artworkContext'
+import { appearanceStyle, collectionFor } from './collections'
 import { PileView } from './PileView'
 import { describeSelectedSolitaireCard, describeSolitaireCard } from './cardAccessibility'
 import { foundationGuideSuits } from './cardArtwork'
@@ -99,6 +101,7 @@ const ToolbarIcon = ({ name }: { name: 'new' | 'undo' | 'hint' | 'menu' | 'appea
 export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery, onSettingChange }: Props) => {
   const [state, dispatch] = useReducer(reducer, undefined, createInitialState)
   const [ready, setReady] = useState(false)
+  const tableRef = useRef<HTMLDivElement>(null)
   const [gameDrawMode, setGameDrawMode] = useState(settings.drawMode)
   const session = useRef<{ sessionId: string; createdAt: string } | null>(null)
   const persistenceQueue = useRef<Promise<void>>(Promise.resolve())
@@ -122,6 +125,26 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
   const clickSuppressionTimeout = useRef<number | null>(null)
   const motionEnabled = !settings.reducedMotion
   const autoFinishPlan = useMemo(() => getAutoFinishPlan(state), [state])
+
+  useEffect(() => {
+    const table = tableRef.current
+    if (!ready || !table) return
+    const toolbar = table.querySelector<HTMLElement>('.zen-solitaire-toolbar')
+    const header = table.closest('.zen-game-shell')?.querySelector('header')
+    const update = () => {
+      const tableau = table.querySelector<HTMLElement>('[aria-label="Solitaire tableau"]')
+      if (!tableau) return
+      const room = (window.visualViewport?.height ?? window.innerHeight) - (tableau.getBoundingClientRect().top + window.scrollY) - (toolbar?.getBoundingClientRect().height ?? 80) - 24
+      table.style.setProperty('--zen-tableau-room', `${Math.max(160,room)}px`)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(table)
+    if (toolbar) observer.observe(toolbar)
+    if (header) observer.observe(header)
+    window.visualViewport?.addEventListener('resize',update)
+    update()
+    return () => { observer.disconnect(); window.visualViewport?.removeEventListener('resize',update) }
+  }, [ready,settings.solitaireCardFaces,settings.solitaireCardStyle])
 
   useEffect(() => {
     let mounted = true
@@ -306,7 +329,8 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
   const beginPointer = (location: Location, cardId: string, cards: Card[], event: PointerEvent<HTMLElement>) => {
     if (pointerGesture.current || !cards.length || !canStartDragPointer(event.pointerType, event.button)) return
     const rect = event.currentTarget.getBoundingClientRect()
-    const step = getComputedStyle(event.currentTarget).getPropertyValue('--zen-faceup-step').trim()
+    const nextCard = event.currentTarget.parentElement?.nextElementSibling?.querySelector('.zen-playing-card')
+    const step = `${nextCard ? Math.max(0,nextCard.getBoundingClientRect().top-rect.top) : 32}px`
     pointerGesture.current = {
       target: event.currentTarget,
       pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
@@ -486,7 +510,11 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
   })
 
   return (
+    <ArtworkContext.Provider value={collectionFor(settings.solitaireCollection).artwork}>
     <div
+      ref={tableRef}
+      style={appearanceStyle(settings)}
+      data-collection={collectionFor(settings.solitaireCollection).id}
       className={`zen-solitaire-table relative flex min-h-0 flex-col ${dragging ? 'zen-is-dragging' : ''} ${invalidMove ? 'zen-invalid-move' : ''} ${(settings.gamePieceScale === 'large') ? 'zen-large-cards' : ''} ${settings.reducedMotion ? 'motion-reduce' : ''}`}
       data-table-theme={settings.solitaireTableTheme}
       data-card-style={settings.solitaireCardStyle}
@@ -640,7 +668,8 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
       </div>
 
       {dragging ? createPortal((
-        <div className="zen-drag-layer" data-card-style={settings.solitaireCardStyle} aria-hidden="true" style={{
+        <div className="zen-drag-layer" data-card-style={settings.solitaireCardStyle} data-card-back={settings.solitaireCardBack} aria-hidden="true" style={{
+          ...appearanceStyle(settings),
           '--zen-card-width': `${dragging.width}px`,
           '--zen-card-height': `${dragging.height}px`,
           '--zen-faceup-step': dragging.step,
@@ -739,5 +768,6 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
         </GameDialog>
       ) : null}
     </div>
+    </ArtworkContext.Provider>
   )
 }

@@ -52,6 +52,8 @@ main.zen-app-frame--workspace {
   outline-color: var(--zp-brand-focus); box-shadow: 0 0 0 2px var(--zp-brand-paper);
 }
 [data-screen-heading]:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+/* Route announcements retain focus without inheriting sticky keyboard modality. */
+[data-screen-heading][data-route-focus='pointer']:focus { outline: none; box-shadow: none; }
 /* Native top layer provides background isolation; no click-through dismissals. */
 html:has(dialog[open]) { overflow-y: hidden; }
 dialog.zen-dialog {
@@ -62,7 +64,7 @@ dialog.zen-dialog {
   background: var(--zp-brand-panel); color: var(--zp-brand-ink);
   box-shadow: 0 24px 90px #0005; line-height: 1.6;
 }
-dialog.zen-dialog::backdrop { background: #12251fcc; }
+dialog.zen-dialog::backdrop { background: #091b17b8; backdrop-filter: blur(5px); }
 .zen-dialog h2 { font: 400 1.875rem/1.15 var(--zp-font-display); letter-spacing: -.025em; }
 .zen-dialog-description { color: var(--zp-muted); font-size: 1rem; }
 .zen-dialog .zen-settings-panel { padding: 0; border: 0; box-shadow: none; background: transparent; }
@@ -74,6 +76,23 @@ dialog.zen-dialog::backdrop { background: #12251fcc; }
 .zen-dialog--completion > div.flex { justify-content: center; }
 .zen-completion-mark { display: grid; place-items: center; margin: 0 auto 1.5rem; width: 4rem; height: 4rem; border: 1px solid var(--zp-brand-gold); border-radius: 50%; color: var(--zp-brand-accent); background: var(--zp-green-soft); }
 .zen-completion-mark svg { width: 2rem; height: 2rem; }
+
+/* Shared finishing: quiet edges, clear type and immediate physical feedback. */
+dialog.zen-dialog { border-color: color-mix(in srgb,var(--zp-brand-rule) 70%,transparent); background-image: radial-gradient(ellipse at 50% 0,#cba96a0c,transparent 70%); box-shadow: 0 24px 80px #06171066,inset 0 1px #ffffff40; }
+.zen-dialog .zen-toggle-row { border: 0; border-bottom: 1px solid color-mix(in srgb,var(--zp-border) 45%,transparent); background: transparent; border-radius: 0; }
+.zen-dialog :is(legend,h3) { letter-spacing: .015em; }
+.zen-dialog .zen-choice-button { box-shadow: none; }
+.zen-dialog .zen-choice-button.is-selected { box-shadow: inset 0 -2px var(--zp-brand-accent); }
+.zen-dialog--completion { padding-block: clamp(1.75rem,5vw,3rem); }
+.zen-completion-mark { width: 4.5rem; height: 4.5rem; border: 3px double var(--zp-brand-gold); background: transparent; box-shadow: 0 0 0 8px color-mix(in srgb,var(--zp-brand-gold) 8%,transparent); }
+:is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button:active:not(:disabled) { translate: 0 1px; }
+:is(.zen-app-frame--workspace,.zen-dialog) .zen-game-button[aria-pressed='true'] { font-weight: 700; }
+.zen-control-icon { stroke-width: 1.8; }
+.high-contrast dialog.zen-dialog { background-image: none; border: 2px solid currentColor; }
+.high-contrast .zen-dialog .zen-toggle-row { border: 1px solid currentColor; }
+.high-contrast .zen-dialog::backdrop { backdrop-filter: none; }
+.reduced-motion :is(.zen-game-button,.zen-appearance-choice):active { translate:none; }
+@media(prefers-reduced-motion:reduce) { :is(.zen-game-button,.zen-appearance-choice):active { translate:none !important; } }
 
 /* Sudoku: paper, a precise 3x3 rhythm, and a separate ink for the player's work. */
 .sudoku-screen {

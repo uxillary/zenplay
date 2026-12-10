@@ -48,6 +48,7 @@ const Application = () => {
   const [navigation, setNavigation] = useState<AppNavigation>(() => resolveAppNavigation(window.location.pathname, window.history.state, knownGameIds))
   const { screen, gameId } = navigation
   const previousNavigation = useRef(navigation)
+  const keyboardNavigation = useRef(false)
   const [continueAvailability, setContinueAvailability] = useState<Record<string, boolean>>({})
   const [updateReady, setUpdateReady] = useState(false)
   const [offlineReady, setOfflineReady] = useState(false)
@@ -60,10 +61,30 @@ const Application = () => {
   const installation = useInstallation(identity, gameId)
 
   useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      keyboardNavigation.current = true
+      document.querySelector('[data-route-focus]')?.removeAttribute('data-route-focus')
+    }
+    const onPointer = () => { keyboardNavigation.current = false }
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('pointerdown', onPointer, true)
+    return () => {
+      window.removeEventListener('keydown', onKey, true)
+      window.removeEventListener('pointerdown', onPointer, true)
+    }
+  }, [])
+
+  useEffect(() => {
     if (previousNavigation.current.screen === screen && previousNavigation.current.gameId === gameId) return
     previousNavigation.current = navigation
     window.requestAnimationFrame(() => {
-      document.querySelector<HTMLElement>('[data-screen-heading]')?.focus()
+      const heading = document.querySelector<HTMLElement>('[data-screen-heading]')
+      if (heading) {
+        if (!keyboardNavigation.current) heading.dataset.routeFocus = 'pointer'
+        else heading.removeAttribute('data-route-focus')
+        heading.focus({ preventScroll: true })
+      }
       window.scrollTo(0, 0)
     })
   }, [gameId, navigation, screen])
@@ -144,7 +165,7 @@ const Application = () => {
   }, [])
 
   return (
-    <AppFrame workspace={screen === 'game'} solitaire={screen === 'game' && gameId === 'solitaire'}>
+    <AppFrame workspace={screen === 'game'} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme}>
         {updateReady && screen !== 'game' ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
           <span role="status" aria-live="polite">A ZenPlay update is ready.</span>
           <button type="button" onClick={() => void updateServiceWorker.current?.(true)} className="zen-game-button zen-game-button--small">Update now</button>

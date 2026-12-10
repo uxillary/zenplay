@@ -4,6 +4,7 @@ import './styles/tailwind.css'
 import './styles/brand.css'
 import './styles/gameplay.css'
 import './styles/solitaire.css'
+import './styles/mahjong.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 

@@ -47,6 +47,7 @@ type Props = {
   ghosted?: boolean
   animate?: boolean
   cardFaces?: SolitaireCardFaces
+  covered?: boolean
 }
 
 export const CardView = ({
@@ -67,6 +68,7 @@ export const CardView = ({
   ghosted,
   animate,
   cardFaces = 'simplified',
+  covered = false,
 }: Props) => {
   const artwork = useContext(ArtworkContext)
   const [failedAsset, setFailedAsset] = useState<string | null>(null)
@@ -74,7 +76,7 @@ export const CardView = ({
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const touchDragged = useRef(false)
   const size = largeCards ? 'zen-playing-card--large' : 'zen-playing-card--standard'
-  const baseCardClass = `zen-playing-card ${size} transition-opacity duration-150 ${ghosted ? 'opacity-35' : 'opacity-100'} ${animate ? 'zen-card-enter' : ''} ${hinted ? 'zen-hint-source' : ''}`
+  const baseCardClass = `zen-playing-card ${size} ${covered ? 'zen-card-covered' : ''} transition-opacity duration-150 ${ghosted ? 'opacity-35' : 'opacity-100'} ${animate ? 'zen-card-enter' : ''} ${hinted ? 'zen-hint-source' : ''}`
   const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
     if (touchDragged.current) {
       touchDragged.current = false

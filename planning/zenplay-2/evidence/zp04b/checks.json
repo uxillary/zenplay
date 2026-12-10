@@ -1,0 +1,68 @@
+{
+  "browser": "Edg/158.0.4370.61",
+  "mode": "production",
+  "checks": [
+    "Fresh deal, stock touch, same-session restoration and Undo",
+    {
+      "width": 320,
+      "cardWidth": 40.390625,
+      "target": {
+        "width": 54.71875,
+        "height": 59.46875
+      }
+    },
+    {
+      "width": 360,
+      "cardWidth": 45.421875,
+      "target": {
+        "width": 61.75,
+        "height": 59.46875
+      }
+    },
+    {
+      "width": 390,
+      "cardWidth": 49.703125,
+      "target": {
+        "width": 67.75,
+        "height": 48
+      }
+    },
+    {
+      "width": 768,
+      "cardWidth": 91.34375,
+      "target": {
+        "width": 114.0625,
+        "height": 48
+      }
+    },
+    {
+      "width": 1024,
+      "cardWidth": 116,
+      "target": {
+        "width": 114.0625,
+        "height": 48
+      }
+    },
+    {
+      "width": 1440,
+      "cardWidth": 116,
+      "target": {
+        "width": 114.0625,
+        "height": 48
+      }
+    },
+    "Visual appearance previews, persistence, defaults, modal Escape/focus and unchanged hand",
+    "Classic default; Heritage switch/back selection, immediate comparison, exact hand/session retention, persisted collection and actual offline artwork reload",
+    "Touch tap move/Undo, touch and mouse drag, cancelled drag, exposed overlap selection and Hint",
+    "Portrait/landscape, 125/200/400% text reflow, large print and vector high contrast alternatives",
+    "Engine-safe auto-finish and victory presentation",
+    "Development-only/noindex studio, all twelve supplied Heritage courts, four exact CSS widths and real tableau piles; module absent from production"
+  ],
+  "captures": [],
+  "representativeScreenshots": [
+    "solitaire-appearance.png",
+    "solitaire-desktop-classic.png",
+    "solitaire-phone-heritage.png",
+    "solitaire-studio.png"
+  ]
+}

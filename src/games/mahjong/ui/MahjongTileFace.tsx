@@ -10,7 +10,7 @@ const FaceSvg = ({ children, className = '' }: { children: ReactNode; className?
 const CircleFace = ({ tile }: FaceProps) => {
   const value = Number(tile.value)
   return <FaceSvg className="mahjong-face__circles">{getMahjongCirclePips(value).map(([x, y], index) => {
-    const radius = value === 1 ? 15 : value === 9 ? 7.5 : 9
+    const radius = value === 1 ? 24 : value === 9 ? 7.5 : 9
     const color = ['#315f91', '#b44b45', '#3a765b'][(index + value) % 3]
     return <g key={`${x}-${y}`}>
       <circle cx={x} cy={y} r={radius} fill={color} stroke="#274c68" strokeWidth="2" />
@@ -46,8 +46,8 @@ const CharacterFace = ({ tile }: FaceProps) => {
   const chineseNumbers = ['一', '二', '三', '四', '五', '六', '七', '八', '九']
   const numeral = chineseNumbers[Number(tile.value) - 1] ?? String(tile.value)
   return <FaceSvg className="mahjong-face__character">
-    <text x="50" y="53" textAnchor="middle" className="mahjong-face__cjk mahjong-face__cjk--red">{numeral}</text>
-    <text x="50" y="94" textAnchor="middle" className="mahjong-face__cjk mahjong-face__cjk--ink">萬</text>
+    <text x="50" y="53" textAnchor="middle" className="mahjong-face__cjk mahjong-face__cjk--ink">{numeral}</text>
+    <text x="50" y="97" textAnchor="middle" className="mahjong-face__cjk mahjong-face__cjk--red">萬</text>
   </FaceSvg>
 }
 
@@ -58,9 +58,8 @@ const WindFace = ({ tile }: FaceProps) => {
 
 const DragonFace = ({ tile }: FaceProps) => {
   if (tile.value === 'white') return <FaceSvg className="mahjong-face__white-dragon">
-    <rect x="25" y="24" width="50" height="72" rx="5" fill="#f8f5e8" stroke="#73818a" strokeWidth="4" />
-    <rect x="32" y="31" width="36" height="58" rx="2" fill="none" stroke="#b4c0bd" strokeWidth="2" />
-    <path d="M40 51 H60 M40 60 H60 M40 69 H60" stroke="#7b8b8b" strokeWidth="3" strokeLinecap="round" />
+    <rect x="23" y="22" width="54" height="76" rx="3" fill="none" stroke="#315f91" strokeWidth="5" />
+    <rect x="30" y="29" width="40" height="62" rx="1" fill="none" stroke="#315f91" strokeWidth="1.5" />
   </FaceSvg>
   const glyph = tile.value === 'red' ? '中' : '發'
   const variant = tile.value === 'red' ? 'red' : 'green'
