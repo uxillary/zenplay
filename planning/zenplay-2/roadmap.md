@@ -1,6 +1,6 @@
 # ZenPlay 2.0 — prioritised ZP01–ZP12 programme
 
-**ZP05A.1 visual cohesion and gameplay polish implemented locally for owner visual acceptance (10 December 2026); ZP04B/C provisionally accepted as an implementation milestone.** Classic Premium remains the foundation; Classic remains Solitaire's default and Heritage is optional. See [ZP05A.1 changes and preview](ZP05A.1.md), [updated polish backlog](ZP05A.md), [ZP04B/C](ZP04B.md), [ZP03](ZP03.md) and [ZP02 indexing findings](ZP02.md). Stop for owner acceptance: no deployment, publication or merge is authorised.
+**ZP05A.1 owner visually accepted (10 December 2026). ZP05B premium Sudoku and Word Search implemented locally for owner visual acceptance; ZP04B/C retains provisional implementation acceptance.** Classic Premium remains the foundation; Classic remains Solitaire's default and Heritage is optional. See [ZP05B delivery and polish backlog](ZP05B.md), [accepted ZP05A.1](ZP05A.1.md), [ZP04B/C](ZP04B.md), [ZP03](ZP03.md) and [ZP02 indexing findings](ZP02.md). Stop after ZP05B: no deployment, publication or merge is authorised.
 
 ## Dependency and priority map
 
@@ -43,6 +43,10 @@ The arrows show the default acceptance order, not a requirement to block harmles
 **Release gates retained:** physical iOS/Android and assistive-technology/older-player comfort; artwork approval and provenance; G3/G4 final visual polish acceptance; production indexing/privacy decisions; stable-origin two-release PWA acceptance. Browser touch emulation and text-size checks do not substitute for physical devices or real browser zoom. ZP04B/C has provisional implementation acceptance; the owner's six latest Solitaire observations are retained in the [final polish backlog](ZP05A.md).
 
 ## ZP05 — Remaining seven games
+
+**Current acceptance:** the owner has visually accepted ZP05A.1, including its refined Solitaire/Mahjong and shared finish. Earlier pending-visual statements below describe the original ZP05A delivery and are superseded by that acceptance. Physical-device and release acceptance remain open.
+
+**ZP05B — premium Sudoku and Word Search:** [local delivery, verification and outstanding polish](ZP05B.md). Refined paper/ink boards, adaptive composition, reachable Sudoku tools and number counts, cohesive Word Search grid/list, continuous found/active trails and robust touch cancellation. Engines, puzzle generation, save schemas and other games are preserved. Stop for owner visual acceptance before any further milestone.
 
 **ZP05A Mahjong — implemented locally; owner visual acceptance pending.** [Delivery, preview, evidence and remaining polish](ZP05A.md). Continuous jade/indigo/linen table, warm ivory bevelled tiles, aligned engine/render footprints, stable adaptive bounds, comfortable pannable spatial play, Fit overview, preserved large-free alternative, compact appearance dialog and responsive bottom actions. Selection, mismatch/blocked, removal, newly free, hint, Undo and completion feedback respect reduced motion. Existing engine, Turtle positions, saves/statistics, labels and unlimited hints are retained. There was no pre-existing Mahjong shuffle API/control; none was added. Tile-pack descriptors and the exact 42-face original-art handoff live in [assets/README](../../assets/README.md). Phone and landscape comfort still require physical-device acceptance. Stop here before work on other games.
 

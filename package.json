@@ -20,7 +20,8 @@
     "test:solitaire": "node --experimental-strip-types scripts/verify-solitaire.mjs",
     "test:heritage": "node --experimental-strip-types scripts/verify-solitaire-heritage.mjs",
     "test:mahjong": "node --experimental-strip-types scripts/verify-mahjong.mjs",
-    "test:visual-polish": "node --experimental-strip-types scripts/verify-visual-polish.mjs"
+    "test:visual-polish": "node --experimental-strip-types scripts/verify-visual-polish.mjs",
+    "test:puzzles": "node --experimental-strip-types scripts/verify-puzzles.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.100.0",

@@ -1,5 +1,7 @@
 # ZP05A.1 — Visual cohesion and premium gameplay polish
 
+**Owner visually accepted — 10 December 2026**, as recorded in the ZP05B brief. This supersedes the original pending visual-acceptance statements below. Physical-device acceptance, artwork provenance, production indexing, release-level PWA acceptance and the previously unreproduced intermittent blank card-back thumbnails remain open.
+
 10 December 2026 · Europe/London. Implemented locally on the supplied `main` checkout, preserving the existing uncommitted ZP04/ZP05A work. **Stop for owner visual acceptance.** No deploy, publication, merge or new dependencies.
 
 Compare [Solitaire](http://127.0.0.1:4185/games/solitaire/) and [Mahjong](http://127.0.0.1:4185/games/mahjong/), then [home](http://127.0.0.1:4185/). Restart with `npm run preview -- --host 127.0.0.1 --port 4185 --strictPort` after `npm run build`.

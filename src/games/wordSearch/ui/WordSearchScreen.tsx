@@ -9,6 +9,7 @@ import { GameDialog } from '../../../components/GameDialog'
 import { GameHelpExtras } from '../../../components/GameHelpExtras'
 import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
+import { GameIcon } from '../../../components/GameIcon'
 import { createWordSearchState, getWordPath, getWordSearchHint, isWordSearchComplete, selectWord } from '../model/engine'
 import { WORD_SEARCH_PUZZLES, findWordSearchPuzzle } from '../model/puzzles'
 import { restoreWordSearchState, serializeWordSearchState } from '../model/persistence'
@@ -27,11 +28,12 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
   const [end, setEnd] = useState<WordSearchCell | null>(null)
   const [hint, setHint] = useState<WordSearchCell | null>(null)
   const [focusedIndex, setFocusedIndex] = useState(0)
-  const [message, setMessage] = useState('Choose a first letter, then an end letter. You can also drag across a word.')
+  const [message, setMessage] = useState('')
   const [showNewPuzzle, setShowNewPuzzle] = useState(false)
   const { isOpen: showRules } = useGameHelp()
   const [showCompletion, setShowCompletion] = useState(false)
   const [statistics, setStatistics] = useState<GameStatistics | null>(null)
+  const [lastFound, setLastFound] = useState<string | null>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const pointerStart = useRef<WordSearchCell | null>(null)
   const pointerId = useRef<number | null>(null)
@@ -41,10 +43,11 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
   const completionRecorded = useRef(false)
   const persistenceQueue = useRef<Promise<void>>(Promise.resolve())
   const hintTimer = useRef<number | null>(null)
-  const selection = getWordPath(start ?? { row: -99, column: -99 }, end ?? { row: -98, column: -98 }) ?? []
+  const selection = start && end ? getWordPath(start, end) ?? [] : []
   const selectedCells = selection.length ? selection : start ? [start] : []
   const complete = isWordSearchComplete(puzzle, state)
   const foundCells = new Set(puzzle.words.filter(({ word }) => state.foundWords.includes(word)).flatMap(({ cells }) => cells.map(({ row, column }) => row * puzzle.grid.length + column)))
+  const foundWords = puzzle.words.filter(({ word }) => state.foundWords.includes(word))
 
   useEffect(() => {
     let mounted = true
@@ -105,6 +108,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     else if (result.result === 'already-found') setMessage(`${result.word} has already been found.`)
     else {
       setState(result.state)
+      setLastFound(result.word ?? null)
       setMessage(result.result === 'complete' ? `Found ${result.word}. You did it.` : `Found ${result.word}.`)
       if (result.result === 'complete') setShowCompletion(true)
     }
@@ -119,15 +123,16 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
 
   const cellFromPoint = (event: PointerEvent | ReactPointerEvent<HTMLDivElement>): WordSearchCell | null => {
     const point = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-word-cell]')
-    if (!point) return null
+    if (!point || !gridRef.current?.contains(point)) return null
     const index = Number(point.dataset.wordCell)
     return Number.isInteger(index) ? { row: Math.floor(index / puzzle.grid.length), column: index % puzzle.grid.length } : null
   }
 
   const pointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     const cell = cellFromPoint(event)
-    if (!cell || event.button !== 0) return
+    if (!cell || event.button !== 0 || !event.isPrimary || pointerId.current !== null) return
     pointerStart.current = cell; pointerId.current = event.pointerId; pointerMoved.current = false
+    event.currentTarget.setPointerCapture(event.pointerId)
   }
   const pointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (pointerId.current !== event.pointerId || !pointerStart.current) return
@@ -135,22 +140,23 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     if (cell) {
       if (!sameCell(pointerStart.current, cell)) {
         pointerMoved.current = true
-        setStart(pointerStart.current); setEnd(cell); setHint(null)
       }
+      if (pointerMoved.current) { setStart(pointerStart.current); setEnd(cell); setHint(null) }
     }
   }
   const pointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (pointerId.current !== event.pointerId || !pointerStart.current) return
     const first = pointerStart.current
-    const last = cellFromPoint(event) ?? end ?? first
-    const wasDrag = pointerMoved.current && !sameCell(first, last)
+    const last = cellFromPoint(event)
+    const wasDrag = pointerMoved.current
     pointerStart.current = null; pointerId.current = null
     pointerMoved.current = false
-    if (wasDrag) {
-      pointerClick.current = true
-      submitSelection(first, last)
-      window.setTimeout(() => { pointerClick.current = false }, 0)
-    }
+    pointerClick.current = true
+    if (!last || wasDrag && sameCell(first, last)) { setStart(null); setEnd(null); setMessage('Selection cleared.') }
+    else if (wasDrag) submitSelection(first, last)
+    else chooseCell(last)
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
+    window.setTimeout(() => { pointerClick.current = false }, 0)
   }
   const cancelPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (pointerId.current !== event.pointerId) return
@@ -164,10 +170,10 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
 
   const startNewPuzzle = (nextPuzzle: WordSearchPuzzle) => {
     if (hintTimer.current !== null) window.clearTimeout(hintTimer.current)
-    setHint(null); setStart(null); setEnd(null); setShowNewPuzzle(false); setShowCompletion(false)
+    setHint(null); setStart(null); setEnd(null); setLastFound(null); setFocusedIndex(0); setShowNewPuzzle(false); setShowCompletion(false)
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession; completionRecorded.current = false
-    setPuzzle(nextPuzzle); setState(createWordSearchState(nextPuzzle.id)); setMessage('Choose a first letter, then an end letter. You can also drag across a word.')
+    setPuzzle(nextPuzzle); setState(createWordSearchState(nextPuzzle.id)); setMessage('')
     persistenceQueue.current = persistenceQueue.current.then(() => recordGameStarted('word-search').then(() => undefined))
   }
 
@@ -198,42 +204,53 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
   const hasProgress = !complete && state.foundWords.length > 0
   const gridLarge = settings.gamePieceScale === 'large' || settings.simpleMode
 
-  return <div className="word-search-screen space-y-3">
+  return <div className="word-search-screen puzzle-workspace">
     <GameToolbar>
-      <button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button">New Puzzle</button>
-      <button type="button" onClick={requestHint} disabled={complete} className="zen-game-button">Hint</button>
-      <span className="ml-auto text-lg font-semibold">{state.foundWords.length} of {puzzle.words.length} found</span>
+      <button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button zen-game-button--primary"><GameIcon name="new" />New Puzzle</button>
+      <button type="button" onClick={requestHint} disabled={complete} className="zen-game-button"><GameIcon name="hint" />Hint</button>
     </GameToolbar>
+    <div className="puzzle-sheet word-search-sheet">
+    <div className="puzzle-heading"><h2>{puzzle.theme}</h2><span>{state.foundWords.length} of {puzzle.words.length} found</span></div>
+    <progress className="puzzle-progress" value={state.foundWords.length} max={puzzle.words.length} aria-label="Words found" />
     <div className="word-search-layout">
       <section className="word-search-paper" aria-label={`${puzzle.theme} word search puzzle`}>
-        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-bold">{puzzle.theme}</h2>
-          <span className="text-base">Find each word</span>
-        </div>
-        <div ref={gridRef} role="group" aria-label={`${puzzle.theme} letter grid`} className={`word-search-grid ${gridLarge ? 'word-search-grid--large' : ''}`} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={cancelPointer}>
+        <div ref={gridRef} role="group" aria-label={`${puzzle.theme} letter grid`} aria-describedby="word-search-instructions" className={`word-search-grid ${gridLarge ? 'word-search-grid--large' : ''}`} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={cancelPointer} onLostPointerCapture={cancelPointer}>
+          <svg className="word-search-trails" viewBox={`0 0 ${puzzle.grid.length} ${puzzle.grid.length}`} aria-hidden="true">
+            {foundWords.map(({ word, cells }) => {
+              const first = cells[0], last = cells[cells.length - 1]
+              return <g key={word} data-found-trail={word} className={`word-search-trail word-search-trail--${puzzle.words.findIndex(item => item.word === word) % 3} ${lastFound === word ? 'word-search-trail--new' : ''}`}>
+                <line className="word-search-trail-edge" x1={first.column + .5} y1={first.row + .5} x2={last.column + .5} y2={last.row + .5} />
+                <line className="word-search-trail-fill" x1={first.column + .5} y1={first.row + .5} x2={last.column + .5} y2={last.row + .5} />
+              </g>
+            })}
+            {selectedCells.length ? <g className="word-search-trail word-search-trail--active"><line className="word-search-trail-edge" x1={selectedCells[0].column + .5} y1={selectedCells[0].row + .5} x2={selectedCells[selectedCells.length - 1].column + .5} y2={selectedCells[selectedCells.length - 1].row + .5} /><line className="word-search-trail-fill" x1={selectedCells[0].column + .5} y1={selectedCells[0].row + .5} x2={selectedCells[selectedCells.length - 1].column + .5} y2={selectedCells[selectedCells.length - 1].row + .5} /></g> : null}
+          </svg>
           {puzzle.grid.flatMap((row, rowIndex) => row.map((letter, columnIndex) => {
             const index = rowIndex * puzzle.grid.length + columnIndex
             const cell = { row: rowIndex, column: columnIndex }
             const selected = selectedCells.some((item) => sameCell(item, cell))
             const endpoint = sameCell(start, cell) || sameCell(end, cell)
             return <button key={index} type="button" data-word-cell={index} tabIndex={focusedIndex === index ? 0 : -1}
-              aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}, letter ${letter}${foundCells.has(index) ? ', part of a found word' : ''}${selected ? ', selected' : ''}`}
+              aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}, letter ${letter}${foundCells.has(index) ? `, found: ${foundWords.filter(item => item.cells.some(c => sameCell(c, cell))).map(item => item.word).join(', ')}` : ''}${selected ? ', selected' : ''}`}
+              aria-pressed={selected}
               className={`word-search-cell ${foundCells.has(index) ? 'word-search-cell--found' : ''} ${selected ? 'word-search-cell--selected' : ''} ${endpoint ? 'word-search-cell--endpoint' : ''} ${sameCell(hint, cell) ? 'word-search-cell--hint' : ''}`}
               onClick={() => onCellClick(cell)} onKeyDown={(event) => onCellKeyDown(event, index)} onFocus={() => setFocusedIndex(index)}>
               <span>{letter}</span>
             </button>
           }))}
         </div>
-        <p className="mt-2 min-h-7 text-base" role="status" aria-live="polite" aria-atomic="true">{message}</p>
       </section>
       <section className="word-search-words" aria-label="Words to find">
-        <h2 className="mb-2 text-xl font-bold">Words to find</h2>
+        <div className="word-search-list-heading"><h3>Words to find</h3><span>{puzzle.words.length - state.foundWords.length} remaining</span></div>
         <ul className="word-search-word-list">
-          {puzzle.words.map(({ word }) => <li key={word} className={state.foundWords.includes(word) ? 'word-search-word--found' : ''}>
-            <span aria-hidden="true">{state.foundWords.includes(word) ? '✓' : '○'}</span><span>{word}</span>{state.foundWords.includes(word) ? <span className="sr-only">found</span> : null}
+          {puzzle.words.map(({ word }, index) => <li key={word} className={`word-search-trail--${index % 3} ${state.foundWords.includes(word) ? 'word-search-word--found' : ''} ${lastFound === word ? 'word-search-word--new' : ''}`}>
+            <span aria-hidden="true" className="word-search-word-mark">{state.foundWords.includes(word) ? '✓' : '·'}</span><span className="word-search-word-label">{word}</span><span className="sr-only">{state.foundWords.includes(word) ? 'found' : 'remaining'}</span>
           </li>)}
         </ul>
+        <p id="word-search-instructions" className="word-search-instructions">Trace a word, or tap its first and last letters. Any direction.<span>Keyboard: arrows to move, Enter to select, Escape to clear.</span></p>
       </section>
+    </div>
+    <p className="puzzle-feedback" role="status" aria-live="polite" aria-atomic="true">{message}</p>
     </div>
 
     {showNewPuzzle ? <GameDialog title="New Word Search puzzle" description={hasProgress ? 'Starting another puzzle replaces your unfinished progress. Choose a puzzle to continue.' : 'Choose a theme and puzzle.'} onDismiss={() => setShowNewPuzzle(false)}>
@@ -243,7 +260,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
       <button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">Keep current puzzle</button>
     </GameDialog> : null}
     {showRules ? <GameHelpExtras>{!settings.simpleMode ? <section aria-label="Word Search statistics"><h3 className="font-bold">Statistics</h3>{statistics ? <p>{statistics.gamesStarted} puzzles started · {statistics.gamesCompleted} completed across {Object.keys(statistics.completionBreakdown).length} themes.</p> : <p>Statistics are stored on this device.</p>}</section> : null}</GameHelpExtras> : null}
-    {complete && showCompletion && !showNewPuzzle ? <GameDialog completion title="You did it." description={`You found every word in ${puzzle.theme}.`}><div className="flex flex-wrap gap-3"><button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button">New Puzzle</button><button type="button" onClick={onBack} className="zen-game-button">Back to Games</button></div></GameDialog> : null}
+    {complete && showCompletion && !showNewPuzzle ? <GameDialog completion title="A lovely find." description={`Every word discovered. ${puzzle.theme}, beautifully complete.`}><div className="flex flex-wrap gap-3"><button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button">New Puzzle</button><button type="button" onClick={onBack} className="zen-game-button">Back to Games</button></div></GameDialog> : null}
   </div>
 }
 

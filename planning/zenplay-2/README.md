@@ -1,6 +1,6 @@
 # ZenPlay 2.0 — ZP01 owner review
 
-**Current — 10 December 2026 (Europe/London):** [ZP05A.1 visual cohesion and premium gameplay polish](ZP05A.1.md) is ready for owner visual acceptance. ZP04B/C is provisionally accepted as an implementation milestone; Classic remains Solitaire's default and Heritage is optional. See the [roadmap](roadmap.md), [updated polish backlog](ZP05A.md) and [exact Mahjong artwork handoff](../../assets/README.md). Run `npm run preview -- --host 127.0.0.1 --port 4185 --strictPort` after `npm run build`, then compare [Solitaire](http://127.0.0.1:4185/games/solitaire/) and [Mahjong](http://127.0.0.1:4185/games/mahjong/). The ZP01 review below is historical reference; no new standalone review website has been created. Stop for owner acceptance; do not deploy, publish or merge.
+**Current — 10 December 2026 (Europe/London):** ZP05A.1 is owner visually accepted. [ZP05B premium Sudoku and Word Search](ZP05B.md) is implemented locally for owner visual acceptance. See the [roadmap](roadmap.md), [polish backlog and release gates](ZP05B.md) and [exact Mahjong artwork handoff](../../assets/README.md). Run `npm run preview -- --host 127.0.0.1 --port 4187 --strictPort` after `npm run build`, then compare [Sudoku](http://127.0.0.1:4187/games/sudoku/) and [Word Search](http://127.0.0.1:4187/games/word-search/). The ZP01 review below is historical reference. Stop after ZP05B; do not deploy, publish or merge.
 
 Open [the visual review](index.html), or run this from the repository root:
 
