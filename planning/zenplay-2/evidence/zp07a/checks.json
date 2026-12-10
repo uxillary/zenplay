@@ -1,0 +1,78 @@
+{
+  "checks": [
+    "Database V1→V2 preserves exact schema-1 save/statistics; real two-slide completion; polite deferred feedback, no focus theft, keyboard dismissal, both themes, 320–1440, reduced motion, forced colours; two captures",
+    "Production worker offline completion/reload and interleaved A/B/A replay: two credits only, exact persisted unlock timestamps",
+    "Genuine new-session starts across all eight games",
+    "Terminal Word Search save restoration retries cleanup without another completion credit",
+    "Real Solitaire auto-finish, Sudoku final entry, Pairs final match, Word Search final trace, Mahjong final pair, Noughts two-player win and draw feed game-specific results",
+    "Flags Classic/Reverse scored completion and Practice with missed-answer retry remain distinct; artwork settings/reload retain save, achievements and entitlements",
+    "Aborted progression storage leaves prior record untouched, reports failure and permits real game input",
+    "Settings reset: explicit receipt-retention copy, cancel preserves all data, confirmation resets progression only and preserves exact saves/statistics/Heritage preference"
+  ],
+  "captures": [
+    "achievement-desktop.png",
+    "achievement-phone.png"
+  ],
+  "errors": [],
+  "games": {
+    "fifteen": {
+      "started": 2,
+      "completed": 2,
+      "outcomes": {
+        "solved": 2
+      }
+    },
+    "solitaire": {
+      "started": 2,
+      "completed": 1,
+      "outcomes": {
+        "won": 1
+      }
+    },
+    "sudoku": {
+      "started": 1,
+      "completed": 1,
+      "outcomes": {
+        "solved": 1
+      }
+    },
+    "pairs": {
+      "started": 1,
+      "completed": 1,
+      "outcomes": {
+        "won": 1
+      }
+    },
+    "word-search": {
+      "started": 1,
+      "completed": 1,
+      "outcomes": {
+        "solved": 1
+      }
+    },
+    "mahjong": {
+      "started": 1,
+      "completed": 1,
+      "outcomes": {
+        "won": 1
+      }
+    },
+    "noughts-crosses": {
+      "started": 3,
+      "completed": 2,
+      "outcomes": {
+        "two-player-win": 1,
+        "draw": 1
+      }
+    },
+    "flags": {
+      "started": 4,
+      "completed": 3,
+      "outcomes": {
+        "classic-completed": 1,
+        "practice-completed": 1,
+        "reverse-completed": 1
+      }
+    }
+  }
+}

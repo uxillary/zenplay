@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { AppSettings } from '../../../lib/settings'
 import { createSessionId } from '../../../persistence/gameSave'
+import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { readStatistics, recordGameCompleted, recordGameStarted } from '../../../persistence/statistics'
 import type { GameStatistics } from '../../../persistence/types'
 import { GameDialog } from '../../../components/GameDialog'
@@ -29,7 +30,10 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
   const completedSession = useRef<string | null>(null)
   const computerTimer = useRef<number | null>(null)
 
-  useEffect(() => { void recordGameStarted('noughts-crosses') }, [])
+  useEffect(() => {
+    void recordGameStarted('noughts-crosses')
+    void recordSessionStarted('noughts-crosses', session.current)
+  }, [])
   useEffect(() => () => { if (computerTimer.current !== null) window.clearTimeout(computerTimer.current) }, [])
   useEffect(() => {
     if (state.status === 'playing' || completedSession.current === session.current) return
@@ -40,8 +44,13 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
         ? state.winner === 'X' ? 'player-win' : 'computer-win'
         : state.winner === 'X' ? 'crosses-win' : 'noughts-win'
     const moves = state.board.filter((cell) => cell !== null).length
+    void recordSessionCompleted(session.current, {
+      gameId: 'noughts-crosses', mode, ...(mode === 'computer' ? { difficulty } : {}), moves,
+      winner: state.winner,
+      outcome: state.status === 'draw' ? 'draw' : mode === 'two-players' ? 'two-player-win' : state.winner === 'X' ? 'won' : 'lost',
+    })
     void recordGameCompleted('noughts-crosses', session.current, moves, undefined, category)
-  }, [mode, state])
+  }, [difficulty, mode, state])
 
   useEffect(() => {
     if (mode !== 'computer' || state.status !== 'playing' || state.currentPlayer !== 'O') return
@@ -69,6 +78,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
     session.current = createSessionId()
     completedSession.current = null
     void recordGameStarted('noughts-crosses')
+    void recordSessionStarted('noughts-crosses', session.current, { mode, difficulty })
   }
 
   const requestNewRound = () => {
@@ -85,6 +95,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
       completedSession.current = null
       setState(createNoughtsState())
       void recordGameStarted('noughts-crosses')
+      void recordSessionStarted('noughts-crosses', nextSession, { mode: nextMode, difficulty })
     }
     setAnnouncement('Crosses’ turn.')
   }

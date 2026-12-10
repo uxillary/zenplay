@@ -1,6 +1,7 @@
 import { trackGameWrites, waitForGameWrites } from '../../persistence/pendingWrites.ts'
 import { deleteActiveSave, loadActiveSave, type ActiveSaveLoadResult, type ContinueAvailability } from '../../persistence/gameSave.ts'
 import { recordGameCompleted } from '../../persistence/statistics.ts'
+import { recordSessionCompleted } from '../../progression/service.ts'
 import { isResumableSolitaireState, isSolitaireState } from './model/persistence.ts'
 import { isWin } from './model/rules.ts'
 import type { SolitaireState } from './model/types.ts'
@@ -28,8 +29,9 @@ export const loadSolitaireSave = async (): Promise<ActiveSaveLoadResult<Solitair
   if (result.status !== 'loaded') return result
   const save = result.save
   if (isWin(save.state.gameState)) {
+    const progressionRecorded = await recordSessionCompleted(save.sessionId, { gameId: 'solitaire', outcome: 'won', moves: save.state.gameState.history.length })
     const recorded = await recordGameCompleted('solitaire', save.sessionId, save.state.gameState.history.length)
-    if (!recorded) return result
+    if (!recorded || !progressionRecorded) return result
     if (recorded) await deleteActiveSave('solitaire')
     return { status: 'none' }
   }

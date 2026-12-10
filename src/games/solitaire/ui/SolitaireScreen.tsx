@@ -1,3 +1,4 @@
+import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import type { AppSettings } from '../../../lib/settings'
@@ -161,6 +162,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
         const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
         session.current = nextSession
         await recordGameStarted('solitaire')
+        await recordSessionStarted('solitaire', session.current!.sessionId, {})
       }
       if (mounted) setReady(true)
     })()
@@ -173,8 +175,10 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
     const currentSession = session.current
     persistenceQueue.current = persistenceQueue.current.then(async () => {
       if (isWin(snapshot)) {
+        const progressionRecorded = await recordSessionCompleted(currentSession.sessionId, { gameId: 'solitaire', outcome: 'won', moves: snapshot.history.length })
+        if (!progressionRecorded) await saveActiveGame('solitaire', { gameState: snapshot, drawMode: gameDrawMode }, currentSession)
         const recorded = await recordGameCompleted('solitaire', currentSession.sessionId, snapshot.history.length)
-        if (recorded) {
+        if (recorded && progressionRecorded) {
           await deleteActiveSave('solitaire')
           onSaveAvailabilityChange(false)
         }
@@ -263,7 +267,10 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession
     setGameDrawMode(settings.drawMode)
-    persistenceQueue.current = persistenceQueue.current.then(async () => { await recordGameStarted('solitaire') })
+    persistenceQueue.current = persistenceQueue.current.then(async () => {
+      await recordGameStarted('solitaire')
+      await recordSessionStarted('solitaire', nextSession.sessionId, {})
+    })
     dispatch({ type: 'new' })
     setElapsedSeconds(0)
     setHint(null)

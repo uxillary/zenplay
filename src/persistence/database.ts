@@ -1,7 +1,7 @@
 import type { GameStatistics } from './types.ts'
 
 export const DATABASE_NAME = 'zenplay-local'
-export const DATABASE_VERSION = 1
+export const DATABASE_VERSION = 2
 
 export interface PersistenceDatabase {
   getSave(gameId: string): Promise<unknown>
@@ -26,6 +26,7 @@ const openDatabase = (): Promise<IDBDatabase> => {
       const database = request.result
       if (!database.objectStoreNames.contains('gameSaves')) database.createObjectStore('gameSaves', { keyPath: 'gameId' })
       if (!database.objectStoreNames.contains('statistics')) database.createObjectStore('statistics', { keyPath: 'gameId' })
+      if (!database.objectStoreNames.contains('progression')) database.createObjectStore('progression')
     }
     request.onsuccess = () => {
       const database = request.result
@@ -101,4 +102,44 @@ export const localDatabase: PersistenceDatabase = {
   putStatistics: async (statistics) => { await withStore('statistics', 'readwrite', (store) => store.put(statistics)) },
   clearStatistics: async () => { await withStore('statistics', 'readwrite', (store) => store.clear()) },
   updateStatistics: (gameId, update) => mutateStatistics(gameId, update),
+}
+
+// A separate transactional record: upgrading never rewrites existing saves or statistics.
+export interface ProgressionDatabase {
+  read(): Promise<unknown>
+  update(change: (current: unknown) => unknown): Promise<unknown>
+}
+
+export const progressionDatabase: ProgressionDatabase = {
+  async read() {
+    const database = await openDatabase()
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction('progression', 'readonly')
+      const request = transaction.objectStore('progression').get('local')
+      transaction.oncomplete = () => resolve(request.result)
+      transaction.onabort = () => reject(transaction.error)
+      request.onerror = () => reject(request.error)
+    })
+  },
+  async update(change) {
+    const database = await openDatabase()
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction('progression', 'readwrite')
+      const store = transaction.objectStore('progression')
+      const request = store.get('local')
+      let result: unknown
+      request.onsuccess = () => {
+        try {
+          result = change(request.result)
+          store.put(result, 'local')
+        } catch (error) {
+          transaction.abort()
+          reject(error)
+        }
+      }
+      request.onerror = () => reject(request.error)
+      transaction.oncomplete = () => resolve(result)
+      transaction.onabort = () => reject(transaction.error)
+    })
+  },
 }

@@ -1,3 +1,4 @@
+import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useReducer, useRef, useState } from 'react'
 import type { AppSettings } from '../../../lib/settings'
@@ -56,6 +57,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
   const boardStateRef = useRef(state)
   const mismatchLocked = useRef(false)
   const activeHint = useRef<string | null>(null)
+  const initialContext = useRef(state)
   const session = useRef<{ sessionId: string; createdAt: string } | null>(null)
   const persistenceQueue = useRef<Promise<void>>(Promise.resolve())
   const mismatchTimer = useRef<number | null>(null)
@@ -81,6 +83,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
         }
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
         await recordGameStarted('pairs')
+        await recordSessionStarted('pairs', session.current!.sessionId, { boardSize: initialContext.current.boardSize })
       }
       if (mounted) setReady(true)
     })()
@@ -93,8 +96,10 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
     const currentSession = session.current
     persistenceQueue.current = persistenceQueue.current.then(async () => {
       if (isPairsComplete(snapshot)) {
+        const progressionRecorded = await recordSessionCompleted(currentSession.sessionId, { gameId: 'pairs', outcome: 'won', turns: snapshot.turns, boardSize: snapshot.boardSize })
+        if (!progressionRecorded) await saveActiveGame('pairs', snapshot, currentSession)
         const recorded = await recordGameCompleted('pairs', currentSession.sessionId, snapshot.turns, undefined, snapshot.boardSize)
-        if (recorded) {
+        if (recorded && progressionRecorded) {
           await deleteActiveSave('pairs')
           onSaveAvailabilityChange(false)
         }
@@ -135,7 +140,10 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
     clearTransientTimers()
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession
-    persistenceQueue.current = persistenceQueue.current.then(async () => { await recordGameStarted('pairs') })
+    persistenceQueue.current = persistenceQueue.current.then(async () => {
+      await recordGameStarted('pairs')
+      await recordSessionStarted('pairs', nextSession.sessionId, { boardSize })
+    })
     const nextState = createPairsState(boardSize)
     boardStateRef.current = nextState
     dispatch({ type: 'new', state: nextState })

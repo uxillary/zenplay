@@ -5,13 +5,15 @@ import { getFlagMemoryHook } from '../model/memoryHooks'
 import { FlagCard } from './FlagCard'
 import { FlagLearningFeedback } from './FlagLearningFeedback'
 import { GameIcon } from '../../../components/GameIcon'
+import { createSessionId } from '../../../persistence/gameSave'
+import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 
 type Props = { onBack: () => void }
 type Mode = 'classic' | 'practice' | 'reverse'
 type Region = FlagRegion | 'all'
 type Session =
-  | { mode: 'classic' | 'reverse'; region: Region; game: FlagsGameState }
-  | { mode: 'practice'; region: Region; game: FlagsPracticeState }
+  | { sessionId: string; mode: 'classic' | 'reverse'; region: Region; game: FlagsGameState }
+  | { sessionId: string; mode: 'practice'; region: Region; game: FlagsPracticeState }
 
 const modeOptions: readonly { value: Mode; label: string; description: string }[] = [
   { value: 'classic', label: 'Classic', description: 'See a flag, choose the country.' },
@@ -47,6 +49,14 @@ export const FlagsScreen = ({ onBack }: Props) => {
     : session ? `${session.mode}-${session.game.index}` : ''
 
   useEffect(() => {
+    if (!complete || !session) return
+    const common = { gameId: 'flags' as const, outcome: 'completed' as const, region: session.region }
+    void recordSessionCompleted(session.sessionId, session.mode === 'practice'
+      ? { ...common, mode: 'practice', learned: session.game.learnedIds.length, additionalAttempts: session.game.additionalAttempts }
+      : { ...common, mode: session.mode, correct: session.game.correctCount, questions: session.game.round.length })
+  }, [complete, session])
+
+  useEffect(() => {
     const previous = previousView.current
     if (!session) {
       if (previous.hasSession) setupHeading.current?.focus()
@@ -58,8 +68,10 @@ export const FlagsScreen = ({ onBack }: Props) => {
 
   const makeSession = (selectedMode: Mode, selectedRegion: Region): Session => {
     const countries = getCountriesForRegion(selectedRegion)
-    if (selectedMode === 'practice') return { mode: 'practice', region: selectedRegion, game: createFlagsPracticeState(Math.random, countries) }
-    return { mode: selectedMode, region: selectedRegion, game: createFlagsGameState(Math.random, countries) }
+    const sessionId = createSessionId()
+    void recordSessionStarted('flags', sessionId, { mode: selectedMode, region: selectedRegion })
+    if (selectedMode === 'practice') return { sessionId, mode: 'practice', region: selectedRegion, game: createFlagsPracticeState(Math.random, countries) }
+    return { sessionId, mode: selectedMode, region: selectedRegion, game: createFlagsGameState(Math.random, countries) }
   }
 
   const startSession = () => setSession(makeSession(mode, region))

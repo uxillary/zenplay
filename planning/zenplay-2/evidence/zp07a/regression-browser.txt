@@ -1,0 +1,38 @@
+
+> zenplay@0.0.0 test:seo-browser
+> node scripts/verify-seo-browser.mjs
+
+(node:35568) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS JS disabled: all 13 page shells, useful rules, no fake board, one H1/main
+PASS document-bound install events, truthful accepted/completed status, stale prompt rejection and root identity restoration (synthetic events only)
+PASS direct entry, hydration, Home/Continue/history, and fresh install page waits for delayed save before reloading
+PASS /games/solitaire/: hydration, named controls, mobile widths, gameplay, Home, history, refresh, existing save/Continue/statistics
+PASS /games/sudoku/: hydration, named controls, mobile widths, gameplay, Home, history, refresh, existing save/Continue/statistics
+PASS /games/pairs/: hydration, named controls, mobile widths, gameplay, Home, history, refresh, existing save/Continue/statistics
+PASS /games/word-search/: hydration, named controls, mobile widths, gameplay, Home, history, refresh, existing save/Continue/statistics
+PASS /games/noughts-crosses/: hydration, named controls, mobile widths, gameplay, Home, history, refresh
+PASS /games/fifteen/: hydration, named controls, mobile widths, gameplay, Home, history, refresh, existing save/Continue/statistics
+PASS /games/mahjong/: hydration, named controls, mobile widths, gameplay, Home, history, refresh, existing save/Continue/statistics
+PASS /games/flags/: hydration, named controls, mobile widths, gameplay, Home, history, refresh
+PASS pre-M20 saves, statistics, accessibility/profile storage and pending writes through Home/Continue
+PASS mobile-emulated touch drag and large-piece page width
+PASS mouse drag/Undo, landscape, 200%/400% CSS viewport reflow and scrollable preferences
+PASS modifier handling and legacy root-history migration with unrelated state retained
+PASS live utility metadata/links, preview noindex retention and actual unknown-page rendering
+PASS offline Home, eight games, four utilities, reloads and every known query/alias after Home-only setup
+PASS waiting worker: no active-game reload, Later, explicit Update now and retained local data
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.61",
+    "revision": "@933a6f1fcbadb6aa7d2048f66b7228145e38e68d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.5"
+  },
+  "viewport": "390×844",
+  "runtimeErrors": [],
+  "consoleWarnings": [],
+  "screenshot": null,
+  "disposableProfile": "C:\\Users\\trigg\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ec003962-f360-4449-8a09-bdea7dbb102d}\\Temp\\zenplay-m20b2-hfgS83"
+}

@@ -1,3 +1,4 @@
+import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { AppSettings } from '../../../lib/settings'
@@ -88,6 +89,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
       } else {
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
         await recordGameStarted('mahjong')
+        await recordSessionStarted('mahjong', session.current!.sessionId, { layout: 'turtle' })
       }
       setReady(true)
     })()
@@ -100,8 +102,10 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     const current = session.current
     queue.current = queue.current.then(async () => {
       if (isMahjongComplete(snapshot)) {
+        const progressionRecorded = await recordSessionCompleted(current.sessionId, { gameId: 'mahjong', outcome: 'won', moves: snapshot.moves, layout: 'turtle' })
+        if (!progressionRecorded) await saveActiveGame('mahjong', snapshot, current)
         const recorded = await recordGameCompleted('mahjong', current.sessionId, snapshot.moves)
-        if (recorded) await deleteActiveSave('mahjong')
+        if (recorded && progressionRecorded) await deleteActiveSave('mahjong')
         onSaveAvailabilityChange(false)
       } else if (await saveActiveGame('mahjong', snapshot, current)) onSaveAvailabilityChange(true)
       else onSaveFailure()
@@ -112,14 +116,18 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
   useEffect(() => () => { if (hintTimer.current !== null) window.clearTimeout(hintTimer.current) }, [])
 
   const startNew = () => {
-    session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
+    const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
+    session.current = nextSession
     const next = { ...createMahjongState(), accessibleLabels: state.accessibleLabels }
     setState(next); setSelected(null); setHinted([]); setLeaving([]); setNewlyFree([]); setFeedback({ kind: '', ids: [] }); setShowWin(false); setShowNew(false)
     const firstFreeTile = next.tiles.find((tile) => isMahjongTileFree(tile, next.tiles))
     setFocusId(firstFreeTile?.id ?? null)
     if (firstFreeTile) window.requestAnimationFrame(() => document.getElementById(`${showFreeTiles ? 'mahjong-free-' : 'mahjong-'}${firstFreeTile.id}`)?.focus())
     setAnnouncement('New Turtle board. Select any free tile to begin.')
-    queue.current = queue.current.then(async () => { await recordGameStarted('mahjong') })
+    queue.current = queue.current.then(async () => {
+      await recordGameStarted('mahjong')
+      await recordSessionStarted('mahjong', nextSession.sessionId, { layout: 'turtle' })
+    })
   }
   const chooseTile = (tile: MahjongTile) => {
     if (!isMahjongTileFree(tile, state.tiles)) {

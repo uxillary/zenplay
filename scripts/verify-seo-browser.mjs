@@ -73,7 +73,7 @@ const verifyIdentity = async (path) => {
   assert.equal(JSON.parse(result.data).id, app.id)
 }
 const storeOperation = (store, key, value) => evaluate(`new Promise((done, fail) => {
-  const opening = indexedDB.open('zenplay-local', 1)
+  const opening = indexedDB.open('zenplay-local')
   opening.onerror = () => fail(opening.error)
   opening.onsuccess = () => {
     const db = opening.result

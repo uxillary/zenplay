@@ -1,3 +1,4 @@
+import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
@@ -39,6 +40,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
   const pointerId = useRef<number | null>(null)
   const pointerMoved = useRef(false)
   const pointerClick = useRef(false)
+  const initialContext = useRef(puzzle)
   const session = useRef<{ sessionId: string; createdAt: string } | null>(null)
   const completionRecorded = useRef(false)
   const persistenceQueue = useRef<Promise<void>>(Promise.resolve())
@@ -64,12 +66,14 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
           setPuzzle(restoredPuzzle)
           setState(restored)
           session.current = { sessionId: save.sessionId, createdAt: save.createdAt }
-          completionRecorded.current = isWordSearchComplete(restoredPuzzle, restored)
-          if (completionRecorded.current) setShowCompletion(true)
+          // A terminal save retained after a failed write must retry persistence.
+          completionRecorded.current = false
+          if (isWordSearchComplete(restoredPuzzle, restored)) setShowCompletion(true)
         }
       } else {
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
         await recordGameStarted('word-search')
+        await recordSessionStarted('word-search', session.current!.sessionId, { puzzleId: initialContext.current.id })
       }
       if (mounted) setReady(true)
     })()
@@ -82,10 +86,12 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     const currentSession = session.current
     persistenceQueue.current = persistenceQueue.current.then(async () => {
       if (isWordSearchComplete(puzzle, snapshot)) {
+        const progressionRecorded = await recordSessionCompleted(currentSession.sessionId, { gameId: 'word-search', outcome: 'solved', puzzleId: snapshot.puzzleId, theme: puzzle.theme, wordsFound: snapshot.foundWords.length })
+        if (!progressionRecorded) await saveActiveGame('word-search', snapshot, currentSession)
         if (!completionRecorded.current) {
           completionRecorded.current = true
           const recorded = await recordGameCompleted('word-search', currentSession.sessionId, snapshot.foundWords.length, undefined, puzzle.theme)
-          if (recorded) await deleteActiveSave('word-search')
+          if (recorded && progressionRecorded) await deleteActiveSave('word-search')
           onSaveAvailabilityChange(false)
         }
         return
@@ -174,7 +180,10 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession; completionRecorded.current = false
     setPuzzle(nextPuzzle); setState(createWordSearchState(nextPuzzle.id)); setMessage('')
-    persistenceQueue.current = persistenceQueue.current.then(() => recordGameStarted('word-search').then(() => undefined))
+    persistenceQueue.current = persistenceQueue.current.then(async () => {
+      await recordGameStarted('word-search')
+      await recordSessionStarted('word-search', nextSession.sessionId, { puzzleId: nextPuzzle.id })
+    })
   }
 
   const requestHint = () => {

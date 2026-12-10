@@ -9,6 +9,7 @@ import { SettingsPanel } from '../components/SettingsPanel'
 import { GameDialog } from '../components/GameDialog'
 import { ProfilePanel } from '../components/ProfilePanel'
 import { LocalDataPanel } from '../components/LocalDataPanel'
+import { AchievementFeedback } from '../components/AchievementFeedback'
 import { SupportZenPlayPanel } from '../components/SupporterExperience'
 import { useInstallation } from '../lib/useInstallation'
 import { identityForNavigation } from './routeIdentity'
@@ -208,6 +209,7 @@ const Application = () => {
 
   return (
     <AppFrame workspace={screen === 'game'} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme}>
+        <AchievementFeedback />
         {updateReady && screen !== 'game' ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
           <span role="status" aria-live="polite">A ZenPlay update is ready.</span>
           <button type="button" onClick={() => void updateServiceWorker.current?.(true)} className="zen-game-button zen-game-button--small">Update now</button>

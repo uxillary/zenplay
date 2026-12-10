@@ -1,3 +1,4 @@
+import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { AppSettings } from '../../../lib/settings'
@@ -51,6 +52,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
       } else {
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
         await recordGameStarted('fifteen')
+        await recordSessionStarted('fifteen', session.current!.sessionId, {})
       }
       if (mounted) setReady(true)
     })()
@@ -63,10 +65,12 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
     const currentSession = session.current
     persistenceQueue.current = persistenceQueue.current.then(async () => {
       if (isFifteenSolved(snapshot)) {
+        const progressionRecorded = await recordSessionCompleted(currentSession.sessionId, { gameId: 'fifteen', outcome: 'solved', moves: snapshot.moves })
+        if (!progressionRecorded) await saveActiveGame('fifteen', snapshot, currentSession)
         if (completedSession.current !== currentSession.sessionId) {
           completedSession.current = currentSession.sessionId
           const recorded = await recordGameCompleted('fifteen', currentSession.sessionId, snapshot.moves)
-          if (recorded) await deleteActiveSave('fifteen')
+          if (recorded && progressionRecorded) await deleteActiveSave('fifteen')
           onSaveAvailabilityChange(false)
         }
         return
@@ -120,7 +124,10 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
     setShowNewPuzzle(false)
     setShowCompletion(false)
     setAnnouncement('New solvable puzzle. Slide a tile into the empty space.')
-    persistenceQueue.current = persistenceQueue.current.then(async () => { await recordGameStarted('fifteen') })
+    persistenceQueue.current = persistenceQueue.current.then(async () => {
+      await recordGameStarted('fifteen')
+      await recordSessionStarted('fifteen', nextSession.sessionId, {})
+    })
   }
 
   const moveTile = (index: number) => {

@@ -1,6 +1,6 @@
 # ZenPlay 2.0 — prioritised ZP01–ZP12 programme
 
-**ZP05A.1, ZP05B and ZP05C owner visually accepted (10 December 2026). ZP05D implementation is consolidated into ZP05C. ZP06 is implemented and validated locally; owner visual acceptance is pending. ZP04B/C retains provisional implementation acceptance.** Classic Premium remains the foundation; Classic remains Solitaire's default and Heritage is optional. See [ZP05C delivery, evidence and polish backlog](ZP05C.md), [accepted ZP05B](ZP05B.md), [accepted ZP05A.1](ZP05A.1.md), [ZP04B/C](ZP04B.md), [ZP03](ZP03.md) and [ZP02 indexing findings](ZP02.md). Stop after ZP06 for owner visual acceptance: no commit, merge, deployment or publication is authorised.
+**ZP06 owner visually accepted (10 December 2026); ZP07A is the current local delivery for owner acceptance.** ZP05A.1, ZP05B and ZP05C remain visually accepted; ZP05D is consolidated into ZP05C. ZP04B/C retains provisional implementation acceptance. Classic remains Solitaire’s default; Heritage remains optional. See [ZP07A architecture/checks](ZP07A.md), [accepted ZP06](ZP06.md), [ZP05C polish backlog](ZP05C.md), [ZP04B/C](ZP04B.md), [ZP03](ZP03.md) and [ZP02 indexing findings](ZP02.md). Stop after ZP07A for owner acceptance. No commit, merge, deployment or publication is authorised.
 
 ## Dependency and priority map
 
@@ -60,13 +60,13 @@ The arrows show the default acceptance order, not a requirement to block harmles
 
 ## ZP06 — The personal games room
 
-**Status — 10 December 2026:** implemented locally; **G6 owner visual acceptance pending**. [Delivery, preview, verification and release gates](ZP06.md). Continue uses the existing six validated save readers, prioritised by recent visits. A compact favourites/recent shelf leads into all eight illustrated games. Stars persist locally without a profile or account; recently played means recently opened, recorded from this milestone onwards. Game records come from the existing statistics store, with per-game completions and meaningful existing bests/breakdowns. Flags has no persistent results; Flags/Noughts rounds remain session-only. No combined ranking, achievements, progression, daily challenge or backend work.
+**Status — 10 December 2026:** **G6 owner visually accepted in the ZP07A brief**. The following describes the ZP06 delivery before progression was introduced. [Delivery, preview, verification and release gates](ZP06.md). Continue uses the existing six validated save readers, prioritised by recent visits. A compact favourites/recent shelf leads into all eight illustrated games. Stars persist locally without a profile or account; recently played means recently opened, recorded from this milestone onwards. Game records come from the existing statistics store, with per-game completions and meaningful existing bests/breakdowns. Flags has no persistent results; Flags/Noughts rounds remain session-only. No combined ranking, achievements, progression, daily challenge or backend work.
 
 The original **ZP05D Flags implementation scope is consolidated into the completed ZP05C implementation**, which already includes Flags. **ZP05C is explicitly owner visually accepted, 10 December 2026**. This closes its visual gate; physical-device and release acceptance remain open.
 
-**Verified scope and remaining gates:** see ZP06 for focused browser evidence and the final build/regression results. G6 covers first-visit/returning-player visual review. Physical devices, assistive technology/older-player comfort, artwork provenance, production indexing/privacy and release-level installed-PWA/two-release acceptance remain open. Stop after ZP06. No deploy, publication, push or merge.
+**Verified scope and remaining gates:** see ZP06 for focused browser evidence and the final build/regression results. G6 covers first-visit/returning-player visual review. Physical devices, assistive technology/older-player comfort, artwork provenance, production indexing/privacy and release-level installed-PWA/two-release acceptance remain open. G6 visual acceptance is closed; stop next at ZP07A for owner acceptance. No deploy, publication, push or merge.
 
-The independent welcome/continue/shelf/library/journey/support sections leave a composition boundary for ZP07 without rendering placeholders. ZP07 remains unimplemented and requires its own brief/acceptance.
+The independent welcome/continue/shelf/library/journey/support sections leave a composition boundary for ZP07 without rendering placeholders. ZP07A now supplies the progression boundary; ZP07B–E remain planned and require their own briefs/acceptance.
 
 ### Earlier foundation notes
 
@@ -80,9 +80,17 @@ The independent welcome/continue/shelf/library/journey/support sections leave a 
 
 ## ZP07 — Daily challenges and progression
 
-**Priority:** P2. **Depends:** accepted games, curated content, ZP03 completion patterns and local schema design. Start with one optional validated Solitaire deal and one Sudoku puzzle per date, available offline after content is cached. Add private, hideable achievements/keepsakes from understandable gameplay accomplishments.
+**Priority:** P2. **Current gate:** stop after [ZP07A](ZP07A.md) for owner acceptance. No later stage is implemented by implication. Local-first, private, optional and achievable; no account, backend, streak loss, scarcity or commercial rewards.
 
-**Reusable outputs:** versioned challenge catalogue, stable content IDs, completion events, idempotent local reward ledger, shared archive and achievement views. A static authored catalogue needs no daily server job. Define local-date/timezone/travel behaviour; never overwrite an unfinished ordinary game. **Acceptance:** known solutions and quality review, replayable past dates, offline date/content availability explained, clock changes cannot duplicate rewards, no streak penalties or expiring rewards. Avoid retroactive claims from unavailable history. **Gate G7:** owner approves reward rules, archive scope and no-pressure copy. Paid Aura remains separate.
+| Stage | Scope and acceptance |
+| --- | --- |
+| ZP07A — Player progression foundations | Current local delivery: versioned IndexedDB progression, atomic event receipts, all eight game adapters, five genuine achievements, independent reward descriptors, restrained feedback, tested persistence/deduplication/offline and daily interfaces. Owner acceptance pending. |
+| ZP07B — Daily Table | Future deterministic challenge experience, repeated attempts and replayable archive. Confirm UTC date/travel copy and content versions; preserve ordinary unfinished games. Sudoku uses validated bundled IDs; Solitaire needs a seeded/versioned adapter and separately verified solvable content before any solvability claim. |
+| ZP07C — Achievement collection | Future accessible, hideable cabinet/artwork and understandable incremental requirements. Preserve permanent unlocks and truthful event scope; no invented history. |
+| ZP07D — Playing journal and milestones | Future private playing-history presentation and personal milestones. Explain bounded recent history versus lifetime aggregates; avoid cross-game rankings and attendance pressure. |
+| ZP07E — Cosmetic collection and integration | Future optional earned artwork/keepsake presentation and full progression acceptance. Existing Classic/Heritage remain free; no paid rewards, currencies, loot boxes or rule advantages. Reconfirm artwork provenance, offline continuity and accessibility. |
+
+**Gate G7:** owner acceptance at each stage and explicit approval of challenge/reward rules, archive scope and no-pressure copy. Future sync remains ZP09, commerce ZP11. All earlier release gates remain open; no deploy, publish or merge.
 
 ## ZP08 — Sound and atmosphere
 

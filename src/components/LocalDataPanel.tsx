@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { clearAllActiveSaves } from '../persistence/gameSave'
 import { clearAllStatistics } from '../persistence/statistics'
+import { resetProgression } from '../progression/service'
 import { GameDialog } from './GameDialog'
 
-type Action = 'saves' | 'statistics' | 'preferences'
+type Action = 'saves' | 'statistics' | 'preferences' | 'progression'
 
 type Props = {
   onSavedGamesCleared: () => void
@@ -13,24 +14,31 @@ type Props = {
 const actionContent: Record<Action, { title: string; description: string; confirm: string; success: string; failure: string }> = {
   saves: {
     title: 'Clear saved games?',
-    description: 'Your resumable games will be removed. Statistics and settings will stay.',
+    description: 'Your resumable games will be removed. Statistics, achievements and settings will stay.',
     confirm: 'Clear saved games',
     success: 'Saved games cleared.',
     failure: 'Saved games could not be cleared. Please try again.',
   },
   statistics: {
     title: 'Clear statistics?',
-    description: 'Game totals and best results will be reset. Saved games and settings will stay.',
+    description: 'Game totals and best results will be reset. Saved games, achievements and settings will stay.',
     confirm: 'Clear statistics',
     success: 'Statistics cleared.',
     failure: 'Statistics could not be cleared. Please try again.',
   },
   preferences: {
     title: 'Reset preferences?',
-    description: 'Display and game preferences will return to their defaults. Saved games and statistics will stay.',
+    description: 'Display and game preferences will return to their defaults. Saved games, statistics and achievements will stay.',
     confirm: 'Reset preferences',
     success: 'Preferences reset to their defaults.',
     failure: 'Preferences could not be reset. Please try again.',
+  },
+  progression: {
+    title: 'Reset progression?',
+    description: 'Achievements, progression history, challenge results and earned keepsakes will be reset. Existing session IDs are retained to prevent the same games earning credit again. Saves, game statistics and free artwork stay. Clearing browser site data also removes session IDs and all other local data.',
+    confirm: 'Reset progression',
+    success: 'Progression reset. New sessions can earn achievements again.',
+    failure: 'Progression could not be reset. Please try again.',
   },
 }
 
@@ -47,7 +55,7 @@ export const LocalDataPanel = ({ onSavedGamesCleared, onPreferencesReset }: Prop
       ? await clearAllActiveSaves()
       : action === 'statistics'
         ? await clearAllStatistics()
-        : onPreferencesReset()
+        : action === 'progression' ? await resetProgression() : onPreferencesReset()
     setBusy(false)
     setMessage({ text: succeeded ? actionContent[action].success : actionContent[action].failure, failed: !succeeded })
     if (succeeded) {
@@ -59,7 +67,7 @@ export const LocalDataPanel = ({ onSavedGamesCleared, onPreferencesReset }: Prop
   return (
     <section aria-labelledby="local-data-title" className="space-y-3 border-t border-zinc-400/70 pt-4">
       <h2 id="local-data-title" className="text-xl font-semibold">Your data</h2>
-      <p className="text-base leading-relaxed">Manage saved games, statistics, and preferences stored on this device. Offline app files are not affected.</p>
+      <p className="text-base leading-relaxed">Manage saved games, statistics, progression and preferences stored on this device. Achievements count new play from this version, with no daily obligations. Offline app files are not affected.</p>
       <div className="flex flex-wrap gap-3">
         {(Object.keys(actionContent) as Action[]).map((key) => (
           <button key={key} type="button" onClick={() => { setMessage(null); setAction(key) }} className="zen-game-button">

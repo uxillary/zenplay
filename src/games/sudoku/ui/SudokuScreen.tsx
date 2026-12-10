@@ -1,3 +1,4 @@
+import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
@@ -79,6 +80,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
   const [newDifficulty, setNewDifficulty] = useState<SudokuDifficulty>('easy')
   const [statistics, setStatistics] = useState<GameStatistics | null>(null)
   const [visitSeconds, setVisitSeconds] = useState(0)
+  const initialContext = useRef(state)
   const session = useRef<{ sessionId: string; createdAt: string } | null>(null)
   const persistenceQueue = useRef<Promise<void>>(Promise.resolve())
   const cellRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -116,6 +118,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
         }
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
         await recordGameStarted('sudoku')
+        await recordSessionStarted('sudoku', session.current!.sessionId, { puzzleId: initialContext.current.puzzleId, difficulty: initialContext.current.difficulty })
       }
       if (mounted) setReady(true)
     })()
@@ -128,8 +131,10 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     const currentSession = session.current
     persistenceQueue.current = persistenceQueue.current.then(async () => {
       if (isSudokuComplete(snapshot, puzzle)) {
+        const progressionRecorded = await recordSessionCompleted(currentSession.sessionId, { gameId: 'sudoku', outcome: 'solved', puzzleId: snapshot.puzzleId, difficulty: snapshot.difficulty })
+        if (!progressionRecorded) await saveActiveGame('sudoku', snapshot, currentSession)
         const recorded = await recordGameCompleted('sudoku', currentSession.sessionId, snapshot.history.length, undefined, snapshot.difficulty)
-        if (recorded) {
+        if (recorded && progressionRecorded) {
           await deleteActiveSave('sudoku')
           onSaveAvailabilityChange(false)
         }
@@ -194,7 +199,10 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     const nextPuzzle = getPuzzleForNewGame(difficulty, state.puzzleId)
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession
-    persistenceQueue.current = persistenceQueue.current.then(async () => { await recordGameStarted('sudoku') })
+    persistenceQueue.current = persistenceQueue.current.then(async () => {
+      await recordGameStarted('sudoku')
+      await recordSessionStarted('sudoku', nextSession.sessionId, { puzzleId: nextPuzzle.id, difficulty })
+    })
     dispatch({ type: 'new', state: createSudokuState(nextPuzzle.id, state.showMistakes) })
     setSelectedCell(nextPuzzle.givens.findIndex((value) => value === 0))
     setHintCell(null)
