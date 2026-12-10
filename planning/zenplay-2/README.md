@@ -1,5 +1,7 @@
 # ZenPlay 2.0 — ZP01 owner review
 
+**Latest — ZP07C, 10 December 2026:** [Achievement Cabinet and Playing Journal](ZP07C.md) are implemented locally for owner visual and functional acceptance: 27 real achievements, genuine dated history, separate older statistics, homepage entries and an [exact external artwork handoff](../../assets/achievements/README.md). [Cabinet](http://127.0.0.1:4177/achievements/) · [Journal](http://127.0.0.1:4177/journal/). ZP07B is owner approved and committed, confirmed by the C brief. ZP07A acceptance remains unconfirmed. Stop after C; retain all release gates. Earlier handoffs below are historical.
+
 **Latest — ZP07B, 10 December 2026:** [The Daily Table](ZP07B.md) is implemented locally: three deterministic challenges, dedicated dated play/saves, archive, homepage progress and cumulative accomplishments. [Local preview](http://127.0.0.1:4176/daily/). Stop for owner visual and functional acceptance. ZP07A acceptance remains pending explicit owner confirmation. All release gates remain; no deploy, publish or merge.
 
 **Previous ZP07A handoff, 10 December 2026:** [Player progression foundations](ZP07A.md): local events across all eight games, five achievements, restrained feedback and daily/cosmetic interfaces. ZP06 owner visual acceptance is recorded. Stop after ZP07A for owner acceptance; ZP07B–E remain planned. Retain outstanding release gates; no deploy, publish or merge. Earlier milestone updates below are historical.

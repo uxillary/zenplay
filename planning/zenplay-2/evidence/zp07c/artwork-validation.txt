@@ -1,0 +1,11 @@
+
+> zenplay@0.0.0 assets:achievements
+> node --experimental-strip-types scripts/process-achievement-artwork.mjs --check
+
+{
+  "processed": [],
+  "unchanged": [],
+  "pending": [],
+  "errors": [],
+  "check": true
+}

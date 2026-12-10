@@ -1,5 +1,7 @@
 # ZP07B — The Daily Table
 
+**Acceptance update — 10 December 2026:** The ZP07C brief explicitly confirms ZP07B owner approval and commit. Its original pending-acceptance handoff below is historical. ZP07A's separate acceptance remains unconfirmed. The current review gate is [ZP07C](ZP07C.md).
+
 10 December 2026 · Europe/London. Implemented in the existing checkout/branch. **Stop for owner visual and functional acceptance. ZP07A acceptance remains pending explicit owner confirmation. No commit, push, merge, deploy or publication.**
 
 ## Preview and experience

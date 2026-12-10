@@ -59,7 +59,7 @@ const xml = await read('sitemap.xml')
 assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), ['https://playadfree.games/', ...gameCases.map(game => `https://playadfree.games${game.path}`)])
 assert.equal(new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).size, 9)
 assert.doesNotMatch(xml, /daily|settings|profile|support|install|404|lastmod/)
-assert.equal((await read('_redirects')).trim().split('\n').length, 13)
+assert.equal((await read('_redirects')).trim().split('\n').length, 15)
 assert.doesNotMatch(await read('_redirects'), /\*/)
 assert.match(await read('robots.txt'), previewBuild ? /Disallow: \// : /Sitemap: https:\/\/playadfree.games\/sitemap.xml/)
 if (previewBuild) assert.match(await read('_headers'), /^\/\*/)
@@ -107,7 +107,7 @@ try {
     assert.equal(response.status, 200)
     assert.match(response.headers.get('content-type'), type)
   }
-  console.log('PASS 14 distinct HTTP page documents, all aliases, 404s, sitemap/robots MIME and local preview noindex headers')
+  console.log('PASS 16 distinct HTTP page documents, all aliases, 404s, sitemap/robots MIME and local preview noindex headers')
 } finally {
   await new Promise((resolve) => server.httpServer.close(resolve))
 }

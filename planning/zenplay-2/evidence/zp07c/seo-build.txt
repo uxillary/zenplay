@@ -1,0 +1,58 @@
+
+> zenplay@0.0.0 verify:seo
+> node scripts/verify-seo-build.mjs
+
+(node:29204) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS 16 distinct HTTP page documents, all aliases, 404s, sitemap/robots MIME and local preview noindex headers
+{
+  "finalHtmlBytes": {
+    "index.html": 12991,
+    "games/solitaire/index.html": 9443,
+    "games/sudoku/index.html": 8517,
+    "games/pairs/index.html": 8422,
+    "games/word-search/index.html": 8732,
+    "games/noughts-crosses/index.html": 8538,
+    "games/fifteen/index.html": 8644,
+    "games/mahjong/index.html": 9132,
+    "games/flags/index.html": 8457,
+    "achievements/index.html": 3330,
+    "journal/index.html": 3292,
+    "daily/index.html": 3245,
+    "settings/index.html": 3127,
+    "profile/index.html": 3235,
+    "support/index.html": 3223,
+    "install/index.html": 3227,
+    "404.html": 2832
+  },
+  "precacheEntries": 347,
+  "uniquePrecacheBytes": 8021730,
+  "assets": [
+    {
+      "file": "App-W7-GkcPP.js",
+      "bytes": 316855,
+      "gzipBytes": 88691
+    },
+    {
+      "file": "index-CqFpOcjN.js",
+      "bytes": 234767,
+      "gzipBytes": 74028
+    },
+    {
+      "file": "index-Cx5B1CxU.css",
+      "bytes": 182537,
+      "gzipBytes": 35355
+    },
+    {
+      "file": "index-DBb7E682.js",
+      "bytes": 66,
+      "gzipBytes": 79
+    },
+    {
+      "file": "SolitaireScreen-CPl4UiB6.js",
+      "bytes": 38078,
+      "gzipBytes": 11886
+    }
+  ]
+}
+PASS final HTML precache revisions, root PWA identity and existing lazy game assets; Cloudflare not tested

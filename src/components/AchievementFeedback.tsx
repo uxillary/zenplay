@@ -1,18 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { achievements } from '../progression/catalogue'
 import { subscribeProgression } from '../progression/service'
+import { AchievementEmblem } from './AchievementEmblem'
+import { shouldHandleLinkClick } from '../app/navigation'
 
-export const AchievementFeedback = () => {
-  const [queue, setQueue] = useState<string[]>([])
+export const AchievementFeedback = ({ onCabinet }: { onCabinet?: () => void }) => {
+  const [queue, setQueue] = useState<string[][]>([])
+  const seen = useRef(new Set<string>())
   const [unavailable, setUnavailable] = useState(false)
   const [paused, setPaused] = useState(false)
   const [canShow, setCanShow] = useState(false)
-  const current = achievements.find(achievement => achievement.id === queue[0])
+  const current = achievements.find(achievement => achievement.id === queue[0]?.[0])
 
   useEffect(() => subscribeProgression(notification => {
-    if (notification.type === 'reset') { setQueue([]); setUnavailable(false) }
+    if (notification.type === 'reset') { setQueue([]); seen.current.clear(); setUnavailable(false) }
     else if (notification.type === 'unavailable') setUnavailable(true)
-    else setQueue(previous => [...new Set([...previous, ...notification.ids])])
+    else {
+      const ids = notification.ids.filter(id => !seen.current.has(id))
+      for (const id of ids) seen.current.add(id)
+      if (ids.length) setQueue(previous => [...previous, ids])
+    }
   }), [])
 
   useEffect(() => {
@@ -36,8 +43,8 @@ export const AchievementFeedback = () => {
       {canShow && current ? <section className="zp-achievement" aria-label="Achievement unlocked"
         onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false) }}>
-        <span className="zp-achievement__mark" aria-hidden="true">✓</span>
-        <div className="zp-achievement__copy"><p className="zp-achievement__eyebrow">Achievement unlocked</p><p className="zp-achievement__title">{current.title}</p><p>{current.description}</p></div>
+        <AchievementEmblem key={current.id} reference={current.artworkRef!} earned />
+        <div className="zp-achievement__copy"><p className="zp-achievement__eyebrow">{queue[0].length > 1 ? `${queue[0].length} emblems collected` : 'Achievement unlocked'}</p><p className="zp-achievement__title">{current.title}</p><p>{current.description}</p>{queue[0].length > 1 ? <p className="zp-achievement__additional">And {queue[0].length - 1} more for your collection.</p> : null}<a href="/achievements/" onClick={event => { if (onCabinet && shouldHandleLinkClick(event)) { event.preventDefault(); setQueue([]); onCabinet() } }}>View cabinet</a></div>
         <button type="button" aria-label="Dismiss achievement" onClick={() => { setQueue(previous => previous.slice(1)); setPaused(false) }}>×</button>
       </section> : null}
     </div>

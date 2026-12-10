@@ -1,0 +1,5 @@
+
+> zenplay@0.0.0 verify:game-identities
+> node --experimental-strip-types scripts/verify-game-identities.mjs
+
+PASS eight production manifests, all route identity metadata, unchanged root identity, offline manifests/icons and final Workbox revisions

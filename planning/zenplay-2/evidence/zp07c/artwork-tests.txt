@@ -1,0 +1,15 @@
+
+> zenplay@0.0.0 test:achievement-artwork
+> node --test --experimental-strip-types scripts/process-achievement-artwork.test.mjs
+
+✔ achievement artwork optimises incrementally, preserves originals and unrelated deliveries (376.9635ms)
+✔ unapproved, unprovenanced and escaped sources cannot become delivered artwork (35.6727ms)
+✔ individual canvas and explicit sprite cells are validated; check mode writes nothing (352.7685ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1010.8888

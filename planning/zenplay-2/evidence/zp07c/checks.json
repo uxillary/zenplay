@@ -1,0 +1,110 @@
+{
+  "checks": [
+    "Fresh and legacy-only views: discoverable 27-item cabinet, no fabricated progression or dated history, exact older statistics kept separate",
+    "V2→V3 migration and silent catalogue recognition preserve original unlock dates, receipts, history and entitlements; recognition dates are not invented unlock dates; reload is idempotent",
+    "Cabinet details via keyboard, native modal isolation/Escape/focus return; both themes, 320–1440, text to 400%, high contrast/forced colours and reduced motion",
+    "Journal shows distinct real results/units, persistent Daily Table receipts and bests; unknown original unlock dates stay out of dated pages; filters and responsive/reflow work",
+    "Real two-slide completion unlocks once, non-blocking emblem feedback opens cabinet, and journal retains the actual unlock timestamp; ordinary/challenge saves, statistics and Heritage preference preserved",
+    "Production worker offline cabinet, journal and Home summary reloads; persisted awards, private noindex utilities and public-game SEO separation"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scale": 1,
+      "font": "16px",
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "scale": 1,
+      "font": "16px",
+      "scroll": 390,
+      "clipped": []
+    },
+    {
+      "width": 768,
+      "scale": 1,
+      "font": "16px",
+      "scroll": 753,
+      "clipped": []
+    },
+    {
+      "width": 1440,
+      "scale": 1,
+      "font": "16px",
+      "scroll": 1425,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 1.25,
+      "font": "20px",
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "font": "32px",
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 4,
+      "font": "64px",
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "font": "16px",
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "scale": 1,
+      "font": "16px",
+      "scroll": 390,
+      "clipped": []
+    },
+    {
+      "width": 768,
+      "scale": 1,
+      "font": "16px",
+      "scroll": 753,
+      "clipped": []
+    },
+    {
+      "width": 1440,
+      "scale": 1,
+      "font": "16px",
+      "scroll": 1425,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "font": "32px",
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 4,
+      "font": "64px",
+      "scroll": 320,
+      "clipped": []
+    }
+  ],
+  "captures": [
+    "cabinet-desktop.png",
+    "cabinet-phone-detail.png",
+    "journal-desktop.png"
+  ],
+  "errors": [],
+  "catalogueSize": 27
+}

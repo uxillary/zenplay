@@ -11,6 +11,7 @@ import { ProfilePanel } from '../components/ProfilePanel'
 import { LocalDataPanel } from '../components/LocalDataPanel'
 import { AchievementFeedback } from '../components/AchievementFeedback'
 import { DailyEntry } from '../components/DailyEntry'
+import { PersonalEntry } from '../components/PersonalEntry'
 import { SupportZenPlayPanel } from '../components/SupporterExperience'
 import { useInstallation } from '../lib/useInstallation'
 import { identityForNavigation } from './routeIdentity'
@@ -23,6 +24,7 @@ import type { GameStatistics } from '../persistence/types'
 import { appPathForNavigation, createAppHistoryState, resolveAppNavigation, shouldHandleLinkClick, type AppNavigation, type AppScreen } from './navigation'
 
 const DailyTable = lazy(() => import('../components/DailyTable').then(module => ({ default: module.DailyTable })))
+const PersonalCollection = lazy(() => import('../components/PersonalCollection').then(module => ({ default: module.PersonalCollection })))
 const SolitaireScreen = lazy(() => import('../games/solitaire/ui/SolitaireScreen').then(({ SolitaireScreen }) => ({ default: SolitaireScreen })))
 const SudokuScreen = lazy(() => import('../games/sudoku/ui/SudokuScreen').then(({ SudokuScreen }) => ({ default: SudokuScreen })))
 const PairsScreen = lazy(() => import('../games/pairs/ui/PairsScreen').then(({ PairsScreen }) => ({ default: PairsScreen })))
@@ -216,7 +218,7 @@ const Application = () => {
 
   return (
     <AppFrame workspace={playing} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme}>
-        <AchievementFeedback />
+        <AchievementFeedback onCabinet={() => navigateTo('achievements')} />
         {updateReady && !playing ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
           <span role="status" aria-live="polite">A ZenPlay update is ready.</span>
           <button type="button" onClick={() => void updateServiceWorker.current?.(true)} className="zen-game-button zen-game-button--small">Update now</button>
@@ -229,7 +231,7 @@ const Application = () => {
           A saved game couldn’t be restored. You can start a new game. <button type="button" className="underline" onClick={() => setSaveRecoveryWarning(false)}>Dismiss</button>
         </p> : null}
         {screen === 'not-found' ? <NotFoundPage /> : null}
-        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />}
+        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />} personalEntry={<PersonalEntry onOpen={navigateTo} />}
           onFavourite={id => changeRoom(current => toggleFavourite(current, id))}
           onClearRecent={() => changeRoom(current => ({ ...current, recent: [] }))} onSelect={(game, event) => {
           if (!shouldHandleLinkClick(event)) return
@@ -265,6 +267,7 @@ const Application = () => {
         ) : null}
 
         {screen === 'daily' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening the Daily Table…</p>}><DailyTable navigation={navigation} onNavigate={navigate} onReady={focusRoute} /></Suspense></GameScreenErrorBoundary> : null}
+        {screen === 'achievements' || screen === 'journal' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening your collection…</p>}><PersonalCollection key={screen} view={screen} onNavigate={navigate} onReady={focusRoute} /></Suspense></GameScreenErrorBoundary> : null}
 
         {screen === 'settings' ? (
           <section className="mx-auto max-w-2xl space-y-4">

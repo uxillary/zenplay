@@ -1,0 +1,39 @@
+✔ three distinct daily games rotate deterministically, with no pre-archive/future UI availability (8.5608ms)
+✔ generator versions and configuration cannot silently fall back to different content (0.4795ms)
+✔ valid engine states repeat exactly across serialisation; Sudoku stays unique and Word Search stays valid (73.6194ms)
+✔ a frozen catalogue fingerprint detects accidental content or engine changes under V1 (0.8566ms)
+✔ challenge saves resume exactly, remain separate by identity, and do not touch an ordinary store (0.8024ms)
+✔ unknown save versions, mismatched content and wrong card order are retained and rejected (0.7303ms)
+✔ V1 progression migrates without losing receipts, timestamps, achievements or entitlements (0.8688ms)
+✔ midnight, repeated callbacks and unlimited replays retain one challenge/table credit (0.9398ms)
+✔ ten tables are cumulative, with no consecutive-day requirement or new cosmetic rewards (13.5678ms)
+✔ daily query navigation is explicit, reloadable and keeps the personal route separate (0.2955ms)
+✔ all 27 requirements have genuine event paths and only one unlock per achievement (23.4687ms)
+✔ V2 reconciliation recognises supported facts silently, without inventing unlock dates or history (8.5807ms)
+✔ observed grades and best improvements survive history eviction; missing old detail is never inferred (14.2394ms)
+✔ malformed observations and future schemas stay untouched when collection cannot be read (0.2576ms)
+✔ journal retains real outcomes and units rather than invented wins, durations or move counts (0.3226ms)
+✔ journal coalesces challenge receipts with retained events, retains table dates and excludes recognition dates (0.3682ms)
+✔ all eight game payloads preserve their genuine outcomes and distinct measurements (2.8188ms)
+✔ deduplicates starts and old completions after other sessions and JSON reload (2.718ms)
+✔ concurrent unique results accumulate; three-puzzle milestone unlocks only once (1.6097ms)
+✔ cross-game exploration increments without streaks, expiry or fabricated history (0.4348ms)
+✔ personal best improvements compare only compatible measurements, not first results or ties (0.6428ms)
+✔ Flags practice awards learning without converting retries into score or wins (0.2551ms)
+✔ rejects malformed events and contradictory Noughts results (0.1207ms)
+✔ unknown schema and damaged data stay untouched until an explicit reset (2.1643ms)
+✔ failed commits award nothing; a retry can commit the same event (0.5055ms)
+✔ reset preserves replay receipts and isolates new-session awards (0.9002ms)
+✔ bounded history never evicts completion deduplication (16.337ms)
+✔ catalogues have unique IDs and valid rewards; free artwork needs no entitlement (0.2111ms)
+✔ daily identities include content/generator versions and use UTC across travel and DST (0.2705ms)
+✔ challenge repeated attempts count per session, unlock once and retain first completion (0.6548ms)
+✔ existing engines reproduce deterministic content with injected random sources or stable puzzle IDs (111.0546ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.214

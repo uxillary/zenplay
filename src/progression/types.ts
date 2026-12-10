@@ -41,7 +41,7 @@ export type ChallengeDefinition = {
 }
 
 export type ProgressionRecord = {
-  schemaVersion: 2
+  schemaVersion: 3
   // No account ID. These identities can be mapped explicitly by future opt-in sync.
   playerId: string
   revision: number
@@ -49,7 +49,12 @@ export type ProgressionRecord = {
   receipts: Record<string, { startedAt?: string; completedAt?: string }>
   games: Partial<Record<GameId, { started: number; completed: number; outcomes: Record<string, number> }>>
   bests: Record<string, { value: number; sessionId: string; achievedAt: string }>
-  achievements: Record<string, { progress: number; unlockedAt?: string }>
+  achievements: Record<string, { progress: number; unlockedAt?: string; recognizedAt?: string }>
+  observations: {
+    sudokuDifficulties: ('easy' | 'medium' | 'hard')[]
+    pairsBoardSizes: ('easy' | 'standard' | 'more')[]
+    improvedGames: GameId[]
+  }
   entitlements: Record<string, { unlockedAt: string; sourceAchievement: string }>
   challenges: Record<string, { definition: ChallengeDefinition; completedAt: string; firstSessionId: string; attemptsCompleted: number }>
   tables: Record<string, { completedAt: string; challengeIds: string[]; catalogueVersion: string }>

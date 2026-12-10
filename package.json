@@ -26,7 +26,10 @@
     "test:zp05c": "node scripts/verify-zp05c.mjs",
     "test:games-room": "node scripts/verify-games-room.mjs",
     "test:progression": "node --experimental-strip-types scripts/verify-progression.mjs",
-    "test:daily": "node --experimental-strip-types scripts/verify-daily.mjs"
+    "test:daily": "node --experimental-strip-types scripts/verify-daily.mjs",
+    "assets:achievements": "node --experimental-strip-types scripts/process-achievement-artwork.mjs",
+    "test:achievement-artwork": "node --test --experimental-strip-types scripts/process-achievement-artwork.test.mjs",
+    "test:collection": "node --experimental-strip-types scripts/verify-collection.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.100.0",

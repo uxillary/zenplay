@@ -6,10 +6,10 @@ import { serializeStructuredData } from './publicContent.ts'
 test('sitemap has exactly Home and eight canonical game URLs', () => {
   assert.equal(indexableRoutes.length, 9)
   assert.equal((sitemapXml().match(/<loc>/g) ?? []).length, 9)
-  assert.doesNotMatch(sitemapXml(), /daily|settings|profile|support|install|404|lastmod/)
+  assert.doesNotMatch(sitemapXml(), /achievements|journal|daily|settings|profile|support|install|404|lastmod/)
   assert.match(robotsTxt(true), /Sitemap: https:\/\/playadfree.games\/sitemap.xml/)
   const redirects = redirectsTxt().trim().split('\n')
-  assert.equal(redirects.length, 13)
+  assert.equal(redirects.length, 15)
   assert.match(headersTxt(true), /\/daily\/\n {2}X-Robots-Tag: noindex/)
   assert.ok(redirects.every(line => line.endsWith('/ 301') && !line.includes('*')))
 })

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "http://127.0.0.1:4177/achievements/",
+    "status": 200,
+    "title": "The Achievement Cabinet — ZenPlay",
+    "privateRoute": true
+  },
+  {
+    "url": "http://127.0.0.1:4177/journal/",
+    "status": 200,
+    "title": "Your Playing Journal — ZenPlay",
+    "privateRoute": true
+  }
+]

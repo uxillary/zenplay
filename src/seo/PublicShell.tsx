@@ -27,7 +27,7 @@ export const AppFrame = ({ solitaire = false, workspace = false, solitaireTableT
   </main>
 </>
 
-export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry }: {
+export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry, personalEntry }: {
   actions?: ReactNode
   continueAvailability?: Record<string, boolean>
   onSelect?: (game: GameSummary, event: MouseEvent<HTMLElement>) => void
@@ -37,6 +37,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
   onClearRecent?: () => void
   roomMessage?: string
   dailyEntry?: ReactNode
+  personalEntry?: ReactNode
 }) => {
   const available = gameCatalogue.filter(game => game.status === 'available').sort((a, b) => homeGameOrder.indexOf(a.id) - homeGameOrder.indexOf(b.id))
   const recent = (room?.recent ?? []).map(id => available.find(game => game.id === id)!).filter(Boolean)
@@ -90,7 +91,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
     />)}
         </div>
       </section>
-      <PlayingJourney statistics={statistics} />
+      <PlayingJourney statistics={statistics}>{personalEntry}</PlayingJourney>
       <aside className="zp-room-help" aria-label="Make yourself at home"><div><h2>A little help, whenever you need it</h2><p>Find playing guides and tips in each game’s Help &amp; rules. Open a game to bookmark it or find its home-screen guidance.</p></div><a href="/install/">Install &amp; offline play <span aria-hidden="true">↗</span></a></aside>
     </div>
     <footer className="zp-home-footer"><span>♠ ZenPlay · A good place to play.</span><span>Local favourites and records. Play offline once your browser’s copy is ready.</span></footer>

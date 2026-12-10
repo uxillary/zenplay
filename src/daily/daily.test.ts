@@ -123,7 +123,7 @@ test('V1 progression migrates without losing receipts, timestamps, achievements 
   const old: Record<string, unknown> = { ...record, schemaVersion: 1 }
   delete old.tables
   const migrated = parseProgression(old)
-  assert.equal(migrated.schemaVersion, 2)
+  assert.equal(migrated.schemaVersion, 3)
   assert.deepEqual(migrated.receipts, record.receipts)
   assert.deepEqual(migrated.achievements, record.achievements)
   assert.deepEqual(migrated.entitlements, record.entitlements)
