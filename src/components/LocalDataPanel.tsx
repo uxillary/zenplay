@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { clearAllActiveSaves } from '../persistence/gameSave'
 import { clearAllStatistics } from '../persistence/statistics'
 import { resetProgression } from '../progression/service'
+import { challengeDatabase } from '../persistence/database'
+import { waitForChallengeWrites } from '../persistence/pendingWrites'
 import { GameDialog } from './GameDialog'
 
-type Action = 'saves' | 'statistics' | 'preferences' | 'progression'
+type Action = 'saves' | 'statistics' | 'preferences' | 'progression' | 'challenges'
 
 type Props = {
   onSavedGamesCleared: () => void
@@ -14,7 +16,7 @@ type Props = {
 const actionContent: Record<Action, { title: string; description: string; confirm: string; success: string; failure: string }> = {
   saves: {
     title: 'Clear saved games?',
-    description: 'Your resumable games will be removed. Statistics, achievements and settings will stay.',
+    description: 'Your free-play resumable games will be removed. Daily Table attempts, statistics, achievements and settings will stay.',
     confirm: 'Clear saved games',
     success: 'Saved games cleared.',
     failure: 'Saved games could not be cleared. Please try again.',
@@ -40,6 +42,13 @@ const actionContent: Record<Action, { title: string; description: string; confir
     success: 'Progression reset. New sessions can earn achievements again.',
     failure: 'Progression could not be reset. Please try again.',
   },
+  challenges: {
+    title: 'Clear Daily Table saves?',
+    description: 'Unfinished Daily Table attempts will be removed. Completed challenges, achievements, ordinary saves and settings will stay.',
+    confirm: 'Clear Daily Table saves',
+    success: 'Daily Table saves cleared.',
+    failure: 'Daily Table saves could not be cleared. Please try again.',
+  },
 }
 
 export const LocalDataPanel = ({ onSavedGamesCleared, onPreferencesReset }: Props) => {
@@ -55,7 +64,9 @@ export const LocalDataPanel = ({ onSavedGamesCleared, onPreferencesReset }: Prop
       ? await clearAllActiveSaves()
       : action === 'statistics'
         ? await clearAllStatistics()
-        : action === 'progression' ? await resetProgression() : onPreferencesReset()
+        : action === 'progression' ? await resetProgression() : action === 'challenges'
+          ? await (async () => { try { await waitForChallengeWrites(); await challengeDatabase.clear(); return true } catch { return false } })()
+          : onPreferencesReset()
     setBusy(false)
     setMessage({ text: succeeded ? actionContent[action].success : actionContent[action].failure, failed: !succeeded })
     if (succeeded) {

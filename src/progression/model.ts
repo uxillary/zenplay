@@ -1,5 +1,6 @@
 import { achievements, achievementProgress } from './catalogue.ts'
 import { isChallengeDefinition } from './challenges.ts'
+import { dailyDefinitions, DAILY_VERSION, supportedChallenge, validDate } from '../daily/catalogue.ts'
 import type { GameplayEvent, GameResult, ProgressionRecord } from './types.ts'
 
 const gameIds = ['solitaire', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags']
@@ -10,8 +11,8 @@ const nonempty = (value: unknown): value is string => typeof value === 'string' 
 const entriesValid = (value: unknown, check: (value: unknown) => boolean) => object(value) && Object.values(value).every(check)
 
 export const emptyProgression = (playerId: string, now: string): ProgressionRecord => ({
-  schemaVersion: 1, playerId, revision: 0, updatedAt: now,
-  receipts: {}, games: {}, bests: {}, achievements: {}, entitlements: {}, challenges: {}, history: [],
+  schemaVersion: 2, playerId, revision: 0, updatedAt: now,
+  receipts: {}, games: {}, bests: {}, achievements: {}, entitlements: {}, challenges: {}, tables: {}, history: [],
 })
 
 export const isGameplayEvent = (raw: unknown): raw is GameplayEvent => {
@@ -39,17 +40,19 @@ export const isGameplayEvent = (raw: unknown): raw is GameplayEvent => {
 }
 
 // Fail closed: never silently replace malformed data or an unknown future schema.
-// V1 needs no migration; future migrations must be explicit, pure and tested here.
+// V1→V2 adds table receipts only; no historical tables are inferred on migration.
 export const parseProgression = (raw: unknown): ProgressionRecord => {
-  if (!object(raw) || raw.schemaVersion !== 1 || !nonempty(raw.playerId) || !count(raw.revision) || !timestamp(raw.updatedAt)
+  if (object(raw) && raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 2, tables: {} }
+  if (!object(raw) || raw.schemaVersion !== 2 || !nonempty(raw.playerId) || !count(raw.revision) || !timestamp(raw.updatedAt)
     || !entriesValid(raw.receipts, receipt => object(receipt) && (receipt.startedAt === undefined || timestamp(receipt.startedAt)) && (receipt.completedAt === undefined || timestamp(receipt.completedAt)))
     || !object(raw.games) || !Object.entries(raw.games).every(([id, game]) => gameIds.includes(id) && object(game) && count(game.started) && count(game.completed) && entriesValid(game.outcomes, count))
     || !entriesValid(raw.bests, best => object(best) && count(best.value) && nonempty(best.sessionId) && timestamp(best.achievedAt))
     || !entriesValid(raw.achievements, achievement => object(achievement) && count(achievement.progress) && (achievement.unlockedAt === undefined || timestamp(achievement.unlockedAt)))
     || !entriesValid(raw.entitlements, reward => object(reward) && timestamp(reward.unlockedAt) && nonempty(reward.sourceAchievement))
     || !entriesValid(raw.challenges, challenge => object(challenge) && object(challenge.definition) && isChallengeDefinition(challenge.definition, challenge.definition.gameId as GameResult['gameId']) && timestamp(challenge.completedAt) && nonempty(challenge.firstSessionId) && count(challenge.attemptsCompleted))
+    || !object(raw.tables) || !Object.entries(raw.tables).every(([date, table]) => validDate(date) && object(table) && timestamp(table.completedAt) && nonempty(table.catalogueVersion) && Array.isArray(table.challengeIds) && table.challengeIds.length === 3 && table.challengeIds.every(nonempty))
     || !Array.isArray(raw.history) || raw.history.length > 100 || !raw.history.every(item => object(item) && nonempty(item.id) && timestamp(item.occurredAt)
-      && (isGameplayEvent(item) || gameIds.includes(item.gameId as string) && nonempty(item.sessionId) && (item.type === 'personal-best-improved' && nonempty(item.metric) && count(item.value) || item.type === 'challenge-completed' && nonempty(item.challengeId))))) {
+      && (isGameplayEvent(item) || item.type === 'daily-table-completed' && typeof item.calendarDate === 'string' && validDate(item.calendarDate) || gameIds.includes(item.gameId as string) && nonempty(item.sessionId) && (item.type === 'personal-best-improved' && nonempty(item.metric) && count(item.value) || item.type === 'challenge-completed' && nonempty(item.challengeId))))) {
     throw new Error('Unsupported or damaged progression data')
   }
   return structuredClone(raw) as ProgressionRecord
@@ -76,10 +79,14 @@ export const applyGameplayEvent = (record: ProgressionRecord, event: GameplayEve
   next.history.push({ ...event, id, occurredAt: now })
   if (event.type === 'game-started') game.started++
   else {
-    game.completed++
-    const outcome = event.gameId === 'flags' ? `${event.mode}-completed` : event.outcome
-    game.outcomes[outcome] = (game.outcomes[outcome] ?? 0) + 1
-    const metric = bestMetric(event)
+    // A replay is a genuine attempt, but not another puzzle accomplishment.
+    if (!event.challenge || !next.challenges[event.challenge.id]) {
+      game.completed++
+      const outcome = event.gameId === 'flags' ? `${event.mode}-completed` : event.outcome
+      game.outcomes[outcome] = (game.outcomes[outcome] ?? 0) + 1
+    }
+    // Daily replays cannot replace ordinary personal bests with a known puzzle.
+    const metric = event.challenge ? undefined : bestMetric(event)
     if (metric) {
       const previous = next.bests[metric.key]
       if (!previous || (metric.higher ? metric.value > previous.value : metric.value < previous.value)) {
@@ -94,6 +101,13 @@ export const applyGameplayEvent = (record: ProgressionRecord, event: GameplayEve
         ? { ...previous, attemptsCompleted: previous.attemptsCompleted + 1 }
         : { definition: event.challenge, completedAt: now, firstSessionId: event.sessionId, attemptsCompleted: 1 }
       if (!previous) next.history.push({ type: 'challenge-completed', id: `${id}/challenge`, occurredAt: now, gameId: event.gameId, sessionId: event.sessionId, challengeId: event.challenge.id })
+      if (supportedChallenge(event.challenge) && !next.tables[event.challenge.calendarDate]) {
+        const definitions = dailyDefinitions(event.challenge.calendarDate)
+        if (definitions.length === 3 && definitions.every(definition => next.challenges[definition.id])) {
+          next.tables[event.challenge.calendarDate] = { completedAt: now, challengeIds: definitions.map(definition => definition.id), catalogueVersion: DAILY_VERSION }
+          next.history.push({ type: 'daily-table-completed', id: `table/${DAILY_VERSION}/${event.challenge.calendarDate}`, occurredAt: now, calendarDate: event.challenge.calendarDate })
+        }
+      }
     }
   }
   const unlockedIds: string[] = []

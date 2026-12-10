@@ -7,6 +7,8 @@ export type SessionContext = {
   boardSize?: string
   region?: string
   layout?: string
+  challengeId?: string
+  calendarDate?: string
 }
 
 // Only values the engines actually expose. A quiz result is never a win/loss.
@@ -39,7 +41,7 @@ export type ChallengeDefinition = {
 }
 
 export type ProgressionRecord = {
-  schemaVersion: 1
+  schemaVersion: 2
   // No account ID. These identities can be mapped explicitly by future opt-in sync.
   playerId: string
   revision: number
@@ -50,6 +52,7 @@ export type ProgressionRecord = {
   achievements: Record<string, { progress: number; unlockedAt?: string }>
   entitlements: Record<string, { unlockedAt: string; sourceAchievement: string }>
   challenges: Record<string, { definition: ChallengeDefinition; completedAt: string; firstSessionId: string; attemptsCompleted: number }>
+  tables: Record<string, { completedAt: string; challengeIds: string[]; catalogueVersion: string }>
   // Recent playing history is bounded; receipts deliberately are not (deduplication).
-  history: ({ id: string; occurredAt: string } & (GameplayEvent | { type: 'personal-best-improved'; gameId: GameId; sessionId: string; metric: string; value: number } | { type: 'challenge-completed'; gameId: GameId; sessionId: string; challengeId: string }))[]
+  history: ({ id: string; occurredAt: string } & (GameplayEvent | { type: 'personal-best-improved'; gameId: GameId; sessionId: string; metric: string; value: number } | { type: 'challenge-completed'; gameId: GameId; sessionId: string; challengeId: string } | { type: 'daily-table-completed'; calendarDate: string }))[]
 }

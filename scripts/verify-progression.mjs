@@ -48,7 +48,7 @@ try {
   await waitFor(async () => (await db('gameSaves', 'fifteen'))?.sessionId === oldSave.sessionId)
   assert.deepEqual((await db('gameSaves', 'fifteen')).state, oldSave.state)
   assert.deepEqual(await db('statistics', 'fifteen'), oldStats)
-  assert.equal(await evaluate(`new Promise(done=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result;done(d.version);d.close()}})`), 2)
+  assert.equal(await evaluate(`new Promise(done=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result;done(d.version);d.close()}})`), 3)
   await solveFifteen(1)
   assert.equal((await progress()).games.fifteen.started, 0, 'restored save does not fabricate a start')
   assert.equal(await evaluate(`!!document.querySelector('.zp-achievement')`), false, 'feedback waits for modal closure')

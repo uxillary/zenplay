@@ -10,6 +10,7 @@ import { GameDialog } from '../components/GameDialog'
 import { ProfilePanel } from '../components/ProfilePanel'
 import { LocalDataPanel } from '../components/LocalDataPanel'
 import { AchievementFeedback } from '../components/AchievementFeedback'
+import { DailyEntry } from '../components/DailyEntry'
 import { SupportZenPlayPanel } from '../components/SupporterExperience'
 import { useInstallation } from '../lib/useInstallation'
 import { identityForNavigation } from './routeIdentity'
@@ -21,6 +22,7 @@ import { waitForGameWrites } from '../persistence/pendingWrites'
 import type { GameStatistics } from '../persistence/types'
 import { appPathForNavigation, createAppHistoryState, resolveAppNavigation, shouldHandleLinkClick, type AppNavigation, type AppScreen } from './navigation'
 
+const DailyTable = lazy(() => import('../components/DailyTable').then(module => ({ default: module.DailyTable })))
 const SolitaireScreen = lazy(() => import('../games/solitaire/ui/SolitaireScreen').then(({ SolitaireScreen }) => ({ default: SolitaireScreen })))
 const SudokuScreen = lazy(() => import('../games/sudoku/ui/SudokuScreen').then(({ SudokuScreen }) => ({ default: SudokuScreen })))
 const PairsScreen = lazy(() => import('../games/pairs/ui/PairsScreen').then(({ PairsScreen }) => ({ default: PairsScreen })))
@@ -51,8 +53,9 @@ const knownGameIds = new Set<string>(games.map((game) => game.id))
 const availableGames = games.filter((game) => game.status === 'available')
 
 const Application = () => {
-  const [navigation, setNavigation] = useState<AppNavigation>(() => resolveAppNavigation(window.location.pathname, window.history.state, knownGameIds))
+  const [navigation, setNavigation] = useState<AppNavigation>(() => resolveAppNavigation(window.location.pathname, window.history.state, knownGameIds, window.location.search))
   const { screen, gameId } = navigation
+  const playing = screen === 'game' || screen === 'daily' && navigation.dailyGame !== undefined
   const previousNavigation = useRef(navigation)
   const keyboardNavigation = useRef(false)
   const [continueAvailability, setContinueAvailability] = useState<Record<string, boolean>>({})
@@ -118,9 +121,7 @@ const Application = () => {
     }
   }, [])
 
-  useEffect(() => {
-    if (previousNavigation.current.screen === screen && previousNavigation.current.gameId === gameId) return
-    previousNavigation.current = navigation
+  const focusRoute = useCallback(() => {
     window.requestAnimationFrame(() => {
       const heading = document.querySelector<HTMLElement>('[data-screen-heading]')
       if (heading) {
@@ -130,13 +131,19 @@ const Application = () => {
       }
       window.scrollTo(0, 0)
     })
-  }, [gameId, navigation, screen])
+  }, [])
+
+  useEffect(() => {
+    if (JSON.stringify(previousNavigation.current) === JSON.stringify(navigation)) return
+    previousNavigation.current = navigation
+    focusRoute()
+  }, [focusRoute, navigation])
 
   useEffect(() => {
     const restoreNavigation = (state: unknown) => {
-      const next = resolveAppNavigation(window.location.pathname, state, knownGameIds)
+      const next = resolveAppNavigation(window.location.pathname, state, knownGameIds, window.location.search)
       const url = next.screen === 'not-found' ? window.location.href
-        : `${appPathForNavigation(next)}${window.location.search}${window.location.hash}`
+        : `${appPathForNavigation(next)}${next.screen === 'daily' ? '' : window.location.search}${window.location.hash}`
       window.history.replaceState(createAppHistoryState(state, next), '', url)
       return next
     }
@@ -172,13 +179,13 @@ const Application = () => {
   const reportSaveRecovery = useCallback(() => setSaveRecoveryWarning(true), [])
 
   const selectedGame = games.find((game) => game.id === gameId)
-  const navigateTo = (nextScreen: AppScreen, nextGameId: string | null = null) => {
-    const next = { screen: nextScreen, gameId: nextGameId }
-    if (next.screen === screen && next.gameId === gameId) return
+  const navigate = (next: AppNavigation) => {
+    if (appPathForNavigation(next) === appPathForNavigation(navigation)) return
     setShowGamePreferences(false)
     window.history.pushState(createAppHistoryState(window.history.state, next), '', appPathForNavigation(next))
     setNavigation(next)
   }
+  const navigateTo = (screen: AppScreen, gameId: string | null = null) => navigate({ screen, gameId })
   const returnHome = () => navigateTo('home')
 
   useEffect(() => {
@@ -208,13 +215,13 @@ const Application = () => {
   }, [])
 
   return (
-    <AppFrame workspace={screen === 'game'} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme}>
+    <AppFrame workspace={playing} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme}>
         <AchievementFeedback />
-        {updateReady && screen !== 'game' ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
+        {updateReady && !playing ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
           <span role="status" aria-live="polite">A ZenPlay update is ready.</span>
           <button type="button" onClick={() => void updateServiceWorker.current?.(true)} className="zen-game-button zen-game-button--small">Update now</button>
           <button type="button" onClick={() => setUpdateReady(false)} className="zen-game-button zen-game-button--small">Later</button>
-        </div> : offlineReady && screen !== 'game' ? <div className="zen-pwa-notice" role="region" aria-label="Offline availability">
+        </div> : offlineReady && !playing ? <div className="zen-pwa-notice" role="region" aria-label="Offline availability">
           <span role="status" aria-live="polite">ZenPlay is ready to play offline.</span>
           <button type="button" onClick={() => setOfflineReady(false)} className="zen-game-button zen-game-button--small">Dismiss</button>
         </div> : null}
@@ -222,7 +229,7 @@ const Application = () => {
           A saved game couldn’t be restored. You can start a new game. <button type="button" className="underline" onClick={() => setSaveRecoveryWarning(false)}>Dismiss</button>
         </p> : null}
         {screen === 'not-found' ? <NotFoundPage /> : null}
-        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage}
+        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />}
           onFavourite={id => changeRoom(current => toggleFavourite(current, id))}
           onClearRecent={() => changeRoom(current => ({ ...current, recent: [] }))} onSelect={(game, event) => {
           if (!shouldHandleLinkClick(event)) return
@@ -256,6 +263,8 @@ const Application = () => {
             </GameDialog> : null}
           </PublicGamePage>
         ) : null}
+
+        {screen === 'daily' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening the Daily Table…</p>}><DailyTable navigation={navigation} onNavigate={navigate} onReady={focusRoute} /></Suspense></GameScreenErrorBoundary> : null}
 
         {screen === 'settings' ? (
           <section className="mx-auto max-w-2xl space-y-4">

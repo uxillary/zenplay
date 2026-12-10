@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-10",
+  "milestone": "ZP07B",
+  "ownerAcceptance": "pending visual and functional review",
+  "ZP07AAcceptance": "pending explicit owner confirmation",
+  "commands": [
+    {
+      "command": "npm test",
+      "passed": 268,
+      "newDailyTests": 10,
+      "log": "unit.txt"
+    },
+    {
+      "command": "npm run lint",
+      "passed": true,
+      "log": "lint.txt"
+    },
+    {
+      "command": "npm run build",
+      "passed": true,
+      "log": "build.txt"
+    },
+    {
+      "command": "npm run verify:seo",
+      "passed": true,
+      "log": "seo.txt"
+    },
+    {
+      "command": "npm run verify:game-identities",
+      "passed": true
+    },
+    {
+      "command": "npm run test:daily",
+      "passed": true,
+      "checks": 6,
+      "evidence": "checks.json",
+      "scope": "real play in all four supported engines, three distinct daily puzzles, home progress, separate saves/resume, ordinary-save/statistics preservation, migration, archive/version policy, replay, midnight and production-worker offline play"
+    },
+    {
+      "command": "npm run test:seo-browser",
+      "passed": true,
+      "log": "regression-browser.txt",
+      "scope": "all eight ordinary games, five utilities, saves/statistics, route identities, responsive/accessibility controls, offline reloads and explicit PWA update acceptance"
+    },
+    {
+      "command": "node scripts/verify-daily-accessibility.mjs",
+      "passed": true,
+      "evidence": "accessibility.json",
+      "scope": "final production build after CSS text-wrapping adjustment: 125/200/400% text at 320px, high contrast, forced colours, reduced motion, labelled calendar, touch launch and Escape/focus return"
+    }
+  ],
+  "screenshots": 3,
+  "screenshotClock": "Simulated 14 December 2026 in a disposable test profile; not owner activity or future content exposed in the normal preview",
+  "preview": "http://127.0.0.1:4176/daily/",
+  "databaseVersion": 3,
+  "progressionSchemaVersion": 2,
+  "challengeSaveSchemaVersion": 1,
+  "catalogueVersion": "1",
+  "archiveStart": "2026-12-10",
+  "timezone": "UTC",
+  "dependenciesAdded": 0,
+  "existingWarnings": [
+    "Node module.register deprecation",
+    "Browserslist data age"
+  ],
+  "releaseAcceptance": false,
+  "deployed": false,
+  "published": false,
+  "merged": false,
+  "previewVerification": {
+    "httpStatus": 200,
+    "noindex": true,
+    "title": "The Daily Table — ZenPlay",
+    "method": "Hidden detached Vite process; successful independent HTTP probe",
+    "networkScope": "127.0.0.1 only"
+  }
+}

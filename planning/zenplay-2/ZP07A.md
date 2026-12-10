@@ -1,5 +1,7 @@
 # ZP07A — Player progression foundations
 
+**ZP07B continuation note — 10 December 2026:** The subsequent brief authorises [Daily Table implementation](ZP07B.md) but does not confirm ZP07A owner acceptance. Acceptance remains pending. The delivery below records the original foundation contract; B adds progression schema V2/table receipts and database V3/challenge saves.
+
 10 December 2026 · Europe/London. Continues in the supplied checkout and branch. **ZP06 owner visual acceptance is recorded from the ZP07A brief. Stop after ZP07A for owner acceptance. No commit, push, merge, deployment or publication.**
 
 ## Delivered boundary

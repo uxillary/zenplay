@@ -11,6 +11,7 @@ export const gameCases = [
 ].map(game => ({ ...game, path: `/games/${game.id}/` }))
 
 export const utilityCases = [
+  { path: '/daily/', heading: 'The Daily Table', runtimeHeading: 'The Daily Table.' },
   { path: '/settings/', heading: 'Settings' }, { path: '/profile/', heading: 'Profile' },
   { path: '/support/', heading: 'Support ZenPlay' }, { path: '/install/', heading: 'Install ZenPlay' },
 ]

@@ -1,7 +1,7 @@
 import type { GameStatistics } from './types.ts'
 
 export const DATABASE_NAME = 'zenplay-local'
-export const DATABASE_VERSION = 2
+export const DATABASE_VERSION = 3
 
 export interface PersistenceDatabase {
   getSave(gameId: string): Promise<unknown>
@@ -27,6 +27,7 @@ const openDatabase = (): Promise<IDBDatabase> => {
       if (!database.objectStoreNames.contains('gameSaves')) database.createObjectStore('gameSaves', { keyPath: 'gameId' })
       if (!database.objectStoreNames.contains('statistics')) database.createObjectStore('statistics', { keyPath: 'gameId' })
       if (!database.objectStoreNames.contains('progression')) database.createObjectStore('progression')
+      if (!database.objectStoreNames.contains('challengeSaves')) database.createObjectStore('challengeSaves')
     }
     request.onsuccess = () => {
       const database = request.result
@@ -46,7 +47,7 @@ const openDatabase = (): Promise<IDBDatabase> => {
   return databasePromise!
 }
 
-const withStore = async <T,>(storeName: 'gameSaves' | 'statistics', mode: IDBTransactionMode, operation: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> => {
+const withStore = async <T,>(storeName: 'gameSaves' | 'statistics' | 'challengeSaves', mode: IDBTransactionMode, operation: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> => {
   const database = await openDatabase()
   const transaction = database.transaction(storeName, mode)
   return new Promise((resolve, reject) => {
@@ -142,4 +143,17 @@ export const progressionDatabase: ProgressionDatabase = {
       transaction.onabort = () => reject(transaction.error)
     })
   },
+}
+
+export interface ChallengeDatabase {
+  get(id: string): Promise<unknown>
+  put(id: string, value: unknown): Promise<void>
+  remove(id: string): Promise<void>
+  clear(): Promise<void>
+}
+export const challengeDatabase: ChallengeDatabase = {
+  get: id => withStore('challengeSaves', 'readonly', store => store.get(id)),
+  put: async (id, value) => { await withStore('challengeSaves', 'readwrite', store => store.put(value, id)) },
+  remove: async id => { await withStore('challengeSaves', 'readwrite', store => store.delete(id)) },
+  clear: async () => { await withStore('challengeSaves', 'readwrite', store => store.clear()) },
 }

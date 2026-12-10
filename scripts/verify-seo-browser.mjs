@@ -133,7 +133,7 @@ try {
   await click('.zen-game-help summary')
   assert.ok(await evaluate(`document.querySelector('.zen-game-help').open && document.querySelector('#game-rules-title').getBoundingClientRect().height > 0`))
   assert.ok(await evaluate(`document.body.innerText.includes('Only a King may start an empty column')`))
-  console.log('PASS JS disabled: all 13 page shells, useful rules, no fake board, one H1/main')
+  console.log('PASS JS disabled: all 14 page shells, useful rules, no fake board, one H1/main')
 
   await send('Emulation.setScriptExecutionDisabled', { value: false })
   await send('Page.reload')
@@ -380,12 +380,12 @@ try {
   }
   for (const page of utilityCases) {
     await navigate(page.path)
-    await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
+    await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.runtimeHeading ?? page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
     assert.equal(await evaluate(`document.querySelectorAll('h1').length`),1)
     assert.equal(await evaluate(`document.querySelector('meta[name=robots]').content`),'noindex,follow')
     assert.equal(await evaluate(`!!document.getElementById('zenplay-structured-data')`),false)
     await send('Page.reload')
-    await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
+    await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.runtimeHeading ?? page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
   }
   await navigate('/games/solitaire/');await gameReady()
 
@@ -567,7 +567,7 @@ try {
   assert.equal(await evaluate(`fetch('/icons/games/solitaire/icon-512.png').then(r=>r.ok)`), true)
   for (const page of [...gameCases,...utilityCases]) {
     await navigate(page.path)
-    await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
+    await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.runtimeHeading ?? page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
     if(page.selector) await waitFor(`!!document.querySelector(${JSON.stringify(page.selector)})`)
     await verifyIdentity(page.path)
     const identity = gameCatalogue.find(game=>game.target===page.path)?.identity
@@ -579,7 +579,7 @@ try {
     assert.equal(await evaluate(`document.querySelectorAll('main').length`),1)
     assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth`))
     await send('Page.reload')
-    await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
+    await waitFor(`history.state?.zenplayNavigationVersion===2 && document.querySelector('h1')?.textContent===${JSON.stringify(page.runtimeHeading ?? page.heading)} && !document.body.innerText.includes(${JSON.stringify(`Loading ${page.heading}…`)})`)
     if(page.selector) await waitFor(`!!document.querySelector(${JSON.stringify(page.selector)})`)
     await send('Page.navigate',{url:`${origin}${page.path.slice(0,-1)}?source=offline`})
     await waitFor(`location.pathname===${JSON.stringify(page.path)} && history.state?.zenplayNavigationVersion===2`)
@@ -587,7 +587,7 @@ try {
   await navigate('/');await homeReady();await send('Page.reload');await homeReady()
   await navigate('/games/solitaire/');await gameReady()
   assert.equal((await readSave()).sessionId,fixture.sessionId)
-  console.log('PASS offline Home, eight games, four utilities, reloads and every known query/alias after Home-only setup')
+  console.log('PASS offline Home, eight games, five utilities, reloads and every known query/alias after Home-only setup')
   await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
 
   assert.equal(await evaluate(`fetch('/__m20-private.json').then(r=>r.json()).then(data=>data.privateFixture)`),true)

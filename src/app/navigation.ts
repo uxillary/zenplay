@@ -1,10 +1,13 @@
 import { gameCatalogue } from './gameCatalogue.ts'
 
-export type AppScreen = 'home' | 'game' | 'settings' | 'profile' | 'support' | 'install' | 'not-found'
+export type AppScreen = 'home' | 'game' | 'daily' | 'settings' | 'profile' | 'support' | 'install' | 'not-found'
 
 export type AppNavigation = {
   screen: AppScreen
   gameId: string | null
+  dailyDate?: string
+  dailyGame?: string
+  dailyVersion?: string
 }
 
 const NAVIGATION_KEY = 'zenplayNavigation'
@@ -14,6 +17,7 @@ export const solitaireNavigation: AppNavigation = { screen: 'game', gameId: 'sol
 export const notFoundNavigation: AppNavigation = { screen: 'not-found', gameId: null }
 
 export const utilityRoutes = [
+  { screen: 'daily', path: '/daily/', heading: 'The Daily Table', description: 'Three puzzles to enjoy at your own pace. Replay previous tables, with no missed-day penalties.' },
   { screen: 'settings', path: '/settings/', heading: 'Settings', description: 'Choose text size, contrast, motion and game preferences on this device.' },
   { screen: 'profile', path: '/profile/', heading: 'Profile', description: 'Manage your private local profile and optional online account. An account is never required to play.' },
   { screen: 'support', path: '/support/', heading: 'Support ZenPlay', description: 'Explore the clearly labelled support prototype. No payments or purchases are available.' },
@@ -35,6 +39,13 @@ export const parseAppPath = (pathname: string): AppNavigation | null => {
 }
 
 export const appPathForNavigation = (navigation: AppNavigation): string => {
+  if (navigation.screen === 'daily') {
+    const query = new URLSearchParams()
+    if (navigation.dailyDate !== undefined) query.set('date', navigation.dailyDate)
+    if (navigation.dailyGame !== undefined) query.set('game', navigation.dailyGame)
+    if (navigation.dailyVersion !== undefined) query.set('v', navigation.dailyVersion)
+    return `/daily/${query.size ? `?${query}` : ''}`
+  }
   const route = pageRoutes.find((entry) => entry.navigation.screen === navigation.screen && entry.navigation.gameId === navigation.gameId)
   if (!route) throw new Error('Unknown ZenPlay navigation')
   return route.path
@@ -53,7 +64,8 @@ export const readAppNavigation = (
     || navigation.screen === 'settings'
     || navigation.screen === 'profile'
     || navigation.screen === 'support'
-    || navigation.screen === 'install') {
+    || navigation.screen === 'install'
+    || navigation.screen === 'daily') {
     return { screen: navigation.screen, gameId: null }
   }
   if (navigation.screen === 'game' && typeof navigation.gameId === 'string' && knownGameIds.has(navigation.gameId)) {
@@ -68,9 +80,13 @@ export const createAppHistoryState = (historyState: unknown, navigation: AppNavi
   [NAVIGATION_VERSION_KEY]: 2,
 })
 
-export const resolveAppNavigation = (pathname: string, historyState: unknown, knownGameIds: ReadonlySet<string>): AppNavigation => {
+export const resolveAppNavigation = (pathname: string, historyState: unknown, knownGameIds: ReadonlySet<string>, search = ''): AppNavigation => {
   const route = parseAppPath(pathname)
   if (!route) return notFoundNavigation
+  if (route.screen === 'daily') {
+    const query = new URLSearchParams(search)
+    return { ...route, ...(query.has('date') ? { dailyDate: query.get('date')! } : {}), ...(query.has('game') ? { dailyGame: query.get('game')! } : {}), ...(query.has('v') ? { dailyVersion: query.get('v')! } : {}) }
+  }
   if (route.screen !== 'home') return route
   const saved = readAppNavigation(historyState, knownGameIds)
   if (!saved || !isRecord(historyState)) return homeNavigation

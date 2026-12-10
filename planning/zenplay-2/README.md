@@ -1,6 +1,8 @@
 # ZenPlay 2.0 — ZP01 owner review
 
-**Latest — ZP07A, 10 December 2026:** [Player progression foundations](ZP07A.md): local events across all eight games, five achievements, restrained feedback and daily/cosmetic interfaces. ZP06 owner visual acceptance is recorded. Stop after ZP07A for owner acceptance; ZP07B–E remain planned. Retain outstanding release gates; no deploy, publish or merge. Earlier milestone updates below are historical.
+**Latest — ZP07B, 10 December 2026:** [The Daily Table](ZP07B.md) is implemented locally: three deterministic challenges, dedicated dated play/saves, archive, homepage progress and cumulative accomplishments. [Local preview](http://127.0.0.1:4176/daily/). Stop for owner visual and functional acceptance. ZP07A acceptance remains pending explicit owner confirmation. All release gates remain; no deploy, publish or merge.
+
+**Previous ZP07A handoff, 10 December 2026:** [Player progression foundations](ZP07A.md): local events across all eight games, five achievements, restrained feedback and daily/cosmetic interfaces. ZP06 owner visual acceptance is recorded. Stop after ZP07A for owner acceptance; ZP07B–E remain planned. Retain outstanding release gates; no deploy, publish or merge. Earlier milestone updates below are historical.
 
 **Latest — ZP06, 10 December 2026:** [The personal games room](ZP06.md) is ready for local owner visual review: saved games first, favourites/recent games, the illustrated library and existing personal records. [Homepage preview](http://127.0.0.1:4173/). ZP05D implementation is consolidated into ZP05C; ZP05C owner visual acceptance is confirmed on 10 December 2026. The dated ZP05C/ZP01 notes below are historical. Stop after ZP06; retain release gates; no deploy, publish or merge.
 

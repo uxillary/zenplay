@@ -7,3 +7,4 @@ export const trackGameWrites = (gameId: string, writes: Promise<void>): void => 
 }
 
 export const waitForGameWrites = async (gameId: string): Promise<void> => { await pendingWrites.get(gameId) }
+export const waitForChallengeWrites = async (): Promise<void> => { await Promise.all([...pendingWrites].filter(([key]) => key.startsWith('challenge:')).map(([, writes]) => writes)) }

@@ -27,7 +27,7 @@ export const AppFrame = ({ solitaire = false, workspace = false, solitaireTableT
   </main>
 </>
 
-export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage }: {
+export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry }: {
   actions?: ReactNode
   continueAvailability?: Record<string, boolean>
   onSelect?: (game: GameSummary, event: MouseEvent<HTMLElement>) => void
@@ -36,6 +36,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
   onFavourite?: (id: GameId) => void
   onClearRecent?: () => void
   roomMessage?: string
+  dailyEntry?: ReactNode
 }) => {
   const available = gameCatalogue.filter(game => game.status === 'available').sort((a, b) => homeGameOrder.indexOf(a.id) - homeGameOrder.indexOf(b.id))
   const recent = (room?.recent ?? []).map(id => available.find(game => game.id === id)!).filter(Boolean)
@@ -75,6 +76,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
             : <p>Your recently opened games will appear here.</p>}
         </section>
       </div>
+      {dailyEntry ?? <aside className="zp-daily-entry"><div><h2>The Daily Table</h2><p>Three puzzles to enjoy at your own pace.</p></div><a href="/daily/">Take a seat →</a></aside>}
       <section id="games" className="zp-library" aria-labelledby="games-heading" tabIndex={-1}>
         <div className="zp-section-title"><div><p className="zp-eyebrow">The collection</p><h2 id="games-heading">All games</h2></div><span>Pick up &amp; play</span></div>
         <div className="zen-game-library">
@@ -97,25 +99,28 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
 
 export const GameLoading = () => <p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>
 
-export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, installationHelp, children = <GameLoading /> }: {
+export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, installationHelp, backLabel, backHref, daily, children = <GameLoading /> }: {
   gameId: GameId
   onBack?: () => void
   onGameNavigate?: (id: GameId) => void
   onPreferences?: () => void
   installationHelp?: ReactNode
   children?: ReactNode
+  backLabel?: string
+  backHref?: string
+  daily?: boolean
 }) => {
   const content = gameContent[gameId]
   const game = gameCatalogue.find(entry => entry.id === gameId)!
-  return <GameShell title={content.heading} onBack={onBack} onPreferences={onPreferences} help={<>
+  return <GameShell title={content.heading} onBack={onBack} onPreferences={onPreferences} backLabel={backLabel} backHref={backHref} help={<>
       <h2 id="game-rules-title" className="text-xl font-semibold">How to play {content.heading}</h2>
       <p>{content.introduction}</p>
       {content.rules.map(({ heading, text }) => <section key={heading}><h3 className="font-bold">{heading}</h3><p>{text}</p></section>)}
       <section><h3 className="font-bold">Tips</h3><p>{gameTips[gameId]}</p></section>
-      {game.supportsContinue && gameId !== 'solitaire' ? <p>Your unfinished game is saved on this device when browser storage is available. Choose Continue {game.name} in the library to resume. Play offline after ZenPlay is ready for offline use.</p> : null}
-      {installationHelp ?? <InstallHelp identity={game.identity} />}
+      {daily ? <p>This Daily Table attempt is saved separately on this device. Return to its dated table to resume. Replay keeps the same puzzle; ordinary saved games stay untouched. Dates use UTC. Play offline after ZenPlay is ready for offline use.</p> : game.supportsContinue && gameId !== 'solitaire' ? <p>Your unfinished game is saved on this device when browser storage is available. Choose Continue {game.name} in the library to resume. Play offline after ZenPlay is ready for offline use.</p> : null}
+      {daily ? null : installationHelp ?? <InstallHelp identity={game.identity} />}
       <nav aria-label="Related games" className="flex flex-wrap gap-4">
-        <a href="/" onClick={onBack ? event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onBack() } } : undefined} className="underline">Game library</a>
+        <a href={backHref ?? '/'} onClick={onBack ? event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onBack() } } : undefined} className="underline">{daily ? 'Daily Table' : 'Game library'}</a>
         {content.related.map(id => <a key={id} href={gameCatalogue.find(entry => entry.id === id)!.target} className="underline" onClick={onGameNavigate ? event => {
           if (shouldHandleLinkClick(event)) { event.preventDefault(); onGameNavigate(id) }
         } : undefined}>{gameContent[id].heading}</a>)}

@@ -1,3 +1,4 @@
+import type { ChallengePort } from '../../../daily/session'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useReducer, useRef, useState } from 'react'
@@ -17,7 +18,7 @@ import { loadPairsSave } from '../save'
 import { PairFaceIcon } from './PairFaceIcon'
 import { describePairsCard } from './cardAccessibility'
 
-type Props = {
+type Props = { challenge?: ChallengePort<PairsState>;
   settings: AppSettings
   onBack: () => void
   onSaveAvailabilityChange: (hasSave: boolean) => void
@@ -43,8 +44,8 @@ const boardSizeLabel: Record<PairsBoardSize, string> = {
 
 const faceLabel = (faceId: PairFaceId): string => PAIR_FACES.find(({ id }) => id === faceId)?.label ?? 'symbol'
 
-export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery }: Props) => {
-  const [state, dispatch] = useReducer(reducer, undefined, () => createPairsState('easy'))
+export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery, challenge }: Props) => {
+  const [state, dispatch] = useReducer(reducer, undefined, () => challenge?.initial() ?? createPairsState('easy'))
   const [ready, setReady] = useState(false)
   const [selectedBoardSize, setSelectedBoardSize] = useState<PairsBoardSize>('easy')
   const [showNewGame, setShowNewGame] = useState(false)
@@ -66,7 +67,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
   useEffect(() => {
     let mounted = true
     void (async () => {
-      const result = await loadPairsSave()
+      const result = await (challenge ? challenge.load() : loadPairsSave())
       if (!mounted) return
       if (result.status === 'rejected') onSaveRecovery()
       const save = result.status === 'loaded' ? result.save : null
@@ -78,17 +79,17 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
         if (isPairsComplete(restored)) setShowCompletion(true)
       } else {
         if (save) {
-          await deleteActiveSave('pairs')
+          await (challenge ? challenge.remove() : deleteActiveSave('pairs'))
           onSaveRecovery()
         }
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
-        await recordGameStarted('pairs')
-        await recordSessionStarted('pairs', session.current!.sessionId, { boardSize: initialContext.current.boardSize })
+        if (!challenge) await recordGameStarted('pairs')
+        await (challenge ? challenge.start(session.current!.sessionId, { boardSize: initialContext.current.boardSize }) : recordSessionStarted('pairs', session.current!.sessionId, { boardSize: initialContext.current.boardSize }))
       }
       if (mounted) setReady(true)
     })()
     return () => { mounted = false }
-  }, [onSaveRecovery])
+  }, [challenge, onSaveRecovery])
 
   useEffect(() => {
     if (!ready || !session.current) return
@@ -96,20 +97,21 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
     const currentSession = session.current
     persistenceQueue.current = persistenceQueue.current.then(async () => {
       if (isPairsComplete(snapshot)) {
-        const progressionRecorded = await recordSessionCompleted(currentSession.sessionId, { gameId: 'pairs', outcome: 'won', turns: snapshot.turns, boardSize: snapshot.boardSize })
-        if (!progressionRecorded) await saveActiveGame('pairs', snapshot, currentSession)
-        const recorded = await recordGameCompleted('pairs', currentSession.sessionId, snapshot.turns, undefined, snapshot.boardSize)
+        const progressionRecorded = await (challenge ? challenge.complete(currentSession.sessionId, { gameId: 'pairs', outcome: 'won', turns: snapshot.turns, boardSize: snapshot.boardSize }) : recordSessionCompleted(currentSession.sessionId, { gameId: 'pairs', outcome: 'won', turns: snapshot.turns, boardSize: snapshot.boardSize }))
+        if (!progressionRecorded) await (challenge ? challenge.save(snapshot, currentSession) : saveActiveGame('pairs', snapshot, currentSession))
+        const recorded = challenge ? true : await recordGameCompleted('pairs', currentSession.sessionId, snapshot.turns, undefined, snapshot.boardSize)
         if (recorded && progressionRecorded) {
-          await deleteActiveSave('pairs')
+          await (challenge ? challenge.remove() : deleteActiveSave('pairs'))
           onSaveAvailabilityChange(false)
         }
         return
       }
-      if (await saveActiveGame('pairs', snapshot, currentSession)) onSaveAvailabilityChange(true)
+      if (await (challenge ? challenge.save(snapshot, currentSession) : saveActiveGame('pairs', snapshot, currentSession))) onSaveAvailabilityChange(true)
       else onSaveFailure()
     })
-    trackGameWrites('pairs', persistenceQueue.current)
-  }, [onSaveAvailabilityChange, onSaveFailure, ready, state])
+    if (challenge) challenge.track(persistenceQueue.current)
+    else trackGameWrites('pairs', persistenceQueue.current)
+  }, [challenge, onSaveAvailabilityChange, onSaveFailure, ready, state])
 
   useEffect(() => {
     if (showRules) void readStatistics('pairs').then(setStatistics)
@@ -141,10 +143,10 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession
     persistenceQueue.current = persistenceQueue.current.then(async () => {
-      await recordGameStarted('pairs')
-      await recordSessionStarted('pairs', nextSession.sessionId, { boardSize })
+      if (!challenge) await recordGameStarted('pairs')
+      await (challenge ? challenge.start(nextSession.sessionId, { boardSize }) : recordSessionStarted('pairs', nextSession.sessionId, { boardSize }))
     })
-    const nextState = createPairsState(boardSize)
+    const nextState = challenge?.initial() ?? createPairsState(boardSize)
     boardStateRef.current = nextState
     dispatch({ type: 'new', state: nextState })
     setSelectedBoardSize(boardSize)
@@ -211,7 +213,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
   return (
     <div className={`pairs-screen space-y-3 ${settings.reducedMotion ? 'motion-reduce' : 'pairs-screen--animated'}`}>
       <GameToolbar>
-        <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowNewGame(true) }} className="zen-game-button"><GameIcon name="new" />New Game</button>
+        <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowNewGame(true) }} className="zen-game-button"><GameIcon name="new" />{challenge ? 'Replay challenge' : 'New Game'}</button>
         <button type="button" onClick={requestHint} disabled={complete || mismatchPending || Boolean(hintCardId)} className="zen-game-button"><GameIcon name="hint" />Hint</button>
         {!settings.calmStats ? <span className="ml-auto text-lg font-semibold">Turns: {state.turns}</span> : null}
       </GameToolbar>
@@ -262,11 +264,11 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
       {showNewGame ? (
         <GameDialog
           title="New Pairs game"
-          description={hasProgress ? 'Starting a new game replaces your current progress. Choose a board size, then confirm to continue.' : 'Choose how many pairs to find.'}
+          description={challenge ? 'Replay the same cards and board size. Only this attempt is replaced.' : hasProgress ? 'Starting a new game replaces your current progress. Choose a board size, then confirm to continue.' : 'Choose how many pairs to find.'}
           onDismiss={keepCurrentGame}
         >
           <div className="flex flex-wrap gap-2" role="group" aria-label="Board size">
-            {(['easy', 'standard', 'more'] as const).map((size) => (
+            {(challenge ? [state.boardSize] : ['easy', 'standard', 'more'] as const).map((size) => (
               <button key={size} type="button" onClick={() => setSelectedBoardSize(size)} aria-pressed={selectedBoardSize === size} className={`zen-game-button ${selectedBoardSize === size ? 'pairs-size-selected' : ''}`}>
                 {boardSizeLabel[size]} · {PAIRS_PER_BOARD_SIZE[size]} pairs
               </button>
@@ -279,7 +281,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
         </GameDialog>
       ) : null}
 
-      {showRules ? (<GameHelpExtras>{!settings.simpleMode ? <section aria-label="Pairs statistics">
+      {showRules ? (<GameHelpExtras>{!settings.simpleMode && !challenge ? <section aria-label="Pairs statistics">
               <h3 className="font-bold">Statistics</h3>
               {statistics ? <p>{statistics.gamesStarted} games started · {statistics.gamesCompleted} completed · 6 pairs: {statistics.completionBreakdown.easy ?? 0}, 8 pairs: {statistics.completionBreakdown.standard ?? 0}, 12 pairs: {statistics.completionBreakdown.more ?? 0}</p> : <p>Statistics are stored on this device.</p>}
             </section> : null}</GameHelpExtras>
@@ -288,8 +290,8 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
       {complete && showCompletion ? (
         <GameDialog completion title="A perfect collection." description={settings.calmStats ? 'Every pair has found its partner.' : `Every pair found in ${state.turns} ${state.turns === 1 ? 'turn' : 'turns'}. Take a moment to enjoy the full collection.`}>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowCompletion(false); setShowNewGame(true) }} className="zen-game-button zen-game-button--primary">New Game</button>
-            <button type="button" onClick={onBack} className="zen-game-button">Back to Games</button>
+            <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowCompletion(false); setShowNewGame(true) }} className="zen-game-button zen-game-button--primary">{challenge ? 'Replay challenge' : 'New Game'}</button>
+            <button type="button" onClick={onBack} className="zen-game-button">{challenge ? 'Back to Daily Table' : 'Back to Games'}</button>
           </div>
         </GameDialog>
       ) : null}

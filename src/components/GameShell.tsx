@@ -4,8 +4,8 @@ import { GameHelpContext } from './gameHelpContext'
 import { GameDialog } from './GameDialog'
 import { GameIcon } from './GameIcon'
 
-export const GameShell = ({ title, onBack, children, help, onPreferences }: {
-  title: string; onBack?: () => void; children: ReactNode; help: ReactNode; onPreferences?: () => void
+export const GameShell = ({ title, onBack, children, help, onPreferences, backLabel = 'Back to Games', backHref = '/' }: {
+  title: string; onBack?: () => void; children: ReactNode; help: ReactNode; onPreferences?: () => void; backLabel?: string; backHref?: string
 }) => {
   const details = useRef<HTMLDetailsElement>(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -25,9 +25,9 @@ export const GameShell = ({ title, onBack, children, help, onPreferences }: {
   return <GameHelpContext.Provider value={{ isOpen, target }}>
   <section className="zen-game-shell">
     <header className="zen-game-shell__header">
-      <a href="/" onClick={onBack ? (event) => {
+      <a href={backHref} onClick={onBack ? (event) => {
         if (shouldHandleLinkClick(event)) { event.preventDefault(); onBack() }
-      } : undefined} className="zen-game-button zen-game-button--back" aria-label="Back to Games" title="ZenPlay game library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg><span>Games</span></a>
+      } : undefined} className="zen-game-button zen-game-button--back" aria-label={backLabel} title={backLabel}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg><span>{backLabel === 'Back to Games' ? 'Games' : 'Daily Table'}</span></a>
       <h1 data-screen-heading tabIndex={-1} className="zen-game-title">{title}</h1>
       <details ref={details} className="zen-game-help" onToggle={event => { if (event.target === event.currentTarget) setIsOpen(event.currentTarget.open) }} onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeHelp() }

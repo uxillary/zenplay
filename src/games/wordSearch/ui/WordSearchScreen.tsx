@@ -1,3 +1,4 @@
+import type { ChallengePort } from '../../../daily/session'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useRef, useState } from 'react'
@@ -17,13 +18,13 @@ import { restoreWordSearchState, serializeWordSearchState } from '../model/persi
 import type { WordSearchCell, WordSearchPuzzle, WordSearchState } from '../model/types'
 import { loadWordSearchSave } from '../save'
 
-type Props = { settings: AppSettings; onBack: () => void; onSaveAvailabilityChange: (hasSave: boolean) => void; onSaveFailure: () => void; onSaveRecovery: () => void }
+type Props = { challenge?: ChallengePort<WordSearchState>; settings: AppSettings; onBack: () => void; onSaveAvailabilityChange: (hasSave: boolean) => void; onSaveFailure: () => void; onSaveRecovery: () => void }
 const initialPuzzle = WORD_SEARCH_PUZZLES[0]
 const sameCell = (a: WordSearchCell | null, b: WordSearchCell) => Boolean(a && a.row === b.row && a.column === b.column)
 
-export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery }: Props) => {
-  const [puzzle, setPuzzle] = useState<WordSearchPuzzle>(initialPuzzle)
-  const [state, setState] = useState<WordSearchState>(() => createWordSearchState(initialPuzzle.id))
+export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery, challenge }: Props) => {
+  const [puzzle, setPuzzle] = useState<WordSearchPuzzle>(() => findWordSearchPuzzle(challenge?.definition.contentId ?? initialPuzzle.id)!)
+  const [state, setState] = useState<WordSearchState>(() => challenge?.initial() ?? createWordSearchState(initialPuzzle.id))
   const [ready, setReady] = useState(false)
   const [start, setStart] = useState<WordSearchCell | null>(null)
   const [end, setEnd] = useState<WordSearchCell | null>(null)
@@ -54,11 +55,11 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
   useEffect(() => {
     let mounted = true
     void (async () => {
-      const result = await loadWordSearchSave()
+      const result = await (challenge ? challenge.load() : loadWordSearchSave())
       if (result.status === 'rejected') onSaveRecovery()
       const save = result.status === 'loaded' ? result.save : null
       const restored = save ? restoreWordSearchState(save.state) : null
-      if (save && !restored) { await deleteActiveSave('word-search'); onSaveRecovery() }
+      if (save && !restored) { await (challenge ? challenge.remove() : deleteActiveSave('word-search')); onSaveRecovery() }
       if (!mounted) return
       if (save && restored) {
         const restoredPuzzle = findWordSearchPuzzle(restored.puzzleId)
@@ -72,13 +73,13 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
         }
       } else {
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
-        await recordGameStarted('word-search')
-        await recordSessionStarted('word-search', session.current!.sessionId, { puzzleId: initialContext.current.id })
+        if (!challenge) await recordGameStarted('word-search')
+        await (challenge ? challenge.start(session.current!.sessionId, { puzzleId: initialContext.current.id }) : recordSessionStarted('word-search', session.current!.sessionId, { puzzleId: initialContext.current.id }))
       }
       if (mounted) setReady(true)
     })()
     return () => { mounted = false }
-  }, [onSaveRecovery])
+  }, [challenge, onSaveRecovery])
 
   useEffect(() => {
     if (!ready || !session.current) return
@@ -86,21 +87,22 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     const currentSession = session.current
     persistenceQueue.current = persistenceQueue.current.then(async () => {
       if (isWordSearchComplete(puzzle, snapshot)) {
-        const progressionRecorded = await recordSessionCompleted(currentSession.sessionId, { gameId: 'word-search', outcome: 'solved', puzzleId: snapshot.puzzleId, theme: puzzle.theme, wordsFound: snapshot.foundWords.length })
-        if (!progressionRecorded) await saveActiveGame('word-search', snapshot, currentSession)
+        const progressionRecorded = await (challenge ? challenge.complete(currentSession.sessionId, { gameId: 'word-search', outcome: 'solved', puzzleId: snapshot.puzzleId, theme: puzzle.theme, wordsFound: snapshot.foundWords.length }) : recordSessionCompleted(currentSession.sessionId, { gameId: 'word-search', outcome: 'solved', puzzleId: snapshot.puzzleId, theme: puzzle.theme, wordsFound: snapshot.foundWords.length }))
+        if (!progressionRecorded) await (challenge ? challenge.save(snapshot, currentSession) : saveActiveGame('word-search', snapshot, currentSession))
         if (!completionRecorded.current) {
           completionRecorded.current = true
-          const recorded = await recordGameCompleted('word-search', currentSession.sessionId, snapshot.foundWords.length, undefined, puzzle.theme)
-          if (recorded && progressionRecorded) await deleteActiveSave('word-search')
+          const recorded = challenge ? true : await recordGameCompleted('word-search', currentSession.sessionId, snapshot.foundWords.length, undefined, puzzle.theme)
+          if (recorded && progressionRecorded) await (challenge ? challenge.remove() : deleteActiveSave('word-search'))
           onSaveAvailabilityChange(false)
         }
         return
       }
-      if (await saveActiveGame('word-search', snapshot, currentSession)) onSaveAvailabilityChange(true)
+      if (await (challenge ? challenge.save(snapshot, currentSession) : saveActiveGame('word-search', snapshot, currentSession))) onSaveAvailabilityChange(true)
       else onSaveFailure()
     })
-    trackGameWrites('word-search', persistenceQueue.current)
-  }, [onSaveAvailabilityChange, onSaveFailure, puzzle, ready, state])
+    if (challenge) challenge.track(persistenceQueue.current)
+    else trackGameWrites('word-search', persistenceQueue.current)
+  }, [challenge, onSaveAvailabilityChange, onSaveFailure, puzzle, ready, state])
 
   useEffect(() => {
     if (showRules) void readStatistics('word-search').then(setStatistics)
@@ -181,8 +183,8 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     session.current = nextSession; completionRecorded.current = false
     setPuzzle(nextPuzzle); setState(createWordSearchState(nextPuzzle.id)); setMessage('')
     persistenceQueue.current = persistenceQueue.current.then(async () => {
-      await recordGameStarted('word-search')
-      await recordSessionStarted('word-search', nextSession.sessionId, { puzzleId: nextPuzzle.id })
+      if (!challenge) await recordGameStarted('word-search')
+      await (challenge ? challenge.start(nextSession.sessionId, { puzzleId: nextPuzzle.id }) : recordSessionStarted('word-search', nextSession.sessionId, { puzzleId: nextPuzzle.id }))
     })
   }
 
@@ -215,7 +217,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
 
   return <div className="word-search-screen puzzle-workspace">
     <GameToolbar>
-      <button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button zen-game-button--primary"><GameIcon name="new" />New Puzzle</button>
+      <button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button zen-game-button--primary"><GameIcon name="new" />{challenge ? 'Replay challenge' : 'New Puzzle'}</button>
       <button type="button" onClick={requestHint} disabled={complete} className="zen-game-button"><GameIcon name="hint" />Hint</button>
     </GameToolbar>
     <div className="puzzle-sheet word-search-sheet">
@@ -262,14 +264,14 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     <p className="puzzle-feedback" role="status" aria-live="polite" aria-atomic="true">{message}</p>
     </div>
 
-    {showNewPuzzle ? <GameDialog title="New Word Search puzzle" description={hasProgress ? 'Starting another puzzle replaces your unfinished progress. Choose a puzzle to continue.' : 'Choose a theme and puzzle.'} onDismiss={() => setShowNewPuzzle(false)}>
+    {showNewPuzzle ? <GameDialog title="New Word Search puzzle" description={challenge ? 'Replay the same dated puzzle. Only this attempt is replaced.' : hasProgress ? 'Starting another puzzle replaces your unfinished progress. Choose a puzzle to continue.' : 'Choose a theme and puzzle.'} onDismiss={() => setShowNewPuzzle(false)}>
       <div className="max-h-[55vh] space-y-2 overflow-y-auto" role="group" aria-label="Available puzzles">
-        {WORD_SEARCH_PUZZLES.map((item) => <button key={item.id} type="button" className="word-search-puzzle-choice" onClick={() => startNewPuzzle(item)}>{item.theme} · Puzzle {item.id.endsWith('1') ? '1' : '2'}{item.id === puzzle.id ? ' · Current' : ''}</button>)}
+        {(challenge ? [puzzle] : WORD_SEARCH_PUZZLES).map((item) => <button key={item.id} type="button" className="word-search-puzzle-choice" onClick={() => startNewPuzzle(item)}>{item.theme} · Puzzle {item.id.endsWith('1') ? '1' : '2'}{item.id === puzzle.id ? ' · Current' : ''}</button>)}
       </div>
       <button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">Keep current puzzle</button>
     </GameDialog> : null}
-    {showRules ? <GameHelpExtras>{!settings.simpleMode ? <section aria-label="Word Search statistics"><h3 className="font-bold">Statistics</h3>{statistics ? <p>{statistics.gamesStarted} puzzles started · {statistics.gamesCompleted} completed across {Object.keys(statistics.completionBreakdown).length} themes.</p> : <p>Statistics are stored on this device.</p>}</section> : null}</GameHelpExtras> : null}
-    {complete && showCompletion && !showNewPuzzle ? <GameDialog completion title="A lovely find." description={`Every word discovered. ${puzzle.theme}, beautifully complete.`}><div className="flex flex-wrap gap-3"><button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button">New Puzzle</button><button type="button" onClick={onBack} className="zen-game-button">Back to Games</button></div></GameDialog> : null}
+    {showRules ? <GameHelpExtras>{!settings.simpleMode && !challenge ? <section aria-label="Word Search statistics"><h3 className="font-bold">Statistics</h3>{statistics ? <p>{statistics.gamesStarted} puzzles started · {statistics.gamesCompleted} completed across {Object.keys(statistics.completionBreakdown).length} themes.</p> : <p>Statistics are stored on this device.</p>}</section> : null}</GameHelpExtras> : null}
+    {complete && showCompletion && !showNewPuzzle ? <GameDialog completion title="A lovely find." description={`Every word discovered. ${puzzle.theme}, beautifully complete.`}><div className="flex flex-wrap gap-3"><button type="button" onClick={() => setShowNewPuzzle(true)} className="zen-game-button">{challenge ? 'Replay challenge' : 'New Puzzle'}</button><button type="button" onClick={onBack} className="zen-game-button">{challenge ? 'Back to Daily Table' : 'Back to Games'}</button></div></GameDialog> : null}
   </div>
 }
 

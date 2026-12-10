@@ -25,7 +25,8 @@
     "test:remaining": "node --experimental-strip-types scripts/verify-remaining-games.mjs",
     "test:zp05c": "node scripts/verify-zp05c.mjs",
     "test:games-room": "node scripts/verify-games-room.mjs",
-    "test:progression": "node --experimental-strip-types scripts/verify-progression.mjs"
+    "test:progression": "node --experimental-strip-types scripts/verify-progression.mjs",
+    "test:daily": "node --experimental-strip-types scripts/verify-daily.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.100.0",

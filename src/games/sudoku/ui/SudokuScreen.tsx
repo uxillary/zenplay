@@ -1,3 +1,4 @@
+import type { ChallengePort } from '../../../daily/session'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
@@ -18,7 +19,7 @@ import { restoreSudokuState, serializeSudokuState } from '../model/persistence'
 import type { SudokuDifficulty, SudokuState } from '../model/types'
 import { loadSudokuSave } from '../save'
 
-type Props = {
+type Props = { challenge?: ChallengePort<SudokuState>;
   settings: AppSettings
   onBack: () => void
   onSaveAvailabilityChange: (hasSave: boolean) => void
@@ -68,8 +69,8 @@ const cellDescription = (
   return parts.join(', ')
 }
 
-export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery }: Props) => {
-  const [state, dispatch] = useReducer(reducer, undefined, () => createSudokuState('easy-1'))
+export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery, challenge }: Props) => {
+  const [state, dispatch] = useReducer(reducer, undefined, () => challenge?.initial() ?? createSudokuState('easy-1'))
   const [ready, setReady] = useState(false)
   const [selectedCell, setSelectedCell] = useState(() => Math.max(0, findSudokuPuzzle('easy-1')?.givens.findIndex((value) => value === 0) ?? 0))
   const [notesMode, setNotesMode] = useState(false)
@@ -101,7 +102,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
   useEffect(() => {
     let mounted = true
     void (async () => {
-      const result = await loadSudokuSave()
+      const result = await (challenge ? challenge.load() : loadSudokuSave())
       if (!mounted) return
       if (result.status === 'rejected') onSaveRecovery()
       const saved = result.status === 'loaded' ? result.save : null
@@ -113,17 +114,17 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
         if (firstEditable >= 0) setSelectedCell(firstEditable)
       } else {
         if (saved) {
-          await deleteActiveSave('sudoku')
+          await (challenge ? challenge.remove() : deleteActiveSave('sudoku'))
           onSaveRecovery()
         }
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
-        await recordGameStarted('sudoku')
-        await recordSessionStarted('sudoku', session.current!.sessionId, { puzzleId: initialContext.current.puzzleId, difficulty: initialContext.current.difficulty })
+        if (!challenge) await recordGameStarted('sudoku')
+        await (challenge ? challenge.start(session.current!.sessionId, { puzzleId: initialContext.current.puzzleId, difficulty: initialContext.current.difficulty }) : recordSessionStarted('sudoku', session.current!.sessionId, { puzzleId: initialContext.current.puzzleId, difficulty: initialContext.current.difficulty }))
       }
       if (mounted) setReady(true)
     })()
     return () => { mounted = false }
-  }, [onSaveRecovery])
+  }, [challenge, onSaveRecovery])
 
   useEffect(() => {
     if (!ready || !session.current || !puzzle) return
@@ -131,20 +132,21 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     const currentSession = session.current
     persistenceQueue.current = persistenceQueue.current.then(async () => {
       if (isSudokuComplete(snapshot, puzzle)) {
-        const progressionRecorded = await recordSessionCompleted(currentSession.sessionId, { gameId: 'sudoku', outcome: 'solved', puzzleId: snapshot.puzzleId, difficulty: snapshot.difficulty })
-        if (!progressionRecorded) await saveActiveGame('sudoku', snapshot, currentSession)
-        const recorded = await recordGameCompleted('sudoku', currentSession.sessionId, snapshot.history.length, undefined, snapshot.difficulty)
+        const progressionRecorded = await (challenge ? challenge.complete(currentSession.sessionId, { gameId: 'sudoku', outcome: 'solved', puzzleId: snapshot.puzzleId, difficulty: snapshot.difficulty }) : recordSessionCompleted(currentSession.sessionId, { gameId: 'sudoku', outcome: 'solved', puzzleId: snapshot.puzzleId, difficulty: snapshot.difficulty }))
+        if (!progressionRecorded) await (challenge ? challenge.save(snapshot, currentSession) : saveActiveGame('sudoku', snapshot, currentSession))
+        const recorded = challenge ? true : await recordGameCompleted('sudoku', currentSession.sessionId, snapshot.history.length, undefined, snapshot.difficulty)
         if (recorded && progressionRecorded) {
-          await deleteActiveSave('sudoku')
+          await (challenge ? challenge.remove() : deleteActiveSave('sudoku'))
           onSaveAvailabilityChange(false)
         }
         return
       }
-      if (await saveActiveGame('sudoku', snapshot, currentSession)) onSaveAvailabilityChange(true)
+      if (await (challenge ? challenge.save(snapshot, currentSession) : saveActiveGame('sudoku', snapshot, currentSession))) onSaveAvailabilityChange(true)
       else onSaveFailure()
     })
-    trackGameWrites('sudoku', persistenceQueue.current)
-  }, [onSaveAvailabilityChange, onSaveFailure, puzzle, ready, state])
+    if (challenge) challenge.track(persistenceQueue.current)
+    else trackGameWrites('sudoku', persistenceQueue.current)
+  }, [challenge, onSaveAvailabilityChange, onSaveFailure, puzzle, ready, state])
 
   useEffect(() => {
     if (!moveFocusAfterSelection.current) return
@@ -196,14 +198,14 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
   }
 
   const startNewPuzzle = (difficulty = newDifficulty) => {
-    const nextPuzzle = getPuzzleForNewGame(difficulty, state.puzzleId)
+    const nextPuzzle = challenge ? findSudokuPuzzle(challenge.definition.contentId)! : getPuzzleForNewGame(difficulty, state.puzzleId)
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession
     persistenceQueue.current = persistenceQueue.current.then(async () => {
-      await recordGameStarted('sudoku')
-      await recordSessionStarted('sudoku', nextSession.sessionId, { puzzleId: nextPuzzle.id, difficulty })
+      if (!challenge) await recordGameStarted('sudoku')
+      await (challenge ? challenge.start(nextSession.sessionId, { puzzleId: nextPuzzle.id, difficulty: nextPuzzle.difficulty }) : recordSessionStarted('sudoku', nextSession.sessionId, { puzzleId: nextPuzzle.id, difficulty }))
     })
-    dispatch({ type: 'new', state: createSudokuState(nextPuzzle.id, state.showMistakes) })
+    dispatch({ type: 'new', state: challenge?.initial() ?? createSudokuState(nextPuzzle.id, state.showMistakes) })
     setSelectedCell(nextPuzzle.givens.findIndex((value) => value === 0))
     setHintCell(null)
     setMessage('')
@@ -263,7 +265,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
   return (
     <div className={`sudoku-screen puzzle-workspace ${settings.reducedMotion ? 'motion-reduce' : ''}`}>
       <GameToolbar className="sudoku-toolbar">
-        <button type="button" onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }} className="zen-game-button zen-game-button--primary"><GameIcon name="new" />New Puzzle</button>
+        <button type="button" onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }} className="zen-game-button zen-game-button--primary"><GameIcon name="new" />{challenge ? 'Replay challenge' : 'New Puzzle'}</button>
         {settings.timer && !settings.calmStats ? <span className="puzzle-timer" title="Active time this visit. Pauses while this page is hidden.">This visit <span>{Math.floor(visitSeconds / 60)}:{String(visitSeconds % 60).padStart(2, '0')}</span></span> : null}
       </GameToolbar>
 
@@ -350,12 +352,12 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
       </div>
 
       {showNewPuzzle ? (
-        <GameDialog title="New Sudoku puzzle" description="Choose a difficulty. Your current puzzle stays available until you start the new one." onDismiss={() => setShowNewPuzzle(false)}>
+        <GameDialog title={challenge ? 'Replay this challenge?' : 'New Sudoku puzzle'} description={challenge ? 'The same dated puzzle and difficulty. Only this attempt is replaced.' : 'Choose a difficulty. Your current puzzle stays available until you start the new one.'} onDismiss={() => setShowNewPuzzle(false)}>
           <div className="max-h-[60vh] space-y-4 overflow-y-auto">
             <section className="space-y-2">
               <h3 className="font-bold">Difficulty</h3>
               <div className="flex flex-wrap gap-2">
-                {difficulties.map((difficulty) => (
+                {(challenge ? [state.difficulty] : difficulties).map((difficulty) => (
                   <button key={difficulty} type="button" onClick={() => setNewDifficulty(difficulty)} aria-pressed={newDifficulty === difficulty} className={`zen-game-button ${newDifficulty === difficulty ? 'sudoku-mode-on' : ''}`}>{difficultyName(difficulty)}</button>
                 ))}
               </div>
@@ -369,7 +371,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
         </GameDialog>
       ) : null}
 
-      {showRules ? (<GameHelpExtras>{!settings.simpleMode ? <section aria-label="Sudoku statistics">
+      {showRules ? (<GameHelpExtras>{!settings.simpleMode && !challenge ? <section aria-label="Sudoku statistics">
               <h3 className="font-bold">Statistics</h3>
               {statistics ? <p>{statistics.gamesStarted} puzzles started · {statistics.gamesCompleted} completed · Easy {statistics.completionBreakdown.easy ?? 0}, Medium {statistics.completionBreakdown.medium ?? 0}, Hard {statistics.completionBreakdown.hard ?? 0}</p> : <p>Statistics are stored on this device.</p>}
             </section> : null}</GameHelpExtras>
@@ -378,8 +380,8 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
       {complete ? (
         <GameDialog completion title="Beautifully solved." description="Every number in its place. Take a moment, or enjoy another puzzle." >
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => startNewPuzzle(state.difficulty)} className="zen-game-button">New Puzzle</button>
-            <button type="button" onClick={onBack} className="zen-game-button">Back to Games</button>
+            <button type="button" onClick={() => startNewPuzzle(state.difficulty)} className="zen-game-button">{challenge ? 'Replay challenge' : 'New Puzzle'}</button>
+            <button type="button" onClick={onBack} className="zen-game-button">{challenge ? 'Back to Daily Table' : 'Back to Games'}</button>
           </div>
         </GameDialog>
       ) : null}
