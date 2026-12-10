@@ -16,10 +16,14 @@ import { getMahjongAccessibleName } from './mahjongFaceData'
 import { getMahjongPairCountLabel } from './mahjongStatus'
 import { getMahjongBoardGeometry, getMahjongBoardWidth } from './boardGeometry'
 import { loadMahjongAppearance, mahjongFaceKey, mahjongSurfaces, mahjongTilePacks } from './tilePack'
+import { RewardChoices } from '../../../components/RewardChoices'
+import { useRewards } from '../../../rewards/context'
+import { equippedReward } from '../../../rewards/catalogue'
 
 type Props = { settings: AppSettings; onSaveAvailabilityChange: (hasSave: boolean) => void; onSaveFailure: () => void; onSaveRecovery: () => void }
 
 export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery }: Props) => {
+  const rewardData = useRewards()
   const [state, setState] = useState<MahjongState>(() => createMahjongState())
   const [ready, setReady] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
@@ -32,6 +36,11 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
   const [enlarged, setEnlarged] = useState(true)
   const [showAppearance, setShowAppearance] = useState(false)
   const [appearance, setAppearance] = useState(loadMahjongAppearance)
+  useEffect(() => {
+    const refresh = () => setAppearance(loadMahjongAppearance())
+    window.addEventListener('zenplay-mahjong-appearance-change', refresh)
+    return () => window.removeEventListener('zenplay-mahjong-appearance-change', refresh)
+  }, [])
   const [feedback, setFeedback] = useState<{ kind: string; ids: string[] }>({ kind: '', ids: [] })
   const [leaving, setLeaving] = useState<string[]>([])
   const [newlyFree, setNewlyFree] = useState<string[]>([])
@@ -264,11 +273,13 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
           const next = { ...appearance, pack: pack.id }; setAppearance(next)
           try { localStorage.setItem('zenplay-mahjong-appearance', JSON.stringify(next)) } catch { /* Play remains available without storage. */ }
         }}><span className="mahjong-pack-preview" data-tile-pack={pack.id} aria-hidden="true"><span className="mahjong-free-tile"><MahjongTileFace tile={state.tiles.find(tile=>tile.family==='dots') ?? state.tiles[0]} labels={false}/></span><span className="mahjong-free-tile"><MahjongTileFace tile={state.tiles.find(tile=>tile.family==='characters') ?? state.tiles[1]} labels={false}/></span></span><span>{pack.label}</span></button>)}</div>{settings.highContrast ? <p>Display preferences keep high contrast on.</p> : null}</fieldset>
-        <fieldset><legend>Playing surface</legend><div className="mahjong-appearance-choices mahjong-surface-choices">{mahjongSurfaces.map(surface => <button key={surface.id} type="button" className="zen-appearance-choice" aria-pressed={appearance.surface === surface.id} onClick={() => {
+        <fieldset><legend>Playing surface</legend><div className="mahjong-appearance-choices mahjong-surface-choices">{mahjongSurfaces.map(surface => <button key={surface.id} type="button" className="zen-appearance-choice" disabled={rewardData.busy} aria-pressed={!equippedReward(rewardData.record,'mahjong-surface') && appearance.surface === surface.id} onClick={async () => {
+          if (equippedReward(rewardData.record,'mahjong-surface') && !await rewardData.equip('mahjong-surface',null)) return
           const next = { ...appearance, surface: surface.id }; setAppearance(next)
           try { localStorage.setItem('zenplay-mahjong-appearance', JSON.stringify(next)) } catch { /* Play remains available without storage. */ }
         }}><span className="mahjong-surface-swatch" style={{ backgroundColor: surface.colour }} aria-hidden="true"/><span>{surface.label}</span></button>)}</div></fieldset>
         <label className="mahjong-accessible-toggle"><input type="checkbox" checked={state.accessibleLabels} onChange={event => setState(current => ({ ...current, accessibleLabels: event.target.checked }))} /> Tile labels</label>
+        <RewardChoices slots={['mahjong-surface']} />
         <p className="zen-appearance-note">Saved on this device. Your board stays just as it is.</p>
         <button type="button" className="zen-game-button" onClick={() => setShowAppearance(false)}>Done</button>
       </div>

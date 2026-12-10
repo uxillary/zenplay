@@ -11,6 +11,7 @@ import './styles/puzzles.css'
 import './styles/solitaire.css'
 import './styles/mahjong.css'
 import './styles/remaining-games.css'
+import './styles/rewards.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 
@@ -22,7 +23,12 @@ const application = (
   </StrictMode>
 )
 
-if (import.meta.env.DEV && window.location.pathname === '/dev/solitaire-artwork/') {
+if (import.meta.env.DEV && window.location.pathname === '/dev/rewards/') {
+  document.title = 'Collections inspection · development only'
+  const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement('meta'))
+  robots.setAttribute('name', 'robots'); robots.setAttribute('content', 'noindex,nofollow')
+  void import('./rewards/DevelopmentRewards').then(({ DevelopmentRewards }) => createRoot(root).render(<StrictMode><DevelopmentRewards /></StrictMode>))
+} else if (import.meta.env.DEV && window.location.pathname === '/dev/solitaire-artwork/') {
   document.title = 'Solitaire artwork studio · development only'
   const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement('meta'))
   robots.setAttribute('name', 'robots')

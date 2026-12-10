@@ -4,8 +4,9 @@ import { applyGameplayEvent, emptyProgression, parseProgression } from './model.
 import type { GameplayEvent, GameResult, SessionContext } from './types.ts'
 import type { GameId } from '../app/gameCatalogue.ts'
 import { evaluateAchievements } from './catalogue.ts'
+import { evaluateRewards, rewards, rewardSlots, type RewardSlot } from '../rewards/catalogue.ts'
 
-type Notification = { type: 'unlocked'; ids: string[] } | { type: 'unavailable' } | { type: 'reset' }
+type Notification = { type: 'unlocked'; ids: string[]; rewardIds: string[] } | { type: 'unavailable' } | { type: 'reset' | 'changed' }
 const listeners = new Set<(notification: Notification) => void>()
 export const subscribeProgression = (listener: (notification: Notification) => void): (() => void) => {
   listeners.add(listener)
@@ -15,18 +16,20 @@ const notify = (notification: Notification) => { for (const listener of listener
 
 export const recordGameplayEvent = async (event: GameplayEvent, database: ProgressionDatabase = progressionDatabase, now = new Date().toISOString()): Promise<boolean> => {
   let unlockedIds: string[] = []
+  let rewardIds: string[] = []
   try {
     await database.update(raw => {
       const current = raw === undefined ? emptyProgression(createSessionId(), now) : parseProgression(raw)
       // A direct game link can be the first visit after a catalogue expansion.
       // Recognise prior facts before attributing unlocks to this new event.
-      if (raw !== undefined) evaluateAchievements(current, now, true)
+      if (raw !== undefined) { evaluateAchievements(current, now, true); evaluateRewards(current, now, true) }
       const result = applyGameplayEvent(current, event, now)
       unlockedIds = result.unlockedIds
+      rewardIds = rewards.filter(reward => !current.entitlements[reward.id] && result.record.entitlements[reward.id]).map(reward => reward.id)
       return result.record
     })
     // Notify only after the whole transaction (receipts, awards and rewards) commits.
-    if (database === progressionDatabase && unlockedIds.length) notify({ type: 'unlocked', ids: unlockedIds })
+    if (database === progressionDatabase && (unlockedIds.length || rewardIds.length)) notify({ type: 'unlocked', ids: unlockedIds, rewardIds })
     return true
   } catch {
     if (database === progressionDatabase) notify({ type: 'unavailable' })
@@ -56,13 +59,47 @@ export const readCollectionProgress = async (database: ProgressionDatabase = pro
     const raw = await database.update(value => {
       if (value === undefined) return undefined // A concurrent deletion stays deleted.
       const record = parseProgression(value)
-      const before = JSON.stringify(record.achievements)
+      const before = JSON.stringify([record.achievements, record.entitlements])
       evaluateAchievements(record, now, true)
-      if (before !== JSON.stringify(record.achievements)) { record.revision++; record.updatedAt = now }
+      evaluateRewards(record, now, true)
+      if (before !== JSON.stringify([record.achievements, record.entitlements])) { record.revision++; record.updatedAt = now }
       return record
     })
     return { status: 'available' as const, record: raw === undefined ? null : parseProgression(raw) }
   } catch { return { status: 'unavailable' as const, record: current.record } }
+}
+
+// Ownership and equipment are checked together in the same IndexedDB transaction.
+export const equipReward = async (slot: RewardSlot, rewardId: string | null, database: ProgressionDatabase = progressionDatabase, now = new Date().toISOString()): Promise<boolean> => {
+  try {
+    if (!rewardSlots.includes(slot) || !Number.isFinite(Date.parse(now))) return false
+    await database.update(raw => {
+      if (raw === undefined) { if (rewardId) throw Error('Reward is not owned'); return raw }
+      const record = parseProgression(raw)
+      if (rewardId && (!record.entitlements[rewardId] || !rewards.some(reward => reward.id === rewardId && reward.slot === slot))) throw Error('Reward is not owned or compatible')
+      if (rewardId ? record.equipment[slot]?.rewardId === rewardId : !record.equipment[slot]) return record
+      if (rewardId) record.equipment[slot] = { rewardId, equippedAt: now }
+      else delete record.equipment[slot]
+      record.revision++; record.updatedAt = now
+      return record
+    })
+    if (database === progressionDatabase) notify({ type: 'changed' })
+    return true
+  } catch { return false }
+}
+
+export const clearRewardEquipment = async (slots: readonly RewardSlot[] = rewardSlots, database: ProgressionDatabase = progressionDatabase): Promise<boolean> => {
+  try {
+    if (!slots.every(slot => rewardSlots.includes(slot))) return false
+    await database.update(raw => {
+      if (raw === undefined) return raw
+      const record = parseProgression(raw)
+      if (slots.some(slot => record.equipment[slot])) { for (const slot of slots) delete record.equipment[slot]; record.revision++; record.updatedAt = new Date().toISOString() }
+      return record
+    })
+    if (database === progressionDatabase) notify({ type: 'changed' })
+    return true
+  } catch { return false }
 }
 
 // Keep only receipt tombstones so restored/old sessions cannot earn credit again.

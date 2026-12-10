@@ -29,7 +29,10 @@
     "test:daily": "node --experimental-strip-types scripts/verify-daily.mjs",
     "assets:achievements": "node --experimental-strip-types scripts/process-achievement-artwork.mjs",
     "test:achievement-artwork": "node --test --experimental-strip-types scripts/process-achievement-artwork.test.mjs",
-    "test:collection": "node --experimental-strip-types scripts/verify-collection.mjs"
+    "test:collection": "node --experimental-strip-types scripts/verify-collection.mjs",
+    "assets:rewards": "node --experimental-strip-types scripts/process-reward-artwork.mjs",
+    "test:reward-artwork": "node --test --experimental-strip-types scripts/process-reward-artwork.test.mjs",
+    "test:rewards": "node --experimental-strip-types scripts/verify-rewards.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.100.0",

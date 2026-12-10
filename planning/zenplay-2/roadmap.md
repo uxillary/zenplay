@@ -1,6 +1,6 @@
 # ZenPlay 2.0 — prioritised ZP01–ZP12 programme
 
-**ZP07C is the current local delivery for owner visual and functional acceptance. ZP07B is owner approved and committed, explicitly confirmed in the ZP07C brief. ZP07A acceptance remains unconfirmed.** ZP06 and the previously recorded ZP05 visual acceptances remain. Classic/Heritage stay free; ZP04B/C retains provisional implementation acceptance. See [ZP07C delivery and checks](ZP07C.md), [accepted ZP07B](ZP07B.md), [ZP07A foundations](ZP07A.md), [polish backlog](ZP05C.md) and [production indexing findings](ZP02.md). Stop after ZP07C. No commit, push, merge, deployment or publication.
+**ZP07D is the current local delivery for owner visual and functional acceptance. The D brief explicitly authorises proceeding from C; this is approval to proceed, not independently verified C visual acceptance. ZP07A acceptance remains unconfirmed; ZP07B remains owner approved and committed.** Earlier ZP05/ZP06 acceptances remain. Classic/Heritage stay free; ZP04B/C retains provisional implementation acceptance. See [ZP07D delivery and checks](ZP07D.md), [ZP07C](ZP07C.md), [polish backlog](ZP05C.md) and [production indexing findings](ZP02.md). Stop after D; do not begin E. No commit, push, merge, deployment or publication.
 
 ## Dependency and priority map
 
@@ -66,7 +66,7 @@ The original **ZP05D Flags implementation scope is consolidated into the complet
 
 **Verified scope and remaining gates:** see ZP06 for focused browser evidence and the final build/regression results. G6 covers first-visit/returning-player visual review. Physical devices, assistive technology/older-player comfort, artwork provenance, production indexing/privacy and release-level installed-PWA/two-release acceptance remain open. G6 visual acceptance is closed; stop next at ZP07A for owner acceptance. No deploy, publication, push or merge.
 
-The independent welcome/continue/shelf/library/journey/support sections leave a composition boundary for ZP07 without rendering placeholders. ZP07A supplies the progression boundary, B is accepted and C is implemented for owner review. D/E remain future work requiring their own briefs/acceptance.
+The independent welcome/continue/shelf/library/journey/support sections leave a composition boundary for ZP07 without rendering placeholders. ZP07A supplies progression, B is accepted, and the owner authorised proceeding from C to D. D supplies earned accessories for review; E remains unstarted.
 
 ### Earlier foundation notes
 
@@ -80,14 +80,14 @@ The independent welcome/continue/shelf/library/journey/support sections leave a 
 
 ## ZP07 — Daily challenges and progression
 
-**Priority:** P2. **Current gate:** stop after [ZP07C](ZP07C.md) for owner visual and functional acceptance. ZP07B owner approval and commit are confirmed by the C brief; ZP07A's separate acceptance remains unconfirmed. Local-first, private, optional and achievable; no account, backend, streak loss, scarcity or commercial rewards.
+**Priority:** P2. **Current gate:** stop after [ZP07D](ZP07D.md) for owner visual and functional acceptance; do not begin E. Approval to proceed from C is recorded separately from independently verified visual acceptance. ZP07B remains approved/committed; ZP07A acceptance remains unconfirmed. Local-first, private, optional; no account, backend, streak loss, scarcity or commercial rewards.
 
 | Stage | Scope and acceptance |
 | --- | --- |
 | ZP07A — Player progression foundations | Implemented; owner acceptance pending confirmation: versioned IndexedDB progression, atomic event receipts, all eight game adapters, five genuine achievements, independent reward descriptors, restrained feedback, tested persistence/deduplication/offline and daily interfaces. Owner acceptance pending. |
 | ZP07B — Daily Table | Owner approved and committed, confirmed in the ZP07C brief on 10 December 2026. Three dated challenges rotating across Sudoku, Word Search, Pairs and Fifteen; UTC archive, separate saves, offline play and cumulative tables. Solitaire/Mahjong excluded. |
-| ZP07C — Achievement Cabinet and Playing Journal | Implemented locally; owner visual/functional acceptance pending. 27 genuine requirements, permanent/undated recognition, editorial history and records, homepage links, restrained emblem feedback and incremental owner-artwork pipeline. [Delivery](ZP07C.md). |
-| ZP07D — Cosmetic collection | Future optional earned artwork/keepsake presentation, following the ZP07B brief. Existing Classic/Heritage stay free. No currency, paid advantages or loot boxes. Artwork/provenance and accessibility approval remain required. |
+| ZP07C — Achievement Cabinet and Playing Journal | Implemented and committed. Owner requested the next milestone in the D brief: approval to proceed recorded, without claiming independently verified visual acceptance. 27 achievements, truthful Journal and artwork pipeline. [Delivery](ZP07C.md). |
+| ZP07D — Collectible rewards and personalisation collections | Implemented locally for owner review: eight usable accessories, real requirements, durable local ownership, atomic equipment, in-game selectors, combined feedback and isolated DEV inspection. [Delivery/specifications](ZP07D.md). Classic/Heritage and prior free choices stay free. No commerce or paid advantage. Artwork/provenance and accessibility gates remain. |
 | ZP07E — Milestones and integration hardening | Future scope to be briefed. The Playing Journal is delivered in C; later work may extend supported history and integration. Preserve truthful event scope, offline continuity and accessibility. No rankings, attendance pressure, sync or commerce by implication. |
 
 **Gate G7:** owner acceptance at each stage and explicit approval of challenge/reward rules, archive scope and no-pressure copy. Future sync remains ZP09, commerce ZP11. All earlier release gates remain open; no deploy, publish or merge.

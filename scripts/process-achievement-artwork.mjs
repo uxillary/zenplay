@@ -7,11 +7,11 @@ import sharp from 'sharp'
 import { achievements } from '../src/progression/catalogue.ts'
 
 const recipe = 'achievement-webp-v1'
-const hash = bytes => createHash('sha256').update(bytes).digest('hex')
-const json = async (path, fallback) => { try { return JSON.parse(await readFile(path,'utf8')) } catch (error) { if(error.code==='ENOENT')return fallback;throw error } }
-const atomicWrite = async (path, bytes) => { await mkdir(dirname(path),{recursive:true});await writeFile(`${path}.tmp`,bytes);await rename(`${path}.tmp`,path) }
+export const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+export const json = async (path, fallback) => { try { return JSON.parse(await readFile(path,'utf8')) } catch (error) { if(error.code==='ENOENT')return fallback;throw error } }
+export const atomicWrite = async (path, bytes) => { await mkdir(dirname(path),{recursive:true});await writeFile(`${path}.tmp`,bytes);await rename(`${path}.tmp`,path) }
 const normal = path => process.platform==='win32' ? resolve(path).toLowerCase() : resolve(path)
-const within = (root, path) => normal(path).startsWith(normal(root)+sep)
+export const within = (root, path) => normal(path).startsWith(normal(root)+sep)
 
 export async function processAchievementArtwork({sourceRoot,outputRoot,generatedPath,only,check=false}) {
   if(normal(sourceRoot)===normal(outputRoot)||within(sourceRoot,outputRoot)||within(outputRoot,sourceRoot))throw Error('Source and delivery directories must be separate and non-nested')

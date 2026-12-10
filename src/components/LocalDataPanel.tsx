@@ -10,7 +10,7 @@ type Action = 'saves' | 'statistics' | 'preferences' | 'progression' | 'challeng
 
 type Props = {
   onSavedGamesCleared: () => void
-  onPreferencesReset: () => boolean
+  onPreferencesReset: () => boolean | Promise<boolean>
 }
 
 const actionContent: Record<Action, { title: string; description: string; confirm: string; success: string; failure: string }> = {
@@ -30,14 +30,14 @@ const actionContent: Record<Action, { title: string; description: string; confir
   },
   preferences: {
     title: 'Reset preferences?',
-    description: 'Display and game preferences will return to their defaults. Saved games, statistics and achievements will stay.',
+    description: 'Display and game preferences and collectible equipment will return to their defaults. Saved games, statistics, achievements and ownership of collected accessories will stay.',
     confirm: 'Reset preferences',
     success: 'Preferences reset to their defaults.',
     failure: 'Preferences could not be reset. Please try again.',
   },
   progression: {
     title: 'Reset progression?',
-    description: 'Achievements, progression history, challenge results and earned keepsakes will be reset. Existing session IDs are retained to prevent the same games earning credit again. Saves, game statistics and free artwork stay. Clearing browser site data also removes session IDs and all other local data.',
+    description: 'Achievements, progression history, challenge results, earned accessories and equipped collectibles will be reset. Your existing free appearance choices return. Existing session IDs are retained to prevent the same games earning credit again. Saves, game statistics and free artwork stay. Clearing browser site data removes all local ownership and session IDs.',
     confirm: 'Reset progression',
     success: 'Progression reset. New sessions can earn achievements again.',
     failure: 'Progression could not be reset. Please try again.',
@@ -66,7 +66,7 @@ export const LocalDataPanel = ({ onSavedGamesCleared, onPreferencesReset }: Prop
         ? await clearAllStatistics()
         : action === 'progression' ? await resetProgression() : action === 'challenges'
           ? await (async () => { try { await waitForChallengeWrites(); await challengeDatabase.clear(); return true } catch { return false } })()
-          : onPreferencesReset()
+          : await onPreferencesReset()
     setBusy(false)
     setMessage({ text: succeeded ? actionContent[action].success : actionContent[action].failure, failed: !succeeded })
     if (succeeded) {

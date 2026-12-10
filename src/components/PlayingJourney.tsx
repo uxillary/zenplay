@@ -9,7 +9,7 @@ export const PlayingJourney = ({ statistics, children }: { statistics?: GameStat
   const played = statistics?.filter(stat => stat.gamesStarted > 0 || stat.gamesCompleted > 0) ?? []
   return <section id="journey" className="zp-journey" aria-labelledby="journey-heading">
     <div className="zp-section-title"><div><p className="zp-eyebrow">On this device</p><h2 id="journey-heading">Your playing journey</h2></div></div>
-    {children ?? <div className="zp-personal-entry"><a href="/achievements/">Visit the Achievement Cabinet →</a><a href="/journal/">Open your Playing Journal →</a></div>}
+    {children ?? <div className="zp-personal-entry"><a href="/achievements/">Visit the Achievement Cabinet →</a><a href="/journal/">Open your Playing Journal →</a><a href="/collections/">Your personal collections →</a></div>}
     {played.length ? <div className="zp-records">{played.map(stat => {
       const game = gameCatalogue.find(game => game.id === stat.gameId)!
       const categories = Object.entries(stat.completionBreakdown).filter(([, count]) => count > 0)

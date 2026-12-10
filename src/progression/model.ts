@@ -1,4 +1,5 @@
 import { evaluateAchievements } from './catalogue.ts'
+import { evaluateRewards, rewardSlots } from '../rewards/catalogue.ts'
 import { isChallengeDefinition } from './challenges.ts'
 import { dailyDefinitions, DAILY_VERSION, supportedChallenge, validDate } from '../daily/catalogue.ts'
 import type { GameplayEvent, GameResult, ProgressionRecord } from './types.ts'
@@ -11,9 +12,10 @@ const nonempty = (value: unknown): value is string => typeof value === 'string' 
 const entriesValid = (value: unknown, check: (value: unknown) => boolean) => object(value) && Object.values(value).every(check)
 
 export const emptyProgression = (playerId: string, now: string): ProgressionRecord => ({
-  schemaVersion: 3, playerId, revision: 0, updatedAt: now,
+  schemaVersion: 4, playerId, revision: 0, updatedAt: now,
   receipts: {}, games: {}, bests: {}, achievements: {}, entitlements: {}, challenges: {}, tables: {}, history: [],
   observations: { sudokuDifficulties: [], pairsBoardSizes: [], improvedGames: [] },
+  equipment: {},
 })
 
 export const isGameplayEvent = (raw: unknown): raw is GameplayEvent => {
@@ -49,19 +51,21 @@ const observeEvent = (record: ProgressionRecord, event: GameplayEvent | Progress
 
 // Fail closed: never silently replace malformed data or an unknown future schema.
 // V1→V2 adds table receipts. V2→V3 retains only facts evidenced by retained events;
-// neither migration invents missing history, attendance or original unlock dates.
+// V3→V4 adds empty equipment, preserving entitlement receipts unchanged.
+// No migration invents missing history, attendance or original unlock dates.
 export const parseProgression = (raw: unknown): ProgressionRecord => {
   if (object(raw) && raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 2, tables: {} }
-  if (!object(raw) || (raw.schemaVersion !== 2 && raw.schemaVersion !== 3) || !nonempty(raw.playerId) || !count(raw.revision) || !timestamp(raw.updatedAt)
+  if (!object(raw) || ![2, 3, 4].includes(raw.schemaVersion as number) || !nonempty(raw.playerId) || !count(raw.revision) || !timestamp(raw.updatedAt)
     || !entriesValid(raw.receipts, receipt => object(receipt) && (receipt.startedAt === undefined || timestamp(receipt.startedAt)) && (receipt.completedAt === undefined || timestamp(receipt.completedAt)))
     || !object(raw.games) || !Object.entries(raw.games).every(([id, game]) => gameIds.includes(id) && object(game) && count(game.started) && count(game.completed) && entriesValid(game.outcomes, count))
     || !entriesValid(raw.bests, best => object(best) && count(best.value) && nonempty(best.sessionId) && timestamp(best.achievedAt))
     || !entriesValid(raw.achievements, achievement => object(achievement) && count(achievement.progress) && (achievement.unlockedAt === undefined || timestamp(achievement.unlockedAt)) && (achievement.recognizedAt === undefined || timestamp(achievement.recognizedAt)))
-    || raw.schemaVersion === 3 && (!object(raw.observations) || !['sudokuDifficulties', 'pairsBoardSizes', 'improvedGames'].every(key => Array.isArray((raw.observations as Record<string, unknown>)[key]) && new Set((raw.observations as Record<string, string[]>)[key]).size === (raw.observations as Record<string, string[]>)[key].length)
+    || raw.schemaVersion !== 2 && (!object(raw.observations) || !['sudokuDifficulties', 'pairsBoardSizes', 'improvedGames'].every(key => Array.isArray((raw.observations as Record<string, unknown>)[key]) && new Set((raw.observations as Record<string, string[]>)[key]).size === (raw.observations as Record<string, string[]>)[key].length)
       || !(raw.observations.sudokuDifficulties as unknown[]).every(value => ['easy', 'medium', 'hard'].includes(value as string))
       || !(raw.observations.pairsBoardSizes as unknown[]).every(value => ['easy', 'standard', 'more'].includes(value as string))
       || !(raw.observations.improvedGames as unknown[]).every(value => ['fifteen', 'pairs', 'flags'].includes(value as string)))
-    || !entriesValid(raw.entitlements, reward => object(reward) && timestamp(reward.unlockedAt) && nonempty(reward.sourceAchievement))
+    || !entriesValid(raw.entitlements, reward => object(reward) && timestamp(reward.unlockedAt) && (reward.source === undefined || reward.source === 'legacy' || reward.source === 'achievement' ? nonempty(reward.sourceAchievement) : reward.source === 'gameplay' && nonempty(reward.sourceRequirement)) && (reward.recognisedFromHistory === undefined || typeof reward.recognisedFromHistory === 'boolean'))
+    || raw.schemaVersion === 4 && (!object(raw.equipment) || !Object.entries(raw.equipment).every(([slot, item]) => rewardSlots.includes(slot as typeof rewardSlots[number]) && object(item) && nonempty(item.rewardId) && timestamp(item.equippedAt)))
     || !entriesValid(raw.challenges, challenge => object(challenge) && object(challenge.definition) && isChallengeDefinition(challenge.definition, challenge.definition.gameId as GameResult['gameId']) && timestamp(challenge.completedAt) && nonempty(challenge.firstSessionId) && count(challenge.attemptsCompleted))
     || !object(raw.tables) || !Object.entries(raw.tables).every(([date, table]) => validDate(date) && object(table) && timestamp(table.completedAt) && nonempty(table.catalogueVersion) && Array.isArray(table.challengeIds) && table.challengeIds.length === 3 && table.challengeIds.every(nonempty))
     || !Array.isArray(raw.history) || raw.history.length > 100 || !raw.history.every(item => object(item) && nonempty(item.id) && timestamp(item.occurredAt)
@@ -70,10 +74,11 @@ export const parseProgression = (raw: unknown): ProgressionRecord => {
   }
   const migrated = structuredClone(raw) as unknown as ProgressionRecord
   if (raw.schemaVersion === 2) {
-    migrated.schemaVersion = 3
     migrated.observations = { sudokuDifficulties: [], pairsBoardSizes: [], improvedGames: [] }
     for (const event of migrated.history) observeEvent(migrated, event)
   }
+  if (raw.schemaVersion !== 4) migrated.equipment = {}
+  migrated.schemaVersion = 4
   return migrated
 }
 
@@ -135,6 +140,7 @@ export const applyGameplayEvent = (record: ProgressionRecord, event: GameplayEve
     }
   }
   const unlockedIds = evaluateAchievements(next, now)
+  evaluateRewards(next, now)
   next.history = next.history.slice(-100)
   next.revision++
   next.updatedAt = now

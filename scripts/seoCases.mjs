@@ -13,6 +13,7 @@ export const gameCases = [
 export const utilityCases = [
   { path: '/achievements/', heading: 'The Achievement Cabinet', runtimeHeading: 'The Achievement Cabinet.' },
   { path: '/journal/', heading: 'Your Playing Journal', runtimeHeading: 'Your Playing Journal.' },
+    { path: '/collections/', heading: 'Your Personal Collections', runtimeHeading: 'A room with your name on it.' },
   { path: '/daily/', heading: 'The Daily Table', runtimeHeading: 'The Daily Table.' },
   { path: '/settings/', heading: 'Settings' }, { path: '/profile/', heading: 'Profile' },
   { path: '/support/', heading: 'Support ZenPlay' }, { path: '/install/', heading: 'Install ZenPlay' },

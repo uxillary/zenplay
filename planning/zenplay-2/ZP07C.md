@@ -1,5 +1,7 @@
 # ZP07C — Achievement Cabinet and Playing Journal
 
+**D brief update — 10 December 2026:** The owner requested progression to the next milestone. Approval to proceed from C is recorded; this is not independently verified C visual acceptance. C is committed as `388ea9a`. [ZP07D](ZP07D.md) is the current review gate; ZP07A acceptance remains unconfirmed and B remains approved/committed. The original C handoff below is historical.
+
 10 December 2026 · Europe/London. Implemented in the existing checkout and branch. **Stop for owner visual and functional acceptance.** The C brief confirms ZP07B owner approval and commit; ZP07A's separate acceptance remains unconfirmed. No commit, push, merge, deployment or publication in C.
 
 ## Running previews

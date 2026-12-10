@@ -7,6 +7,7 @@ import { collectionSummary, journalEntries, resultDescription } from './journal.
 import { dailyDefinitions, shiftDate } from '../daily/catalogue.ts'
 import type { GameplayEvent, GameResult, ProgressionRecord } from './types.ts'
 import type { ProgressionDatabase } from '../persistence/database.ts'
+import { rewards } from '../rewards/catalogue.ts'
 
 const first='2026-12-10T10:00:00Z',later='2026-12-11T12:00:00Z'
 const completed=(sessionId:string,result:GameResult):GameplayEvent=>({type:'game-completed',sessionId,...result})
@@ -42,7 +43,7 @@ test('all 27 requirements have genuine event paths and only one unlock per achie
   }
   for(const achievement of achievements){assert.equal(isAchievementEarned(record.achievements[achievement.id]),true,achievement.id);assert.equal(unlocks.filter(id=>id===achievement.id).length,1,achievement.id)}
   assert.equal(collectionSummary(record).earned,27)
-  assert.deepEqual(Object.keys(record.entitlements),['first-finish-mark'],'no new cosmetic entitlement is introduced')
+  assert.deepEqual(Object.keys(record.entitlements).sort(),['first-finish-mark',...rewards.map(reward=>reward.id)].sort(),'all supported rewards are earned through their actual requirements')
 })
 
 test('V2 reconciliation recognises supported facts silently, without inventing unlock dates or history',async()=>{
@@ -53,7 +54,7 @@ test('V2 reconciliation recognises supported facts silently, without inventing u
   const result=await readCollectionProgress(db,later)
   assert.equal(result.status,'available')
   const record=result.record!
-  assert.equal(record.schemaVersion,3)
+  assert.equal(record.schemaVersion,4)
   assert.deepEqual(record.games,existing.games)
   assert.deepEqual(record.history,existing.history)
   assert.deepEqual(record.receipts,existing.receipts)

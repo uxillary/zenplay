@@ -1,6 +1,6 @@
 import { gameCatalogue } from './gameCatalogue.ts'
 
-export type AppScreen = 'home' | 'game' | 'daily' | 'achievements' | 'journal' | 'settings' | 'profile' | 'support' | 'install' | 'not-found'
+export type AppScreen = 'home' | 'game' | 'daily' | 'achievements' | 'journal' | 'collections' | 'settings' | 'profile' | 'support' | 'install' | 'not-found'
 
 export type AppNavigation = {
   screen: AppScreen
@@ -17,6 +17,7 @@ export const solitaireNavigation: AppNavigation = { screen: 'game', gameId: 'sol
 export const notFoundNavigation: AppNavigation = { screen: 'not-found', gameId: null }
 
 export const utilityRoutes = [
+  { screen: 'collections', path: '/collections/', heading: 'Your Personal Collections', description: 'Collect and equip earned game accessories, kept privately on this device. Existing free appearances remain available.' },
   { screen: 'achievements', path: '/achievements/', heading: 'The Achievement Cabinet', description: 'A personal collection of recorded accomplishments. Discover emblems and enjoy them at your own pace.' },
   { screen: 'journal', path: '/journal/', heading: 'Your Playing Journal', description: 'Your recorded games, personal bests, Daily Tables and achievements, kept privately on this device.' },
   { screen: 'daily', path: '/daily/', heading: 'The Daily Table', description: 'Three puzzles to enjoy at your own pace. Replay previous tables, with no missed-day penalties.' },
@@ -69,7 +70,8 @@ export const readAppNavigation = (
     || navigation.screen === 'install'
     || navigation.screen === 'daily'
     || navigation.screen === 'achievements'
-    || navigation.screen === 'journal') {
+    || navigation.screen === 'journal'
+    || navigation.screen === 'collections') {
     return { screen: navigation.screen, gameId: null }
   }
   if (navigation.screen === 'game' && typeof navigation.gameId === 'string' && knownGameIds.has(navigation.gameId)) {

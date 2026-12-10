@@ -1,0 +1,75 @@
+✔ three distinct daily games rotate deterministically, with no pre-archive/future UI availability (9.9971ms)
+✔ generator versions and configuration cannot silently fall back to different content (0.6744ms)
+✔ valid engine states repeat exactly across serialisation; Sudoku stays unique and Word Search stays valid (108.0082ms)
+✔ a frozen catalogue fingerprint detects accidental content or engine changes under V1 (1.3231ms)
+✔ challenge saves resume exactly, remain separate by identity, and do not touch an ordinary store (1.1249ms)
+✔ unknown save versions, mismatched content and wrong card order are retained and rejected (0.7863ms)
+✔ V1 progression migrates without losing receipts, timestamps, achievements or entitlements (1.3888ms)
+✔ midnight, repeated callbacks and unlimited replays retain one challenge/table credit (1.5012ms)
+✔ ten tables are cumulative, with no consecutive-day requirement or new cosmetic rewards (24.2659ms)
+✔ daily query navigation is explicit, reloadable and keeps the personal route separate (0.3956ms)
+✔ all 27 requirements have genuine event paths and only one unlock per achievement (37.0542ms)
+✔ V2 reconciliation recognises supported facts silently, without inventing unlock dates or history (13.8924ms)
+✔ observed grades and best improvements survive history eviction; missing old detail is never inferred (24.2078ms)
+✔ malformed observations and future schemas stay untouched when collection cannot be read (0.2014ms)
+✔ journal retains real outcomes and units rather than invented wins, durations or move counts (0.2945ms)
+✔ journal coalesces challenge receipts with retained events, retains table dates and excludes recognition dates (0.4959ms)
+✔ all eight game payloads preserve their genuine outcomes and distinct measurements (4.6964ms)
+✔ deduplicates starts and old completions after other sessions and JSON reload (4.1418ms)
+✔ concurrent unique results accumulate; three-puzzle milestone unlocks only once (1.7813ms)
+✔ cross-game exploration increments without streaks, expiry or fabricated history (0.4371ms)
+✔ personal best improvements compare only compatible measurements, not first results or ties (0.7684ms)
+✔ Flags practice awards learning without converting retries into score or wins (0.3294ms)
+✔ rejects malformed events and contradictory Noughts results (0.1225ms)
+✔ unknown schema and damaged data stay untouched until an explicit reset (2.2329ms)
+✔ failed commits award nothing; a retry can commit the same event (0.5678ms)
+✔ reset preserves replay receipts and isolates new-session awards (0.9448ms)
+✔ bounded history never evicts completion deduplication (20.5857ms)
+✔ catalogues have unique IDs and valid rewards; free artwork needs no entitlement (0.2ms)
+✔ daily identities include content/generator versions and use UTC across travel and DST (0.3347ms)
+✔ challenge repeated attempts count per session, unlock once and retain first completion (0.9079ms)
+✔ existing engines reproduce deterministic content with injected random sources or stable puzzle IDs (163.0925ms)
+✔ eight usable accessories have stable identities, supported games, finite real requirements and no free-content locks (1.7349ms)
+✔ satisfied requirements award once atomically; duplicates, failures and direct entry cannot fabricate new credit (4.6414ms)
+✔ V3 migration preserves all original data, grants only reliable historical requirements, and keeps first ownership time (3.1402ms)
+✖ cumulative requirements use recorded completions and preserve ownership independently of equipment and history (4.4824ms)
+✔ development inspection is isolated from persistence and only imported behind the development boundary (0.8658ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 35
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 418.6892
+
+✖ failing tests:
+
+test at src\rewards\rewards.test.ts:58:1
+✖ cumulative requirements use recorded completions and preserve ownership independently of equipment and history (4.4824ms)
+  AssertionError [ERR_ASSERTION]: old session receipts survive reset
+  + actual - expected
+  
+  + {
+  +   'first-finish-mark': {
+  +     sourceAchievement: 'first-finish',
+  +     unlockedAt: '2026-12-11T12:00:00Z'
+  +   },
+  +   'laurel-back': {
+  +     source: 'achievement',
+  +     sourceAchievement: 'solitaire-first',
+  +     unlockedAt: '2026-12-11T12:00:00Z'
+  +   }
+  + }
+  - {}
+  
+      at TestContext.<anonymous> (file:///C:/Users/trigg/Documents/GitHub/zenplay/src/rewards/rewards.test.ts:77:50)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { 'first-finish-mark': { unlockedAt: '2026-12-11T12:00:00Z', sourceAchievement: 'first-finish' }, 'laurel-back': { unlockedAt: '2026-12-11T12:00:00Z', source: 'achievement', sourceAchievement: 'solitaire-first' } },
+    expected: {},
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

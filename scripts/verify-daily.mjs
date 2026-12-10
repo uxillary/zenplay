@@ -116,7 +116,7 @@ try {
   await click(`.pairs-card:nth-child(${pairState.cards.findIndex((card,index)=>index!==0&&card.pairId===firstPair)+1})`,true)
   for(const pair of [...new Set(pairState.cards.map(card=>card.pairId))].filter(pair=>pair!==firstPair))for(const card of pairState.cards.filter(card=>card.pairId===pair))await click(`.pairs-card:nth-child(${pairState.cards.indexOf(card)+1})`,true)
   await recordDone(pairs);await back();await dismiss()
-  assert.equal((await progress()).schemaVersion,3)
+  assert.equal((await progress()).schemaVersion,4)
   assert.equal((await progress()).achievements['first-finish'].unlockedAt,old.achievements['first-finish'].unlockedAt)
   assert.equal((await progress()).entitlements['first-finish-mark'].unlockedAt,old.entitlements['first-finish-mark'].unlockedAt)
   await viewport(390,844);await evaluate(`document.documentElement.classList.add('dark','reduced-motion')`)

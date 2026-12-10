@@ -74,7 +74,7 @@ try {
   await evaluate(`localStorage.setItem('zenplay-settings',${JSON.stringify(serializeSettings({...defaultSettings,theme:'light',solitaireCollection:'heritage'}))})`)
   await navigate(`${origin}/achievements/`);await ready()
   const migrated=await progress()
-  assert.equal(migrated.schemaVersion,3);assert.deepEqual(migrated.history,previous.history);assert.deepEqual(migrated.receipts,previous.receipts);assert.deepEqual(migrated.entitlements,previous.entitlements)
+  assert.equal(migrated.schemaVersion,4);assert.deepEqual(migrated.history,previous.history);assert.deepEqual(migrated.receipts,previous.receipts);assert.deepEqual(migrated.entitlements,previous.entitlements)
   assert.equal(migrated.achievements['first-finish'].unlockedAt,previous.achievements['first-finish'].unlockedAt)
   assert.ok(migrated.achievements['solitaire-first'].recognizedAt);assert.equal(migrated.achievements['solitaire-first'].unlockedAt,undefined)
   assert.equal(await evaluate(`!!document.querySelector('.zp-achievement')`),false,'old recognition is silent')

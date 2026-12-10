@@ -1,0 +1,8 @@
+
+> zenplay@0.0.0 test:rewards
+> node --experimental-strip-types scripts/verify-rewards.mjs
+
+(node:32792) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+20:43:15 [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS ZP07D: 8 checks, 7 layouts, 8 usable rewards, persistence, atomic equip, deduplication, offline and DEV isolation. 0 captures.

@@ -1,0 +1,13 @@
+✔ eight usable accessories have stable identities, supported games, finite real requirements and no free-content locks (1.8831ms)
+✔ satisfied requirements award once atomically; duplicates, failures and direct entry cannot fabricate new credit (4.0468ms)
+✔ V3 migration preserves all original data, grants only reliable historical requirements, and keeps first ownership time (2.7514ms)
+✔ cumulative requirements use recorded completions and preserve ownership independently of equipment and history (2.8678ms)
+✔ development inspection is isolated from persistence and only imported behind the development boundary (0.7164ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.9411

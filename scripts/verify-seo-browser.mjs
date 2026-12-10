@@ -133,7 +133,7 @@ try {
   await click('.zen-game-help summary')
   assert.ok(await evaluate(`document.querySelector('.zen-game-help').open && document.querySelector('#game-rules-title').getBoundingClientRect().height > 0`))
   assert.ok(await evaluate(`document.body.innerText.includes('Only a King may start an empty column')`))
-  console.log('PASS JS disabled: all 16 page shells, useful rules, no fake board, one H1/main')
+  console.log(`PASS JS disabled: all ${pageCases.length} page shells, useful rules, no fake board, one H1/main`)
 
   await send('Emulation.setScriptExecutionDisabled', { value: false })
   await send('Page.reload')
@@ -587,7 +587,7 @@ try {
   await navigate('/');await homeReady();await send('Page.reload');await homeReady()
   await navigate('/games/solitaire/');await gameReady()
   assert.equal((await readSave()).sessionId,fixture.sessionId)
-  console.log('PASS offline Home, eight games, seven utilities, reloads and every known query/alias after Home-only setup')
+  console.log('PASS offline Home, eight games, eight utilities, reloads and every known query/alias after Home-only setup')
   await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
 
   assert.equal(await evaluate(`fetch('/__m20-private.json').then(r=>r.json()).then(data=>data.privateFixture)`),true)

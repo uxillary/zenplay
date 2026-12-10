@@ -1,0 +1,14 @@
+
+> zenplay@0.0.0 test:reward-artwork
+> node --test --experimental-strip-types scripts/process-reward-artwork.test.mjs
+
+✔ reward imports preserve originals, deliver exact geometry and skip unchanged output without touching another item (143.8683ms)
+✔ unapproved, unprovenanced, wrong-canvas and escaped sources cannot replace approved deliveries; check is read only (147.2827ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 576.7798

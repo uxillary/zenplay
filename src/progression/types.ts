@@ -41,7 +41,7 @@ export type ChallengeDefinition = {
 }
 
 export type ProgressionRecord = {
-  schemaVersion: 3
+  schemaVersion: 4
   // No account ID. These identities can be mapped explicitly by future opt-in sync.
   playerId: string
   revision: number
@@ -55,7 +55,8 @@ export type ProgressionRecord = {
     pairsBoardSizes: ('easy' | 'standard' | 'more')[]
     improvedGames: GameId[]
   }
-  entitlements: Record<string, { unlockedAt: string; sourceAchievement: string }>
+  entitlements: Record<string, { unlockedAt: string; sourceAchievement?: string; source?: 'achievement' | 'gameplay' | 'legacy'; sourceRequirement?: string; recognisedFromHistory?: boolean }>
+  equipment: Partial<Record<import('../rewards/catalogue.ts').RewardSlot, { rewardId: string; equippedAt: string }>>
   challenges: Record<string, { definition: ChallengeDefinition; completedAt: string; firstSessionId: string; attemptsCompleted: number }>
   tables: Record<string, { completedAt: string; challengeIds: string[]; catalogueVersion: string }>
   // Recent playing history is bounded; receipts deliberately are not (deduplication).

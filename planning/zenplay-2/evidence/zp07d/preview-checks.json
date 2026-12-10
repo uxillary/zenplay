@@ -1,0 +1,14 @@
+[
+  {
+    "url": "http://127.0.0.1:4177/collections/",
+    "status": 200,
+    "robots": "noindex,follow",
+    "title": "Your Personal Collections — ZenPlay"
+  },
+  {
+    "url": "http://127.0.0.1:5178/dev/rewards/",
+    "status": 200,
+    "robots": "noindex,nofollow",
+    "title": ""
+  }
+]

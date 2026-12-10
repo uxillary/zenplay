@@ -12,6 +12,10 @@ import { LocalDataPanel } from '../components/LocalDataPanel'
 import { AchievementFeedback } from '../components/AchievementFeedback'
 import { DailyEntry } from '../components/DailyEntry'
 import { PersonalEntry } from '../components/PersonalEntry'
+import { RewardsProvider } from '../rewards/RewardsProvider'
+import { useRewards } from '../rewards/context'
+import { rewardAppearance } from '../rewards/artwork'
+import { defaultSettings } from '../lib/settings'
 import { SupportZenPlayPanel } from '../components/SupporterExperience'
 import { useInstallation } from '../lib/useInstallation'
 import { identityForNavigation } from './routeIdentity'
@@ -25,6 +29,7 @@ import { appPathForNavigation, createAppHistoryState, resolveAppNavigation, shou
 
 const DailyTable = lazy(() => import('../components/DailyTable').then(module => ({ default: module.DailyTable })))
 const PersonalCollection = lazy(() => import('../components/PersonalCollection').then(module => ({ default: module.PersonalCollection })))
+const RewardCollections = lazy(() => import('../components/RewardCollections').then(module => ({ default: module.RewardCollections })))
 const SolitaireScreen = lazy(() => import('../games/solitaire/ui/SolitaireScreen').then(({ SolitaireScreen }) => ({ default: SolitaireScreen })))
 const SudokuScreen = lazy(() => import('../games/sudoku/ui/SudokuScreen').then(({ SudokuScreen }) => ({ default: SudokuScreen })))
 const PairsScreen = lazy(() => import('../games/pairs/ui/PairsScreen').then(({ PairsScreen }) => ({ default: PairsScreen })))
@@ -72,6 +77,12 @@ const Application = () => {
   const [showGamePreferences, setShowGamePreferences] = useState(false)
   const updateServiceWorker = useRef<((reloadPage?: boolean) => Promise<void>) | null>(null)
   const { settings, effectiveSettings, setSetting, resetSettings } = useAccessibility()
+  const rewardData = useRewards()
+  const restoreAppearanceDefaults = () => {
+    setSetting('solitaireCardBack', defaultSettings.solitaireCardBack)
+    setSetting('solitaireTableTheme', defaultSettings.solitaireTableTheme)
+    try { localStorage.setItem('zenplay-mahjong-appearance', JSON.stringify({ pack: 'traditional', surface: 'jade' })); window.dispatchEvent(new Event('zenplay-mahjong-appearance-change')) } catch { /* The previous free choice remains usable. */ }
+  }
   const identity = identityForNavigation(navigation)
   const installation = useInstallation(identity, gameId)
 
@@ -217,8 +228,8 @@ const Application = () => {
   }, [])
 
   return (
-    <AppFrame workspace={playing} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme}>
-        <AchievementFeedback onCabinet={() => navigateTo('achievements')} />
+    <AppFrame workspace={playing} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme} rewardAppearance={rewardAppearance(rewardData.record, !effectiveSettings.highContrast)}>
+        <AchievementFeedback onCabinet={() => navigateTo('achievements')} onCollections={() => navigateTo('collections')} />
         {updateReady && !playing ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
           <span role="status" aria-live="polite">A ZenPlay update is ready.</span>
           <button type="button" onClick={() => void updateServiceWorker.current?.(true)} className="zen-game-button zen-game-button--small">Update now</button>
@@ -268,6 +279,7 @@ const Application = () => {
 
         {screen === 'daily' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening the Daily Table…</p>}><DailyTable navigation={navigation} onNavigate={navigate} onReady={focusRoute} /></Suspense></GameScreenErrorBoundary> : null}
         {screen === 'achievements' || screen === 'journal' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening your collection…</p>}><PersonalCollection key={screen} view={screen} onNavigate={navigate} onReady={focusRoute} /></Suspense></GameScreenErrorBoundary> : null}
+        {screen === 'collections' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening your accessories…</p>}><RewardCollections onNavigate={navigate} onReady={focusRoute} onDefaults={restoreAppearanceDefaults} /></Suspense></GameScreenErrorBoundary> : null}
 
         {screen === 'settings' ? (
           <section className="mx-auto max-w-2xl space-y-4">
@@ -281,7 +293,7 @@ const Application = () => {
                 }))
                 setSaveRecoveryWarning(false)
               }}
-              onPreferencesReset={resetSettings}
+              onPreferencesReset={async () => { if (!await rewardData.clear()) return false; restoreAppearanceDefaults(); return resetSettings() }}
             />
           </section>
         ) : null}
@@ -308,4 +320,4 @@ const Application = () => {
   )
 }
 
-export const App = () => <AccessibilityProvider><Application /></AccessibilityProvider>
+export const App = () => <AccessibilityProvider><RewardsProvider><Application /></RewardsProvider></AccessibilityProvider>
