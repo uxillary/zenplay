@@ -1,11 +1,21 @@
 import type { AppNavigation } from '../app/navigation'
 import { identityLinks, identityMeta } from '../app/applicationIdentity'
 import { identityForNavigation } from '../app/routeIdentity'
+import { appPathForNavigation } from '../app/navigation'
+import { languageAlternates } from '../i18n/languages'
+import { canonicalOrigin } from './publicContent'
 import { metadataForNavigation, metadataTags, serializeStructuredData, structuredDataForNavigation } from './publicContent'
 
 export const updatePageMetadata = (navigation: AppNavigation) => {
   const page = metadataForNavigation(navigation)
   document.title = page.title
+  document.documentElement.lang = 'en'
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.remove())
+  if (!page.noindex) for (const alternate of languageAlternates(appPathForNavigation(navigation))) {
+    const link = document.createElement('link')
+    link.rel = 'alternate'; link.hreflang = alternate.language; link.href = `${canonicalOrigin}${alternate.path}`
+    document.head.append(link)
+  }
   const identity = identityForNavigation(navigation)
   document.querySelectorAll('link[rel="manifest"], link[rel="icon"], link[rel="apple-touch-icon"]').forEach(link => link.remove())
   for (const attributes of identityLinks(identity)) {

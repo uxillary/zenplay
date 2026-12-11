@@ -1,0 +1,11 @@
+{
+  "status": "inactive-owner-approval-required",
+  "domain": "playadfree.games",
+  "provider": null,
+  "providerInstructionsUrl": null,
+  "verificationMethod": null,
+  "dnsHostOrFilePathOrMetaName": null,
+  "ownerSuppliedVerificationValue": null,
+  "approvedTextSha256": null,
+  "agreementReference": null
+}

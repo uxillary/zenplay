@@ -1,4 +1,5 @@
 import { audio, installAudioLifecycle } from '../audio/service'
+import { EditorialPage } from '../editorial/Editorial'
 import { defaultAudio } from '../audio/preferences'
 import { continuity, observeAccounts, syncWhenSafe, refreshSyncedPreferences } from '../sync/browser'
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
@@ -263,6 +264,7 @@ const Application = () => {
           A saved game couldn’t be restored. You can start a new game. <button type="button" className="underline" onClick={() => setSaveRecoveryWarning(false)}>Dismiss</button>
         </p> : null}
         {screen === 'not-found' ? <NotFoundPage /> : null}
+        {screen === 'discover' || screen === 'guide' || screen === 'article' ? <EditorialPage navigation={navigation} /> : null}
         {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />} personalEntry={<PersonalEntry onOpen={navigateTo} />}
           onFavourite={id => changeRoom(current => toggleFavourite(current, id))}
           onClearRecent={() => changeRoom(current => ({ ...current, recent: [] }))} onSelect={(game, event) => {

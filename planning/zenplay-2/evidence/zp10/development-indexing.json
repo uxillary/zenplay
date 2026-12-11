@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "robots": "noindex, follow"
+  },
+  {
+    "path": "/discover/",
+    "status": 200,
+    "robots": "noindex, follow"
+  },
+  {
+    "path": "/games/solitaire/",
+    "status": 200,
+    "robots": "noindex, follow"
+  },
+  {
+    "path": "/profile/",
+    "status": 200,
+    "robots": "noindex, follow"
+  }
+]

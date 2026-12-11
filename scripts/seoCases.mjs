@@ -19,4 +19,11 @@ export const utilityCases = [
   { path: '/support/', heading: 'Support ZenPlay' }, { path: '/install/', heading: 'Install ZenPlay' },
 ]
 
-export const pageCases = [{ path: '/', heading: 'Your games room.' }, ...gameCases, ...utilityCases]
+export const editorialCases = [
+  { path: '/discover/', heading: 'A little know-how.A new way to play.' },
+  ...gameCases.map(game => ({ path: `/guides/${game.id}/`, heading: `How to play${game.heading}.` })),
+  { path: '/discover/sudoku-first-move/', heading: 'Find your first Sudoku move.' },
+  { path: '/discover/choosing-a-game/', heading: 'Find a game for this moment.' },
+  { path: '/discover/comfortable-play/', heading: 'Make room for comfortable play.' },
+]
+export const pageCases = [{ path: '/', heading: 'Your games room.' }, ...gameCases, ...editorialCases, ...utilityCases]

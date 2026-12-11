@@ -1,6 +1,7 @@
 import { gameCatalogue } from './gameCatalogue.ts'
+import { articlePath, guidePath, supportingArticles } from '../editorial/catalogue.ts'
 
-export type AppScreen = 'home' | 'game' | 'daily' | 'achievements' | 'journal' | 'collections' | 'settings' | 'profile' | 'support' | 'install' | 'not-found'
+export type AppScreen = 'home' | 'game' | 'discover' | 'guide' | 'article' | 'daily' | 'achievements' | 'journal' | 'collections' | 'settings' | 'profile' | 'support' | 'install' | 'not-found'
 
 export type AppNavigation = {
   screen: AppScreen
@@ -30,6 +31,9 @@ export const utilityRoutes = [
 export const pageRoutes: readonly { path: string; navigation: AppNavigation }[] = [
   { path: '/', navigation: homeNavigation },
   ...gameCatalogue.map((game) => ({ path: game.target, navigation: { screen: 'game' as const, gameId: game.id } })),
+  { path: '/discover/', navigation: { screen: 'discover', gameId: null } },
+  ...gameCatalogue.map(game => ({ path: guidePath(game.id), navigation: { screen: 'guide' as const, gameId: game.id } })),
+  ...supportingArticles.map(article => ({ path: articlePath(article.id), navigation: { screen: 'article' as const, gameId: article.id } })),
   ...utilityRoutes.map(({ path, screen }) => ({ path, navigation: { screen, gameId: null } })),
 ]
 

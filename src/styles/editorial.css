@@ -1,0 +1,77 @@
+/* Scoped to the knowledge library: accepted gameplay geometry is independent. */
+.zp-editorial { font-size: 1rem; color: var(--zp-brand-ink); max-width: 1160px; margin: auto; }
+.zp-editorial a { text-underline-offset: .22em; }
+.zp-library-header, .zp-library-header nav, .zp-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.zp-library-header { justify-content: space-between; border-bottom: 1px solid var(--zp-brand-rule); padding-bottom: 1.2rem; }
+.zp-library-header nav a, .zp-crumbs a, .zp-contents a { display: inline-flex; align-items: center; min-height: 44px; }
+.zp-crumbs { margin: 1.4rem 0; font-size: .9em; gap: .6rem; }
+.zp-crumbs [aria-current] { overflow-wrap: anywhere; }
+.zp-editorial h1, .zp-editorial h2, .zp-editorial h3 { font-family: Georgia, 'Times New Roman', serif; }
+.zp-editorial h1 { font-size: clamp(2.4em, 4.5vw, 4.5em); line-height: 1.08; letter-spacing: -.035em; margin: .35em 0; max-width: 18ch; }
+.zp-editorial h2 { font-size: 1.7em; line-height: 1.2; margin-bottom: .7em; }
+.zp-editorial h3 { font-size: 1.35em; line-height: 1.2; }
+.zp-discovery-hero, .zp-guide-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; margin: 2rem 0 3.5rem; }
+.zp-discovery-hero p:not(.zp-eyebrow), .zp-guide-hero p:not(.zp-eyebrow), .zp-article-heading > p:last-child { max-width: 42ch; line-height: 1.65; margin-bottom: 1.4rem; }
+.zp-feature-art { background: var(--zp-brand-panel); border: 1px solid var(--zp-brand-rule); border-radius: 1.2rem; overflow: hidden; display: block; text-decoration: none; }
+.zp-feature-art > span { display: block; padding: 1rem 1.4rem; font-family: Georgia, serif; font-size: 1.3em; }
+.zp-editorial .zp-section-title { margin: 2rem 0 1.2rem; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
+.zp-editorial .zp-section-title h2 { margin: 0; }
+.zp-guide-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.zp-guide-card { display: block; text-decoration: none; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; overflow: hidden; background: var(--zp-brand-panel); }
+.zp-guide-card > div:last-child { padding: 1rem; }
+.zp-guide-card h3 { margin: 0 0 .7rem; }
+.zp-guide-card span { font-size: .85em; }
+.zp-guide-card:hover, .zp-reading-card:hover { outline: 2px solid currentColor; outline-offset: 2px; }
+.zp-reading-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.2rem; }
+.zp-reading-card { padding: 1.5rem; border-top: 2px solid currentColor; text-decoration: none; background: var(--zp-brand-panel); }
+.zp-reading-number { font: 2em Georgia,serif; color: var(--zp-brand-gold); }
+.zp-reading-card h3 { margin: 1rem 0 .7rem; }
+.zp-reading-card p { line-height: 1.6; margin-bottom: 1rem; }
+.zp-guide-hero > .zp-game-art { border-radius: 1rem; }
+.zp-lesson-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 3rem; }
+.zp-contents { align-self: start; display: grid; border-top: 1px solid currentColor; padding-top: .7rem; }
+.zp-lesson-body { max-width: 740px; min-width: 0; line-height: 1.75; }
+.zp-answer { background: var(--zp-brand-panel); padding: 1.5rem; border-left: 4px solid var(--zp-brand-gold); border-radius: 0 1rem 1rem 0; }
+.zp-answer p:last-child { font-size: 1.2em; line-height: 1.6; }
+.zp-lesson-section { margin: 2.6rem 0; scroll-margin-top: 1rem; }
+.zp-lesson-section p + p { margin-top: 1rem; }
+.zp-lesson-body ol { list-style: decimal; padding-left: 1.5rem; }
+.zp-lesson-body ul { list-style: disc; padding-left: 1.5rem; }
+.zp-lesson-body li { padding-left: .4rem; margin: .7rem 0; }
+.zp-rule-disclosures details, .zp-sudoku-lesson details { border-bottom: 1px solid var(--zp-brand-rule); }
+.zp-editorial summary { min-height: 48px; padding: .6rem 0; font-weight: 600; cursor: pointer; }
+.zp-editorial details p { padding-bottom: 1rem; }
+.zp-play-next { padding: 1.5rem; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.zp-play-next h2 { margin-bottom: .3rem; }
+.zp-related-reading { display: grid; gap: .4rem; margin: 2.5rem 0; }
+.zp-related-reading a { min-height: 44px; padding: .3rem 0; }
+.zp-article-heading { margin: 2.5rem 0; }
+.zp-article-body { margin: 0 auto; }
+.zp-editorial-footer { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: start; border-top: 1px solid var(--zp-brand-rule); margin-top: 3rem; padding: 2rem 0; }
+.zp-editorial-footer > a { min-height: 44px; display: inline-flex; align-items: center; }
+.zp-language { display: grid; gap: .4rem; max-width: 310px; }
+.zp-language select { border: 1px solid currentColor; border-radius: .4rem; background: var(--zp-brand-panel); color: inherit; min-height: 44px; padding: .4rem; max-width: 100%; }
+.zp-language small { line-height: 1.5; }
+.zp-sudoku-lesson, .zp-move-example { padding: 1.5rem; margin: 1.5rem 0; background: var(--zp-brand-panel); border: 1px solid var(--zp-brand-rule); border-radius: 1rem; }
+.zp-example-row { display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); border: 2px solid currentColor; font-size: 1.25em; text-align: center; margin-bottom: 1.2rem; }
+.zp-example-row span { padding: .5rem 0; border-right: 1px solid currentColor; }
+.zp-example-row span:nth-child(3n) { border-right: 3px solid currentColor; }
+.zp-example-row span:last-child { border-right: 0; }
+.zp-gap { background: var(--zp-brand-ink); color: var(--zp-brand-panel); font-weight: bold; }
+.zp-lesson-choices { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+.zp-card-line { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; font-size: 1.8em; }
+.zp-example-card { background: #fffdf5; color: #163e2c; border: 1px solid #757b70; padding: .8rem .5rem; border-radius: .4rem; box-shadow: 0 3px 0 #bbb6a8; }
+.zp-red-card { color: #a42b2a; }
+.zp-game-comparison section { display: flex; gap: 1.2rem; padding: 1.3rem 0; border-bottom: 1px solid var(--zp-brand-rule); align-items: start; }
+.zp-game-comparison img { flex: 0 0 64px; border-radius: .8rem; }
+.zp-game-comparison h3 { margin-bottom: .5rem; }
+.zp-game-comparison a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 850px) { .zp-guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .zp-reading-grid { grid-template-columns: 1fr; } .zp-lesson-layout { grid-template-columns: 1fr; gap: 1.2rem; } .zp-contents { display: flex; flex-wrap: wrap; gap: .3rem 1rem; } }
+@media (max-width: 600px) { .zp-discovery-hero, .zp-guide-hero { grid-template-columns: 1fr; gap: 1.3rem; margin: 1.5rem 0 2.5rem; } .zp-feature-art { max-width: 100%; } .zp-guide-hero > .zp-game-art { display: none; } .zp-editorial h1 { font-size: 2.5em; } .zp-guide-grid { gap: .7rem; } .zp-guide-card > div:last-child { padding: .8rem; } .zp-guide-card h3 { font-size: 1.1em; } .zp-answer, .zp-sudoku-lesson { padding: 1rem; } .zp-example-row { font-size: 1em; } .zp-card-line { font-size: 1.3em; gap: .4rem; } }
+@media (forced-colors: active) { .zp-gap { background: Highlight; color: HighlightText; } }
+
+.zp-editorial .zp-primary-link { display: inline-flex; min-height: 48px; align-items: center; padding: .7rem 1.1rem; background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); border-radius: 7px; text-decoration: none; }
+.zp-editorial :where(a,button,select,summary):focus-visible { outline: 3px solid var(--zp-brand-focus); outline-offset: 4px; }
+.zp-editorial .zp-article-body > a { display: inline-flex; min-height: 44px; align-items: center; margin: .5rem .8rem .5rem 0; }
+@media (prefers-reduced-motion: reduce) { .zp-editorial .zp-primary-link:hover { transform: none; } }
+.high-contrast .zp-editorial .zp-game-art { filter: grayscale(1); }

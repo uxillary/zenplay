@@ -1,0 +1,65 @@
+{
+  "status": "inactive",
+  "file": "editorial-text.candidate.json",
+  "sha256": "7093f2d860d8164e52775acf429dc9dbd43967487ba33b1f1bfcdbb7b86cad78",
+  "candidates": [
+    {
+      "source": "https://playadfree.games/guides/solitaire/",
+      "language": "en",
+      "status": "rights-review-required",
+      "scope": "original-strategy-prose-only"
+    },
+    {
+      "source": "https://playadfree.games/guides/sudoku/",
+      "language": "en",
+      "status": "rights-review-required",
+      "scope": "original-strategy-prose-only"
+    },
+    {
+      "source": "https://playadfree.games/guides/pairs/",
+      "language": "en",
+      "status": "rights-review-required",
+      "scope": "original-strategy-prose-only"
+    },
+    {
+      "source": "https://playadfree.games/guides/word-search/",
+      "language": "en",
+      "status": "rights-review-required",
+      "scope": "original-strategy-prose-only"
+    },
+    {
+      "source": "https://playadfree.games/guides/noughts-crosses/",
+      "language": "en",
+      "status": "rights-review-required",
+      "scope": "original-strategy-prose-only"
+    },
+    {
+      "source": "https://playadfree.games/guides/fifteen/",
+      "language": "en",
+      "status": "rights-review-required",
+      "scope": "original-strategy-prose-only"
+    },
+    {
+      "source": "https://playadfree.games/guides/mahjong/",
+      "language": "en",
+      "status": "rights-review-required",
+      "scope": "original-strategy-prose-only"
+    },
+    {
+      "source": "https://playadfree.games/guides/flags/",
+      "language": "en",
+      "status": "rights-review-required",
+      "scope": "original-strategy-prose-only"
+    }
+  ],
+  "excluded": [
+    "player-data",
+    "saved-games",
+    "account-data",
+    "progression",
+    "artwork",
+    "flags",
+    "audio",
+    "third-party-assets"
+  ]
+}

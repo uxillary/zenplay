@@ -1,5 +1,6 @@
 import { appPathForNavigation, utilityRoutes, type AppNavigation } from '../app/navigation.ts'
 import { gameCatalogue, type GameId } from '../app/gameCatalogue.ts'
+import { supportingArticles } from '../editorial/catalogue.ts'
 
 export const canonicalOrigin = 'https://playadfree.games'
 
@@ -126,6 +127,13 @@ export const gameContent = {
 
 export const metadataForNavigation = (navigation: AppNavigation): PageMetadata => {
   if (navigation.screen === 'home') return publicPages.home
+  if (navigation.screen === 'discover') return { title: 'The Games Library: Rules, Ideas & Strategy — ZenPlay', description: 'Learn eight classic games with illustrated rules, worked examples and practical strategies. Find your next game and make play more comfortable.', canonical: `${canonicalOrigin}/discover/`, noindex: false }
+  if (navigation.screen === 'guide' && navigation.gameId && navigation.gameId in gameContent) {
+    const content = gameContent[navigation.gameId as GameId]
+    return { title: `How to Play ${content.heading}: Rules & Strategy — ZenPlay`, description: `Learn ${content.heading} with clear rules, a worked example, beginner strategies and common mistakes. Go straight from the guide to free play.`, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
+  }
+  const article = navigation.screen === 'article' && supportingArticles.find(article => article.id === navigation.gameId)
+  if (article) return { title: `${article.title} — ZenPlay`, description: article.summary, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
   const game = gameCatalogue.find((entry) => navigation.screen === 'game' && entry.id === navigation.gameId)
   if (game) return { ...gameContent[game.id], canonical: `${canonicalOrigin}${game.target}`, noindex: false }
   const utility = utilityRoutes.find(({ screen }) => screen === navigation.screen)
@@ -139,6 +147,14 @@ export const structuredDataForNavigation = (navigation: AppNavigation): Record<s
   const page = metadataForNavigation(navigation)
   if (page.noindex) return null
   const website = { '@type': 'WebSite', '@id': `${canonicalOrigin}/#website`, url: `${canonicalOrigin}/`, name: 'ZenPlay', inLanguage: 'en' }
+  if (['discover', 'guide', 'article'].includes(navigation.screen)) return { '@context': 'https://schema.org', '@graph': [website,
+    { '@type': navigation.screen === 'discover' ? 'CollectionPage' : 'Article', '@id': `${page.canonical}#page`, url: page.canonical, headline: page.title, description: page.description, inLanguage: 'en', isAccessibleForFree: true, isPartOf: { '@id': website['@id'] }, ...(navigation.screen === 'discover' ? {} : { author: { '@type': 'Organization', name: 'ZenPlay' } }) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${canonicalOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Discover', item: `${canonicalOrigin}/discover/` },
+      ...(navigation.screen === 'discover' ? [] : [{ '@type': 'ListItem', position: 3, name: page.title.replace(' — ZenPlay', ''), item: page.canonical }]),
+    ] },
+  ] }
   if (navigation.screen === 'home') return { '@context': 'https://schema.org', '@graph': [website, {
     '@type': 'CollectionPage', '@id': `${canonicalOrigin}/#page`, url: page.canonical, name: page.title, description: page.description, isPartOf: { '@id': website['@id'] },
     mainEntity: { '@type': 'ItemList', itemListElement: gameCatalogue.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: gameContent[game.id].heading, url: `${canonicalOrigin}${game.target}` })) },

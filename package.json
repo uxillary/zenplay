@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "test:zp10": "node --experimental-strip-types scripts/verify-zp10.mjs",
+    "prepare:licensing": "node --experimental-strip-types scripts/prepare-editorial-licensing.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build --ssr src/seo/render.tsx --outDir dist-ssr && vite build",
     "lint": "eslint .",

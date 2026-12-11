@@ -1,4 +1,5 @@
 import './styles/audio.css'
+import './styles/editorial.css'
 import './styles/accounts.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
@@ -19,6 +20,8 @@ import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 
 const root = document.getElementById('root')!
+// Local development must retain noindex through client-side navigation too.
+if (import.meta.env.DEV) document.documentElement.dataset.indexing = 'noindex'
 const navigation = parseAppPath(root.dataset.page ?? window.location.pathname) ?? notFoundNavigation
 const application = (
   <StrictMode>

@@ -25,6 +25,7 @@ export const seoPrerender = (): Plugin => {
     configResolved(resolved) { config = resolved },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
+        response.setHeader('X-Robots-Tag', 'noindex, follow')
         if (redirectAlias(request, response)) return
         const url = new URL(request.url ?? '/', 'http://localhost')
         const game = gameCatalogue.find(game => game.identity.manifest === url.pathname)

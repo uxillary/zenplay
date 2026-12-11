@@ -113,7 +113,7 @@ test('every catalogue/utility shell has unique metadata, correct indexing and pa
     assert.ok(html.includes(`href="https://playadfree.games${path}"`), path)
     assert.match(html, /property="og:title"/)
     assert.match(html, /name="twitter:card" content="summary"/)
-    const publicPage = navigation.screen === 'home' || navigation.screen === 'game'
+    const publicPage = ['home', 'game', 'discover', 'guide', 'article'].includes(navigation.screen)
     assert.ok(html.includes(`name="robots" content="${publicPage ? 'index' : 'noindex'},follow"`), path)
     const json = html.match(/<script id="zenplay-structured-data" type="application\/ld\+json">(.*?)<\/script>/)?.[1]
     if (publicPage) { assert.ok(json, path); assert.equal(JSON.parse(json)['@context'], 'https://schema.org') }

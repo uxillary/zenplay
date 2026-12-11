@@ -8,6 +8,9 @@ import { PlayingJourney } from '../components/PlayingJourney'
 import type { GamesRoom } from '../lib/gamesRoom'
 import type { GameStatistics } from '../persistence/types'
 import { gameContent, gameTips } from './publicContent'
+import { EditorialPage } from '../editorial/Editorial'
+import { guidePath } from '../editorial/catalogue'
+import { english } from '../i18n/languages'
 
 const homeGameOrder: readonly GameId[] = ['solitaire', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
 
@@ -50,7 +53,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
   return <div className="zen-home" data-brand-theme="classic">
     <header className="zp-home-header">
       <a href="/" className="zp-brand" aria-label="ZenPlay home"><span aria-hidden="true">♠</span>ZenPlay</a>
-      <nav className="zp-room-nav" aria-label="Games room"><a href="#games">All games</a><a href="#journey">Your records</a></nav>
+      <nav className="zp-room-nav" aria-label="Games room"><a href="#games">All games</a><a href="/discover/">Discover</a><a href="#journey">Your records</a></nav>
       {actions ?? <nav aria-label="ZenPlay options" className="zp-home-options">{utilityRoutes.filter(route => ['profile','settings','install'].includes(route.screen)).map(route => <a key={route.path} href={route.path}>{route.heading}</a>)}</nav>}
     </header>
     <div className="zp-home-content">
@@ -98,7 +101,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
   </div>
 }
 
-export const GameLoading = () => <p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>
+export const GameLoading = () => <p className="my-3 text-lg" role="status" aria-live="polite">{english.loadingGame}</p>
 
 export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, installationHelp, backLabel, backHref, daily, children = <GameLoading /> }: {
   gameId: GameId
@@ -118,6 +121,7 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, 
       <p>{content.introduction}</p>
       {content.rules.map(({ heading, text }) => <section key={heading}><h3 className="font-bold">{heading}</h3><p>{text}</p></section>)}
       <section><h3 className="font-bold">Tips</h3><p>{gameTips[gameId]}</p></section>
+      <p><a href={guidePath(gameId)} className="underline">Illustrated {content.heading} guide &amp; strategy →</a></p>
       {daily ? <p>This Daily Table attempt is saved separately on this device. Return to its dated table to resume. Replay keeps the same puzzle; ordinary saved games stay untouched. Dates use UTC. Play offline after ZenPlay is ready for offline use.</p> : game.supportsContinue && gameId !== 'solitaire' ? <p>Your unfinished game is saved on this device when browser storage is available. Choose Continue {game.name} in the library to resume. Play offline after ZenPlay is ready for offline use.</p> : null}
       {daily ? null : installationHelp ?? <InstallHelp identity={game.identity} />}
       <nav aria-label="Related games" className="flex flex-wrap gap-4">
@@ -151,7 +155,7 @@ export const NotFoundPage = () => <section className="space-y-4">
 export const PublicShell = ({ navigation }: { navigation: AppNavigation }) => {
   const game = gameCatalogue.find(entry => navigation.screen === 'game' && entry.id === navigation.gameId)
   return <AppFrame workspace={Boolean(game)} solitaire={game?.id === 'solitaire'}>
-    {navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />
+    {['discover', 'guide', 'article'].includes(navigation.screen) ? <EditorialPage navigation={navigation} /> : navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />
       : utilityRoutes.some(route => route.screen === navigation.screen) ? <UtilityShell screen={navigation.screen} /> : <NotFoundPage />}
   </AppFrame>
 }

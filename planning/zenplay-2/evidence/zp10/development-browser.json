@@ -1,0 +1,8 @@
+{
+  "routes": [
+    "/discover/",
+    "/settings/"
+  ],
+  "robots": "noindex,follow",
+  "screenshots": 0
+}

@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-11T19:09:34.466Z",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "<meta name=\"robots\" content=\"noindex,follow\"/>",
+      "indexing": "noindex",
+      "canonical": "https://playadfree.games/",
+      "cloudflareBeacon": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": null,
+      "indexing": null,
+      "canonical": null,
+      "cloudflareBeacon": false,
+      "body": "User-agent: *\nDisallow: /\n"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": null,
+      "indexing": null,
+      "canonical": null,
+      "cloudflareBeacon": false,
+      "urls": [
+        "https://playadfree.games/",
+        "https://playadfree.games/games/solitaire/",
+        "https://playadfree.games/games/sudoku/",
+        "https://playadfree.games/games/pairs/",
+        "https://playadfree.games/games/word-search/",
+        "https://playadfree.games/games/noughts-crosses/",
+        "https://playadfree.games/games/fifteen/",
+        "https://playadfree.games/games/mahjong/",
+        "https://playadfree.games/games/flags/"
+      ]
+    },
+    {
+      "path": "/games/sudoku/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "<meta name=\"robots\" content=\"noindex,follow\"/>",
+      "indexing": "noindex",
+      "canonical": "https://playadfree.games/games/sudoku/",
+      "cloudflareBeacon": true
+    },
+    {
+      "path": "/profile/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "<meta name=\"robots\" content=\"noindex,follow\"/>",
+      "indexing": "noindex",
+      "canonical": "https://playadfree.games/profile/",
+      "cloudflareBeacon": true
+    },
+    {
+      "path": "/daily/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "<meta name=\"robots\" content=\"noindex,follow\"/>",
+      "indexing": "noindex",
+      "canonical": "https://playadfree.games/daily/",
+      "cloudflareBeacon": true
+    }
+  ]
+}

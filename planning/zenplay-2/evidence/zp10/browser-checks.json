@@ -1,0 +1,528 @@
+{
+  "results": [
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/solitaire/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/solitaire/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/solitaire/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/solitaire/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/solitaire/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/pairs/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/pairs/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/pairs/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/pairs/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/pairs/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/word-search/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/word-search/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/word-search/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/word-search/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/word-search/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/noughts-crosses/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/noughts-crosses/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/noughts-crosses/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/noughts-crosses/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/noughts-crosses/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/fifteen/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/fifteen/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/fifteen/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/fifteen/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/fifteen/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/flags/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/flags/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/flags/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/flags/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/flags/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/choosing-a-game/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/choosing-a-game/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/choosing-a-game/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/choosing-a-game/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/choosing-a-game/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/comfortable-play/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/comfortable-play/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/comfortable-play/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/comfortable-play/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/comfortable-play/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/solitaire/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1.25,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    }
+  ],
+  "checks": [
+    "all editorial routes",
+    "canonical and English alternates",
+    "internal links",
+    "320–1440 and enlarged text",
+    "browser language fallback and persistent override",
+    "interactive lesson and disclosures",
+    "guide-to-game-to-guide and Back",
+    "all editorial pages offline"
+  ],
+  "screenshots": 4,
+  "errors": []
+}

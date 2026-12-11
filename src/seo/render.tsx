@@ -3,6 +3,8 @@ import { notFoundNavigation, parseAppPath } from '../app/navigation'
 import { PublicShell } from './PublicShell'
 import { identityLinks, identityMeta } from '../app/applicationIdentity'
 import { identityForNavigation } from '../app/routeIdentity'
+import { languageAlternates } from '../i18n/languages'
+import { canonicalOrigin } from './publicContent'
 import { metadataForNavigation, metadataTags, serializeStructuredData, structuredDataForNavigation } from './publicContent'
 
 export const renderDocument = (template: string, path: string, options: { noindex?: boolean } = {}): string => {
@@ -17,6 +19,7 @@ export const renderDocument = (template: string, path: string, options: { noinde
     {identityLinks(identity).map((attributes, index) => <link key={`identity-link-${index}`} {...attributes} />)}
     {identityMeta(identity).map(attributes => <meta key={attributes.name} {...attributes} />)}
     {page.canonical ? <link rel="canonical" href={page.canonical} /> : null}
+    {!page.noindex ? languageAlternates(path).map(alternate => <link key={alternate.language} rel="alternate" hrefLang={alternate.language} href={`${canonicalOrigin}${alternate.path}`} />) : null}
     {metadataTags(page, page.noindex || options.noindex).filter(tag => tag.key !== 'description').map(({ attribute, key, content }) => <meta key={key} {...{ [attribute]: key }} content={content} />)}
     {data ? <script id="zenplay-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(data) }} /> : null}
   </>)

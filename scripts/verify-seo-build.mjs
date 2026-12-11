@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { preview } from 'vite'
-import { gameCases, pageCases, utilityCases } from './seoCases.mjs'
+import { editorialCases, gameCases, pageCases, utilityCases } from './seoCases.mjs'
 
 const read = (name) => readFile(new URL(`../dist/${name}`, import.meta.url), 'utf8')
 const sw = await read('sw.js')
@@ -50,22 +50,30 @@ for (const name of documentNames) {
       assert.match(help[1], /aria-label="Related games"/)
       assert.doesNotMatch(html.replace(help[0], ''), /game-rules-title|Related games|how-to-play/)
     }
+  } else if (editorialCases.some(page => page.path === path)) {
+    const data = JSON.parse(json)
+    assert.ok(data['@graph'].some(item => ['Article', 'CollectionPage'].includes(item['@type'])))
+    assert.ok(data['@graph'].some(item => item['@type'] === 'BreadcrumbList'))
+    assert.match(html, /hreflang="en"/i)
+    assert.match(html, /hreflang="x-default"/i)
+    assert.doesNotMatch(html, /hreflang="(?:de|fr|es)"|aggregateRating|sessionId/i)
   } else assert.equal(json, undefined)
 
 }
 assert.doesNotMatch(sw, /NavigationRoute|createHandlerBoundToURL/)
 const files = await readdir(new URL('../dist/', import.meta.url))
 const xml = await read('sitemap.xml')
-assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), ['https://playadfree.games/', ...gameCases.map(game => `https://playadfree.games${game.path}`)])
-assert.equal(new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).size, 9)
+assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), ['https://playadfree.games/', ...gameCases.map(game => `https://playadfree.games${game.path}`), ...editorialCases.map(page => `https://playadfree.games${page.path}`)])
+assert.equal(new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).size, 21)
 assert.doesNotMatch(xml, /daily|settings|profile|support|install|404|lastmod/)
-assert.equal((await read('_redirects')).trim().split('\n').length, 16)
+assert.equal((await read('_redirects')).trim().split('\n').length, 28)
 assert.doesNotMatch(await read('_redirects'), /\*/)
 assert.match(await read('robots.txt'), previewBuild ? /Disallow: \// : /Sitemap: https:\/\/playadfree.games\/sitemap.xml/)
 if (previewBuild) assert.match(await read('_headers'), /^\/\*/)
 else { assert.doesNotMatch(await read('_headers'), /^\/\*/); for (const page of utilityCases) assert.ok((await read('_headers')).includes(page.path)) }
 assert.ok(entries.every(entry => !/auth\/v1|rest\/v1|functions\/v1/.test(entry.url)))
 assert.ok(!files.includes('render.js'), 'The static renderer must not be deployed')
+for (const file of ['license.xml', 'editorial-text.candidate.json', 'verification.template.json']) assert.ok(!files.includes(file), `Inactive licensing material must stay outside deployment: ${file}`)
 const manifest = JSON.parse(await read('manifest.webmanifest'))
 assert.deepEqual([manifest.id, manifest.scope, manifest.start_url], ['/', '/', '/'])
 const assets = await readdir(new URL('../dist/assets/', import.meta.url))
@@ -97,7 +105,7 @@ try {
     assert.equal(response.status, 404, path)
     assert.doesNotMatch(await response.text(), /data-page="\/"|Solitaire game/)
   }
-  for (const page of [...gameCases, ...utilityCases]) for (const path of [page.path.slice(0, -1), `${page.path}index.html`]) {
+  for (const page of [...gameCases, ...editorialCases, ...utilityCases]) for (const path of [page.path.slice(0, -1), `${page.path}index.html`]) {
     const response = await fetch(`${origin}${path}?source=test`, { redirect: 'manual' })
     assert.equal(response.status, 301, path)
     assert.equal(response.headers.get('location'), `${page.path}?source=test`)
@@ -107,7 +115,7 @@ try {
     assert.equal(response.status, 200)
     assert.match(response.headers.get('content-type'), type)
   }
-  console.log('PASS 17 distinct HTTP page documents, all aliases, 404s, sitemap/robots MIME and local preview noindex headers')
+  console.log('PASS 29 distinct HTTP page documents, all aliases, 404s, sitemap/robots MIME and local preview noindex headers')
 } finally {
   await new Promise((resolve) => server.httpServer.close(resolve))
 }
