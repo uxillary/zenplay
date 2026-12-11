@@ -24,7 +24,7 @@ export const utilityRoutes = [
   { screen: 'daily', path: '/daily/', heading: 'The Daily Table', description: 'Three puzzles to enjoy at your own pace. Replay previous tables, with no missed-day penalties.' },
   { screen: 'settings', path: '/settings/', heading: 'Settings', description: 'Choose text size, contrast, motion and game preferences on this device.' },
   { screen: 'profile', path: '/profile/', heading: 'Profile', description: 'Manage your private local profile and optional online account. An account is never required to play.' },
-  { screen: 'support', path: '/support/', heading: 'Support ZenPlay', description: 'Explore the clearly labelled support prototype. No payments or purchases are available.' },
+  { screen: 'support', path: '/support/', heading: 'Support ZenPlay', description: 'Optional one-time support preview. Every game and accessibility option stays free. Live payments remain unavailable.' },
   { screen: 'install', path: '/install/', heading: 'Install ZenPlay', description: 'Find installation guidance for ZenPlay and play offline after its offline copy is ready.' },
 ] as const
 

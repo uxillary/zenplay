@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "unconfigured support loads without runtime errors",
+    "checkout disabled",
+    "forged return unconfirmed",
+    "development checkout substitution absent from production JavaScript"
+  ]
+}

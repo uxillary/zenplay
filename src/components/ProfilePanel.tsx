@@ -142,7 +142,7 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
 
       {!editing ? <details className="space-y-3 border-t border-[var(--zp-border)] pt-4">
         <summary className="cursor-pointer py-3 font-semibold">Optional support</summary>
-        <p>ZenPlay is free and ad-free. Read about a future supporter experience; nothing can be purchased here.</p>
+        <p>ZenPlay is free and ad-free. Preview optional one-time support; live payments are not available.</p>
         <a href="/support/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onOpenSupport() } }} className="zen-game-button">See the support experience preview</a>
       </details> : null}
 

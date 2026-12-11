@@ -1,6 +1,6 @@
 import { verifyStripeSignature } from './signature.ts'
 
-type PaymentRecord = { id: string; account_id: string | null; offer_id: string; amount_minor: number; currency: string }
+type PaymentRecord = { id: string; account_id: string | null; offer_id: string; amount_minor: number; currency: string; payment_intent_id?: string | null }
 type NormalizedEvent = 'payment_initiated' | 'payment_succeeded' | 'payment_failed' | 'payment_cancelled'
   | 'refund_partial' | 'refund_full' | 'dispute_opened' | 'dispute_won' | 'dispute_lost'
 type JsonObject = Record<string, unknown>
@@ -52,6 +52,7 @@ export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => 
   if (request.method !== 'POST') return respond(405, { error: 'Method not allowed' })
   if (!deps.secret) return respond(503, { error: 'Webhook is not configured' })
   const rawBody = await request.text()
+  if (rawBody.length > 262144) return respond(413, { error: 'Event too large' })
   if (!await verifyStripeSignature(rawBody, request.headers.get('Stripe-Signature'), deps.secret, deps.nowSeconds?.())) {
     return respond(400, { error: 'Invalid signature' })
   }
@@ -61,11 +62,13 @@ export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => 
   const data = asObject(event?.data)
   const object = asObject(data?.object)
   if (!event || !object || typeof event.id !== 'string' || typeof event.type !== 'string'
-    || !Number.isInteger(event.created) || event.livemode !== false) {
+    || !Number.isSafeInteger(event.created) || (event.created as number) < 0 || (event.created as number) > 4102444800
+    || event.livemode !== false || object.livemode === true) {
     return respond(400, { error: 'Invalid event' })
   }
   const fact = normalized(event.type, object)
   if (!fact) return respond(200, { received: true, ignored: true })
+  if (typeof object.id !== 'string' || !object.id.length || object.id.length > 255) return respond(400, { error: 'Invalid provider object' })
 
   const metadata = asObject(object.metadata) ?? {}
   const paymentIntent = asObject(object.payment_intent)
@@ -73,8 +76,14 @@ export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => 
     : typeof paymentIntent?.id === 'string' ? paymentIntent.id
       : typeof object.id === 'string' && object.id.startsWith('pi_') ? object.id : null
   let payment: PaymentRecord | null = null
-  if (typeof metadata.zenplay_payment_id === 'string') payment = await deps.lookupPayment({ id: metadata.zenplay_payment_id })
-  else if (paymentIntentId) payment = await deps.lookupPayment({ paymentIntentId })
+  try {
+    if (typeof metadata.zenplay_payment_id === 'string') payment = await deps.lookupPayment({ id: metadata.zenplay_payment_id })
+    else if (paymentIntentId) payment = await deps.lookupPayment({ paymentIntentId })
+  } catch { return respond(503, { error: 'Payment lookup unavailable' }) }
+  // Do not acknowledge a refund/dispute before its Checkout/PaymentIntent association.
+  // Stripe retries after the earlier success event has linked the payment.
+  if (!payment) return respond(503, { error: 'Payment association pending' })
+  if (payment.payment_intent_id && payment.payment_intent_id !== paymentIntentId) return respond(400, { error: 'Payment intent mismatch' })
 
   if (payment && typeof metadata.zenplay_payment_id === 'string') {
     const offerAmount: Record<string, number> = { support_2_gbp: 200, support_5_gbp: 500, support_10_gbp: 1000 }
@@ -83,7 +92,7 @@ export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => 
       return respond(400, { error: 'Payment metadata mismatch' })
     }
   }
-  if (payment && fact.amount !== null && (fact.currency !== 'GBP' || fact.amount < 0 || fact.amount > payment.amount_minor)) {
+  if (payment && (fact.amount === null || !Number.isSafeInteger(fact.amount) || fact.currency !== payment.currency || fact.amount < 0 || fact.amount > payment.amount_minor)) {
     return respond(400, { error: 'Payment facts mismatch' })
   }
   if (payment && ['payment_succeeded', 'payment_initiated'].includes(fact.type)

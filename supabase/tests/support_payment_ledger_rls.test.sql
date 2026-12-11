@@ -64,7 +64,7 @@ select throws_ok(
 select throws_ok(
   $$insert into public.support_payments (account_id, offer_id, amount_minor, currency) values
     ('20000000-0000-4000-8000-000000000001', 'support_2_gbp', 500, 'GBP')$$,
-  '23514', null, 'offer amount cannot be changed by caller'
+  '23503', null, 'offer amount cannot be changed by caller'
 );
 reset role;
 

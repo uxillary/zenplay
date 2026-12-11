@@ -1,0 +1,49 @@
+{
+  "infrastructure": "Local browser/SDK/handler simulation; no remote Stripe, Supabase, migration or PostgreSQL/RLS execution.",
+  "results": [
+    {
+      "check": "unit",
+      "passed": true
+    },
+    {
+      "check": "artwork",
+      "passed": true
+    },
+    {
+      "check": "lint",
+      "passed": true
+    },
+    {
+      "check": "build",
+      "passed": true
+    },
+    {
+      "check": "seo",
+      "passed": true
+    },
+    {
+      "check": "commerce",
+      "passed": true
+    },
+    {
+      "check": "all-eight-browser-offline",
+      "passed": true
+    },
+    {
+      "check": "gameplay",
+      "passed": true
+    },
+    {
+      "check": "solitaire-design",
+      "passed": true
+    },
+    {
+      "check": "rewards",
+      "passed": true
+    },
+    {
+      "check": "accounts",
+      "passed": true
+    }
+  ]
+}

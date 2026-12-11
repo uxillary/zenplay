@@ -65,3 +65,23 @@ test('verified retry uses provider event ID and records normalized amount facts'
     currency: 'GBP', occurredAt: '2027-01-15T08:00:00.000Z', paymentIntentId: 'pi_test_1',
   })
 })
+
+test('signed malformed/live/mismatched events cannot change payment ownership', async () => {
+  for (const scenario of ['live','amount','fraction','currency','account','intent']) {
+    let writes=0
+    const event={id:'evt_fixture',type:'checkout.session.completed',created:1_800_000_000,livemode:scenario==='live',data:{object:{id:'cs_test_1',payment_intent:'pi_fixture',payment_status:'paid',amount_total:scenario==='amount'?1:scenario==='fraction'?499.5:500,currency:scenario==='currency'?'usd':'gbp',metadata:{zenplay_payment_id:'p',zenplay_account_id:scenario==='account'?'b':'a',zenplay_offer_id:'support_5_gbp'}}}}
+    const body=JSON.stringify(event)
+    const handler=createStripeSupportWebhookHandler({secret,nowSeconds:()=>1_800_000_000,
+      lookupPayment:async()=>({id:'p',account_id:'a',offer_id:'support_5_gbp',amount_minor:500,currency:'GBP',payment_intent_id:scenario==='intent'?'pi_other':null}),recordEvent:async()=>{writes++}})
+    const response=await handler(new Request('http://fixture',{method:'POST',headers:{'Stripe-Signature':await signedHeader(body)},body}))
+    assert.equal(response.status,400,scenario);assert.equal(writes,0,scenario)
+  }
+})
+test('refund before payment association and database outages request a provider retry', async () => {
+  const body=JSON.stringify({id:'evt_early_refund',type:'charge.refunded',created:1_800_000_000,livemode:false,data:{object:{id:'ch_fixture',payment_intent:'pi_fixture',amount:500,amount_refunded:500,currency:'gbp'}}})
+  for(const unavailable of [false,true]) {
+    const handler=createStripeSupportWebhookHandler({secret,nowSeconds:()=>1_800_000_000,lookupPayment:async()=>{if(unavailable)throw Error('private');return null},recordEvent:async()=>assert.fail()})
+    const response=await handler(new Request('http://fixture',{method:'POST',headers:{'Stripe-Signature':await signedHeader(body)},body}))
+    assert.equal(response.status,503);assert.equal((await response.text()).includes('private'),false)
+  }
+})

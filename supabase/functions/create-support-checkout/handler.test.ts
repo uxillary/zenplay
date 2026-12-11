@@ -56,14 +56,14 @@ test('server maps the offer, account and configured Stripe Price to hosted Check
     },
     updatePayment: async (id, patch) => { assert.equal(id, 'payment-id'); assert.deepEqual(patch, { checkout_session_id: 'cs_test_id' }) },
     secret: (name) => ({
-      STRIPE_SECRET_KEY: 'sk_test_server_only', STRIPE_PRICE_SUPPORT_5_GBP: 'price_server_configured',
-      STRIPE_CHECKOUT_SUCCESS_URL: 'https://playadfree.games/support/return',
-      STRIPE_CHECKOUT_CANCEL_URL: 'https://playadfree.games/support',
+      ZENPLAY_CHECKOUT_MODE: 'test', STRIPE_SECRET_KEY: 'sk_test_server_only', STRIPE_PRICE_SUPPORT_5_GBP: 'price_server_configured',
+      STRIPE_CHECKOUT_SUCCESS_URL: 'https://playadfree.games/support/?checkout=success&session_id={CHECKOUT_SESSION_ID}',
+      STRIPE_CHECKOUT_CANCEL_URL: 'https://playadfree.games/support/?checkout=cancelled',
     } as Record<string, string>)[name],
     stripeFetch: async (input, init) => {
       calls.push({ url: String(input), init })
       return calls.length === 1
-        ? Response.json({ active: true, livemode: false, currency: 'gbp', unit_amount: 500 })
+        ? Response.json({ type: 'one_time', active: true, livemode: false, currency: 'gbp', unit_amount: 500 })
         : Response.json({ id: 'cs_test_id', url: 'https://checkout.stripe.com/c/pay/cs_test_id' })
     },
   })
@@ -76,4 +76,19 @@ test('server maps the offer, account and configured Stripe Price to hosted Check
   assert.equal(form.get('metadata[zenplay_account_id]'), 'verified-account')
   assert.equal(form.get('metadata[zenplay_offer_id]'), 'support_5_gbp')
   assert.equal(calls[1].init?.headers instanceof Object, true)
+})
+
+test('unsafe configuration, recurring prices and insecure redirects fail closed', async () => {
+  const cases = ['recurring', 'amount', 'live-price', 'http-checkout', 'offsite-return', 'live-key', 'disabled']
+  for (const scenario of cases) {
+    let calls = 0, writes = 0
+    const handler = createSupportCheckoutHandler({ authenticate: async () => 'a',
+      createPayment: async () => { writes++; return {id:'p',account_id:'a',offer_id:'support_2_gbp',amount_minor:200,currency:'GBP'} }, updatePayment:async()=>{},
+      secret: name => ({ZENPLAY_CHECKOUT_MODE:scenario==='disabled'?'off':'test',STRIPE_SECRET_KEY:scenario==='live-key'?'rk_live_rejected':'rk_test_fixture',STRIPE_PRICE_SUPPORT_2_GBP:'price_fixture',STRIPE_CHECKOUT_SUCCESS_URL:scenario==='offsite-return'?'https://evil.test/support/':'http://localhost:5173/support/?checkout=success',STRIPE_CHECKOUT_CANCEL_URL:'http://localhost:5173/support/?checkout=cancelled'} as Record<string,string>)[name],
+      stripeFetch: async () => {calls++;return calls===1 ? Response.json({type:scenario==='recurring'?'recurring':'one_time',active:true,livemode:scenario==='live-price',currency:'gbp',unit_amount:scenario==='amount'?1:200}) : Response.json({id:'cs_test_fixture',url:'http://checkout.stripe.com/unsafe'})},
+    })
+    const response = await handler(request({offerId:'support_2_gbp'}))
+    assert.equal(response.status, scenario==='http-checkout'?502:503, scenario)
+    assert.equal(writes, scenario==='http-checkout'?1:0, scenario)
+  }
 })

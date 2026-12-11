@@ -40,7 +40,7 @@ const serve = async (request: Request) => {
       if (updateError) throw new Error('Payment intent could not be updated')
     },
     secret: (name) => Deno.env.get(name),
-    stripeFetch: (input, init) => fetch(input, init),
+    stripeFetch: (input, init) => fetch(input, { ...init, redirect: 'error', signal: AbortSignal.timeout(10000) }),
   })
   return handler(request)
 }

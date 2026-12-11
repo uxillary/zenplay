@@ -42,22 +42,29 @@ export const createSupportCheckoutHandler = (deps: CheckoutDependencies) => asyn
   const priceId = deps.secret(offer.priceSecret)
   const successUrl = deps.secret('STRIPE_CHECKOUT_SUCCESS_URL')
   const cancelUrl = deps.secret('STRIPE_CHECKOUT_CANCEL_URL')
-  if (!stripeSecret || !stripeSecret.startsWith('sk_test_') || !priceId || !successUrl || !cancelUrl) {
+  if (deps.secret('ZENPLAY_CHECKOUT_MODE') !== 'test' || !stripeSecret || !/^(sk|rk)_test_/.test(stripeSecret) || !priceId || !successUrl || !cancelUrl) {
     return json({ error: 'Checkout is not configured' }, 503, origin)
   }
+  try {
+    for (const value of [successUrl, cancelUrl]) {
+      const url = new URL(value)
+      if (!allowedOrigins.has(url.origin) || url.pathname !== '/support/' || url.username || url.password) throw Error('Invalid return')
+    }
+  } catch { return json({ error: 'Checkout return is not configured' }, 503, origin) }
 
   try {
-    const payment = await deps.createPayment({ accountId, offerId, amountMinor: offer.amountMinor })
-    const headers = { Authorization: `Bearer ${stripeSecret}` }
+    const headers = { Authorization: `Bearer ${stripeSecret}`, 'Stripe-Version': '2026-11-18.endive' }
     const priceResponse = await deps.stripeFetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(priceId)}`, { headers })
     if (!priceResponse.ok) throw new Error('Stripe price unavailable')
-    const price = await priceResponse.json() as { active?: boolean; currency?: string; unit_amount?: number; livemode?: boolean }
-    if (price.active !== true || price.livemode !== false || price.currency !== offer.currency || price.unit_amount !== offer.amountMinor) {
+    const price = await priceResponse.json() as { active?: boolean; currency?: string; unit_amount?: number; livemode?: boolean; type?: string }
+    if (price.type !== 'one_time' || price.active !== true || price.livemode !== false || price.currency !== offer.currency || price.unit_amount !== offer.amountMinor) {
       return json({ error: 'Offer configuration mismatch' }, 503, origin)
     }
+    const payment = await deps.createPayment({ accountId, offerId, amountMinor: offer.amountMinor })
 
     const form = new URLSearchParams({
       mode: 'payment',
+      integration_identifier: `zenplay_support_${Array.from(crypto.getRandomValues(new Uint8Array(8)), n => String.fromCharCode(97 + n % 26)).join('')}`,
       'line_items[0][price]': priceId,
       'line_items[0][quantity]': '1',
       success_url: successUrl,
@@ -76,7 +83,8 @@ export const createSupportCheckoutHandler = (deps: CheckoutDependencies) => asyn
     })
     if (!response.ok) throw new Error('Stripe checkout unavailable')
     const session = await response.json() as { id?: string; url?: string }
-    if (!session.id || !session.url || new URL(session.url).hostname !== 'checkout.stripe.com') throw new Error('Invalid checkout response')
+    const url = new URL(session.url ?? '')
+    if (!session.id?.startsWith('cs_test_') || url.protocol !== 'https:' || url.hostname !== 'checkout.stripe.com' || url.username || url.password || url.port) throw new Error('Invalid checkout response')
     await deps.updatePayment(payment.id, { checkout_session_id: session.id })
     return json({ checkoutUrl: session.url }, 200, origin)
   } catch {

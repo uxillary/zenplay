@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "preview:commerce": "node --experimental-strip-types scripts/preview-commerce.mjs",
+    "test:commerce": "node --experimental-strip-types scripts/verify-commerce.mjs",
+    "verify:zp11": "node scripts/verify-zp11.mjs",
     "test:zp10": "node --experimental-strip-types scripts/verify-zp10.mjs",
     "prepare:licensing": "node --experimental-strip-types scripts/prepare-editorial-licensing.mjs",
     "dev": "vite",

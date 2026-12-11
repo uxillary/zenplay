@@ -10,7 +10,7 @@ Deno.serve(async (request) => {
   const handler = createStripeSupportWebhookHandler({
     secret: Deno.env.get('STRIPE_WEBHOOK_SIGNING_SECRET'),
     async lookupPayment(query) {
-      let select = admin.from('support_payments').select('id, account_id, offer_id, amount_minor, currency')
+      let select = admin.from('support_payments').select('id, account_id, offer_id, amount_minor, currency, payment_intent_id')
       select = query.id ? select.eq('id', query.id) : select.eq('payment_intent_id', query.paymentIntentId!)
       const { data, error: lookupError } = await select.maybeSingle()
       if (lookupError) throw lookupError

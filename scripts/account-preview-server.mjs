@@ -2,7 +2,7 @@
 // Exercises the existing Supabase SDK/transport without remote credentials.
 import { createServer as httpServer } from 'node:http'
 import { createServer } from 'vite'
-export async function startAccountPreview({ port = 0 } = {}) {
+export async function startAccountPreview({ port = 0, commerce, commercePage } = {}) {
   const users = new Map(), tokens = new Map(), rows = new Map(), profiles = new Map()
   const controls = { expired: false, writes: 0, rows, users, profiles }
   const api = httpServer(async (request, response) => {
@@ -26,6 +26,10 @@ export async function startAccountPreview({ port = 0 } = {}) {
     }
     if (!user) { send(401, { message: 'Sign in again', error_code: 'bad_jwt' }); return }
     if (path === '/auth/v1/user') { send(200, user); return }
+    if (commerce && path.startsWith('/functions/v1/')) {
+      const handled = await commerce({ path, input, user, send })
+      if (handled) return
+    }
     if (path === '/auth/v1/logout') { tokens.delete(token); send(200, {}); return }
     if (path === '/rest/v1/private_profiles') {
       if (request.method === 'GET') { send(200, profiles.has(user.id) ? [profiles.get(user.id)] : []); return }
@@ -47,7 +51,7 @@ export async function startAccountPreview({ port = 0 } = {}) {
   })
   await new Promise(resolve => api.listen(0, '127.0.0.1', resolve))
   const apiOrigin = `http://127.0.0.1:${api.address().port}`
-  const server = await createServer({ define: { 'import.meta.env.VITE_ACCOUNT_PREVIEW': 'true', 'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(apiOrigin), 'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify('sb_publishable_zp09_loopback_fixture') }, server: { host: '127.0.0.1', port, strictPort: !!port } })
+  const server = await createServer({ plugins: commercePage ? [{ name: 'loopback-commerce-page', configureServer(vite) { vite.middlewares.use(commercePage) } }] : [], define: { ...(commerce ? { 'import.meta.env.VITE_SUPPORT_CHECKOUT_MODE': JSON.stringify('test'), 'import.meta.env.VITE_COMMERCE_SIMULATION': JSON.stringify('loopback') } : {}), 'import.meta.env.VITE_ACCOUNT_PREVIEW': 'true', 'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(apiOrigin), 'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify('sb_publishable_zp09_loopback_fixture') }, server: { host: '127.0.0.1', port, strictPort: !!port } })
   await server.listen()
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`
   return { origin, controls, server, api, async close() { await server.close(); api.closeAllConnections(); await new Promise(resolve => api.close(resolve)) } }

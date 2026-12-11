@@ -16,7 +16,7 @@ export const utilityCases = [
     { path: '/collections/', heading: 'Your Personal Collections', runtimeHeading: 'Your collections.' },
   { path: '/daily/', heading: 'The Daily Table', runtimeHeading: 'The Daily Table.' },
   { path: '/settings/', heading: 'Settings' }, { path: '/profile/', heading: 'Profile' },
-  { path: '/support/', heading: 'Support ZenPlay' }, { path: '/install/', heading: 'Install ZenPlay' },
+  { path: '/support/', heading: 'Support ZenPlay', runtimeHeading: 'Keep a good thing going.' }, { path: '/install/', heading: 'Install ZenPlay' },
 ]
 
 export const editorialCases = [

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { openBrowser, pause } from '../planning/zenplay-2/tools/browser.mjs'
 import { startAccountPreview } from './account-preview-server.mjs'
-const output = new URL('../planning/zenplay-2/evidence/zp09/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_EVIDENCE_DIR ?? '../planning/zenplay-2/evidence/zp09/', import.meta.url)
 await mkdir(output, { recursive: true })
 const fixture = await startAccountPreview(), a = await openBrowser(), b = await openBrowser(), checks = []
 const input = async (browser, selector, value) => {
@@ -31,7 +31,7 @@ try {
   await a.clickText('Connect this progress'); await a.waitFor(`document.querySelector('.zen-continuity [role=status]').textContent.includes('Up to date')`)
   assert.equal((await readSave(a)).sessionId, guest.sessionId)
   checks.push('Real guest game/save and existing SDK OTP flow connect without losing the hand')
-  await a.evaluate('window.scrollTo(0,0)'); await a.screenshot(new URL('account-phone.png', output))
+  await a.evaluate('window.scrollTo(0,0)'); if(process.env.ZENPLAY_ACCOUNT_CAPTURES!=='0')await a.screenshot(new URL('account-phone.png', output))
   await profile(b); await signIn(b); await b.clickText('Connect this progress')
   await b.waitFor(`document.querySelector('.zen-continuity [role=status]').textContent.includes('Up to date')`)
   assert.deepEqual(await readSave(b), await readSave(a))
@@ -59,7 +59,7 @@ try {
   const exported=JSON.parse(await b.evaluate('window.__exportText'))
   assert.ok(exported.pendingChoices.some(choice=>choice.key==='save/fifteen'))
   assert.ok(!JSON.stringify(exported).includes('access_token')&&!JSON.stringify(exported).includes('refresh_token'))
-  await b.evaluate(`document.querySelector('button[aria-label="Dismiss achievement"]')?.click();window.scrollTo(0,0)`); await b.screenshot(new URL('save-choice-desktop.png', output))
+  await b.evaluate(`document.querySelector('button[aria-label="Dismiss achievement"]')?.click();window.scrollTo(0,0)`); if(process.env.ZENPLAY_ACCOUNT_CAPTURES!=='0')await b.screenshot(new URL('save-choice-desktop.png', output))
   await b.click('.zen-continuity fieldset button:last-child'); await b.clickText('Continue with these choices')
   await b.waitFor(`document.querySelector('.zen-continuity [role=status]').textContent.includes('Up to date')`)
   assert.equal((await readSave(b)).state.moves, guest.state.moves+2)
@@ -95,7 +95,7 @@ try {
   await pause(500)
   assert.equal(await readSave(a), undefined)
   checks.push('Account switching offers a separate workspace and never uploads the previous player’s game')
-  await a.screenshot(new URL('separate-account-phone.png', output))
+  if(process.env.ZENPLAY_ACCOUNT_CAPTURES!=='0')await a.screenshot(new URL('separate-account-phone.png', output))
   // Resume A and verify its local workspace, then delete it using existing account control.
   await a.clickText('Sign out'); await a.waitFor(`!!document.querySelector('#account-email')`); await signIn(a)
   await a.clickText('Use separate progress'); await a.clickText('Open separate progress'); await pause(900)
