@@ -100,7 +100,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
         setState(restored)
       } else {
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
-        await recordGameStarted('mahjong')
+        await recordGameStarted('mahjong', undefined, session.current!.sessionId)
         await recordSessionStarted('mahjong', session.current!.sessionId, { layout: 'turtle' })
       }
       setReady(true)
@@ -137,7 +137,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     if (firstFreeTile) window.requestAnimationFrame(() => document.getElementById(`${showFreeTiles ? 'mahjong-free-' : 'mahjong-'}${firstFreeTile.id}`)?.focus())
     setAnnouncement('New Turtle board. Select any free tile to begin.')
     queue.current = queue.current.then(async () => {
-      await recordGameStarted('mahjong')
+      await recordGameStarted('mahjong', undefined, nextSession.sessionId)
       await recordSessionStarted('mahjong', nextSession.sessionId, { layout: 'turtle' })
     })
   }

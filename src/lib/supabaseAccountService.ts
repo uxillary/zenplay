@@ -26,19 +26,19 @@ export const createSupabaseAccountGateway = (client: SupabaseClient<Database>): 
     const { data, error } = await client.auth.verifyOtp({ email, token: code, type: 'email' })
     throwIfError(error)
     if (!data.user) throw new Error('The sign-in code could not be verified.')
-    return { id: data.user.id }
+    return { id: data.user.id, ...(data.user.email ? { email: data.user.email } : {}) }
   },
 
   async getCurrentUser() {
     // This session snapshot drives presentation only. Postgres RLS remains the authority for every row access.
     const { data, error } = await client.auth.getSession()
     throwIfError(error)
-    return data.session?.user ? { id: data.session.user.id } : null
+    return data.session?.user ? { id: data.session.user.id, ...(data.session.user.email ? { email: data.session.user.email } : {}) } : null
   },
 
   subscribeToAuthChanges(listener) {
     const { data } = client.auth.onAuthStateChange((_event, session) => {
-      listener(session?.user ? { id: session.user.id } : null)
+      listener(session?.user ? { id: session.user.id, ...(session.user.email ? { email: session.user.email } : {}) } : null)
     })
     return () => data.subscription.unsubscribe()
   },
@@ -115,6 +115,8 @@ export const readSupabaseConfiguration = (): AccountConfiguration => ({
   publishableKey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
 })
 
+let browserClient: SupabaseClient<Database> | undefined
+export const getBrowserSupabaseClient = () => browserClient
 export const createBrowserAccountService = (
   configuration: AccountConfiguration = readSupabaseConfiguration(),
 ) => createAccountService(configuration, () => {
@@ -126,5 +128,6 @@ export const createBrowserAccountService = (
       detectSessionInUrl: false,
     },
   })
+  browserClient = client
   return createSupabaseAccountGateway(client)
 })

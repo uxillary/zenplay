@@ -1,0 +1,68 @@
+{
+  "checks": [
+    "Fresh production collection: eight real accessories, locked equips, no fabricated player record, no query fixture bypass, private utility metadata",
+    "V3→V4 migration preserves all facts and legacy entitlements; five supported historical rewards recognised silently with actual availability dates; equipment reloads, native details/focus and 320–1440/400% reflow",
+    "In-game Solitaire preview/equip and free choices preserve exact hand/session; Heritage remains free; blocked artwork retains CSS fallback and playable cards",
+    "Mahjong and puzzle appearance controls equip real materials without changing saved boards; locked item stays disabled; dark palette, native phone detail, forced colours and reduced-motion preferences",
+    "Real offline fifth finish earns Claret through cumulative evidence; simultaneous achievement/reward uses one non-interrupting notice; equip changes actual table offline; repeated terminal session gives no duplicate ownership or feedback",
+    "Offline equipment/reload, real game artwork and saved session work through production worker; Home and Journal integrate collections; separate challenge save and older statistics remain exact",
+    "Restore defaults retains ownership; explicit progression reset removes ownership/equipment and keeps receipt tombstones; full site-data deletion returns to an honest fresh collection",
+    "DEV locked/owned/equipped inspector changes memory only: no IndexedDB or localStorage writes; fixture module absent from production chunks and production route returns 404"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scale": 1,
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "scale": 1,
+      "scroll": 390,
+      "clipped": []
+    },
+    {
+      "width": 768,
+      "scale": 1,
+      "scroll": 753,
+      "clipped": []
+    },
+    {
+      "width": 1440,
+      "scale": 1,
+      "scroll": 1425,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 1.25,
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "width": 320,
+      "scale": 4,
+      "scroll": 320,
+      "clipped": []
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "rewards": [
+    "laurel-back",
+    "compass-back",
+    "twilight-felt",
+    "wine-velvet",
+    "bamboo-table",
+    "porcelain-table",
+    "botanical-paper",
+    "blueprint-paper"
+  ]
+}

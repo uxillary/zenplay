@@ -19,7 +19,8 @@ export const RewardsProvider = ({ children }: { children: ReactNode }) => {
     const visible = () => { if (!document.hidden) void refresh() }
     const unsubscribe = subscribeProgression(notification => { if (notification.type === 'reset') setMessage('Progression reset. Earned accessories and equipment have been removed.'); void refresh() })
     window.addEventListener('focus', visible); document.addEventListener('visibilitychange', visible)
-    return () => { active.current = false; unsubscribe(); window.removeEventListener('focus', visible); document.removeEventListener('visibilitychange', visible) }
+    window.addEventListener('zenplay-continuity-applied', visible)
+    return () => { active.current = false; unsubscribe(); window.removeEventListener('zenplay-continuity-applied', visible); window.removeEventListener('focus', visible); document.removeEventListener('visibilitychange', visible) }
   }, [refresh])
   const change = async (action: () => Promise<boolean>, text: string) => {
     if (writing.current) return false

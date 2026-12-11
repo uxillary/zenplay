@@ -75,7 +75,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
         }
       } else {
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
-        if (!challenge) await recordGameStarted('word-search')
+        if (!challenge) await recordGameStarted('word-search', undefined, session.current!.sessionId)
         await (challenge ? challenge.start(session.current!.sessionId, { puzzleId: initialContext.current.id }) : recordSessionStarted('word-search', session.current!.sessionId, { puzzleId: initialContext.current.id }))
       }
       if (mounted) setReady(true)
@@ -188,7 +188,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     session.current = nextSession; completionRecorded.current = false
     setPuzzle(nextPuzzle); setState(createWordSearchState(nextPuzzle.id)); setMessage('')
     persistenceQueue.current = persistenceQueue.current.then(async () => {
-      if (!challenge) await recordGameStarted('word-search')
+      if (!challenge) await recordGameStarted('word-search', undefined, nextSession.sessionId)
       await (challenge ? challenge.start(nextSession.sessionId, { puzzleId: nextPuzzle.id }) : recordSessionStarted('word-search', nextSession.sessionId, { puzzleId: nextPuzzle.id }))
     })
   }

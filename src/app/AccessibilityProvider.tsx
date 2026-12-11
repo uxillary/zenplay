@@ -12,6 +12,11 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
   )
 
   useEffect(() => { saveSettings(settings) }, [settings])
+  useEffect(() => {
+    const refresh = () => setSettings(loadSettings())
+    window.addEventListener('zenplay-continuity-applied', refresh)
+    return () => window.removeEventListener('zenplay-continuity-applied', refresh)
+  }, [])
 
   const resetSettings = useCallback(() => {
     if (!resetStoredSettings()) return false

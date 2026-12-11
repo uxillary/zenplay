@@ -1,0 +1,49 @@
+{
+  "infrastructure": "Local unit/build/browser verification; Supabase protocol fixture only. Real migration/RLS/OTP verification remains pending.",
+  "results": [
+    {
+      "check": "artwork",
+      "passed": true
+    },
+    {
+      "check": "gameplay",
+      "passed": true
+    },
+    {
+      "check": "solitaire-design",
+      "passed": true
+    },
+    {
+      "check": "daily",
+      "passed": true
+    },
+    {
+      "check": "progression",
+      "passed": true
+    },
+    {
+      "check": "rewards",
+      "passed": true
+    },
+    {
+      "check": "unit",
+      "passed": true
+    },
+    {
+      "check": "lint",
+      "passed": true
+    },
+    {
+      "check": "build",
+      "passed": true
+    },
+    {
+      "check": "seo",
+      "passed": true
+    },
+    {
+      "check": "accounts",
+      "passed": true
+    }
+  ]
+}

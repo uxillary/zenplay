@@ -11,7 +11,8 @@ import {
   isEmailCodeResendBlocked,
   resendGuidance,
 } from '../lib/emailCodeCopy'
-import { createBrowserAccountService } from '../lib/supabaseAccountService'
+import { accountService } from '../sync/browser'
+import { ContinuityPanel } from './ContinuityPanel'
 import { GameDialog } from './GameDialog'
 
 type Props = {
@@ -28,7 +29,7 @@ const toDraft = (profile: Pick<RemotePrivateProfile, 'display_name' | 'favourite
 })
 
 export const AccountPanel = ({ localProfile, games }: Props) => {
-  const service = useMemo(() => createBrowserAccountService(), [])
+  const service = accountService
   const [accountUser, setAccountUser] = useState<AccountUser | null>(null)
   const [authState, setAuthState] = useState<'unconfigured' | 'loading' | 'signed-out' | 'signed-in' | 'error'>(
     service.configured ? 'loading' : 'unconfigured',
@@ -281,8 +282,10 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
 
   return (
     <section className="space-y-3 border-t border-[var(--zp-border)] pt-4" aria-labelledby="account-title">
-      <h2 id="account-title" className="text-xl font-semibold">Optional account</h2>
-      <p>An account can support future supporter features and help restore supporter extras across devices. Game saves, statistics, settings and accessibility stay on this device. You can play without connecting an account.</p>
+      <h2 id="account-title" className="text-xl font-semibold">Your account</h2>
+      {import.meta.env.DEV && import.meta.env.VITE_ACCOUNT_PREVIEW ? <p className="text-sm font-semibold">Local preview · simulated accounts</p> : null}
+      <p className="text-sm">Optional, private progress across devices. Play freely offline.</p>
+      <ContinuityPanel />
 
       {message ? <p role="status" aria-live="polite" className="rounded-lg border border-[var(--zp-border)] p-3">{message}</p> : null}
       {error ? <p id="account-error" role="alert" className="rounded-lg border border-amber-700 p-3">{error}</p> : null}
@@ -362,13 +365,15 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
       {authState === 'signed-in' ? (
         <div className="space-y-4 rounded-xl border border-[var(--zp-border)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-semibold" role="status">Account connected on this device</p>
-            <button type="button" className="zen-game-button" disabled={busy || profileLoadState === 'loading'} onClick={() => void loadRemoteProfile()}>Refresh online profile</button>
+            <div className="min-w-0"><p className="font-semibold" role="status">{currentRemoteProfile?.display_name ?? 'Private account'}</p><p className="break-all text-sm">{accountUser?.email ?? 'Signed in privately'}</p></div>
+            <button type="button" className="zen-game-button" disabled={busy} onClick={() => void signOut()}>Sign out</button>
           </div>
 
           {profileLoadState === 'loading' ? <p role="status" aria-live="polite">Loading private account profile…</p> : null}
           {profileLoadState === 'error' ? <p role="status">The remote profile could not be refreshed. Any details shown below are the last successfully loaded values.</p> : null}
-          {profileLoadState === 'missing' && !localProfile ? <p>Create a local profile first. Connecting it is a separate choice, and only its name and selected favourite game can be sent.</p> : null}
+          <details><summary className="cursor-pointer py-3 font-semibold">Manage account</summary><div className="space-y-3">
+          <button type="button" className="zen-game-button" disabled={busy || profileLoadState === 'loading'} onClick={() => void loadRemoteProfile()}>Refresh profile</button>
+          {profileLoadState === 'missing' && !localProfile ? <p>You can add a local display name above. Progress sync works without a name.</p> : null}
 
           {(profileLoadState === 'missing' && localProfile) || Boolean(currentRemoteProfile) ? (
             <form className="space-y-3" onSubmit={(event) => void saveRemoteProfile(event)}>
@@ -388,7 +393,7 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
                   aria-describedby={error ? 'account-error' : 'remote-profile-name-help'}
                   aria-invalid={Boolean(error)}
                 />
-                <p id="remote-profile-name-help" className="text-sm">This private account name is separate from later public profile choices.</p>
+                <p id="remote-profile-name-help" className="text-sm">Only you can see this account name.</p>
               </div>
               <div className="space-y-2">
                 <label htmlFor="remote-profile-game" className="block font-semibold">Favourite game (optional)</label>
@@ -412,7 +417,7 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
                     onChange={(event) => setConnectConfirmed(event.target.checked)}
                     className="mt-1 min-h-5 min-w-5"
                   />
-                  <span>I agree to save only this display name and favourite game to my ZenPlay account. My game saves, statistics and settings stay on this device.</span>
+                  <span>Save this name and favourite game to my private account. Progress sync is a separate choice above.</span>
                 </label>
               )}
               <button type="submit" className="zen-game-button zen-game-button--primary" disabled={busy || (!remoteProfile && !connectConfirmed)}>
@@ -426,13 +431,14 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
             <button type="button" className="zen-game-button border border-red-700" disabled={busy || profileLoadState === 'loading'} onClick={() => { setError(''); setConfirmDeleteAccount(true) }}>Delete online account</button>
           </div>
           <p className="text-sm">Deleting your online account is permanent. It is separate from removing the local profile on this device.</p>
+          </div></details>
         </div>
       ) : null}
 
       {confirmDeleteAccount ? <GameDialog
         alert
         title="Delete online account?"
-        description="This permanently deletes your ZenPlay online account and connected private online profile, then signs you out on this device. Your local profile, games, game saves, statistics, settings and accessibility preferences remain on this device. Removing the local profile is a separate action and will not delete the online account."
+        description="Permanently delete your account, private profile and all synchronised progress, including saved alternatives. Local games, earned accessories and preferences stay on this device. Other devices keep their local copies. Export first if you want a copy."
         onDismiss={busy ? undefined : () => setConfirmDeleteAccount(false)}
       >
         <div className="flex flex-wrap gap-3">

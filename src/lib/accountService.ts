@@ -4,7 +4,7 @@ import {
   type ProfileInput,
 } from './localProfile.ts'
 
-export type AccountUser = { id: string }
+export type AccountUser = { id: string; email?: string }
 
 export type RemoteProfileFields = {
   display_name: string
@@ -59,6 +59,11 @@ export const isAccountConfigurationValid = (configuration: AccountConfiguration)
   const url = configuration.url?.trim()
   const publishableKey = configuration.publishableKey?.trim()
   if (!url || !publishableKey) return false
+  if (publishableKey.startsWith('sb_secret_')) return false
+  // Older Supabase service-role JWTs must never become browser credentials.
+  if (publishableKey.split('.').length === 3) {
+    try { if (JSON.parse(atob(publishableKey.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role === 'service_role') return false } catch { return false }
+  }
   try {
     const parsed = new URL(url)
     return parsed.protocol === 'https:'

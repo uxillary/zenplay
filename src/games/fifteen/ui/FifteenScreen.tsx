@@ -55,7 +55,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
         if (isFifteenSolved(restored)) setShowCompletion(true)
       } else {
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
-        if (!challenge) await recordGameStarted('fifteen')
+        if (!challenge) await recordGameStarted('fifteen', undefined, session.current!.sessionId)
         await (challenge ? challenge.start(session.current!.sessionId, {}) : recordSessionStarted('fifteen', session.current!.sessionId, {}))
       }
       if (mounted) setReady(true)
@@ -130,7 +130,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
     setShowCompletion(false)
     setAnnouncement('New solvable puzzle. Slide a tile into the empty space.')
     persistenceQueue.current = persistenceQueue.current.then(async () => {
-      if (!challenge) await recordGameStarted('fifteen')
+      if (!challenge) await recordGameStarted('fifteen', undefined, nextSession.sessionId)
       await (challenge ? challenge.start(nextSession.sessionId, {}) : recordSessionStarted('fifteen', nextSession.sessionId, {}))
     })
   }

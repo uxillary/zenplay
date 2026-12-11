@@ -33,7 +33,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
   const computerTimer = useRef<number | null>(null)
 
   useEffect(() => {
-    void recordGameStarted('noughts-crosses')
+    void recordGameStarted('noughts-crosses', undefined, session.current)
     void recordSessionStarted('noughts-crosses', session.current)
   }, [])
   useEffect(() => () => { if (computerTimer.current !== null) window.clearTimeout(computerTimer.current) }, [])
@@ -80,7 +80,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
     setAnnouncement('New round. Crosses’ turn.')
     session.current = createSessionId()
     completedSession.current = null
-    void recordGameStarted('noughts-crosses')
+    void recordGameStarted('noughts-crosses', undefined, session.current)
     void recordSessionStarted('noughts-crosses', session.current, { mode, difficulty })
   }
 
@@ -97,7 +97,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
       session.current = nextSession
       completedSession.current = null
       setState(createNoughtsState())
-      void recordGameStarted('noughts-crosses')
+      void recordGameStarted('noughts-crosses', undefined, session.current)
       void recordSessionStarted('noughts-crosses', nextSession, { mode: nextMode, difficulty })
     }
     setAnnouncement('Crosses’ turn.')

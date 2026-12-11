@@ -1,4 +1,5 @@
 import './styles/audio.css'
+import './styles/accounts.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/tailwind.css'

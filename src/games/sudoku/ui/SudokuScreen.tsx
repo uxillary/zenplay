@@ -121,7 +121,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
           onSaveRecovery()
         }
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
-        if (!challenge) await recordGameStarted('sudoku')
+        if (!challenge) await recordGameStarted('sudoku', undefined, session.current!.sessionId)
         await (challenge ? challenge.start(session.current!.sessionId, { puzzleId: initialContext.current.puzzleId, difficulty: initialContext.current.difficulty }) : recordSessionStarted('sudoku', session.current!.sessionId, { puzzleId: initialContext.current.puzzleId, difficulty: initialContext.current.difficulty }))
       }
       if (mounted) setReady(true)
@@ -207,7 +207,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession
     persistenceQueue.current = persistenceQueue.current.then(async () => {
-      if (!challenge) await recordGameStarted('sudoku')
+      if (!challenge) await recordGameStarted('sudoku', undefined, nextSession.sessionId)
       await (challenge ? challenge.start(nextSession.sessionId, { puzzleId: nextPuzzle.id, difficulty: nextPuzzle.difficulty }) : recordSessionStarted('sudoku', nextSession.sessionId, { puzzleId: nextPuzzle.id, difficulty }))
     })
     dispatch({ type: 'new', state: challenge?.initial() ?? createSudokuState(nextPuzzle.id, state.showMistakes) })

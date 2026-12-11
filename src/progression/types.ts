@@ -41,6 +41,7 @@ export type ChallengeDefinition = {
 }
 
 export type ProgressionRecord = {
+  continuity?: { base: ProgressionRecord; events: Record<string, { event: GameplayEvent; at: string }> }
   schemaVersion: 4
   // No account ID. These identities can be mapped explicitly by future opt-in sync.
   playerId: string

@@ -85,7 +85,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
           onSaveRecovery()
         }
         session.current = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
-        if (!challenge) await recordGameStarted('pairs')
+        if (!challenge) await recordGameStarted('pairs', undefined, session.current!.sessionId)
         await (challenge ? challenge.start(session.current!.sessionId, { boardSize: initialContext.current.boardSize }) : recordSessionStarted('pairs', session.current!.sessionId, { boardSize: initialContext.current.boardSize }))
       }
       if (mounted) setReady(true)
@@ -146,7 +146,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession
     persistenceQueue.current = persistenceQueue.current.then(async () => {
-      if (!challenge) await recordGameStarted('pairs')
+      if (!challenge) await recordGameStarted('pairs', undefined, nextSession.sessionId)
       await (challenge ? challenge.start(nextSession.sessionId, { boardSize }) : recordSessionStarted('pairs', nextSession.sessionId, { boardSize }))
     })
     const nextState = challenge?.initial() ?? createPairsState(boardSize)

@@ -24,6 +24,13 @@ export const recordGameplayEvent = async (event: GameplayEvent, database: Progre
       // Recognise prior facts before attributing unlocks to this new event.
       if (raw !== undefined) { evaluateAchievements(current, now, true); evaluateRewards(current, now, true) }
       const result = applyGameplayEvent(current, event, now)
+      if (!result.duplicate) {
+        const base = structuredClone(current)
+        delete base.continuity
+        const ledger = current.continuity ?? { base, events: {} }
+        result.record.continuity = { base: ledger.base, events: { ...ledger.events,
+          [JSON.stringify([event.gameId, event.sessionId, event.type])]: { event, at: now } } }
+      }
       unlockedIds = result.unlockedIds
       rewardIds = rewards.filter(reward => !current.entitlements[reward.id] && result.record.entitlements[reward.id]).map(reward => reward.id)
       return result.record

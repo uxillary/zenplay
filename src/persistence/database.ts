@@ -1,7 +1,8 @@
 import type { GameStatistics } from './types.ts'
 
 export const DATABASE_NAME = 'zenplay-local'
-export const DATABASE_VERSION = 3
+export const DATABASE_VERSION = 4
+let workspaceEpoch: number | undefined
 
 export interface PersistenceDatabase {
   getSave(gameId: string): Promise<unknown>
@@ -28,9 +29,12 @@ const openDatabase = (): Promise<IDBDatabase> => {
       if (!database.objectStoreNames.contains('statistics')) database.createObjectStore('statistics', { keyPath: 'gameId' })
       if (!database.objectStoreNames.contains('progression')) database.createObjectStore('progression')
       if (!database.objectStoreNames.contains('challengeSaves')) database.createObjectStore('challengeSaves')
+      if (!database.objectStoreNames.contains('continuity')) database.createObjectStore('continuity')
     }
     request.onsuccess = () => {
       const database = request.result
+      const read = database.transaction('continuity').objectStore('continuity').get('epoch')
+      read.onsuccess = () => { workspaceEpoch ??= read.result ?? 0 }
       database.onversionchange = () => {
         database.close()
         databasePromise = undefined
@@ -49,7 +53,8 @@ const openDatabase = (): Promise<IDBDatabase> => {
 
 const withStore = async <T,>(storeName: 'gameSaves' | 'statistics' | 'challengeSaves', mode: IDBTransactionMode, operation: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> => {
   const database = await openDatabase()
-  const transaction = database.transaction(storeName, mode)
+  const transaction = database.transaction([storeName, 'continuity'], mode)
+  guardWorkspace(transaction)
   return new Promise((resolve, reject) => {
     let result: T
     let requestComplete = false
@@ -74,7 +79,8 @@ const mutateStatistics = async (
   update: (current: unknown) => GameStatistics,
 ): Promise<GameStatistics> => {
   const database = await openDatabase()
-  const transaction = database.transaction('statistics', 'readwrite')
+  const transaction = database.transaction(['statistics', 'continuity'], 'readwrite')
+  guardWorkspace(transaction)
   const store = transaction.objectStore('statistics')
   const request = store.get(gameId)
   let result: GameStatistics
@@ -115,7 +121,8 @@ export const progressionDatabase: ProgressionDatabase = {
   async read() {
     const database = await openDatabase()
     return new Promise((resolve, reject) => {
-      const transaction = database.transaction('progression', 'readonly')
+      const transaction = database.transaction(['progression', 'continuity'], 'readonly')
+      guardWorkspace(transaction)
       const request = transaction.objectStore('progression').get('local')
       transaction.oncomplete = () => resolve(request.result)
       transaction.onabort = () => reject(transaction.error)
@@ -125,7 +132,8 @@ export const progressionDatabase: ProgressionDatabase = {
   async update(change) {
     const database = await openDatabase()
     return new Promise((resolve, reject) => {
-      const transaction = database.transaction('progression', 'readwrite')
+      const transaction = database.transaction(['progression', 'continuity'], 'readwrite')
+      guardWorkspace(transaction)
       const store = transaction.objectStore('progression')
       const request = store.get('local')
       let result: unknown
@@ -143,6 +151,64 @@ export const progressionDatabase: ProgressionDatabase = {
       transaction.onabort = () => reject(transaction.error)
     })
   },
+}
+
+// A tab opened before an account workspace change may keep its board in memory.
+// Its writes must fail instead of contaminating the newly selected account.
+function guardWorkspace(transaction: IDBTransaction) {
+  const request = transaction.objectStore('continuity').get('epoch')
+  request.onsuccess = () => { if ((request.result ?? 0) !== workspaceEpoch) transaction.abort() }
+}
+
+export type LocalSnapshot = { gameSaves: unknown[]; statistics: unknown[]; progression: unknown; challengeSaves: Record<string, unknown> }
+const stores = ['gameSaves', 'statistics', 'progression', 'challengeSaves', 'continuity']
+export const readContinuityState = async <T,>(key: string): Promise<T | undefined> => {
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('continuity'), req = tx.objectStore('continuity').get(key)
+    tx.oncomplete = () => resolve(req.result)
+    tx.onabort = () => reject(tx.error)
+  })
+}
+export const writeContinuityState = async (key: string, value: unknown): Promise<void> => {
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('continuity', 'readwrite'); guardWorkspace(tx)
+    tx.objectStore('continuity').put(value, key)
+    tx.oncomplete = () => resolve(); tx.onabort = () => reject(tx.error ?? Error('This device changed accounts. Reload ZenPlay.'))
+  })
+}
+export const readLocalSnapshot = async (): Promise<LocalSnapshot> => {
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(stores); guardWorkspace(tx)
+    const saves = tx.objectStore('gameSaves').getAll(), stats = tx.objectStore('statistics').getAll(), progress = tx.objectStore('progression').get('local')
+    const challenges = tx.objectStore('challengeSaves').getAll(), keys = tx.objectStore('challengeSaves').getAllKeys()
+    tx.oncomplete = () => resolve({ gameSaves: saves.result, statistics: stats.result, progression: progress.result,
+      challengeSaves: Object.fromEntries(keys.result.map((key, i) => [String(key), challenges.result[i]])) })
+    tx.onabort = () => reject(tx.error)
+  })
+}
+export const replaceLocalSnapshot = async (expected: LocalSnapshot, next: LocalSnapshot, switchOwner?: string): Promise<void> => {
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(stores, 'readwrite'); guardWorkspace(tx)
+    const saves = tx.objectStore('gameSaves').getAll(), stats = tx.objectStore('statistics').getAll(), progress = tx.objectStore('progression').get('local')
+    const challenges = tx.objectStore('challengeSaves').getAll(), keys = tx.objectStore('challengeSaves').getAllKeys()
+    keys.onsuccess = () => {
+      const current = { gameSaves: saves.result, statistics: stats.result, progression: progress.result,
+        challengeSaves: Object.fromEntries(keys.result.map((key, i) => [String(key), challenges.result[i]])) }
+      if (JSON.stringify(current) !== JSON.stringify(expected)) { tx.abort(); return }
+      for (const name of stores.filter(name => name !== 'continuity')) tx.objectStore(name).clear()
+      for (const save of next.gameSaves) tx.objectStore('gameSaves').put(save)
+      for (const stat of next.statistics) tx.objectStore('statistics').put(stat)
+      if (next.progression !== undefined) tx.objectStore('progression').put(next.progression, 'local')
+      for (const [key, save] of Object.entries(next.challengeSaves)) tx.objectStore('challengeSaves').put(save, key)
+      if (switchOwner) { tx.objectStore('continuity').put((workspaceEpoch ?? 0) + 1, 'epoch'); tx.objectStore('continuity').put(switchOwner, 'owner') }
+    }
+    tx.oncomplete = () => { if (switchOwner) workspaceEpoch = (workspaceEpoch ?? 0) + 1; resolve() }
+    tx.onabort = () => reject(Error('Local play changed. Retry from Profile after finishing in other tabs.'))
+  })
 }
 
 export interface ChallengeDatabase {

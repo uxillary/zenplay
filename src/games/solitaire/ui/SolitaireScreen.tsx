@@ -163,7 +163,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
       } else {
         const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
         session.current = nextSession
-        await recordGameStarted('solitaire')
+        await recordGameStarted('solitaire', undefined, session.current!.sessionId)
         await recordSessionStarted('solitaire', session.current!.sessionId, {})
       }
       if (mounted) setReady(true)
@@ -270,7 +270,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
     session.current = nextSession
     setGameDrawMode(settings.drawMode)
     persistenceQueue.current = persistenceQueue.current.then(async () => {
-      await recordGameStarted('solitaire')
+      await recordGameStarted('solitaire', undefined, nextSession.sessionId)
       await recordSessionStarted('solitaire', nextSession.sessionId, {})
     })
     dispatch({ type: 'new' })

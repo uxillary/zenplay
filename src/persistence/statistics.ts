@@ -1,5 +1,6 @@
 import { localDatabase, type PersistenceDatabase } from './database.ts'
 import { STATISTICS_SCHEMA_VERSION, type GameStatistics } from './types.ts'
+import { createSessionId } from './gameSave.ts'
 
 const emptyStatistics = (gameId: string): GameStatistics => ({
   schemaVersion: STATISTICS_SCHEMA_VERSION,
@@ -20,6 +21,7 @@ const parseStatistics = (value: unknown, gameId: string): GameStatistics => {
   if (source.schemaVersion !== STATISTICS_SCHEMA_VERSION || source.gameId !== gameId) return emptyStatistics(gameId)
   return {
     ...emptyStatistics(gameId),
+    ...(source.continuity ? { continuity: source.continuity as GameStatistics['continuity'] } : {}),
     gamesStarted: isNonNegativeInteger(source.gamesStarted) ? source.gamesStarted : 0,
     gamesCompleted: isNonNegativeInteger(source.gamesCompleted) ? source.gamesCompleted : 0,
     totalMoves: isNonNegativeInteger(source.totalMoves) ? source.totalMoves : 0,
@@ -48,7 +50,10 @@ export const readStatistics = async (
   database: PersistenceDatabase = localDatabase,
 ): Promise<GameStatistics> => {
   try {
-    return parseStatistics(await database.getStatistics(gameId), gameId)
+    const result = parseStatistics(await database.getStatistics(gameId), gameId)
+    // Public display contract remains unchanged; the durable ledger stays in IndexedDB.
+    delete result.continuity
+    return result
   } catch {
     return emptyStatistics(gameId)
   }
@@ -68,9 +73,16 @@ export const clearAllStatistics = async (
 export const recordGameStarted = (
   gameId: string,
   database: PersistenceDatabase = localDatabase,
+  sessionId = createSessionId(),
 ): Promise<GameStatistics | null> => updateStatistics(
   gameId,
-  (current) => ({ ...current, gamesStarted: current.gamesStarted + 1 }),
+  (current) => {
+    const base = { ...current }; delete base.continuity
+    const ledger = current.continuity ?? { base, events: {} }
+    const key = `start/${sessionId}`
+    return ledger.events[key] ? current : { ...current, gamesStarted: current.gamesStarted + 1,
+      continuity: { base: ledger.base, events: { ...ledger.events, [key]: { type: 'started' } } } }
+  },
   database,
 )
 
@@ -82,10 +94,14 @@ export const recordGameCompleted = (
   category?: string,
 ): Promise<GameStatistics | null> => updateStatistics(
   gameId,
-  (current) => current.lastCompletedSessionId === sessionId
+  (current) => current.lastCompletedSessionId === sessionId || current.continuity?.events[`complete/${sessionId}`]
     ? current
     : {
         ...current,
+        continuity: {
+          base: current.continuity?.base ?? Object.fromEntries(Object.entries(current).filter(([key]) => key !== 'continuity')) as Omit<GameStatistics, 'continuity'>,
+          events: { ...current.continuity?.events, [`complete/${sessionId}`]: { type: 'completed', moves, ...(category ? { category } : {}) } },
+        },
         gamesCompleted: current.gamesCompleted + 1,
         totalMoves: current.totalMoves + moves,
         bestMoves: current.bestMoves === null ? moves : Math.min(current.bestMoves, moves),

@@ -1,5 +1,6 @@
 import { audio, installAudioLifecycle } from '../audio/service'
 import { defaultAudio } from '../audio/preferences'
+import { continuity, observeAccounts, syncWhenSafe, refreshSyncedPreferences } from '../sync/browser'
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { registerSW } from 'virtual:pwa-register'
 import { AccessibilityProvider } from './AccessibilityProvider'
@@ -63,13 +64,28 @@ const availableGames = games.filter((game) => game.status === 'available')
 
 const Application = () => {
   useEffect(installAudioLifecycle, [])
+  useEffect(observeAccounts, [])
+  useEffect(() => {
+    window.addEventListener('zenplay-continuity-applied', refreshSyncedPreferences)
+    return () => window.removeEventListener('zenplay-continuity-applied', refreshSyncedPreferences)
+  }, [])
   const [navigation, setNavigation] = useState<AppNavigation>(() => resolveAppNavigation(window.location.pathname, window.history.state, knownGameIds, window.location.search))
   const { screen, gameId } = navigation
   const playing = screen === 'game' || screen === 'daily' && navigation.dailyGame !== undefined
+  useEffect(() => {
+    continuity.setPaused(playing)
+    if (playing) return
+    const sync = () => { if (!document.hidden) void syncWhenSafe().catch(() => {}) }
+    sync()
+    const timer = window.setInterval(sync, 15000)
+    window.addEventListener('online', sync)
+    return () => { window.clearInterval(timer); window.removeEventListener('online', sync) }
+  }, [playing])
   const previousNavigation = useRef(navigation)
   const keyboardNavigation = useRef(false)
   const [continueAvailability, setContinueAvailability] = useState<Record<string, boolean>>({})
   const [room, setRoom] = useState(loadGamesRoom)
+  const [continuityRevision, setContinuityRevision] = useState(0)
   const roomRef = useRef(room)
   const [roomMessage, setRoomMessage] = useState('')
   const [statistics, setStatistics] = useState<GameStatistics[]>()
@@ -102,14 +118,16 @@ const Application = () => {
   }, [changeRoom, gameId, screen])
 
   useEffect(() => {
-    const sync = (event: StorageEvent) => {
-      if (event.key === GAMES_ROOM_KEY || event.key === null) {
+    const sync = (event: Event) => {
+      if (!(event instanceof StorageEvent) || event.key === GAMES_ROOM_KEY || event.key === null) {
         roomRef.current = loadGamesRoom()
         setRoom(roomRef.current)
+        if (!(event instanceof StorageEvent)) setContinuityRevision(value => value + 1)
       }
     }
     window.addEventListener('storage', sync)
-    return () => window.removeEventListener('storage', sync)
+    window.addEventListener('zenplay-continuity-applied', sync)
+    return () => { window.removeEventListener('storage', sync); window.removeEventListener('zenplay-continuity-applied', sync) }
   }, [])
 
   useEffect(() => {
@@ -120,7 +138,7 @@ const Application = () => {
       return readStatistics(game.id)
     })).then(records => { if (active) setStatistics(records) })
     return () => { active = false }
-  }, [screen])
+  }, [screen, continuityRevision])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -213,7 +231,7 @@ const Application = () => {
         if (mounted) setContinueAvailability(Object.fromEntries(availability.map(([id, status]) => [id, status === 'available'])))
       })
     return () => { mounted = false }
-  }, [reportSaveRecovery, screen])
+  }, [reportSaveRecovery, screen, continuityRevision])
 
   useEffect(() => {
     try {

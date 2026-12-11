@@ -11,6 +11,10 @@ export type GameSave<T = unknown> = {
 }
 
 export type GameStatistics = {
+  continuity?: {
+    base: Omit<GameStatistics, 'continuity'>
+    events: Record<string, { type: 'started' } | { type: 'completed'; moves: number; category?: string }>
+  }
   schemaVersion: typeof STATISTICS_SCHEMA_VERSION
   gameId: string
   gamesStarted: number

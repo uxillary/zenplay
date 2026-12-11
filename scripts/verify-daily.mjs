@@ -15,7 +15,7 @@ const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { evaluate, navigate, click, clickText, waitFor, viewport, send } = browser
-const output = new URL('../planning/zenplay-2/evidence/zp07b/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_EVIDENCE_DIR ?? '../planning/zenplay-2/evidence/zp07b/', import.meta.url)
 await mkdir(output, { recursive: true })
 const checks = [], captures = [], layouts = []
 const day = '2026-12-14'

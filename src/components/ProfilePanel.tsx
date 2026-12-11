@@ -93,26 +93,25 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
   return (
     <section className="mx-auto max-w-2xl space-y-5 p-4 md:p-6" aria-labelledby="profile-title">
       <h1 id="profile-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Profile</h1>
-      <p className="text-lg leading-relaxed">A local profile is optional. Your games, saved games, settings and accessibility work without one. It stays private on this device unless you separately choose to connect selected details to an online account.</p>
+      <div className="flex items-center gap-4"><span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[var(--zp-border)] bg-[var(--zp-panel)] font-serif text-3xl">{profile?.displayName.slice(0, 1).toUpperCase() ?? '♧'}</span><div><p className="text-xl font-semibold">{profile?.displayName ?? 'Your games room'}</p><p>Private · Free · Ad-free</p></div></div>
 
       {status ? <p role="status" aria-live="polite">{status}</p> : null}
       {error ? <p id="profile-error" role="alert" className="rounded-lg border border-amber-700 p-3">{error}</p> : null}
 
       {!profile && !editing ? (
         <div className="space-y-4">
-          <p>You do not have a profile on this device.</p>
-          <button ref={createButtonRef} type="button" onClick={startEditing} className="zen-game-button zen-game-button--primary">Create a profile</button>
+          <button ref={createButtonRef} type="button" onClick={startEditing} className="zen-game-button">Add a local name</button>
         </div>
       ) : null}
 
       {profile && !editing ? (
         <div ref={summaryRef} tabIndex={-1} className="space-y-4 rounded-xl border border-zinc-400/70 p-4">
           <h2 className="text-xl font-semibold">{profile.displayName}</h2>
-          <dl className="space-y-2">
+          <details><summary className="cursor-pointer py-3 font-semibold">Local profile details</summary><dl className="space-y-2">
             <div><dt className="font-semibold">Favourite game</dt><dd>{profile.favouriteGameId ? favouriteGame?.name ?? 'A game that is no longer available' : 'Not set'}</dd></div>
             <div><dt className="font-semibold">Profile visibility</dt><dd>Private on this device</dd></div>
             <div><dt className="font-semibold">Profile created on this device</dt><dd><time dateTime={profile.createdAt}>{new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(new Date(profile.createdAt))}</time></dd></div>
-          </dl>
+          </dl></details>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={startEditing} className="zen-game-button">Edit profile</button>
             <button type="button" onClick={() => { setError(''); setConfirmDelete(true) }} className="zen-game-button border border-red-700">Remove local profile</button>
@@ -121,8 +120,8 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
       ) : null}
 
       {profile && !editing ? (
-        <section className="space-y-3 rounded-xl border border-[var(--zp-border)] p-4" aria-labelledby="local-statistics-title">
-          <h2 id="local-statistics-title" className="text-xl font-semibold">Local game statistics</h2>
+        <details className="space-y-3 rounded-xl border border-[var(--zp-border)] p-4">
+          <summary className="cursor-pointer py-2 font-semibold">Game records on this device</summary>
           <p>These are completions recorded in this device’s game statistics.</p>
           {gameCompletions === null ? <p role="status">Loading local statistics…</p> : (() => {
             const completedGames = games.filter((game) => (gameCompletions[game.id] ?? 0) > 0)
@@ -136,16 +135,16 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
               </>
             ) : <p>No local completions recorded yet.</p>
           })()}
-        </section>
+        </details>
       ) : null}
 
       {!editing ? <AccountPanel localProfile={profile} games={games} /> : null}
 
-      {!editing ? <section className="space-y-3 border-t border-[var(--zp-border)] pt-4">
-        <h2 className="text-xl font-semibold">Optional support</h2>
+      {!editing ? <details className="space-y-3 border-t border-[var(--zp-border)] pt-4">
+        <summary className="cursor-pointer py-3 font-semibold">Optional support</summary>
         <p>ZenPlay is free and ad-free. Read about a future supporter experience; nothing can be purchased here.</p>
         <a href="/support/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onOpenSupport() } }} className="zen-game-button">See the support experience preview</a>
-      </section> : null}
+      </details> : null}
 
       {editing ? (
         <form className="space-y-4" onSubmit={saveProfile} aria-describedby={error ? 'profile-error' : undefined}>

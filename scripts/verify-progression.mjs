@@ -15,7 +15,7 @@ const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { navigate, evaluate, waitFor, click, clickText, send, viewport } = browser
-const output = new URL('../planning/zenplay-2/evidence/zp07a/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_EVIDENCE_DIR ?? '../planning/zenplay-2/evidence/zp07a/', import.meta.url)
 await mkdir(output, { recursive: true })
 const checks = []
 const db = (store, key) => evaluate(`new Promise((done,fail)=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result,t=d.transaction(${JSON.stringify(store)}),q=t.objectStore(${JSON.stringify(store)}).get(${JSON.stringify(key)});t.oncomplete=()=>{d.close();done(q.result)};t.onabort=()=>fail(t.error)}})`)
@@ -48,7 +48,7 @@ try {
   await waitFor(async () => (await db('gameSaves', 'fifteen'))?.sessionId === oldSave.sessionId)
   assert.deepEqual((await db('gameSaves', 'fifteen')).state, oldSave.state)
   assert.deepEqual(await db('statistics', 'fifteen'), oldStats)
-  assert.equal(await evaluate(`new Promise(done=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result;done(d.version);d.close()}})`), 3)
+  assert.equal(await evaluate(`new Promise(done=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result;done(d.version);d.close()}})`), 4)
   await solveFifteen(1)
   assert.equal((await progress()).games.fifteen.started, 0, 'restored save does not fabricate a start')
   assert.equal(await evaluate(`!!document.querySelector('.zp-achievement')`), false, 'feedback waits for modal closure')
@@ -57,10 +57,10 @@ try {
   assert.equal(await evaluate(`document.querySelector('.zp-achievement').contains(document.activeElement)`), false, 'no focus theft')
   assert.equal(await evaluate(`document.querySelector('.zp-achievement').parentElement.getAttribute('aria-live')`), 'polite')
   await evaluate(`document.querySelector('[aria-label="Dismiss achievement"]').focus()`)
-  await browser.screenshot(new URL('achievement-desktop.png', output))
+  if (process.env.ZENPLAY_TEST_CAPTURES !== '0') await browser.screenshot(new URL('achievement-desktop.png', output))
   await viewport(390, 844)
   await evaluate(`document.documentElement.classList.add('dark','reduced-motion')`)
-  await browser.screenshot(new URL('achievement-phone.png', output))
+  if (process.env.ZENPLAY_TEST_CAPTURES !== '0') await browser.screenshot(new URL('achievement-phone.png', output))
   for (const width of [320,390,768,1440]) {
     await viewport(width, 1000)
     assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth+1`))
@@ -78,7 +78,7 @@ try {
   await waitFor(`!document.querySelector('.zp-achievement')`)
   assert.equal(await evaluate(`!!document.querySelector('.zp-achievement')`), false)
   await evaluate(`document.documentElement.classList.remove('dark','reduced-motion')`)
-  checks.push('Database V1→V2 preserves exact schema-1 save/statistics; real two-slide completion; polite deferred feedback, no focus theft, keyboard dismissal, both themes, 320–1440, reduced motion, forced colours; two captures')
+  checks.push('Database upgrade preserves exact schema-1 save/statistics; real two-slide completion; polite deferred feedback, no focus theft, keyboard dismissal, both themes, 320–1440, reduced motion, forced colours')
 
   // Offline replays, including old A after newer B, must not earn extra credit.
   await waitFor(`navigator.serviceWorker.getRegistration().then(registration=>!!registration?.active)`)
@@ -239,8 +239,9 @@ try {
 
   const errors = browser.events.filter(event => event.method === 'Runtime.exceptionThrown')
   assert.deepEqual(errors, [])
-  await writeFile(new URL('checks.json', output), JSON.stringify({ checks, captures: ['achievement-desktop.png','achievement-phone.png'], errors, games: afterAppearance.games }, null, 2))
-  console.log(`PASS ZP07A: ${checks.length} browser checks; all eight event integrations; offline, upgrade, replay, failure and accessible feedback. Two captures.`)
+  const captures = process.env.ZENPLAY_TEST_CAPTURES === '0' ? [] : ['achievement-desktop.png','achievement-phone.png']
+  await writeFile(new URL('checks.json', output), JSON.stringify({ checks, captures, errors, games: afterAppearance.games }, null, 2))
+  console.log(`PASS ZP07A: ${checks.length} browser checks; all eight event integrations; offline, upgrade, replay, failure and accessible feedback. ${captures.length} captures.`)
 } catch (error) {
   console.error('Progression browser state', await evaluate(`({url:location.href,body:document.body.textContent.slice(-1200)})`))
   throw error
