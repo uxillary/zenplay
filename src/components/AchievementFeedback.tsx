@@ -1,3 +1,4 @@
+import { audio } from '../audio/service'
 import { useEffect, useRef, useState } from 'react'
 import { achievements } from '../progression/catalogue'
 import { subscribeProgression } from '../progression/service'
@@ -11,6 +12,7 @@ export const AchievementFeedback = ({ onCabinet, onCollections }: { onCabinet?: 
   const [queue, setQueue] = useState<{ ids: string[]; rewardIds: string[] }[]>([])
   const seen = useRef(new Set<string>())
   const [unavailable, setUnavailable] = useState(false)
+  const sounded = useRef(new WeakSet<object>())
   const [paused, setPaused] = useState(false)
   const [canShow, setCanShow] = useState(false)
   const current = achievements.find(achievement => achievement.id === queue[0]?.ids[0])
@@ -37,6 +39,13 @@ export const AchievementFeedback = ({ onCabinet, onCollections }: { onCabinet?: 
     update()
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update) }
   }, [])
+
+  useEffect(() => {
+    const notice = queue[0]
+    if (!notice || !canShow || sounded.current.has(notice)) return
+    sounded.current.add(notice)
+    audio.play(notice.rewardIds.length ? 'reward' : 'achievement')
+  }, [queue, canShow])
 
   useEffect(() => {
     if ((!current && !reward) || paused || !canShow) return

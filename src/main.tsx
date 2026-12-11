@@ -1,3 +1,4 @@
+import './styles/audio.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/tailwind.css'
@@ -24,7 +25,10 @@ const application = (
   </StrictMode>
 )
 
-if (import.meta.env.DEV && window.location.pathname === '/dev/rewards/') {
+if (import.meta.env.DEV && window.location.pathname === '/dev/audio/') {
+  document.title = 'Sound audition · development only'
+  void import('./audio/DevelopmentAudio').then(({ DevelopmentAudio }) => createRoot(root).render(<StrictMode><DevelopmentAudio /></StrictMode>))
+} else if (import.meta.env.DEV && window.location.pathname === '/dev/rewards/') {
   document.title = 'Collections inspection · development only'
   const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement('meta'))
   robots.setAttribute('name', 'robots'); robots.setAttribute('content', 'noindex,nofollow')

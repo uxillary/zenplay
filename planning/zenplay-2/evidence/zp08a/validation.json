@@ -1,0 +1,58 @@
+{
+  "milestone": "ZP08A",
+  "date": "2026-12-11",
+  "branch": "main (existing checkout; unchanged)",
+  "status": "Implemented locally; owner listening/functional acceptance pending",
+  "checks": [
+    {
+      "command": "npm test",
+      "result": "PASS: 286 tests"
+    },
+    {
+      "command": "node --test --experimental-strip-types src/audio/audio.test.ts",
+      "result": "PASS: 6 tests; final explicit-preview replacement also verified"
+    },
+    {
+      "command": "npm run assets:audio",
+      "result": "PASS: six unchanged WAV masters, 209067 bytes; provenance with PCM measurements and hashes"
+    },
+    {
+      "command": "npm run lint",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS: TypeScript project build, SSR/client build and prompt-update PWA; 352 precache entries; no audio precache"
+    },
+    {
+      "command": "npm run test:audio",
+      "result": "PASS: all eight games, actual Web Audio source playback, opt-in, preview, mute/persistence, background suspension, missing/unsupported fallback, offline worker and unsupported context; no runtime exceptions"
+    },
+    {
+      "command": "ZENPLAY_DESIGN_EVIDENCE=../planning/zenplay-2/evidence/zp08a/solitaire-design/ ZENPLAY_DESIGN_CAPTURES=0 npm run test:solitaire-design",
+      "result": "PASS: eight grouped permanent design checks, no new Solitaire captures"
+    },
+    {
+      "command": "ZENPLAY_GAMEPLAY_EVIDENCE=../planning/zenplay-2/evidence/zp08a/gameplay/ npm run test:gameplay",
+      "result": "PASS: real input, saves, modals, reflow, Mahjong, all eight shells and offline"
+    },
+    {
+      "command": "npm run test:seo-browser",
+      "result": "PASS: all eight games, saves/statistics/metadata, offline all routes, waiting worker/Later/explicit update; zero runtime errors and warnings"
+    },
+    {
+      "command": "npm run verify:seo",
+      "result": "PASS: 17 documents, aliases, 404, local noindex, HTML cache revisions and lazy assets"
+    }
+  ],
+  "screenshots": [
+    "sound-settings-phone.png",
+    "audition-desktop.png"
+  ],
+  "notes": [
+    "Concurrent initial CDP attempts timed out; isolated sequential reruns passed.",
+    "Visibility is simulated; physical OS interruption/device audio comfort and owner listening remain acceptance tasks.",
+    "Initial procedural playback needs only cached application code, no sound files. Future owner replacement files still require per-file codec/cache/device verification.",
+    "No commit, push, merge, deploy, publication, ambient collection, paid audio or ZP08B work."
+  ]
+}

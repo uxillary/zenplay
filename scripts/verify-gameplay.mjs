@@ -13,7 +13,7 @@ const { evaluate, navigate, viewport, send, waitFor } = browser
 const dismissAwards = async () => { for(let i=0;i<8&&await evaluate(`!!document.querySelector('button[aria-label="Dismiss achievement"]')`);i++)await browser.click('button[aria-label="Dismiss achievement"]') }
 const click = async (...args) => { await dismissAwards();await browser.click(...args) }
 const clickText = async (...args) => { await dismissAwards();await browser.clickText(...args) }
-const output = new URL('../planning/zenplay-2/evidence/zp03/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_GAMEPLAY_EVIDENCE || '../planning/zenplay-2/evidence/zp03/', import.meta.url)
 await mkdir(output, { recursive: true })
 const results = []
 const key = async (key, code = key, extra = {}) => {

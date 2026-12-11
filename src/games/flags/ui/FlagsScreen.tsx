@@ -1,3 +1,5 @@
+import { audio } from '../../../audio/service'
+import { useCompletionSound } from '../../../audio/useCompletionSound'
 import { useEffect, useRef, useState } from 'react'
 import { continueFlagsPractice, continueFlagsRound, createFlagsGameState, createFlagsPracticeState, getReverseFlagOptionStatus, ROUND_LENGTH, submitFlagsAnswer, submitFlagsPracticeAnswer, type FlagsGameState, type FlagsPracticeState } from '../model/engine'
 import { FLAG_REGIONS, getCountriesForRegion, type FlagRegion } from '../model/countries'
@@ -39,6 +41,7 @@ export const FlagsScreen = ({ onBack }: Props) => {
   const complete = session?.mode === 'practice'
     ? session.game.complete
     : session ? session.game.index >= ROUND_LENGTH : false
+  useCompletionSound(Boolean(complete))
   const feedback = game?.feedback ?? null
   const learningHook = feedback ? getFlagMemoryHook(feedback.answer.id) : undefined
   const question = session?.mode === 'practice'
@@ -81,12 +84,16 @@ export const FlagsScreen = ({ onBack }: Props) => {
   const endSession = () => setSession(null)
 
   const answer = (id: string) => {
-    setSession((current) => {
-      if (!current || current.game.feedback) return current
-      return current.mode === 'practice'
-        ? { ...current, game: submitFlagsPracticeAnswer(current.game, id) }
-        : { ...current, game: submitFlagsAnswer(current.game, id) }
-    })
+    if (!session || session.game.feedback) return
+    if (session.mode === 'practice') {
+      const game = submitFlagsPracticeAnswer(session.game, id)
+      audio.play(game.feedback?.correct ? 'quiz-correct' : 'quiz-incorrect')
+      setSession({ ...session, game })
+    } else {
+      const game = submitFlagsAnswer(session.game, id)
+      audio.play(game.feedback?.correct ? 'quiz-correct' : 'quiz-incorrect')
+      setSession({ ...session, game })
+    }
   }
   const next = () => {
     setSession((current) => {

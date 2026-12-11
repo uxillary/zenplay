@@ -34,7 +34,9 @@
     "assets:rewards": "node --experimental-strip-types scripts/process-reward-artwork.mjs",
     "test:reward-artwork": "node --test --experimental-strip-types scripts/process-reward-artwork.test.mjs",
     "test:rewards": "node --experimental-strip-types scripts/verify-rewards.mjs",
-    "test:visual-first": "node --experimental-strip-types scripts/verify-visual-first.mjs"
+    "test:visual-first": "node --experimental-strip-types scripts/verify-visual-first.mjs",
+    "assets:audio": "node --experimental-strip-types scripts/export-audio-masters.mjs",
+    "test:audio": "node --experimental-strip-types scripts/verify-audio.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.100.0",

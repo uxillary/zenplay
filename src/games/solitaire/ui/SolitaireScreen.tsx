@@ -1,3 +1,5 @@
+import { audio } from '../../../audio/service'
+import { useCompletionSound } from '../../../audio/useCompletionSound'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
@@ -420,8 +422,11 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
     setInvalidMove(true)
   }
 
+  useCompletionSound(isWin(state), ready)
+
   const applyLegalMove = (move: Move) => {
     if (!isValidMove(state, move)) return false
+    audio.play('card-move')
     dispatch({ type: 'move', move })
     dismissHint()
     const target = move.to.type === 'tableau' ? `tableau column ${move.to.index + 1}`
@@ -451,6 +456,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
   }
 
   const deal = () => {
+    if (state.stock.length || state.waste.length) audio.play('card-turn')
     dispatch({ type: 'deal', drawCount: gameDrawMode === 'three' ? 3 : 1 })
     setActionMessage('')
     dismissHint()

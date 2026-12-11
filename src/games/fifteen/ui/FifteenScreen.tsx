@@ -1,3 +1,5 @@
+import { audio } from '../../../audio/service'
+import { useCompletionSound } from '../../../audio/useCompletionSound'
 import type { ChallengePort } from '../../../daily/session'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
@@ -35,6 +37,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
   const persistenceQueue = useRef<Promise<void>>(Promise.resolve())
   const completedSession = useRef<string | null>(null)
   const complete = isFifteenSolved(state)
+  useCompletionSound(complete, ready)
   const hasProgress = state.moves > 0 && !complete
 
   useEffect(() => {
@@ -137,6 +140,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
     const next = moveFifteenTile(state, index)
     if (next === state) { setAnnouncement('Choose a tile beside the empty space.'); return }
     boardRef.current?.querySelectorAll<HTMLButtonElement>('[data-tile]').forEach((tile) => previousPositions.current.set(tile.dataset.tile ?? '', tile.getBoundingClientRect()))
+    audio.play('piece-move')
     const movedTile = state.tiles[index]
     const solved = isFifteenSolved(next)
     pendingFocusTile.current = solved ? null : movedTile

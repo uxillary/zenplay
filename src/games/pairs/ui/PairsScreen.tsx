@@ -1,3 +1,5 @@
+import { audio } from '../../../audio/service'
+import { useCompletionSound } from '../../../audio/useCompletionSound'
 import type { ChallengePort } from '../../../daily/session'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
@@ -123,6 +125,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
   }, [])
 
   const complete = isPairsComplete(state)
+  useCompletionSound(complete, ready)
   const hasProgress = !complete && (state.turns > 0 || state.matchedPairIds.length > 0 || state.revealedCardIds.length > 0)
 
   const clearTransientTimers = () => {
@@ -164,6 +167,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
     if (!ready || mismatchLocked.current || activeHint.current) return
     const result = revealPairCard(boardStateRef.current, cardId)
     if (result.result === 'ignored') return
+    audio.play(result.result === 'match' ? 'match' : 'card-turn')
     boardStateRef.current = result.state
     dispatch({ type: 'replace', state: result.state })
     if (result.result === 'first') {

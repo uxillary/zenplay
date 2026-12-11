@@ -1,3 +1,4 @@
+import { AudioControls } from './AudioControls'
 import type { AppSettings } from '../lib/settings'
 import { RewardChoices } from './RewardChoices'
 
@@ -68,6 +69,8 @@ export const SettingsPanel = ({ settings, onChange, embedded = false }: Props) =
       ]} />
       <ToggleRow label="High contrast" checked={settings.highContrast} onChange={(value) => onChange('highContrast', value)} />
     </section>
+
+    <AudioControls />
 
     <section aria-labelledby="interaction-heading" className="space-y-3 border-t border-zinc-400/70 pt-4">
       <h2 id="interaction-heading" className="text-xl font-semibold">Interaction</h2>

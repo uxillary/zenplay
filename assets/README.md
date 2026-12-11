@@ -1,5 +1,7 @@
 # Original game media
 
+**ZP08A audio:** [exact event IDs, retained WAV masters, delivery/optimisation/provenance and offline workflow](AUDIO.md). Initial playback uses original lazy procedural recipes; final owner collection remains ZP08B.
+
 Keep editable masters and provenance/licence notes under `assets/source/<game>/<pack>/`; ship optimised browser files under the existing `public/cards/`, `public/flags/`, `public/icons/` or future `public/<game>/<pack>/`, `public/textures/`, `public/backgrounds/`, `public/audio/{effects,ambient}/`. `assets/generated/` remains build tooling output. Do not put images or audio in engine state, saved games or statistics.
 
 Use lowercase hyphenated pack names and descriptive stable filenames. UI code resolves assets by a pack descriptor; game models retain semantic IDs. Solitaire's `ui/artworkPack.ts` supplies the existing court directory and format, and `--zen-card-back-image` already swaps backs. Pips, corner indices and the simplified/large-print fallback stay independent. Mahjong's `MahjongTileFace` and Pairs' `PairFaceIcon` already isolate visuals from matching rules; future art belongs behind those renderers, keyed by current tile/piece identity. No new asset selector or stored pack setting in ZP03.

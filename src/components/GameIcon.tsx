@@ -1,5 +1,7 @@
 // Shared stroke vocabulary. Labels remain text, never baked into artwork.
 const paths = {
+  sound: <><path d="m11 4-6 5H2v6h3l6 5V4Z" /><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /></>,
+  muted: <><path d="m11 4-6 5H2v6h3l6 5V4Z" /><path d="m16 9 6 6m0-6-6 6" /></>,
   new: <path d="M12 5v14M5 12h14" />,
   undo: <path d="m8 3-5 5 5 5M3 8h10a7 7 0 0 1 0 14" />,
   hint: <path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z" />,

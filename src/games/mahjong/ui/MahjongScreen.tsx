@@ -1,3 +1,5 @@
+import { audio } from '../../../audio/service'
+import { useCompletionSound } from '../../../audio/useCompletionSound'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -52,6 +54,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
   const queue = useRef<Promise<void>>(Promise.resolve())
   const hintTimer = useRef<number | null>(null)
   const complete = isMahjongComplete(state)
+  useCompletionSound(complete, ready)
   const pairs = getAvailableMahjongPairs(state)
   const freeIds = new Set(state.tiles.filter(tile => isMahjongTileFree(tile, state.tiles)).map(tile => tile.id))
   const focusTileId = focusId && state.tiles.some((tile) => tile.id === focusId && !tile.removed && isMahjongTileFree(tile, state.tiles))
@@ -146,11 +149,12 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     }
     setFocusId(tile.id)
     setHinted([])
-    if (!selected) { setSelected(tile.id); setAnnouncement(`${getMahjongAccessibleName(tile)} selected. Choose a matching free tile.`); return }
+    if (!selected) { audio.play('tile-select'); setSelected(tile.id); setAnnouncement(`${getMahjongAccessibleName(tile)} selected. Choose a matching free tile.`); return }
     if (selected === tile.id) { setSelected(null); setAnnouncement('Selection cleared.'); return }
     const first = state.tiles.find((candidate) => candidate.id === selected)
     if (first && first.matchKey === tile.matchKey) {
       const next = removeMahjongPair(state, first.id, tile.id)
+      audio.play('match')
       setLeaving([first.id, tile.id])
       setNewlyFree(next.tiles.filter(item => !freeIds.has(item.id) && isMahjongTileFree(item, next.tiles)).map(item => item.id))
       setFeedback({ kind: 'match', ids: [first.id, tile.id] })

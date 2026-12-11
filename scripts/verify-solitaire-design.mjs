@@ -7,7 +7,7 @@ import { openBrowser, pause } from '../planning/zenplay-2/tools/browser.mjs'
 
 const before = process.argv.includes('--before')
 const phase = before ? 'before' : 'after'
-const output = new URL(`../planning/zenplay-2/evidence/solitaire-recovery/${phase}/`, import.meta.url)
+const output = new URL(process.env.ZENPLAY_DESIGN_EVIDENCE || `../planning/zenplay-2/evidence/solitaire-recovery/${phase}/`, import.meta.url)
 await mkdir(output, { recursive: true })
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } })
 await server.listen()
@@ -15,7 +15,7 @@ const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { evaluate, navigate, viewport, send, waitFor, clickText } = browser
 const results = []
-const shot = name => browser.screenshot(new URL(`${name}.png`, output))
+const shot = name => process.env.ZENPLAY_DESIGN_CAPTURES === '0' ? Promise.resolve() : browser.screenshot(new URL(`${name}.png`, output))
 const open = async () => {
   await navigate(`${origin}/games/solitaire/`)
   await waitFor(`!!document.querySelector('.zen-solitaire-table')`)
@@ -144,7 +144,7 @@ try {
     await shot(`long-${width}`)
     if(!before)await assertComposition()
     if(!before && width===390) {
-      await browser.screenshot(new URL('long-full-390.png',output),true)
+      if (process.env.ZENPLAY_DESIGN_CAPTURES !== '0') await browser.screenshot(new URL('long-full-390.png',output),true)
       await evaluate(`document.querySelector('[data-solitaire-drop="tableau:0"] .absolute:last-of-type')?.scrollIntoView({block:'end'})`)
       await evaluate(`window.scrollTo(0,document.documentElement.scrollHeight)`)
       await shot('long-bottom-390')

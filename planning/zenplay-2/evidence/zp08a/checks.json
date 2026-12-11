@@ -1,0 +1,88 @@
+{
+  "checks": [
+    "Silent default; touch/keyboard enable and volume preview; persistence without autoplay; mute; hidden ambient control; 320–1440px and 100/200/400% text without overflow",
+    "Development audition uses real Web Audio; simulated visibility suspension, no background catch-up; missing/unsupported file formats fall back to original synthesis",
+    "Actual input across eight games produces semantic sound and real source playback; Pairs/Mahjong matching, Word Search discovery, quiz result, final move/completion and deferred achievement/reward notice covered",
+    "Production worker offline reload and gameplay audio after cached application shell, persisted mute, zero audio files precached; initial procedural set needs no audio fetch or decoding",
+    "Unsupported AudioContext reports concise status and keeps settings/gameplay usable"
+  ],
+  "playback": {
+    "solitaire": {
+      "events": [
+        "card-turn"
+      ],
+      "created": 1,
+      "starts": 1,
+      "decodes": 0,
+      "state": "running"
+    },
+    "sudoku": {
+      "events": [
+        "number-place"
+      ],
+      "created": 1,
+      "starts": 1,
+      "decodes": 0,
+      "state": "running"
+    },
+    "pairs": {
+      "events": [
+        "card-turn",
+        "match"
+      ],
+      "created": 1,
+      "starts": 2,
+      "decodes": 0,
+      "state": "running"
+    },
+    "word-search": {
+      "events": [
+        "word-found"
+      ],
+      "created": 1,
+      "starts": 1,
+      "decodes": 0,
+      "state": "running"
+    },
+    "mahjong": {
+      "events": [
+        "tile-select",
+        "match"
+      ],
+      "created": 1,
+      "starts": 2,
+      "decodes": 0,
+      "state": "running"
+    },
+    "noughts-crosses": {
+      "events": [
+        "piece-move"
+      ],
+      "created": 1,
+      "starts": 1,
+      "decodes": 0,
+      "state": "running"
+    },
+    "flags": {
+      "events": [
+        "quiz-correct"
+      ],
+      "created": 1,
+      "starts": 1,
+      "decodes": 0,
+      "state": "running"
+    },
+    "fifteen": {
+      "events": [
+        "piece-move",
+        "piece-move",
+        "complete"
+      ],
+      "created": 1,
+      "starts": 3,
+      "decodes": 0,
+      "state": "running"
+    }
+  },
+  "errors": []
+}

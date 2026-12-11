@@ -1,3 +1,5 @@
+import { audio } from '../../../audio/service'
+import { useCompletionSound } from '../../../audio/useCompletionSound'
 import type { ChallengePort } from '../../../daily/session'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
@@ -89,6 +91,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
   const puzzle = useMemo(() => findSudokuPuzzle(state.puzzleId), [state.puzzleId])
   const conflicts = useMemo(() => getConflictingCells(state.values), [state.values])
   const complete = Boolean(puzzle && isSudokuComplete(state, puzzle))
+  useCompletionSound(complete, ready)
 
   // An optional, quiet visit timer. Never infer playing time from a save's age.
   useEffect(() => {
@@ -165,9 +168,11 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     }
     if (notesMode) {
       if (state.values[selectedCell] !== 0) { setMessage('Erase this entry before adding pencil notes.'); return }
+      audio.play('number-place')
       dispatch({ type: 'note', cell: selectedCell, value })
       setMessage(`Note ${value} ${state.notes[selectedCell].includes(value) ? 'removed' : 'added'}.`)
     } else {
+      if (state.values[selectedCell] !== value) audio.play('number-place')
       dispatch({ type: 'value', cell: selectedCell, value })
       setMessage(`Entered ${value} in row ${Math.floor(selectedCell / 9) + 1}, column ${selectedCell % 9 + 1}.`)
     }

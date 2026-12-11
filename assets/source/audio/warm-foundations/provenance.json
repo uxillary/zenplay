@@ -1,0 +1,108 @@
+{
+  "pack": "warm-foundations",
+  "creator": "Codex for ZenPlay",
+  "date": "2026-12-11",
+  "rights": "Original procedural synthesis produced for this repository; no third-party samples",
+  "tool": "src/audio/synthesis.ts; deterministic seed 173; 48 kHz mono 24-bit PCM",
+  "recipeSha256": "9aa6409014f5da3ba6093080d8318ae97831324178bc1fe0d3cda1b41d4a8e23",
+  "optimisation": "None: browser playback lazily synthesises these exact recipes; archived PCM WAVs are never shipped",
+  "reviewStatus": "ZP08A owner listening acceptance pending; replaceable placeholders",
+  "entries": [
+    {
+      "recipe": "brush",
+      "file": "brush.wav",
+      "events": [
+        "card-move"
+      ],
+      "bytes": 20207,
+      "duration": 0.14002083333333334,
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 1,
+      "peakDbfs": -8.47,
+      "rmsDbfs": -25.68,
+      "sha256": "2b6085a96521d245429235b94e0526d00807d214e8ee54b9c6cffb9b92bf7be0"
+    },
+    {
+      "recipe": "paper",
+      "file": "paper.wav",
+      "events": [
+        "card-turn",
+        "quiz-incorrect"
+      ],
+      "bytes": 13004,
+      "duration": 0.09,
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 1,
+      "peakDbfs": -9.38,
+      "rmsDbfs": -25.96,
+      "sha256": "bdb9fcaa5969fc2361b21076d0b63157dc169c1c9db22134057d94b609ce2c4b"
+    },
+    {
+      "recipe": "tap",
+      "file": "tap.wav",
+      "events": [
+        "tile-select",
+        "number-place"
+      ],
+      "bytes": 13004,
+      "duration": 0.09,
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 1,
+      "peakDbfs": -17.21,
+      "rmsDbfs": -29.09,
+      "sha256": "cd030d0b1cfd20512360f98ab23f3192664f8667a5919b0311a83a72a713d6aa"
+    },
+    {
+      "recipe": "match",
+      "file": "match.wav",
+      "events": [
+        "match",
+        "word-found",
+        "quiz-correct"
+      ],
+      "bytes": 46124,
+      "duration": 0.32,
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 1,
+      "peakDbfs": -12.86,
+      "rmsDbfs": -29.99,
+      "sha256": "bd2581076761fad87a45d51370f1b97b2e379e60db4577075c8e2a1b91885bd6"
+    },
+    {
+      "recipe": "wood",
+      "file": "wood.wav",
+      "events": [
+        "piece-move"
+      ],
+      "bytes": 13004,
+      "duration": 0.09,
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 1,
+      "peakDbfs": -17.24,
+      "rmsDbfs": -29.14,
+      "sha256": "267073d8f4b8336052395ab9b80502f39facc3e6a20e4ff4aaf837785eb673d4"
+    },
+    {
+      "recipe": "resolve",
+      "file": "resolve.wav",
+      "events": [
+        "complete",
+        "achievement",
+        "reward"
+      ],
+      "bytes": 103724,
+      "duration": 0.72,
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 1,
+      "peakDbfs": -12.42,
+      "rmsDbfs": -31.22,
+      "sha256": "4eba7db9df9998110dd39b80ee47aa0f8ae7c08089a937ec74c43d48454e635e"
+    }
+  ]
+}

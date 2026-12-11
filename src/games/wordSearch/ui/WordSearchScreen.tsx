@@ -1,3 +1,5 @@
+import { audio } from '../../../audio/service'
+import { useCompletionSound } from '../../../audio/useCompletionSound'
 import type { ChallengePort } from '../../../daily/session'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 import { trackGameWrites } from '../../../persistence/pendingWrites'
@@ -109,12 +111,15 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
   }, [showRules])
   useEffect(() => () => { if (hintTimer.current !== null) window.clearTimeout(hintTimer.current) }, [])
 
+  useCompletionSound(showCompletion, ready)
+
   const submitSelection = (first: WordSearchCell, last: WordSearchCell) => {
     const result = selectWord(puzzle, state, first, last)
     setStart(null); setEnd(null); setHint(null)
     if (result.result === 'invalid') setMessage('Those letters do not make a listed word. Try another selection.')
     else if (result.result === 'already-found') setMessage(`${result.word} has already been found.`)
     else {
+      audio.play('word-found')
       setState(result.state)
       setLastFound(result.word ?? null)
       setMessage(result.result === 'complete' ? `Found ${result.word}. You did it.` : `Found ${result.word}.`)

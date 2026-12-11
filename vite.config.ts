@@ -15,7 +15,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       configureServer(server) {
         server.middlewares.use(async (request, response, next) => {
           const path = request.url?.split('?')[0]
-          if (path !== '/dev/solitaire-artwork/' && path !== '/dev/rewards/') return next()
+          if (path !== '/dev/solitaire-artwork/' && path !== '/dev/rewards/' && path !== '/dev/audio/') return next()
           response.setHeader('X-Robots-Tag', 'noindex, nofollow')
           response.setHeader('Content-Type', 'text/html')
           response.end(await server.transformIndexHtml(path, '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>'))
@@ -80,6 +80,11 @@ export default defineConfig(({ isSsrBuild }) => ({
         // Only exact static-page aliases use a network fallback. No API URL or
         // wildcard navigation rule is cached; canonical pages use precache routing.
         runtimeCaching: [{
+          // Opt-in playback is the only requester. Never precache sound collections.
+          urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/audio\/effects\/[a-z0-9/-]+\.(?:opus|mp3)$/.test(url.pathname),
+          handler: 'CacheFirst' as const,
+          options: { cacheName: 'zenplay-audio-effects-v1', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 24, maxAgeSeconds: 31536000 } },
+        }, {
           urlPattern: new RegExp(`^https?://[^/]+/icons/games/(?:${gameCatalogue.map(game => game.id).join('|')})/icon-512(?:-maskable)?\\.png$`),
           // Prefer refreshed artwork after updates; retain the last copy offline.
           handler: 'NetworkFirst' as const,

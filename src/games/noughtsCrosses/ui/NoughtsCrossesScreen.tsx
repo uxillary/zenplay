@@ -1,3 +1,5 @@
+import { audio } from '../../../audio/service'
+import { useCompletionSound } from '../../../audio/useCompletionSound'
 import { useEffect, useRef, useState } from 'react'
 import type { AppSettings } from '../../../lib/settings'
 import { createSessionId } from '../../../persistence/gameSave'
@@ -58,6 +60,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
       const index = chooseComputerMove(state, difficulty)
       if (index !== null) {
         const next = makeNoughtsMove(state, index)
+        audio.play('piece-move')
         setState(next)
         setAnnouncement(next.status === 'playing' ? 'Computer placed a nought. Crosses’ turn.' : next.status === 'draw' ? 'Computer placed a nought. It’s a draw.' : 'Computer placed a nought. Noughts win.')
       }
@@ -100,11 +103,14 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
     setAnnouncement('Crosses’ turn.')
   }
 
+  useCompletionSound(state.status !== 'playing')
+
   const play = (index: number) => {
     if (inputLocked.current || computerPending || state.status !== 'playing' || mode === 'computer' && state.currentPlayer === 'O') return
     const next = makeNoughtsMove(state, index)
     if (next === state) return
     if (mode === 'computer' && next.status === 'playing') inputLocked.current = true
+    audio.play('piece-move')
     setState(next)
     if (next.status === 'playing') setAnnouncement(playerMessage(next.currentPlayer, mode))
     else setAnnouncement(next.status === 'draw' ? 'It’s a draw.' : `${next.winner === 'X' ? 'Crosses' : 'Noughts'} win.`)

@@ -1,8 +1,8 @@
 # ZenPlay 2.0 — prioritised ZP01–ZP12 programme
 
-**Solitaire recovery gate:** The [permanent Solitaire design contract](../../context/SOLITAIRE_DESIGN_CONTRACT.md) protects the approved M19G.2/M19I mobile composition across every later milestone. See [recovery report](SOLITAIRE_RECOVERY.md). Simplified is the recommended default; collection/equipment, print and contrast remain independent. Stop for owner visual approval of the recovery; this does not authorise ZP08 or commit/push/deployment.
+**Solitaire recovery gate:** The [permanent Solitaire design contract](../../context/SOLITAIRE_DESIGN_CONTRACT.md) protects the approved M19G.2/M19I mobile composition across every later milestone. See [recovery report](SOLITAIRE_RECOVERY.md). Simplified is the recommended default; collection/equipment, print and contrast remain independent. The recovery visual gate remains open; the ZP08A brief separately authorises audio foundations without closing it. No commit/push/deployment.
 
-**ZP07E is the current local delivery for owner acceptance. The E brief authorises proceeding from D; this is approval to proceed, not formal D visual acceptance. The earlier C approval-to-proceed distinction and unconfirmed A acceptance remain; B remains approved/committed.** Earlier ZP05/ZP06 acceptances remain. Classic/Heritage stay free; ZP04B/C retains provisional implementation acceptance. See [E delivery/comparisons](ZP07E.md), [permanent visual-first guidance](design-principles.md), [polish backlog](ZP05C.md) and [production indexing findings](ZP02.md). Stop after E; ZP08 is unstarted. No commit, push, merge, deployment or publication.
+**ZP07E is owner approved, explicitly confirmed in the ZP08A brief on 11 December 2026. ZP08A is the current local delivery for owner listening and functional acceptance; ZP08B remains unstarted. Earlier ZP07A acceptance remains unconfirmed; C/D approval to proceed does not silently close their separate visual gates. B remains approved/committed.** Earlier ZP05/ZP06 acceptances, free Classic/Heritage and provisional ZP04B/C implementation acceptance remain. See [ZP08A delivery](ZP08A.md), [E delivery/comparisons](ZP07E.md), [permanent visual-first guidance](design-principles.md) and [production indexing findings](ZP02.md). Stop after ZP08A; no commit, push, merge, deployment or publication.
 
 ## Dependency and priority map
 
@@ -68,7 +68,7 @@ The original **ZP05D Flags implementation scope is consolidated into the complet
 
 **Verified scope and remaining gates:** see ZP06 for focused browser evidence and the final build/regression results. G6 covers first-visit/returning-player visual review. Physical devices, assistive technology/older-player comfort, artwork provenance, production indexing/privacy and release-level installed-PWA/two-release acceptance remain open. G6 visual acceptance is closed; stop next at ZP07A for owner acceptance. No deploy, publication, push or merge.
 
-The independent welcome/continue/shelf/library/journey/support sections leave a composition boundary for ZP07 without rendering placeholders. A supplies progression, B is accepted, C/D supply personal collections, and the owner authorised visual-first polish in E. E is implemented for review; ZP08 remains unstarted.
+The independent welcome/continue/shelf/library/journey/support sections leave a composition boundary for ZP07 without rendering placeholders. A supplies progression, B is accepted, C/D supply personal collections, and the owner authorised visual-first polish in E. E is now explicitly owner approved; ZP08A is implemented for listening/functional acceptance, with ZP08B unstarted.
 
 ### Earlier foundation notes
 
@@ -82,7 +82,7 @@ The independent welcome/continue/shelf/library/journey/support sections leave a 
 
 ## ZP07 — Daily challenges and progression
 
-**Priority:** P2. **Current gate:** stop after [ZP07E](ZP07E.md) for owner acceptance; do not begin ZP08. The owner approved proceeding from D, separately from formal visual acceptance; the same earlier distinction for C remains. B remains approved/committed; A acceptance remains unconfirmed. Local-first, private, optional; no account, backend, streak loss, scarcity or commercial rewards.
+**Priority:** P2. **Current gate:** ZP07E is owner approved in the ZP08A brief (11 December 2026); ZP08A is separately authorised and delivered for acceptance. Earlier unconfirmed gates remain open. The owner approved proceeding from D, separately from formal visual acceptance; the same earlier distinction for C remains. B remains approved/committed; A acceptance remains unconfirmed. Local-first, private, optional; no account, backend, streak loss, scarcity or commercial rewards.
 
 | Stage | Scope and acceptance |
 | --- | --- |
@@ -90,7 +90,7 @@ The independent welcome/continue/shelf/library/journey/support sections leave a 
 | ZP07B — Daily Table | Owner approved and committed, confirmed in the ZP07C brief on 10 December 2026. Three dated challenges rotating across Sudoku, Word Search, Pairs and Fifteen; UTC archive, separate saves, offline play and cumulative tables. Solitaire/Mahjong excluded. |
 | ZP07C — Achievement Cabinet and Playing Journal | Implemented and committed. Owner requested the next milestone in the D brief: approval to proceed recorded, without claiming independently verified visual acceptance. 27 achievements, truthful Journal and artwork pipeline. [Delivery](ZP07C.md). |
 | ZP07D — Collectible rewards and personalisation collections | Implemented and committed as `c2848ec`. The owner approved proceeding to E, without confirming formal D visual acceptance. Eight usable accessories, durable ownership/equipment and in-game selectors remain. [Delivery/specifications](ZP07D.md). Free content and all release gates remain. |
-| ZP07E — Visual-first experience and progression polish | Implemented for owner acceptance: quieter Home, illustrated Daily calendar, emblem-led Cabinet, compact genuine Journal, object-led Collections, concise appearance/completion/unlock feedback. Permanent guidance and three owner-art requests recorded. All 27 requirements and eight rewards retained. [Delivery/comparisons](ZP07E.md). Stop before ZP08. |
+| ZP07E — Visual-first experience and progression polish | Owner approved in the ZP08A brief, 11 December 2026: quieter Home, illustrated Daily calendar, emblem-led Cabinet, compact genuine Journal, object-led Collections, concise appearance/completion/unlock feedback. Permanent guidance and three owner-art requests recorded. All 27 requirements and eight rewards retained. [Delivery/comparisons](ZP07E.md). Acceptance closes E only; earlier A/C/D distinctions remain. |
 
 **Gate G7:** owner acceptance at each stage and explicit approval of challenge/reward rules, archive scope and no-pressure copy. Future sync remains ZP09, commerce ZP11. All earlier release gates remain open; no deploy, publish or merge.
 
@@ -99,6 +99,8 @@ The independent welcome/continue/shelf/library/journey/support sections leave a 
 **Priority:** P2. **Depends:** approved direction, motion/state vocabulary and content budgets. Introduce a small consistent sound set and subtle animation; ambience is optional and independently controlled.
 
 **Reuse:** shared settings and event boundaries. **Acceptance:** no autoplay, mute/volume/remembered preference, browser audio unlock after gesture, suspension in background, no stacked noise, no sound-only feedback; reduced motion equivalent; low-end performance and download budgets met. **Gate G8:** listening/device comfort review, including people who prefer silence. Silent play stays complete.
+
+**ZP08A — implemented locally for owner listening and functional acceptance.** [Delivery/checks/gates](ZP08A.md), [exact original-audio specification](../../assets/AUDIO.md). Shared silent-by-default audio, all-eight-game semantic adapters, original replaceable procedural sounds/preserved WAV masters, compact settings and DEV-only audition. No ambient collection or paid packs. **G8A remains open; stop here. ZP08B final original sound collection is unstarted.** Earlier unconfirmed ZP07 and recovery/device/release gates stay open. No commit, push, merge, publish or deploy.
 
 ## ZP09 — Profiles and synchronisation
 

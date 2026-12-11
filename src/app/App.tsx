@@ -1,3 +1,5 @@
+import { audio, installAudioLifecycle } from '../audio/service'
+import { defaultAudio } from '../audio/preferences'
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { registerSW } from 'virtual:pwa-register'
 import { AccessibilityProvider } from './AccessibilityProvider'
@@ -60,6 +62,7 @@ const knownGameIds = new Set<string>(games.map((game) => game.id))
 const availableGames = games.filter((game) => game.status === 'available')
 
 const Application = () => {
+  useEffect(installAudioLifecycle, [])
   const [navigation, setNavigation] = useState<AppNavigation>(() => resolveAppNavigation(window.location.pathname, window.history.state, knownGameIds, window.location.search))
   const { screen, gameId } = navigation
   const playing = screen === 'game' || screen === 'daily' && navigation.dailyGame !== undefined
@@ -293,7 +296,7 @@ const Application = () => {
                 }))
                 setSaveRecoveryWarning(false)
               }}
-              onPreferencesReset={async () => { if (!await rewardData.clear()) return false; restoreAppearanceDefaults(); return resetSettings() }}
+              onPreferencesReset={async () => { if (!await rewardData.clear()) return false; restoreAppearanceDefaults(); audio.update(defaultAudio); return resetSettings() }}
             />
           </section>
         ) : null}
