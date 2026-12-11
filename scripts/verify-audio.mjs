@@ -5,7 +5,7 @@ import { openBrowser, pause } from '../planning/zenplay-2/tools/browser.mjs'
 import { createPairsState } from '../src/games/pairs/model/engine.ts'
 import { WORD_SEARCH_PUZZLES } from '../src/games/wordSearch/model/puzzles.ts'
 
-const output = new URL('../planning/zenplay-2/evidence/zp08a/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_AUDIO_EVIDENCE || '../planning/zenplay-2/evidence/zp08a/', import.meta.url)
 await mkdir(output, { recursive: true })
 const browser = await openBrowser(), { send, navigate, evaluate, waitFor, click, clickText, viewport } = browser
 const checks = [], playback = {}
@@ -28,7 +28,7 @@ try {
   await click('[aria-label="Enable sound"]', true); await waitFor('__audio.starts===1')
   await evaluate(`document.querySelector('[aria-label="Effects volume"]').focus()`); await key('ArrowRight')
   assert.equal(await evaluate(`JSON.parse(localStorage.getItem('zenplay-audio-v1')).effectsVolume`), .5)
-  await browser.screenshot(new URL('sound-settings-phone.png', output))
+  if (process.env.ZENPLAY_AUDIO_CAPTURES !== '0') await browser.screenshot(new URL('sound-settings-phone.png', output))
   for (const width of [320,390,768,1440]) {
     await viewport(width,1000)
     for (const scale of [1,2,4]) {
@@ -44,8 +44,8 @@ try {
   await evaluate(`document.querySelector('[aria-label="Enable sound"]').focus()`); await key('Enter'); await waitFor('__audio.starts===1')
   checks.push('Silent default; touch/keyboard enable and volume preview; persistence without autoplay; mute; hidden ambient control; 320–1440px and 100/200/400% text without overflow')
 
-  await viewport(1440,1000); await navigate(`${origin}/dev/audio/`); await waitFor(`document.querySelectorAll('main button').length===14`)
-  await browser.screenshot(new URL('audition-desktop.png', output))
+  await viewport(1440,1000); await navigate(`${origin}/dev/audio/`); await waitFor(`document.querySelectorAll('[data-sound-event]').length===12`)
+  if (process.env.ZENPLAY_AUDIO_CAPTURES !== '0') await browser.screenshot(new URL('audition-desktop.png', output))
   await attach(); await clickText('Preview sound'); await waitFor('__audio.starts>0')
   await evaluate(`Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))`)
   await waitFor(`__audio.context.state==='suspended'`)

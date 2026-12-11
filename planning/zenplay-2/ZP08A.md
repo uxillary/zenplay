@@ -1,6 +1,10 @@
 # ZP08A — audio foundations and tactile gameplay feedback
 
-**11 December 2026 — local implementation for owner listening/functional acceptance.**
+**11 December 2026 — owner listening and functional acceptance confirmed; G8A closed.**
+After testing the sound audition page, the owner confirmed: “The sounds and controls
+work well. ZP08A is approved”. This acceptance closes ZP08A only and does not
+authorise ZP08B or resolve any earlier unconfirmed gates.
+
 The owner explicitly accepted ZP07E in this brief and authorised ZP08A. This does
 not resolve ZP07A's unconfirmed acceptance, C/D's separate visual gates, the
 Solitaire recovery gate or earlier physical-device/release gates. Stop after A;
@@ -53,9 +57,10 @@ All listed checks passed. The audio suite recorded real playback in all eight ga
 
 ## Gates
 
-**G8A remains open:** owner listens at comfortable speaker/headphone volumes and
-accepts tactile character, event timing, default silence, mute/volume/remembered
-state and completeness with sound off. Real iOS/Safari, Android/installed PWA,
+**G8A closed, 11 December 2026:** the owner approved ZP08A after listening and
+testing its controls. This is listening and functional acceptance of the audio
+foundations and initial replaceable sounds, not final ZP08B collection approval.
+Real iOS/Safari, Android/installed PWA,
 audio interruptions, headphones/speaker changes, physical touch and assistive
 technology/device comfort remain release acceptance tasks. Emulated visibility
 is not physical operating-system audio-focus verification. No final sound library,
@@ -63,4 +68,6 @@ ambient collection, commercial audio or new progression is approved by passing t
 
 All existing save/statistics/Daily/ownership/appearance/account/SEO and PWA
 update-consent contracts remain; production privacy/indexing and stable-origin
-two-release installed-PWA gates remain open. Await owner ZP08A acceptance before B.
+two-release installed-PWA gates remain open. Earlier unconfirmed ZP07A/C/D and
+Solitaire recovery gates remain open. Stop after ZP08A; ZP08B remains unstarted
+and requires a separate owner instruction.

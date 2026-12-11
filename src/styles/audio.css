@@ -2,3 +2,21 @@
 .zen-audio-volume > span { display: flex; justify-content: space-between; gap: 1rem; }
 .zen-audio-volume input { width: 100%; min-width: 0; min-height: 44px; accent-color: var(--zp-accent, #875525); }
 .zen-audio-controls .zen-control-icon { flex: 0 0 24px; }
+/* Keep global preferences usable when enlarged rem-based padding would consume
+   the entire phone width. Normal-size spacing and gameplay remain unchanged. */
+main.zen-app-frame:has(.zen-settings-panel) { padding-inline: min(.75rem, 24px); }
+.zen-settings-panel:has(.zen-audio-controls) { padding-inline: min(1rem, 24px); }
+@media (min-width: 768px) { main.zen-app-frame:has(.zen-settings-panel), .zen-settings-panel:has(.zen-audio-controls) { padding-inline: min(1.5rem, 24px); } }
+.zen-atmospheres { min-width: 0; border: 0; padding: .75rem 0 0; }
+.zen-atmospheres legend { padding: 0; font-weight: 650; }
+.zen-atmospheres__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); gap: .5rem; margin: .5rem 0; }
+.zen-atmosphere { min-width: 0; min-height: 44px; padding: 0 0 .35rem; overflow: hidden; border: 2px solid var(--zp-brand-rule); border-radius: .65rem; background: var(--zp-brand-panel); color: var(--zp-brand-ink); text-align: center; }
+.zen-atmosphere[aria-pressed="true"] { border-color: var(--zp-brand-accent); box-shadow: 0 0 0 1px var(--zp-brand-accent); }
+.zen-atmosphere img, .zen-atmosphere__off { display: block; width: 100%; aspect-ratio: 8 / 5; height: auto; object-fit: cover; }
+.zen-atmosphere__off { display: grid; place-items: center; background: var(--zp-brand-paper); }
+.zen-atmosphere__off .zen-control-icon { width: 2rem; height: 2rem; opacity: .7; }
+.zen-atmosphere__name { display: block; padding: .4rem .2rem 0; font-size: .875rem; font-weight: 650; overflow-wrap: anywhere; white-space: normal; }
+.zen-atmosphere__state { display: block; padding: .1rem .1rem 0; font-size: .75rem; overflow-wrap: anywhere; }
+.zen-atmospheres__status { margin: .35rem 0 0; font-size: .875rem; }
+@media (max-width: 360px) { .zen-atmospheres__choices { gap: .35rem; } }
+@media (forced-colors: active) { .zen-atmosphere[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; } }

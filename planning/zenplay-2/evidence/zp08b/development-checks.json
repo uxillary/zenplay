@@ -1,0 +1,492 @@
+{
+  "checks": [
+    "Off/default and effects-only opt-in make zero ambient requests; explicit selection loads only selected Opus; real 30s stereo decoding; independent keyboard volume and accepted effects preview",
+    "Rapid native selections settle on the latest choice; sequential gentle fades never overlap two ambient sources; Off completes its fade and stays silent",
+    "Illustrated compact controls: 320/390/768/1440px, 100/200/400% text, ≥44px targets, no horizontal/clipped labels; dark/high contrast/reduced motion/forced-colours selected indicator",
+    "Simulated background hides stop loop/context, visibility alone never resumes, next trusted gesture resumes selected scene; master mute stops effects and ambient, unmute restores selection",
+    "Existing in-game preferences share selector; exact saved Fifteen completes with accepted effect and completion dialog, ambience keeps one source and gently ducks; no board redesign or motion additions",
+    "Actual Opus failure tries/decodes MP3; both missing yield no ambient source and readable retry status while accepted effects remain functional; Off recovers cleanly"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scale": 1,
+      "scroll": 320,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 320,
+          "padding": "12px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 260,
+          "padding": "16px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 228,
+          "padding": "16px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 228,
+          "padding": "12px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 228,
+          "padding": "0px",
+          "grid": "111.203px 111.203px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scroll": 320,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 320,
+          "padding": "24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 204,
+          "padding": "32px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 156,
+          "padding": "32px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 156,
+          "padding": "24px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 156,
+          "padding": "0px",
+          "grid": "156px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 320,
+      "scale": 4,
+      "scroll": 320,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 320,
+          "padding": "48px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 140,
+          "padding": "64px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 92,
+          "padding": "64px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 92,
+          "padding": "48px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 92,
+          "padding": "0px",
+          "grid": "92px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 390,
+      "scale": 1,
+      "scroll": 390,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 390,
+          "padding": "12px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 330,
+          "padding": "16px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 298,
+          "padding": "16px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 298,
+          "padding": "12px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 298,
+          "padding": "0px",
+          "grid": "94px 94px 94px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 390,
+      "scale": 2,
+      "scroll": 390,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 390,
+          "padding": "24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 274,
+          "padding": "32px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 226,
+          "padding": "32px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 226,
+          "padding": "24px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 226,
+          "padding": "0px",
+          "grid": "226px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 390,
+      "scale": 4,
+      "scroll": 390,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 390,
+          "padding": "48px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 210,
+          "padding": "64px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 162,
+          "padding": "64px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 162,
+          "padding": "48px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 162,
+          "padding": "0px",
+          "grid": "162px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 768,
+      "scale": 1,
+      "scroll": 753,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 753,
+          "padding": "24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 637,
+          "padding": "24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 589,
+          "padding": "16px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 589,
+          "padding": "12px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 589,
+          "padding": "0px",
+          "grid": "191px 191px 191px 0px 0px 0px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 768,
+      "scale": 2,
+      "scroll": 753,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 753,
+          "padding": "48px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 573,
+          "padding": "48px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 525,
+          "padding": "32px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 525,
+          "padding": "24px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 525,
+          "padding": "0px",
+          "grid": "254.5px 254.5px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 768,
+      "scale": 4,
+      "scroll": 753,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 753,
+          "padding": "96px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 445,
+          "padding": "96px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 397,
+          "padding": "64px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 397,
+          "padding": "48px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 397,
+          "padding": "0px",
+          "grid": "397px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 1440,
+      "scale": 1,
+      "scroll": 1425,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 1425,
+          "padding": "24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 670,
+          "padding": "24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 622,
+          "padding": "16px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 622,
+          "padding": "12px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 622,
+          "padding": "0px",
+          "grid": "202px 202px 202px 0px 0px 0px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 1440,
+      "scale": 2,
+      "scroll": 1425,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 1425,
+          "padding": "48px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 1245,
+          "padding": "48px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 1197,
+          "padding": "32px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 1197,
+          "padding": "24px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 1197,
+          "padding": "0px",
+          "grid": "388.328px 388.328px 388.344px 0px 0px 0px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    },
+    {
+      "width": 1440,
+      "scale": 4,
+      "scroll": 1425,
+      "ancestors": [
+        {
+          "cls": "zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6  ",
+          "width": 1425,
+          "padding": "96px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-settings-panel space-y-6 p-4 md:p-6",
+          "width": 1117,
+          "padding": "96px 24px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4",
+          "width": 1069,
+          "padding": "64px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres",
+          "width": 1069,
+          "padding": "48px 0px 0px",
+          "grid": "none"
+        },
+        {
+          "cls": "zen-atmospheres__choices",
+          "width": 1069,
+          "padding": "0px",
+          "grid": "518.5px 518.5px"
+        }
+      ],
+      "small": 0,
+      "clipped": 0
+    }
+  ],
+  "playback": {
+    "created": 1,
+    "starts": 0,
+    "effects": 1,
+    "live": 0,
+    "maximum": 0,
+    "decodes": 0,
+    "durations": [],
+    "ramps": [],
+    "state": "running"
+  },
+  "errors": []
+}

@@ -80,6 +80,11 @@ export default defineConfig(({ isSsrBuild }) => ({
         // Only exact static-page aliases use a network fallback. No API URL or
         // wildcard navigation rule is cached; canonical pages use precache routing.
         runtimeCaching: [{
+          // Only a selected atmosphere is requested; never install-time ambience.
+          urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/audio\/ambient\/[a-z0-9/-]+\.(?:opus|mp3)$/.test(url.pathname),
+          handler: 'CacheFirst' as const,
+          options: { cacheName: 'zenplay-audio-ambient-v1', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 4, maxAgeSeconds: 31536000 } },
+        }, {
           // Opt-in playback is the only requester. Never precache sound collections.
           urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/audio\/effects\/[a-z0-9/-]+\.(?:opus|mp3)$/.test(url.pathname),
           handler: 'CacheFirst' as const,

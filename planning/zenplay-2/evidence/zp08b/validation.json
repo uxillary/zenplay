@@ -1,0 +1,82 @@
+{
+  "milestone": "Consolidated ZP08B–D: ambient atmosphere and sensory polish",
+  "date": "2026-12-11",
+  "status": "Implemented locally; G8B owner listening/functional/visual acceptance pending",
+  "acceptancePreserved": "ZP08A owner approved; accepted effect source/masters unchanged. Earlier unconfirmed ZP07A/C/D, Solitaire recovery and all device/release gates remain open.",
+  "checks": [
+    {
+      "command": "npm test",
+      "result": "PASS: 292 tests (including original effects, five ambient behaviour tests and original asset/provenance/budget verification)"
+    },
+    {
+      "command": "npm run lint",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS: TypeScript project check, SSR/client and PWA build; 354 precache entries, 8098135 bytes, no audio precache"
+    },
+    {
+      "command": "npm run test:atmospheres",
+      "result": "PASS: seven browser checks; 12 width/text layouts; actual Opus/MP3 playback, one loop, zero preselection requests, switching/mute/background/independent volume, persisted opt-in, cached offline reload/switch, missing/unsupported audio, real completion/ducking; zero runtime exceptions"
+    },
+    {
+      "command": "npm run test:audio",
+      "environment": {
+        "ZENPLAY_AUDIO_EVIDENCE": "../planning/zenplay-2/evidence/zp08b/effects/",
+        "ZENPLAY_AUDIO_CAPTURES": "0"
+      },
+      "result": "PASS: accepted semantic effects across all eight games, gesture/mute/persistence/offline/unsupported AudioContext; zero runtime exceptions"
+    },
+    {
+      "command": "npm run test:solitaire-design",
+      "environment": {
+        "ZENPLAY_DESIGN_EVIDENCE": "../planning/zenplay-2/evidence/zp08b/solitaire-design/",
+        "ZENPLAY_DESIGN_CAPTURES": "0"
+      },
+      "result": "PASS: eight grouped permanent design checks; new milestone evidence, no screenshots"
+    },
+    {
+      "command": "npm run test:gameplay",
+      "environment": {
+        "ZENPLAY_GAMEPLAY_EVIDENCE": "../planning/zenplay-2/evidence/zp08b/gameplay/"
+      },
+      "result": "PASS: saves/statistics, actual input, modals/focus, reflow/themes/accessibility, all eight shells and offline; zero new screenshots"
+    },
+    {
+      "command": "npm run test:seo-browser",
+      "result": "PASS: 17 static shells, all eight hydrated games, existing data, offline routes/queries/aliases and waiting-worker/Later/explicit-update safety; zero runtime errors/warnings"
+    },
+    {
+      "command": "npm run verify:seo",
+      "result": "PASS: 17 documents/aliases/404/noindex and cache revisions"
+    },
+    {
+      "command": "npm run test:solitaire-artwork",
+      "result": "PASS: six existing artwork processing tests"
+    },
+    {
+      "command": "npm run assets:ambient",
+      "result": "PASS: immutable original masters/recipe verified; intact exports skipped; all hashes/budgets match"
+    },
+    {
+      "command": "git diff --quiet -- src/audio/synthesis.ts assets/source/audio/warm-foundations",
+      "result": "PASS: accepted effects and archived masters unchanged"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    "atmosphere-phone.png",
+    "atmosphere-game-preferences.png"
+  ],
+  "preview": "http://127.0.0.1:4189/dev/audio/ (existing local preview, HTTP 200 verified)",
+  "limits": [
+    "Human listening/naturalness/repetition, real devices/OS audio interruptions and assistive technology remain owner/release gates.",
+    "Only successfully cached selected files are promised offline; initial uncontrolled visits keep the existing PWA claim/update policy.",
+    "Two scenes delivered; Fireside/Garden Retreat deferred until suitable original or verified licensed audio.",
+    "No ZP09 work, commit, push, merge, publication or deployment."
+  ]
+}

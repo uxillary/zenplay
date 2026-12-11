@@ -1,0 +1,25 @@
+{
+  "creator": "Codex for ZenPlay",
+  "date": "2026-12-11",
+  "rights": "Original code-authored SVG illustrations; no third-party images, fonts or external references",
+  "tool": "Self-contained vector paths/gradients",
+  "reviewStatus": "ZP08B owner acceptance pending",
+  "entries": [
+    {
+      "id": "rainy-afternoon",
+      "source": "rainy-afternoon.svg",
+      "output": "/atmospheres/rainy-afternoon.svg",
+      "viewBox": "0 0 320 200",
+      "bytes": 1596,
+      "sha256": "6ee6d9f904442735a3c6b0b59a3c71ef4f0ee95007883caa36972fb25e10ab2a"
+    },
+    {
+      "id": "midnight",
+      "source": "midnight.svg",
+      "output": "/atmospheres/midnight.svg",
+      "viewBox": "0 0 320 200",
+      "bytes": 1428,
+      "sha256": "3b473f96cfff8c569a501a9eaee1d1ece65d56fefcd45c419c5d68f5bd3b232f"
+    }
+  ]
+}

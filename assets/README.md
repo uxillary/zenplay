@@ -1,6 +1,6 @@
 # Original game media
 
-**ZP08A audio:** [exact event IDs, retained WAV masters, delivery/optimisation/provenance and offline workflow](AUDIO.md). Initial playback uses original lazy procedural recipes; final owner collection remains ZP08B.
+**ZP08A audio:** [exact event IDs, retained WAV masters, delivery/optimisation/provenance and offline workflow](AUDIO.md). The owner-approved ZP08A effects are retained. Consolidated ZP08B adds optional original ambient loops and illustrated controls; see AUDIO.md for exact source/export/cache and future-delivery specifications.
 
 Keep editable masters and provenance/licence notes under `assets/source/<game>/<pack>/`; ship optimised browser files under the existing `public/cards/`, `public/flags/`, `public/icons/` or future `public/<game>/<pack>/`, `public/textures/`, `public/backgrounds/`, `public/audio/{effects,ambient}/`. `assets/generated/` remains build tooling output. Do not put images or audio in engine state, saved games or statistics.
 

@@ -21,4 +21,3 @@ export const isCelebration = (event: SoundEvent) => ['complete', 'achievement', 
 // Delivery files must be under /audio/effects/<pack>/; never save paths in games.
 export type AudioAsset = { opus: string; mp3: string }
 export const effectAssets: Partial<Record<SoundEvent, AudioAsset>> = {}
-export const ambientAsset: AudioAsset | null = null

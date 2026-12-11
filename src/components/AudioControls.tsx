@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { audio } from '../audio/service'
 import { GameIcon } from './GameIcon'
+import { AtmosphereChoices } from './AtmosphereChoices'
 
 export const AudioControls = () => {
   const state = useSyncExternalStore(audio.subscribe, audio.getSnapshot, audio.getSnapshot)
@@ -14,8 +15,8 @@ export const AudioControls = () => {
       }}><GameIcon name={on ? 'sound' : 'muted'} /><span>Sound {on ? 'on' : 'off'}</span></button>
     </div>
     <label className="zen-audio-volume"><span>Effects <output>{Math.round(state.effectsVolume * 100)}%</output></span><input aria-label="Effects volume" type="range" min="0" max="100" step="5" value={Math.round(state.effectsVolume * 100)} onChange={event => { audio.update({ effectsVolume: Number(event.target.value) / 100 }) }} onPointerUp={() => { void preview() }} onKeyUp={event => { if (event.key.startsWith('Arrow') || ['Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) void preview() }} /></label>
-    {state.ambientAvailable ? <label className="zen-audio-volume"><span>Ambient <output>{Math.round(state.ambientVolume * 100)}%</output></span><input aria-label="Ambient volume" type="range" min="0" max="100" step="5" value={Math.round(state.ambientVolume * 100)} onChange={event => { audio.update({ ambientVolume: Number(event.target.value) / 100 }); void preview() }} /></label> : null}
     <button type="button" className="zen-game-button" disabled={!on || state.effectsVolume === 0} onClick={() => { void preview() }}>Preview sound</button>
+    <AtmosphereChoices />
     {state.unavailable ? <p role="status">Sound is unavailable. You can keep playing.</p> : null}
   </section>
 }

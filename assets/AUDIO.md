@@ -1,6 +1,8 @@
-# Audio production — ZP08A
+# Audio production — ZP08A / consolidated ZP08B
 
-Initial sounds are original procedural placeholders, not the final ZP08B collection.
+The owner accepted ZP08A's sounds and controls on 11 December 2026; retain those
+effects. The new ZP08B brief consolidates remaining B–D work into ambient atmosphere
+and limited sensory polish. It supersedes the earlier plan to replace this effect set.
 `src/audio/catalogue.ts` owns semantic IDs and optional file descriptors;
 `src/audio/synthesis.ts` owns six deterministic recipes. Engines/saves contain no
 audio paths. Nothing is downloaded, decoded or synthesised before player opt-in
@@ -101,10 +103,99 @@ offline; uncached replacements use synthesis when unavailable. The initial recip
 work offline as soon as the application shell has been cached, without audio fetches.
 No ambient files or paid packs are delivered in ZP08A.
 
-Future ambience boundary: `ambientAsset` can describe one reviewed local loop;
-the service has independent gain, loop start and background/mute cleanup. The
-ambient slider stays hidden while no loop exists. Future masters follow the
-existing 30–60 second seamless stereo specification, 48 kHz/24-bit WAV, peaks
-≤−6 dBFS; Opus/MP3 each ≤1 MB. Ambient loading/caching and owner listening/device
-acceptance must be explicitly verified when a later milestone introduces it;
-ZP08A does not precache or implement an ambient collection.
+## ZP08B — optional atmosphere
+
+`src/audio/atmospheres.ts` supplies stable IDs, short names, illustrated preview
+URLs, exact audible loop durations and Opus/MP3 descriptors. `off` is the default;
+old ZP08A preferences migrate to Off without changing effects/mute/volume. Choosing
+a scene is explicit opt-in and enables master sound; Off leaves effects alone.
+Global and in-game audio controls share the same selector. `/dev/audio/` remains
+the development audition interface; no new review website or homepage section.
+
+| ID | Original character | Files under `quiet-places/` | Master / browser bytes |
+| --- | --- | --- | --- |
+| `rainy-afternoon` | Soft rainfall/patter beyond a window | `rainy-afternoon-v1.{wav,opus,mp3}` | 8,640,044 / 210,682 Opus / 360,620 MP3 |
+| `midnight` | Quiet night breeze with a distant sparse insect chorus | `midnight-v1.{wav,opus,mp3}` | 8,640,044 / 212,003 Opus / 360,620 MP3 |
+
+Both are original, seeded procedural stereo scenes; no third-party recordings.
+Editable recipe and **30-second, 48 kHz/24-bit stereo WAV** masters plus hashes,
+measured peak/RMS, exact export commands and provenance are preserved in
+`assets/source/audio/quiet-places/`. Runtime copies are in
+`public/audio/ambient/quiet-places/`. Run `npm run assets:ambient` with local FFmpeg
+to verify/export this pack. Original WAVs and recipe are immutable; unchanged
+outputs are verified/skipped, missing/corrupt exports are repaired. Revised
+audio needs a new filename/revision. Accepted ZP08A masters/recipes are untouched.
+
+The recipes use three seconds of circular equal-power blending and no regularly
+timed melody. The player loops at the descriptor's exact master duration rather
+than including MP3 encoder padding. Human listening remains the gate for naturalness,
+repetition and headphone comfort; generation and waveform checks cannot grant it.
+Fireside and Garden Retreat were considered but are **deferred** until suitable
+original/verified licensed recordings exist. No empty/disabled scene cards ship.
+
+Playback fades the old scene to zero over 280 ms, stops it at 300 ms, then fades
+the selected scene in over 600 ms; no two ambient tracks play together. Volume
+changes smooth over 120 ms. The existing completion/unlock effect briefly lowers
+ambience to 55% and restores it; it does not stop/restart the loop or replace an
+accepted effect. Effects previews, movement and volume remain independent.
+Mute/background suspension stop and disconnect immediately, abort pending requests
+and discard stale decodes. A trusted gesture is required to resume a remembered
+selection. Rapid selection changes keep only the latest choice. Two decoded scenes
+are retained (current 30s stereo set ≈23 MB PCM); unmount clears them. Missing or
+unsupported audio tries MP3, then stays silent with a short retry state. Reselect
+the card to retry. No network operation blocks gameplay.
+
+Only selected scenes are requested, never precached/prefetched. The same-origin,
+ambient-only Workbox runtime cache holds **four successful files / one year**
+(≤4 MB at the existing 1 MB/file ceiling). Audio before the first worker-controlled
+visit is not automatically cached; let existing offline setup finish, then play the
+scene on a controlled visit. Successfully cached scenes work after offline reload;
+uncached scenes fail quietly. Off and master mute remain reliable offline. Existing
+prompt/Later/explicit-update, account/API and navigation cache policies are unchanged.
+
+### Future incremental original delivery
+
+Keep untouched originals under `assets/source/audio/<pack>/originals/`; export
+`<scene-id>-v2.wav` masters beside a provenance manifest. **30–60 seconds, stereo,
+48 kHz/24-bit PCM**, no DC/clipping, no sharp transients, boundary matched in value
+and slope. Aim for calm programme loudness around **−26 to −22 LUFS-I**, peaks
+≤−6 dBFS; a quiet night scene may sit lower. Do not normalise a sparse chorus into
+an insistent lead. Review the join over at least three cycles and at the default
+25% ambient level, speakers/headphones. No samples without verified usage rights.
+
+Encode using the retained WAV (replace pack/scene/revision; never overwrite it):
+
+```powershell
+New-Item -ItemType Directory -Force public/audio/ambient/owner-places
+ffmpeg -n -i assets/source/audio/owner-places/fireside-v1.wav -map_metadata -1 -ac 2 -ar 48000 -c:a libopus -b:a 64k -vbr on -application audio public/audio/ambient/owner-places/fireside-v1.opus
+ffmpeg -n -i assets/source/audio/owner-places/fireside-v1.wav -map_metadata -1 -ac 2 -ar 48000 -c:a libmp3lame -b:a 96k public/audio/ambient/owner-places/fireside-v1.mp3
+ffprobe -v error -show_entries stream=codec_name,sample_rate,channels:format=duration,size -of json public/audio/ambient/owner-places/fireside-v1.opus
+```
+
+Each format ≤1,000,000 bytes; current two-scene preferred-format total is 422,685
+bytes. Record ID, original/master/output filenames, SHA-256 hashes, creator/date,
+rights/licence, recording/generation provenance, loop treatment, actual duration,
+format/channels/rate/depth, peak/loudness measurements, bytes, exact commands and
+owner review status. Add one reviewed descriptor with the exact master duration;
+IDs/preferences/UI types derive from it. No engine or architecture change is needed.
+Verify each codec on target browsers and offline using `npm run test:atmospheres`.
+
+### Atmosphere illustrations
+
+Original editable SVGs and provenance: `assets/source/atmospheres/quiet-places/`;
+browser copies: `public/atmospheres/{rainy-afternoon,midnight}.svg`. These are tiny
+code-authored illustrations, not stock/generated photos. They enter the ordinary
+artwork precache; no audio is included. DOM names/checkmarks carry state.
+
+Optional owner upgrades/future missing scenes: **960×600 PNG masters, sRGB, 8:5**,
+or self-contained SVG `viewBox="0 0 320 200"`; 8% safe inset, no text/logos/controls,
+people, external fonts or scripts. Ship WebP ≤60 KB or SVG ≤20 KB per scene.
+Review at 88×55 and 148×92 CSS px in both themes. Preserve sources/hashes/rights
+under `assets/source/atmospheres/<pack>/`; record any AI model/tool and provenance.
+Rainy Afternoon: rain-streaked window, soft greenery, warm paper/book and quiet room.
+Midnight: blue-green night landscape, moon, distant trees and subtle path.
+Fireside (deferred): intimate stone/brick hearth and gentle embers, warm amber with
+clear dark framing. Garden Retreat (deferred): sheltered leafy garden with soft
+daylight, bench/stone path, no visually implied waterfall unless the audio has one.
+No missing artwork blocks the two delivered scenes; optional owner replacements
+must match the actual soundscape and use a new descriptor image filename.

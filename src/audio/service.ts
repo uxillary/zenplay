@@ -1,4 +1,5 @@
-import { ambientAsset, effectAssets, isCelebration, soundEvents, type AudioAsset, type SoundEvent } from './catalogue.ts'
+import { createAmbientPlayer } from './ambient.ts'
+import { effectAssets, isCelebration, soundEvents, type AudioAsset, type SoundEvent } from './catalogue.ts'
 import { AUDIO_KEY, defaultAudio, parseAudioPreferences, type AudioPreferences } from './preferences.ts'
 import { synthesize } from './synthesis.ts'
 
@@ -13,13 +14,13 @@ export const createAudioService = (env: Environment) => {
   let preferences: AudioPreferences
   try { preferences = parseAudioPreferences(env.read()) } catch { preferences = { ...defaultAudio } }
   let context: AudioContext | undefined, unavailable = false, activated = false, generation = 0
-  let snapshot = { ...preferences, unavailable, ambientAvailable: Boolean(ambientAsset) }
+  const ambientPlayer = createAmbientPlayer({ context: () => context, allowed: () => Boolean(allowed()), changed: () => emit() })
+  let snapshot = { ...preferences, unavailable, ambientAvailable: true, ambientStatus: ambientPlayer.inspect().status }
   let lastTime = -Infinity, celebrationTime = -Infinity
   const recent = new Map<SoundEvent, number>(), buffers = new Map<string, AudioBuffer>(), loading = new Map<string, Promise<AudioBuffer | undefined>>()
   const voices = new Map<AudioBufferSourceNode, GainNode>(), listeners = new Set<() => void>()
   const requests = new Set<AbortController>(), failedAssets = new Set<string>()
-  let ambient: AudioBufferSourceNode | undefined, ambientGain: GainNode | undefined
-  const emit = () => { snapshot = { ...preferences, unavailable, ambientAvailable: Boolean(ambientAsset) }; listeners.forEach(listener => listener()) }
+  const emit = () => { snapshot = { ...preferences, unavailable, ambientAvailable: true, ambientStatus: ambientPlayer.inspect().status }; listeners.forEach(listener => listener()) }
   const stopEffects = () => {
     generation++
     for (const [voice, gain] of voices) { try { voice.stop() } catch { /* Already ended. */ } voice.disconnect(); gain.disconnect() }
@@ -28,17 +29,17 @@ export const createAudioService = (env: Environment) => {
   }
   const stop = () => {
     stopEffects()
-    if (ambient) { try { ambient.stop() } catch { /* Already ended. */ } ambient.disconnect(); ambient = undefined }
-    ambientGain?.disconnect(); ambientGain = undefined
+    ambientPlayer.suspend()
   }
   const allowed = () => preferences.enabled && !preferences.muted && activated && !env.hidden() && context?.state === 'running'
   const suspend = () => { activated = false; stop(); void context?.suspend().catch(() => {}) }
   const update = (change: Partial<AudioPreferences>) => {
+    const previous = preferences
     preferences = parseAudioPreferences(JSON.stringify({ ...preferences, ...change }))
     try { env.write(JSON.stringify(preferences)) } catch { /* Session controls remain usable. */ }
-    stopEffects() // Volume changes invalidate pending effects without cutting a future loop.
-    if (ambientGain) ambientGain.gain.value = preferences.ambientVolume
+    if (previous.effectsVolume !== preferences.effectsVolume) stopEffects()
     if (!preferences.enabled || preferences.muted) suspend()
+    else void ambientPlayer.sync(preferences.atmosphere, preferences.ambientVolume)
     emit()
   }
   const load = (key: string, asset: AudioAsset): Promise<AudioBuffer | undefined> => {
@@ -69,7 +70,7 @@ export const createAudioService = (env: Environment) => {
   }
   const playBuffer = (buffer: AudioBuffer, celebrate: boolean) => {
     if (!allowed() || !context || preferences.effectsVolume === 0) return false
-    if (celebrate) stopEffects()
+    if (celebrate) { stopEffects(); ambientPlayer.duck() }
     if (voices.size >= 3) return false
     const voice = context.createBufferSource(), gain = context.createGain()
     voice.buffer = buffer; gain.gain.value = preferences.effectsVolume
@@ -116,20 +117,13 @@ export const createAudioService = (env: Environment) => {
     recent.clear(); lastTime = -Infinity; celebrationTime = -Infinity
     play(event) // Explicit audition replaces the preceding sound; never stacks it.
   }
-  const startAmbient = async () => {
-    if (!ambientAsset || !allowed() || !context || preferences.ambientVolume === 0 || ambient) return
-    const token = generation, buffer = await load('ambient', ambientAsset)
-    if (!buffer || token !== generation || !allowed() || ambient) return
-    ambient = context.createBufferSource(); ambientGain = context.createGain()
-    ambient.buffer = buffer; ambient.loop = true; ambientGain.gain.value = preferences.ambientVolume
-    ambient.connect(ambientGain); ambientGain.connect(context.destination); ambient.start()
-  }
+  const startAmbient = (retry = false) => ambientPlayer.sync(preferences.atmosphere, preferences.ambientVolume, retry)
   return {
     subscribe: (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } },
     getSnapshot: () => snapshot,
     update, activate, play, preview, suspend, startAmbient,
-    dispose: () => { suspend(); buffers.clear(); loading.clear(); failedAssets.clear(); void context?.close().catch(() => {}); context = undefined },
-    inspect: () => ({ state: context?.state ?? 'uncreated', voices: voices.size, buffers: buffers.size, activated }),
+    dispose: () => { suspend(); ambientPlayer.dispose(); buffers.clear(); loading.clear(); failedAssets.clear(); void context?.close().catch(() => {}); context = undefined },
+    inspect: () => ({ state: context?.state ?? 'uncreated', voices: voices.size, buffers: buffers.size, activated, ambient: ambientPlayer.inspect() }),
   }
 }
 
