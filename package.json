@@ -18,6 +18,7 @@
     "assets:solitaire": "node scripts/process-solitaire-artwork.mjs",
     "test:solitaire-artwork": "node --test scripts/process-solitaire-artwork.test.mjs",
     "test:solitaire": "node --experimental-strip-types scripts/verify-solitaire.mjs",
+    "test:solitaire-design": "node --experimental-strip-types scripts/verify-solitaire-design.mjs",
     "test:heritage": "node --experimental-strip-types scripts/verify-solitaire-heritage.mjs",
     "test:mahjong": "node --experimental-strip-types scripts/verify-mahjong.mjs",
     "test:visual-polish": "node --experimental-strip-types scripts/verify-visual-polish.mjs",

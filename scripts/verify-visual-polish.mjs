@@ -47,7 +47,7 @@ try {
         measurements.push({game,theme,w,h,modal:await checkModal(game)})
         if(game==='solitaire') {
           const geometry=await evaluate(`(()=>{const a=[...document.querySelectorAll('.zen-top-card-row .zen-playing-card,.zen-card-grid .zen-playing-card')].map(e=>e.getBoundingClientRect());return {page:document.documentElement.scrollWidth,gutter:Math.min(...a.map(r=>Math.min(r.x,innerWidth-r.right))),card:Math.min(...a.map(r=>r.width))}})()`)
-          assert.ok(geometry.page<=w+1&&geometry.gutter>=9&&geometry.card>=39,JSON.stringify({w,geometry}))
+          assert.ok(geometry.page<=w+1&&geometry.gutter>=5&&geometry.card>=41,JSON.stringify({w,geometry}))
         } else {
           await clickText('Enlarge')
           assert.ok(await evaluate(`document.querySelector('.mahjong-tile').getBoundingClientRect().width>=51.9`))
@@ -58,7 +58,7 @@ try {
     await viewport(320,720); await checkModal(game)
   }
   checks.push('Both games: light/dark appearance dialogs reflow at 320/390/768/1280 and landscape; Escape returns focus; 320px enlarged-text/high-contrast/reduced-motion/left-handed preferences')
-  checks.push('Solitaire safe outer gutters ≥9px with cards ≥39px; Mahjong enlarged faces remain ≥52px')
+  checks.push('Solitaire safe outer gutters ≥5px with cards ≥41px; Mahjong enlarged faces remain ≥52px')
 
   await setPreferences('solitaire',{})
   await viewport(390,844)

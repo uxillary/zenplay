@@ -1,0 +1,148 @@
+{
+  "checks": [
+    "Fit/enlarged geometry at 320/360/390/768/1024/1440 and 844×390; all 144 silhouettes fit; no document overflow; enlarged faces ≥52px",
+    "Native phone pan cancels tile selection; touch exposed spatial pair/Undo/reload retains exact tiles and session",
+    "Unmatched/blocked feedback without move; upper-layer point occlusion; hint, spatial arrows and Enter selection",
+    "Appearance modal/Escape/focus return; pack, surface and existing label preference persist without changing session",
+    "Large-free touch matching/Undo, enlarged text, high contrast, reduced motion and left-handed actions",
+    "Schema-1 endgame touch completion, native shared celebration, active save deletion and exactly one recorded completion",
+    "Installed production worker: offline reload, vector artwork, appearance, Hint, touch match/Undo and same-session resume; no forced skipWaiting",
+    "Solitaire five back thumbnails load, remain painted-size/visible through repeated selection and modal reopening; reported blank state not reproduced"
+  ],
+  "measurements": [
+    {
+      "width": 320,
+      "height": 720,
+      "fitTile": {
+        "x": 81.703125,
+        "y": 382.28125,
+        "right": 95.375,
+        "bottom": 400.65625,
+        "w": 13.671875,
+        "h": 18.375
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "fitTile": {
+        "x": 91.28125,
+        "y": 428.578125,
+        "right": 107.03125,
+        "bottom": 449.65625,
+        "w": 15.75,
+        "h": 21.078125
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 360,
+        "viewport": 360
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "fitTile": {
+        "x": 98.46875,
+        "y": 448.546875,
+        "right": 115.78125,
+        "bottom": 471.65625,
+        "w": 17.3125,
+        "h": 23.109375
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "fitTile": {
+        "x": 189.03125,
+        "y": 493.859375,
+        "right": 226.03125,
+        "bottom": 542.5625,
+        "w": 37,
+        "h": 48.703125
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 768,
+        "viewport": 768
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "fitTile": {
+        "x": 318.9375,
+        "y": 366.34375,
+        "right": 355.5625,
+        "bottom": 414.546875,
+        "w": 36.625,
+        "h": 48.203125
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "fitTile": {
+        "x": 429.953125,
+        "y": 457.125,
+        "right": 485.96875,
+        "bottom": 530.546875,
+        "w": 56.015625,
+        "h": 73.421875
+      },
+      "enlarged": {
+        "w": 56.015625,
+        "h": 73.421875,
+        "page": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "fitTile": {
+        "x": 343.515625,
+        "y": 213.3125,
+        "right": 355.71875,
+        "bottom": 229.78125,
+        "w": 12.203125,
+        "h": 16.46875
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 829,
+        "viewport": 844
+      }
+    }
+  ],
+  "captures": [],
+  "retainedScreenshots": [
+    "desktop-jade.png",
+    "landscape-dark.png",
+    "phone-accessible-free-tiles.png",
+    "phone-enlarged.png"
+  ],
+  "errors": []
+}

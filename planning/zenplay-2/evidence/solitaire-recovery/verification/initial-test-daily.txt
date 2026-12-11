@@ -1,0 +1,48 @@
+
+> zenplay@0.0.0 test:daily
+> node --experimental-strip-types scripts/verify-daily.mjs
+
+(node:26716) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Daily browser: preparing prior-version local data
+Daily browser: opening games room
+Daily browser: opening table
+Daily browser check failed AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Resume challenge/. Input:
+
+'✿✿03Pairs6 pairsSavedResume →: Pairs'
+
+    at file:///C:/Users/trigg/Documents/GitHub/zenplay/scripts/verify-daily.mjs:110:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '✿✿03Pairs6 pairsSavedResume →: Pairs',
+  expected: /Resume challenge/,
+  operator: 'match',
+  diff: 'simple'
+}
+Daily browser state {
+  url: 'http://127.0.0.1:54555/daily/?date=2026-12-14',
+  body: '\n' +
+    '    Skip to content← Games roomZENPLAY ✦ DAILY EDITIONDisplay & settingsMon14Dec 2026Today’s editionThe Daily Table.0 of 3 complete53672801SudokuMediumPlay →: SudokuC A L ML E A FP L A Y02Word SearchSix wordsPlay →: Word Search✿✿03Pairs6 pairsSavedResume →: PairsOther daysFri11DecSat12DecSun13DecMon14DecSavedTue15Dec—Wed16Dec—Thu17Dec—Choose a dateOpen tableAbout the Daily TableThree puzzles each day, with unlimited replays. Past tables stay available from 10 Dec. Dates use UTC. Daily attempts and free-play saves stay separate.\n' +
+    '    <p class="p-4 text-lg">Playing games needs JavaScript. You can still read the game information and rules on these pages.</p>\n' +
+    '\n' +
+    '  \n' +
+    '\n'
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Resume challenge/. Input:
+
+'✿✿03Pairs6 pairsSavedResume →: Pairs'
+
+    at file:///C:/Users/trigg/Documents/GitHub/zenplay/scripts/verify-daily.mjs:110:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '✿✿03Pairs6 pairsSavedResume →: Pairs',
+  expected: /Resume challenge/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

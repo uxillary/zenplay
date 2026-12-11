@@ -1,0 +1,19 @@
+
+> zenplay@0.0.0 test:remaining
+> node --experimental-strip-types scripts/verify-remaining-games.mjs
+
+(node:9972) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS pairs: geometry, both themes, text reflow, targets, contrast, focus
+PASS fifteen: geometry, both themes, text reflow, targets, contrast, focus
+PASS noughts-crosses: geometry, both themes, text reflow, targets, contrast, focus
+PASS flags: geometry, both themes, text reflow, targets, contrast, focus
+file:///C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/tools/browser.mjs:33
+    if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails))
+                                ^
+
+Error: {"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":74,"scriptId":"383","stackTrace":{"callFrames":[{"functionName":"","scriptId":"383","url":"","lineNumber":0,"columnNumber":74},{"functionName":"","scriptId":"383","url":"","lineNumber":0,"columnNumber":135}]},"exception":{"type":"object","subtype":"error","className":"TypeError","description":"TypeError: Cannot set properties of null (setting 'value')\n    at <anonymous>:1:75\n    at <anonymous>:1:136","objectId":"-8773093728252841611.49.2"}}
+    at evaluate (file:///C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/tools/browser.mjs:33:33)
+    at async file:///C:/Users/trigg/Documents/GitHub/zenplay/scripts/verify-remaining-games.mjs:197:5
+
+Node.js v26.14.0

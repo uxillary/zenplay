@@ -12,7 +12,12 @@ const server = dev ? await createServer({server:{host:'127.0.0.1',port:0}}) : aw
 if (dev) await server.listen()
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
-const { navigate, viewport, evaluate, waitFor, send, click, clickText } = browser
+const { navigate, viewport, evaluate, waitFor, send } = browser
+// This pre-progression suite must dismiss newly earned notices before clicking
+// controls underneath them. Reward/notice behaviour is tested in its own runner.
+const dismissAwards = async () => { for(let i=0;i<8&&await evaluate(`!!document.querySelector('button[aria-label="Dismiss achievement"]')`);i++)await browser.click('button[aria-label="Dismiss achievement"]') }
+const click = async (...args) => { await dismissAwards();await browser.click(...args) }
+const clickText = async (...args) => { await dismissAwards();await browser.clickText(...args) }
 const output = new URL('../planning/zenplay-2/evidence/zp05c/',import.meta.url)
 await mkdir(output,{recursive:true})
 const checks = [], measurements = []
@@ -163,6 +168,7 @@ try {
   await waitFor(`document.querySelector('[data-tile="14"]').dataset.position==='13'`)
   assert.equal(await evaluate(`document.activeElement.dataset.tile`),'14')
   assert.equal(await evaluate(`window.__slides.length`),1,'A legal slide animates exactly the moving numbered tile')
+  await waitFor(async()=>(await stored('fifteen')).state.moves===21)
   await navigate(`${origin}/games/fifteen/`); await ready('fifteen')
   assert.equal((await stored('fifteen')).sessionId,fifteenEnvelope.sessionId)
   assert.equal((await stored('fifteen')).state.moves,21)
@@ -194,6 +200,7 @@ try {
   await clickText('Play Again')
   for(const difficulty of ['easy','standard']) {
     await clickText('Play Computer')
+    await waitFor(`!!document.querySelector('.noughts-difficulty select')`)
     await evaluate(`(()=>{const s=document.querySelector('.noughts-difficulty select');s.value='${difficulty}';s.dispatchEvent(new Event('change',{bubbles:true}))})()`)
     for(let turn=0;turn<5;turn++) {
       const index=await evaluate(`[...document.querySelectorAll('.noughts-cell')].findIndex(e=>e.getAttribute('aria-label').includes('empty'))`)

@@ -1,0 +1,18 @@
+
+> zenplay@0.0.0 test:gameplay
+> node --experimental-strip-types scripts/verify-gameplay.mjs
+
+(node:16108) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS Sudoku touch entry, notes, erase, Undo, Hint, keyboard movement/shortcuts and same-session reload
+PASS modal keyboard loop, Escape/focus return, background isolation, no board remount, safe difficulty cancellation
+PASS 320/360/390/tablet/desktop/landscape, enlarged text 125/200/400%, dark/high contrast/forced colours/reduced motion and pointer heading focus
+PASS Mahjong large free targets, actual touch pair removal/Undo, same Turtle/save and no page overflow
+Checking responsive shell and Help: solitaire
+Checking responsive shell and Help: pairs
+Checking responsive shell and Help: word-search
+Checking responsive shell and Help: fifteen
+Checking responsive shell and Help: noughts-crosses
+Checking responsive shell and Help: flags
+PASS all eight game shells, responsive widths, Help overlay/Escape
+PASS real completion from schema-1 save, fresh puzzle, offline reload/play/catalogue, no runtime errors; 0 captures this run

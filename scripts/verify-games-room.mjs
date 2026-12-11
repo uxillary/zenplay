@@ -10,7 +10,11 @@ const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const output = new URL('../planning/zenplay-2/evidence/zp06/', import.meta.url)
 await mkdir(output, { recursive: true })
 const browser = await openBrowser()
-const { evaluate, navigate, viewport, waitFor, click, send } = browser
+const { evaluate, navigate, viewport, waitFor, send } = browser
+const click = async (...args) => {
+  for(let i=0;i<8&&await evaluate(`!!document.querySelector('button[aria-label="Dismiss achievement"]')`);i++)await browser.click('button[aria-label="Dismiss achievement"]')
+  await browser.click(...args)
+}
 const results = []
 const ready = () => waitFor(`document.querySelectorAll('.zp-favourite').length===8`)
 const key = async key => {
@@ -39,8 +43,8 @@ try {
   await navigate(origin); await ready()
   await evaluate(`[...document.querySelectorAll('.zen-pwa-notice button')].find(button=>button.textContent==='Dismiss')?.click()`)
   assert.equal(await evaluate(`document.querySelectorAll('.zp-resume-game').length`), 0)
-  assert.match(await evaluate(`document.querySelector('.zp-room-empty').textContent`), /No unfinished games/)
-  assert.equal(await evaluate(`/Daily Table|achievement|XP|streak/i.test(document.querySelector('.zen-home').textContent)`), false)
+  assert.equal(await evaluate(`!!document.querySelector('.zp-resume-list')`), false)
+  assert.ok(await evaluate(`!!document.querySelector('a[href="/daily/"]') && !!document.querySelector('.zp-personal-entry')`))
   await viewport(1440, 1000)
   await evaluate(`document.querySelector('.zen-pwa-notice button')?.click()`)
   if (!existsSync(new URL('first-visit-1440.png', output))) await browser.screenshot(new URL('first-visit-1440.png', output), true)
@@ -113,7 +117,7 @@ try {
   await navigate(origin); await ready()
   assert.equal(await evaluate(`document.querySelector('.zen-game-card--flags .zp-favourite').getAttribute('aria-pressed')`), 'true')
   await click('.zp-shelf-title button', true)
-  assert.match(await evaluate(`document.querySelector('[aria-labelledby="recent-heading"]').textContent`), /recently opened games will appear/)
+  assert.equal(await evaluate(`!!document.querySelector('[aria-labelledby="recent-heading"]')`), false)
   await click('.zp-resume-game', true); await waitFor(`!!document.querySelector('.zen-solitaire-table')`)
   assert.equal((await dbGet('gameSaves', 'solitaire')).sessionId, solitaireSave.sessionId)
   await home()

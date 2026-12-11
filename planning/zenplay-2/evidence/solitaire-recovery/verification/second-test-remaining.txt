@@ -1,0 +1,28 @@
+
+> zenplay@0.0.0 test:remaining
+> node --experimental-strip-types scripts/verify-remaining-games.mjs
+
+(node:35572) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS pairs: geometry, both themes, text reflow, targets, contrast, focus
+PASS fifteen: geometry, both themes, text reflow, targets, contrast, focus
+PASS noughts-crosses: geometry, both themes, text reflow, targets, contrast, focus
+PASS flags: geometry, both themes, text reflow, targets, contrast, focus
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+20 !== 21
+
+    at file:///C:/Users/trigg/Documents/GitHub/zenplay/scripts/verify-remaining-games.mjs:168:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 20,
+  expected: 21,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

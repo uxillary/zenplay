@@ -1,0 +1,20 @@
+
+> zenplay@0.0.0 test:puzzles
+> node --experimental-strip-types scripts/verify-puzzles.mjs
+
+(node:31232) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS puzzle geometry and accessibility
+PASS Sudoku controls
+PASS mouse direction 0,-1: RABBIT
+PASS mouse direction 0,1: RABBIT
+PASS mouse direction 1,1: HORSE
+PASS mouse direction -1,-1: HORSE
+PASS mouse direction 1,0: HORSE
+PASS mouse direction -1,0: HORSE
+PASS mouse direction 1,-1: ROSE
+PASS mouse direction -1,1: ROSE
+PASS touch, cancellation, tap, keyboard and save continuity
+PASS overlap and completion
+PASS Word Search offline reload, play and resume
+PASS ZP05B; 0 captures; no runtime exceptions

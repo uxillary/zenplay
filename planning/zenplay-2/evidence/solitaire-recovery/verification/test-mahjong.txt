@@ -1,0 +1,15 @@
+
+> zenplay@0.0.0 test:mahjong
+> node --experimental-strip-types scripts/verify-mahjong.mjs
+
+(node:27600) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS Fit/enlarged geometry at 320/360/390/768/1024/1440 and 844×390; all 144 silhouettes fit; no document overflow; enlarged faces ≥52px
+PASS Native phone pan cancels tile selection; touch exposed spatial pair/Undo/reload retains exact tiles and session
+PASS Unmatched/blocked feedback without move; upper-layer point occlusion; hint, spatial arrows and Enter selection
+PASS Appearance modal/Escape/focus return; pack, surface and existing label preference persist without changing session
+PASS Large-free touch matching/Undo, enlarged text, high contrast, reduced motion and left-handed actions
+PASS Schema-1 endgame touch completion, native shared celebration, active save deletion and exactly one recorded completion
+PASS Installed production worker: offline reload, vector artwork, appearance, Hint, touch match/Undo and same-session resume; no forced skipWaiting
+PASS Solitaire five back thumbnails load, remain painted-size/visible through repeated selection and modal reopening; reported blank state not reproduced
+0 representative screenshots; no runtime exceptions

@@ -1,0 +1,64 @@
+
+> zenplay@0.0.0 test:solitaire
+> node --experimental-strip-types scripts/verify-solitaire.mjs
+
+(node:35172) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Browser failure context {
+  url: 'http://127.0.0.1:53576/games/solitaire/',
+  body: 'Skip to content\n' +
+    'Games\n' +
+    'Solitaire\n' +
+    '?\n' +
+    'New Game\n' +
+    'Undo\n' +
+    'Hint\n' +
+    'Appearance\n' +
+    'Menu\n' +
+    'Moves 0\n' +
+    'Time 0:01\n' +
+    '9\n' +
+    '9\n' +
+    'K\n' +
+    'Q\n' +
+    'J\n' +
+    '10\n' +
+    '9\n' +
+    '8\n' +
+    '7\n' +
+    '6\n' +
+    '5\n' +
+    '4\n' +
+    '3\n' +
+    '2\n' +
+    'A\n' +
+    'A\n' +
+    'K\n' +
+    'A\n' +
+    'A\n' +
+    '10\n' +
+    '10\n' +
+    'K\n' +
+    'K\n' +
+    'K',
+  worker: 'http://127.0.0.1:53576/sw.js'
+}
+[]
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok((await geometry()).page <= 321)
+
+    at file:///C:/Users/trigg/Documents/GitHub/zenplay/scripts/verify-solitaire-heritage.mjs:195:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

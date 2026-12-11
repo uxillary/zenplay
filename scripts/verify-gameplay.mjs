@@ -9,7 +9,10 @@ import { findSudokuPuzzle } from '../src/games/sudoku/model/puzzles.ts'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
-const { evaluate, navigate, viewport, click, clickText, send, waitFor } = browser
+const { evaluate, navigate, viewport, send, waitFor } = browser
+const dismissAwards = async () => { for(let i=0;i<8&&await evaluate(`!!document.querySelector('button[aria-label="Dismiss achievement"]')`);i++)await browser.click('button[aria-label="Dismiss achievement"]') }
+const click = async (...args) => { await dismissAwards();await browser.click(...args) }
+const clickText = async (...args) => { await dismissAwards();await browser.clickText(...args) }
 const output = new URL('../planning/zenplay-2/evidence/zp03/', import.meta.url)
 await mkdir(output, { recursive: true })
 const results = []
@@ -159,6 +162,7 @@ try {
   console.log('PASS Mahjong large free targets, actual touch pair removal/Undo, same Turtle/save and no page overflow')
 
   for (const [id,selector] of [['solitaire','.zen-solitaire-table'],['pairs','.pairs-grid'],['word-search','.word-search-grid'],['fifteen','.fifteen-board'],['noughts-crosses','.noughts-board'],['flags','.flags-screen']]) {
+    console.log(`Checking responsive shell and Help: ${id}`)
     await navigate(`${origin}/games/${id}/`)
     await waitFor(`!!document.querySelector(${JSON.stringify(selector)})`)
     for (const width of [320,390,1440]) {
@@ -166,7 +170,11 @@ try {
       assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth+1`),id+' overflow '+width)
     }
     await click('.zen-game-help summary')
-    await waitFor(`!!document.querySelector('dialog:modal')`)
+    try { await waitFor(`!!document.querySelector('dialog:modal')`) }
+    catch(error) {
+      await browser.screenshot(new URL(`../solitaire-recovery/help-failure-${id}.png`,output))
+      throw new Error(`${id} Help failed to open: ${error.message}`)
+    }
     await key('Escape')
     await waitFor(`!document.querySelector('dialog:modal')`)
     if(id==='solitaire') await capture('solitaire-shared-frame')

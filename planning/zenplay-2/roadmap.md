@@ -1,5 +1,7 @@
 # ZenPlay 2.0 — prioritised ZP01–ZP12 programme
 
+**Solitaire recovery gate:** The [permanent Solitaire design contract](../../context/SOLITAIRE_DESIGN_CONTRACT.md) protects the approved M19G.2/M19I mobile composition across every later milestone. See [recovery report](SOLITAIRE_RECOVERY.md). Simplified is the recommended default; collection/equipment, print and contrast remain independent. Stop for owner visual approval of the recovery; this does not authorise ZP08 or commit/push/deployment.
+
 **ZP07E is the current local delivery for owner acceptance. The E brief authorises proceeding from D; this is approval to proceed, not formal D visual acceptance. The earlier C approval-to-proceed distinction and unconfirmed A acceptance remain; B remains approved/committed.** Earlier ZP05/ZP06 acceptances remain. Classic/Heritage stay free; ZP04B/C retains provisional implementation acceptance. See [E delivery/comparisons](ZP07E.md), [permanent visual-first guidance](design-principles.md), [polish backlog](ZP05C.md) and [production indexing findings](ZP02.md). Stop after E; ZP08 is unstarted. No commit, push, merge, deployment or publication.
 
 ## Dependency and priority map

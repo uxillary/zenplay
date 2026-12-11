@@ -1,0 +1,23 @@
+
+> zenplay@0.0.0 test:games-room
+> node scripts/verify-games-room.mjs
+
+(node:24960) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Browser state {
+  url: 'http://127.0.0.1:61801/',
+  body: '↗Play →A familiar game of patience with a standard deck of cards.☆536728Sudoku↗Play →A familiar number puzzle with clear, readable controls.☆發中Mahjong↗Play →Match free tiles and clear the board.☆✿✿Pairs↗Play →Find the matching cards by turning over two at a time.☆C A L ML E A FP L A YWord Search↗Play →Find familiar words hidden in a letter grid.☆123Fifteen Puzzle↗Play →Slide numbered tiles into the empty space to put them in order.☆×○○×Noughts & Crosses↗Play →Take turns placing noughts and crosses in a familiar 3 × 3 grid.☆Flags↗Play →Recognise flags from around the world, one at a time.Yours to keep✦Cabinet0 of 27 collected↗JournalYour playing story↗Collections0 of 8 collected↗New to ZenPlay?Each game has Help & rules. Unfinished supported games appear in Continue playing.Install & offline play ↗♠ ZenPlay · A good place to play.Eight games. No adverts.\n' +
+    '    <p class="p-4 text-lg">Playing games needs JavaScript. You can still read the game information and rules on these pages.</p>\n' +
+    '\n' +
+    '  \n' +
+    '\n'
+}
+file:///C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/tools/browser.mjs:33
+    if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails))
+                                ^
+
+Error: {"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":40,"scriptId":"14","stackTrace":{"callFrames":[{"functionName":"","scriptId":"14","url":"","lineNumber":0,"columnNumber":40}]},"exception":{"type":"object","subtype":"error","className":"TypeError","description":"TypeError: Cannot read properties of null (reading 'textContent')\n    at <anonymous>:1:41","objectId":"4568846576227309649.3.2"}}
+    at evaluate (file:///C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/tools/browser.mjs:33:33)
+    at async file:///C:/Users/trigg/Documents/GitHub/zenplay/scripts/verify-games-room.mjs:42:16
+
+Node.js v26.14.0

@@ -39,7 +39,7 @@ export const AppearancePanel = ({settings,onSettingChange}:Props) => {
   </ArtworkContext.Provider>
   <fieldset className="zen-decks"><legend>Your cards</legend><div className="zen-deck-choices">
     {collections.map(collection=><button key={collection.id} type="button" className="zen-appearance-choice zen-deck-choice" aria-label={collection.label+' deck'} aria-pressed={collectionFor(settings.solitaireCollection).id===collection.id} onClick={()=>onSettingChange('solitaireCollection',collection.id)}>
-      <ArtworkContext.Provider value={collection.artwork}><span className="zen-deck-sample" aria-hidden="true"><CardView card={queen} cardFaces="traditional"/><CardView card={ten} cardFaces="traditional"/></span></ArtworkContext.Provider>
+      <ArtworkContext.Provider value={collection.artwork}><span className="zen-deck-sample" aria-hidden="true"><CardView card={queen} cardFaces={settings.solitaireCardFaces}/><CardView card={ten} cardFaces={settings.solitaireCardFaces}/></span></ArtworkContext.Provider>
       <span><strong>{collection.label}</strong></span>
     </button>)}
   </div></fieldset>
@@ -49,6 +49,8 @@ export const AppearancePanel = ({settings,onSettingChange}:Props) => {
   <fieldset className="zen-appearance-reading"><legend>Make it comfortable</legend>
     <label className="zen-toggle-row"><span>Large-print indices</span><input type="checkbox" checked={settings.solitaireCardStyle==='large-print'} onChange={e=>onSettingChange('solitaireCardStyle',e.target.checked?'large-print':'classic')}/></label>
     <label className="zen-toggle-row"><span>Simplified faces</span><input type="checkbox" checked={settings.solitaireCardFaces==='simplified'} onChange={e=>onSettingChange('solitaireCardFaces',e.target.checked?'simplified':'traditional')}/></label>
+    <p className="zen-appearance-note">Simplified faces are recommended for mobile readability. Turn them off for Traditional pips.</p>
+    <button type="button" className="zen-game-button" disabled={settings.solitaireCardFaces==='simplified'} onClick={()=>onSettingChange('solitaireCardFaces','simplified')}>Use recommended Simplified faces</button>
     <label className="zen-toggle-row"><span>High contrast</span><input type="checkbox" checked={settings.highContrast} disabled={settings.simpleMode} onChange={e=>onSettingChange('highContrast',e.target.checked)}/></label>
   </fieldset>
   <div className="zen-appearance-footer">{settings.simpleMode ? <p className="zen-appearance-note">Simple Mode keeps high contrast on.</p> : null}<button type="button" className="zen-game-button" disabled={rewardData.busy} onClick={async ()=>{

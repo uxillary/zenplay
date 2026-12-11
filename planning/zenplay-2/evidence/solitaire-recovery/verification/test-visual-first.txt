@@ -1,0 +1,7 @@
+
+> zenplay@0.0.0 test:visual-first
+> node --experimental-strip-types scripts/verify-visual-first.mjs
+
+(node:24820) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"metrics":[{"id":"home","words":142,"before":295,"reduction":52},{"id":"daily","words":99,"before":131,"reduction":24},{"id":"cabinet","words":179,"before":476,"reduction":62},{"id":"collections","words":154,"before":396,"reduction":61}],"checks":7,"layouts":30,"errors":[]}

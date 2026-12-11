@@ -120,7 +120,7 @@ main.zen-app-frame--solitaire[data-table-theme='burgundy'] { --zen-environment:#
 .zen-app-frame--solitaire .zen-solitaire-table > * {
   --zen-card-gap:clamp(3px,1.8cqw,28px);
   --zen-card-width:min(116px,calc((min(100cqw,1120px) - 6 * var(--zen-card-gap)) / 7));
-  --zen-card-height:calc(var(--zen-card-width) * 1.5);
+  --zen-card-height:calc(var(--zen-card-width) * 1.4);
   --zen-facedown-step:clamp(9px,calc(var(--zen-card-width) * .17),19px);
   --zen-min-step:clamp(28px,calc(var(--zen-card-width) * .26),34px);
   --zen-preferred-step:clamp(32px,calc(var(--zen-card-width) * .48),60px);
@@ -143,13 +143,13 @@ main.zen-app-frame--solitaire[data-table-theme='burgundy'] { --zen-environment:#
 .zen-app-frame--solitaire .zen-solitaire-action__icon { width:1.45rem; height:1.45rem; stroke-width:1.8; }
 .zen-app-frame--solitaire .zen-card-face { background:linear-gradient(135deg,#fffef9,#faf7ee); box-shadow:inset 0 1px #fff,0 1px 1px #0005,1px 4px 5px #00110b45,2px 8px 14px #00110b22; }
 .zen-app-frame--solitaire .zen-card-back { border:1px solid #e3dcc8; box-shadow:0 2px 3px #0004,0 4px 7px #0002; }
-.zen-card-covered .zen-card-corner--top { flex-direction:row; gap:.1em; align-items:center; }
-.zen-card-covered.zen-card-face .zen-card-corner--top { font-size:clamp(15px,calc(var(--zen-card-width) * .30),24px); }
-.zen-card-covered .zen-card-corner--top .zen-card-corner__suit { width:.72em; height:.72em; margin-top:0; }
+.zen-card-covered:not(.zen-card-face--simplified) .zen-card-corner--top { flex-direction:row; gap:.1em; align-items:center; }
+.zen-card-covered.zen-card-face:not(.zen-card-face--simplified) .zen-card-corner--top { font-size:clamp(15px,calc(var(--zen-card-width) * .30),24px); }
+.zen-card-covered:not(.zen-card-face--simplified) .zen-card-corner--top .zen-card-corner__suit { width:.72em; height:.72em; margin-top:0; }
 .zen-card-covered .zen-card-corner--bottom { visibility:hidden; }
 .zen-card-face:not(.zen-card-face--simplified) .zen-card-corner { font-size:clamp(15px,calc(var(--zen-card-width) * .25),24px); }
 .zen-playing-card:has(.zen-card-art--heritage) .zen-card-corner { background:#fffdf6; }
-:is(.zen-appearance-preview,.zen-deck-sample) { --zen-card-height:calc(var(--zen-card-width) * 1.5); }
+:is(.zen-appearance-preview,.zen-deck-sample) { --zen-card-height:calc(var(--zen-card-width) * 1.4); }
 .zen-card-art--heritage { border-radius:inherit; }
 [data-card-style='large-print'] .zen-card-art--heritage { padding:4%; }
 .zen-app-frame--solitaire .zen-card-placeholder { border-color:#f3e4ba38; color:#f3e4ba65; background:#00130d12; box-shadow:inset 0 1px 4px #0002; }
@@ -162,11 +162,11 @@ main.zen-app-frame--solitaire[data-table-theme='burgundy'] { --zen-environment:#
 @media(max-height:500px) and (min-width:600px) { .zen-app-frame--solitaire .zen-game-shell__header { padding-block:.25rem; }.zen-app-frame--solitaire .zen-solitaire-table > * { --zen-card-width:min(84px,calc((100cqw - 6 * var(--zen-card-gap)) / 7)); }.zen-app-frame--solitaire .zen-solitaire-toolbar { padding-block:.2rem; }.zen-app-frame--solitaire .zen-solitaire-action { min-height:44px; } }
 @media(max-width:300px) { .zen-app-frame--solitaire .zen-solitaire-table > * { --zen-card-width:40px; --zen-card-gap:4px; }.zen-app-frame--solitaire .zen-card-row { width:100%; overflow-x:auto; }.zen-app-frame--solitaire .zen-top-card-row,.zen-app-frame--solitaire .zen-card-grid { width:max-content; } }
 .high-contrast main.zen-app-frame--solitaire { background-image:none; }
-.high-contrast .zen-card-covered .zen-card-corner--top { background:#fff; }
+.high-contrast .zen-card-covered:not(.zen-card-face--simplified) .zen-card-corner--top { background:#fff; }
 .high-contrast .zen-app-frame--solitaire .zen-solitaire-table > * { --zen-min-step:38px; }
 .high-contrast .zen-app-frame--solitaire :is(.zen-card-face,.zen-card-back) { border-width:3px; }
 :is(.zen-solitaire-table,.zen-appearance-preview,.zen-drag-layer)[data-card-style='large-print'] .zen-card-face:not(.zen-card-face--simplified) .zen-card-corner { font-size:clamp(19px,calc(var(--zen-card-width) * .32),28px); }
-:is(.zen-solitaire-table,.zen-appearance-preview,.zen-drag-layer)[data-card-style='large-print'] .zen-card-covered .zen-card-corner--top { font-size:clamp(19px,calc(var(--zen-card-width) * .36),28px); }
+:is(.zen-solitaire-table,.zen-appearance-preview,.zen-drag-layer)[data-card-style='large-print'] .zen-card-covered:not(.zen-card-face--simplified) .zen-card-corner--top { font-size:clamp(19px,calc(var(--zen-card-width) * .36),28px); }
 .high-contrast .zen-app-frame--solitaire :where(a,button,summary):focus-visible { outline:4px solid #ffe19a; outline-offset:-3px; box-shadow:0 0 0 2px #000; }
 @media(forced-colors:active) { main.zen-app-frame--solitaire { background:Canvas; color:CanvasText; }.zen-app-frame--solitaire .zen-game-shell__header .zen-game-title,.zen-app-frame--solitaire .zen-game-shell__header .zen-game-button { color:CanvasText; }.zen-app-frame--solitaire .zen-card-placeholder { border-color:CanvasText; }.zen-app-frame--solitaire .zen-solitaire-table > .zen-solitaire-toolbar { background:Canvas; }.zen-app-frame--solitaire .zen-solitaire-stats { color:CanvasText; } }
 
@@ -225,5 +225,29 @@ dialog.zen-dialog:has(.zen-appearance-panel) { width:min(46rem,calc(100% - 24px)
 .high-contrast .zen-app-frame--solitaire .zen-solitaire-action { border:1px solid white; }
 .high-contrast .zen-back-preview { background:#fff; }
 @media(max-width:600px) { .zen-back-choices { gap:.3rem; }.zen-back-choices .zen-appearance-choice { font-size:.625rem; }.zen-appearance-panel .zen-appearance-preview { --zen-card-width:58px; padding:.85rem; }.zen-deck-sample { --zen-card-width:40px; }.zen-appearance-choice[aria-pressed='true']::before { top:3px; right:3px; } }
-@media(max-width:359px) { .zen-app-frame--solitaire .zen-solitaire-table { padding-inline:max(.6rem,env(safe-area-inset-left)) max(.6rem,env(safe-area-inset-right)); } }
+/* Approved M19G.2/M19I composition. See context/SOLITAIRE_DESIGN_CONTRACT.md.
+   The complete vertical rank + .86em suit must stay exposed, even in long piles. */
+.zen-card-face--simplified .zen-card-corner { padding:1px; letter-spacing:normal; }
+.zen-app-frame--solitaire .zen-solitaire-table[data-card-faces='simplified'] > * {
+  --zen-index-font:clamp(1rem,calc(var(--zen-card-width) * .42),1.4375rem);
+  --zen-min-step:calc(var(--zen-index-font) * 1.89 + 7px);
+  --zen-preferred-step:max(var(--zen-min-step),calc(var(--zen-card-width) * .86));
+}
+.zen-app-frame--solitaire .zen-solitaire-table[data-card-faces='simplified'][data-card-style='large-print'] > * {
+  --zen-index-font:clamp(1.05rem,calc(var(--zen-card-width) * .44),1.55rem);
+  --zen-min-step:calc(var(--zen-index-font) * 1.89 + 7px);
+  --zen-preferred-step:max(var(--zen-min-step),calc(var(--zen-card-width) * .88));
+}
+@media(max-width:767px) {
+  .zen-app-frame--solitaire .zen-solitaire-table { padding-inline:max(5.5px,env(safe-area-inset-left)) max(5.5px,env(safe-area-inset-right)); }
+  .zen-app-frame--solitaire .zen-solitaire-table > * { --zen-card-gap:clamp(3.2px,.8cqw,5px); }
+}
+/* Drag cards share the board's material; their wrapper supplies elevation. */
+.zen-drag-layer .zen-card-face { background:linear-gradient(135deg,#fffef9,#faf7ee); }
+.high-contrast .zen-drag-layer .zen-card-face { background:#fff; border-width:3px; }
+@media(max-width:359px) {
+  .zen-app-frame--solitaire .zen-game-shell__header .zen-game-title { font-size:1.05rem; }
+  .zen-app-frame--solitaire .zen-game-help > summary > span:last-child { display:none; }
+}
+.high-contrast .zen-app-frame--solitaire .zen-app-panel--solitaire { background:transparent; border:0; }
 @media(forced-colors:active) { .zen-appearance-choice[aria-pressed='true'] { outline:3px solid Highlight; outline-offset:-3px; }.zen-appearance-choice[aria-pressed='true']::before { color:HighlightText; background:Highlight; forced-color-adjust:none; } }

@@ -1,0 +1,262 @@
+{
+  "checks": [
+    "Home entry, genuine progress, private noindex route, date/illustrations, 320–1440 reflow and keyboard-sized controls",
+    "Real seeded Pairs, exact separate save/resume, genuine completion, progression V1→V2 preserves timestamps/entitlement, partial table",
+    "Real Sudoku completion using available hints and Word Search endpoint selection; all three produce one completed-table receipt and cumulative achievements",
+    "Unlimited identical replay with a fresh session; no duplicate table credit; Home shows 3/3; all four exact ordinary saves and statistics preserved",
+    "Unavailable pre-archive/future dates and unknown versions; production offline archive/generation/play/reload; midnight keeps active session and credits its original dated challenge",
+    "Future save schema blocks play without overwrite; explicit challenge-only reset confirmation can be cancelled safely"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "text": "← Games room",
+          "w": 91.75,
+          "h": 44
+        },
+        {
+          "text": "Display & settings",
+          "w": 103.328125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Sudoku",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Word Search",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Pairs",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Fri11Dec",
+          "w": 51.1875,
+          "h": 102.390625
+        },
+        {
+          "text": "Sat12Dec",
+          "w": 51.203125,
+          "h": 102.390625
+        },
+        {
+          "text": "Sun13Dec",
+          "w": 51.203125,
+          "h": 102.390625
+        },
+        {
+          "text": "Mon14Dec",
+          "w": 51.203125,
+          "h": 102.390625
+        },
+        {
+          "text": "",
+          "w": 122,
+          "h": 44
+        },
+        {
+          "text": "Open table",
+          "w": 89.609375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "text": "← Games room",
+          "w": 91.75,
+          "h": 44
+        },
+        {
+          "text": "Display & settings",
+          "w": 103.328125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Sudoku",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Word Search",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Pairs",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Fri11Dec",
+          "w": 44.84375,
+          "h": 102.390625
+        },
+        {
+          "text": "Sat12Dec",
+          "w": 44.859375,
+          "h": 102.390625
+        },
+        {
+          "text": "Sun13Dec",
+          "w": 44.859375,
+          "h": 102.390625
+        },
+        {
+          "text": "Mon14Dec",
+          "w": 44.859375,
+          "h": 102.390625
+        },
+        {
+          "text": "",
+          "w": 122,
+          "h": 44
+        },
+        {
+          "text": "Open table",
+          "w": 89.609375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "targets": [
+        {
+          "text": "← Games room",
+          "w": 91.75,
+          "h": 44
+        },
+        {
+          "text": "Display & settings",
+          "w": 103.328125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Sudoku",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Word Search",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Pairs",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Fri11Dec",
+          "w": 94.421875,
+          "h": 102.390625
+        },
+        {
+          "text": "Sat12Dec",
+          "w": 94.421875,
+          "h": 102.390625
+        },
+        {
+          "text": "Sun13Dec",
+          "w": 94.4375,
+          "h": 102.390625
+        },
+        {
+          "text": "Mon14Dec",
+          "w": 94.421875,
+          "h": 102.390625
+        },
+        {
+          "text": "",
+          "w": 122,
+          "h": 44
+        },
+        {
+          "text": "Open table",
+          "w": 89.609375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1425,
+      "targets": [
+        {
+          "text": "← Games room",
+          "w": 91.75,
+          "h": 44
+        },
+        {
+          "text": "Display & settings",
+          "w": 103.328125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Sudoku",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Word Search",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Play →: Pairs",
+          "w": 60.8125,
+          "h": 44
+        },
+        {
+          "text": "Fri11Dec",
+          "w": 158.28125,
+          "h": 102.390625
+        },
+        {
+          "text": "Sat12Dec",
+          "w": 158.28125,
+          "h": 102.390625
+        },
+        {
+          "text": "Sun13Dec",
+          "w": 158.28125,
+          "h": 102.390625
+        },
+        {
+          "text": "Mon14Dec",
+          "w": 158.296875,
+          "h": 102.390625
+        },
+        {
+          "text": "",
+          "w": 122,
+          "h": 44
+        },
+        {
+          "text": "Open table",
+          "w": 89.609375,
+          "h": 44
+        }
+      ]
+    }
+  ],
+  "captures": [
+    "daily-table-desktop.png",
+    "daily-table-phone-partial.png",
+    "daily-table-complete.png"
+  ],
+  "errors": []
+}

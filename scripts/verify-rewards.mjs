@@ -83,9 +83,23 @@ try {
   await clickText('Classic blue');await equipment('solitaire-back',null)
   await click('.zp-reward-choices>summary')
   await click('[data-reward-choice="compass-back"]');await equipment('solitaire-back','compass-back')
+  const facesBeforeEquip=await evaluate(`JSON.parse(localStorage.getItem('zenplay-settings')).settings.solitaireCardFaces`)
   await click('[aria-label="Heritage deck"]')
   await clickText('Close Appearance')
   const handAfter=await get('gameSaves','solitaire');assert.equal(handAfter.sessionId,handBefore.sessionId);assert.deepEqual(handAfter.state,handBefore.state)
+  assert.equal(await evaluate(`JSON.parse(localStorage.getItem('zenplay-settings')).settings.solitaireCardFaces`),facesBeforeEquip)
+  // Both explicit face modes survive actual reward equipment and collection UI.
+  for(const faces of ['traditional','simplified']) {
+    await clickText('Appearance')
+    await evaluate(`(()=>{const input=[...document.querySelectorAll('label')].find(e=>e.textContent.includes('Simplified faces')).querySelector('input');if(input.checked!==${faces==='simplified'})input.click()})()`)
+    await clickText('Classic blue');await equipment('solitaire-back',null)
+    if(!await evaluate(`document.querySelector('.zp-reward-choices').open`))await click('.zp-reward-choices>summary')
+    await click('[data-reward-choice="compass-back"]');await equipment('solitaire-back','compass-back')
+    await click('[aria-label="Classic deck"]');await click('[aria-label="Heritage deck"]')
+    await clickText('Close Appearance')
+    assert.equal(await evaluate(`JSON.parse(localStorage.getItem('zenplay-settings')).settings.solitaireCardFaces`),faces)
+    assert.deepEqual((await get('gameSaves','solitaire')).state,handBefore.state)
+  }
   assert.match(await evaluate(`getComputedStyle(document.querySelector('.zen-card-back')).backgroundImage`),/compass-back/)
   await send('Network.setBypassServiceWorker',{bypass:true});await send('Network.setBlockedURLs',{urls:['*rewards/compass-back.svg*']});await send('Network.setCacheDisabled',{cacheDisabled:true})
   await navigate(`${origin}/games/solitaire/`);await waitFor(`!!document.querySelector('.zen-card-back')`)

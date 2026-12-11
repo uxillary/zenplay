@@ -1,0 +1,8 @@
+(node:12852) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Port 5173 is in use, trying another one...
+Checking drag-390
+Checking accessible-drag-390
+Checking heritage-drag-390
+Checking mouse-drag-1280
+PASS Solitaire design after: 8 checks. Evidence: /C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/evidence/solitaire-recovery/after/

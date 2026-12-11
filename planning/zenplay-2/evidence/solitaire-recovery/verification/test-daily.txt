@@ -1,0 +1,10 @@
+
+> zenplay@0.0.0 test:daily
+> node --experimental-strip-types scripts/verify-daily.mjs
+
+(node:20148) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Daily browser: preparing prior-version local data
+Daily browser: opening games room
+Daily browser: opening table
+PASS ZP07B: 6 checks, four real deterministic game completions, archive, independent saves, replay, midnight, migration and offline. 3 captures.

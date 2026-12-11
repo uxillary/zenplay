@@ -18,7 +18,7 @@ test('settings have readable, safe defaults', () => {
   assert.equal(defaultSettings.simpleMode, false)
   assert.equal(defaultSettings.solitaireTableTheme, 'classic-green')
   assert.equal(defaultSettings.solitaireCardStyle, 'classic')
-  assert.equal(defaultSettings.solitaireCardFaces, 'traditional')
+  assert.equal(defaultSettings.solitaireCardFaces, 'simplified')
   assert.equal(defaultSettings.solitaireCardBack, 'classic-blue')
   assert.equal(defaultSettings.solitaireCollection, 'classic')
   assert.equal(defaultSettings.solitaireVerboseFeedback, false)
@@ -91,7 +91,7 @@ test('Solitaire card faces default, validate, persist and switch independently o
     getItem: () => stored,
     setItem: (_key: string, value: string) => { stored = value },
   }
-  assert.equal(loadSettings(storage).solitaireCardFaces, 'traditional')
+  assert.equal(loadSettings(storage).solitaireCardFaces, 'simplified')
   assert.equal(parseSettings(JSON.stringify({ solitaireCardFaces: 'invalid' })).solitaireCardFaces, 'simplified')
   const classic = { ...defaultSettings, solitaireCardStyle: 'large-print' as const, solitaireCardFaces: 'traditional' as const }
   assert.equal(saveSettings(classic, storage), true)

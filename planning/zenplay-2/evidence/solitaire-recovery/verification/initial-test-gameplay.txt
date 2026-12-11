@@ -1,0 +1,19 @@
+
+> zenplay@0.0.0 test:gameplay
+> node --experimental-strip-types scripts/verify-gameplay.mjs
+
+(node:2112) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS Sudoku touch entry, notes, erase, Undo, Hint, keyboard movement/shortcuts and same-session reload
+PASS modal keyboard loop, Escape/focus return, background isolation, no board remount, safe difficulty cancellation
+PASS 320/360/390/tablet/desktop/landscape, enlarged text 125/200/400%, dark/high contrast/forced colours/reduced motion and pointer heading focus
+PASS Mahjong large free targets, actual touch pair removal/Undo, same Turtle/save and no page overflow
+file:///C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/tools/browser.mjs:36
+  const waitFor=async expr=>{for(let i=0;i<150;i++){try{if(typeof expr==='function'?await expr():await evaluate(expr))return}catch{}await pause(100)}throw Error(`Not ready: ${expr}`)}
+                                                                                                                                                           ^
+
+Error: Not ready: !!document.querySelector('dialog:modal')
+    at waitFor (file:///C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/tools/browser.mjs:36:156)
+    at async file:///C:/Users/trigg/Documents/GitHub/zenplay/scripts/verify-gameplay.mjs:169:5
+
+Node.js v26.14.0

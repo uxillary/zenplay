@@ -89,7 +89,7 @@ try {
     const layout = await geometry()
     assert.ok(layout.page <= width+1, JSON.stringify(layout))
     assert.ok(layout.table.x >= 0 && layout.table.right <= width+1)
-    for (const card of layout.cards) { assert.ok(card.x >= 0 && card.right <= width+1); assert.ok(Math.abs(card.h/card.w-1.5)<.01) }
+    for (const card of layout.cards) { assert.ok(card.x >= 0 && card.right <= width+1); assert.ok(Math.abs(card.h/card.w-1.4)<.01) }
     for (const target of layout.targets) assert.ok(target.width >= 44 && target.height >= 44, JSON.stringify(target))
     const alignment = await evaluate(`(()=>{const top=[...document.querySelectorAll('.zen-top-card-row .zen-card-button')].map(e=>e.getBoundingClientRect().x),columns=[...document.querySelector('.zen-card-grid').children].map(e=>e.getBoundingClientRect().x);return top.map((x,i)=>Math.abs(x-columns[[0,1,3,4,5,6][i]]))})()`)
     assert.ok(alignment.every(delta=>delta<1),`Stock/foundation alignment at ${width}: ${alignment}`)
@@ -209,7 +209,7 @@ try {
   await viewport(390,844)
   await clickText('Menu',true)
   await clickText('Auto-finish cards',true)
-  await waitFor(`document.querySelector('dialog:modal h2')?.textContent==='You did it.'`)
+  await waitFor(`document.querySelector('dialog:modal h2')?.textContent==='Hand won.'`)
   // Completion is verified without another capture.
   checks.push('Engine-safe auto-finish and victory presentation')
 

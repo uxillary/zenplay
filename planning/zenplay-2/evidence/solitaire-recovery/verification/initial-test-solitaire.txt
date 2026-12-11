@@ -1,0 +1,47 @@
+
+> zenplay@0.0.0 test:solitaire
+> node --experimental-strip-types scripts/verify-solitaire.mjs
+
+(node:16028) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+02:29:28 [vite] (client) Re-optimizing dependencies because vite config has changed
+Browser failure context {
+  url: 'http://127.0.0.1:56162/games/solitaire/',
+  body: 'Skip to content\n' +
+    'Games\n' +
+    'Solitaire\n' +
+    '?\n' +
+    'Help\n' +
+    'New Game\n' +
+    'Undo\n' +
+    'Hint\n' +
+    'Appearance\n' +
+    'Menu\n' +
+    'Moves 4\n' +
+    'Time 0:00\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'K\n' +
+    'Hand won.\n' +
+    'New Game\n' +
+    'Back to Games',
+  worker: 'http://127.0.0.1:56162/sw.js'
+}
+[]
+file:///C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/tools/browser.mjs:36
+  const waitFor=async expr=>{for(let i=0;i<150;i++){try{if(typeof expr==='function'?await expr():await evaluate(expr))return}catch{}await pause(100)}throw Error(`Not ready: ${expr}`)}
+                                                                                                                                                           ^
+
+Error: Not ready: document.querySelector('dialog:modal h2')?.textContent==='You did it.'
+    at waitFor (file:///C:/Users/trigg/Documents/GitHub/zenplay/planning/zenplay-2/tools/browser.mjs:36:156)
+    at async file:///C:/Users/trigg/Documents/GitHub/zenplay/scripts/verify-solitaire-heritage.mjs:212:3
+
+Node.js v26.14.0

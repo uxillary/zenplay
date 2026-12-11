@@ -45,7 +45,7 @@ export const defaultSettings: AppSettings = {
   drawMode: 'one',
   solitaireTableTheme: 'classic-green',
   solitaireCardStyle: 'classic',
-  solitaireCardFaces: 'traditional',
+  solitaireCardFaces: 'simplified',
   solitaireCardBack: 'classic-blue',
   solitaireCollection: 'classic',
   solitaireVerboseFeedback: false,
@@ -83,8 +83,8 @@ export const parseSettings = (raw: string | null): AppSettings => {
       drawMode: oneOf(values.drawMode, ['one', 'three'] as const, defaultSettings.drawMode),
       solitaireTableTheme: oneOf(values.solitaireTableTheme, ['classic-green', 'midnight-blue', 'burgundy'] as const, defaultSettings.solitaireTableTheme),
       solitaireCardStyle: oneOf(values.solitaireCardStyle, ['classic', 'large-print'] as const, defaultSettings.solitaireCardStyle),
-      // Existing profiles without this field used simplified faces. Only a fresh
-      // profile gets traditional pips; never silently change a returning table.
+      // No selection provenance was stored by ZP05A.1. Preserve every explicit
+      // Traditional value; missing/invalid preferences use the approved default.
       solitaireCardFaces: oneOf(values.solitaireCardFaces, ['simplified', 'traditional'] as const, 'simplified'),
       solitaireCardBack: oneOf(values.solitaireCardBack, ['classic-blue', 'traditional-red', 'high-contrast', 'heritage-blue', 'heritage-red'] as const, defaultSettings.solitaireCardBack),
       solitaireCollection: oneOf(values.solitaireCollection, ['classic', 'heritage'] as const, defaultSettings.solitaireCollection),

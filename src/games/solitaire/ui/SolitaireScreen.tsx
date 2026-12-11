@@ -690,7 +690,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
           <div className="relative drop-shadow-xl">
             {dragging.cards.map((card, index) => (
               <div key={card.id} className="absolute" style={{ top: `calc(${index} * var(--zen-faceup-step))`, zIndex: index }}>
-                <CardView card={card} largeCards={(settings.gamePieceScale === 'large')} cardFaces={settings.solitaireCardFaces} />
+                <CardView card={card} covered={index < dragging.cards.length - 1} largeCards={(settings.gamePieceScale === 'large')} cardFaces={settings.solitaireCardFaces} />
               </div>
             ))}
             <div style={{ height: `calc(${dragging.cards.length - 1} * var(--zen-faceup-step) + var(--zen-card-height))` }} />

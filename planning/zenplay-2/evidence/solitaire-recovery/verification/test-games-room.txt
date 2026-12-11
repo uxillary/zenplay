@@ -1,0 +1,7 @@
+
+> zenplay@0.0.0 test:games-room
+> node scripts/verify-games-room.mjs
+
+(node:35784) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS ZP06 games room: personal library, records, real completion, responsive/accessibility, offline and storage fallback. Three captures.
