@@ -1,0 +1,1 @@
+src/components/PersonalCollection.tsx(16,7): error TS6133: 'achievementForGame' is declared but its value is never read.

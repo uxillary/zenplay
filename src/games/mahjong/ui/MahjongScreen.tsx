@@ -265,7 +265,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     <p role="status" aria-live="polite" aria-atomic="true" className="mahjong-announcement">{announcement}</p>
     {!pairs.length && !complete ? <div className="mahjong-no-moves" role="status"><p>No available matches. You can undo a pair or start a new game.</p><button type="button" onClick={undo} disabled={!state.removedPairs.length} className="zen-game-button">Undo</button><button type="button" onClick={startNew} className="zen-game-button">New Game</button></div> : null}
     {showNew ? <GameDialog title="Start a new Mahjong game?" description="Your current board will be replaced." onDismiss={() => setShowNew(false)}><div className="flex gap-3"><button type="button" className="zen-game-button" onClick={() => setShowNew(false)}>Keep current game</button><button type="button" className="zen-game-button" onClick={startNew}>Start new game</button></div></GameDialog> : null}
-    {showWin ? <GameDialog completion title="Board cleared" description={`You removed all 144 tiles in ${state.moves} pairs.`}><div className="flex gap-3"><button type="button" className="zen-game-button" onClick={startNew}>New Game</button><button type="button" className="zen-game-button" onClick={() => setShowWin(false)}>Close</button></div></GameDialog> : null}
+    {showWin ? <GameDialog completion title="Board cleared" description={`${state.moves} pairs`}><div className="flex gap-3"><button type="button" className="zen-game-button" onClick={startNew}>New Game</button><button type="button" className="zen-game-button" onClick={() => setShowWin(false)}>Close</button></div></GameDialog> : null}
     {showAppearance ? <GameDialog title="Your Mahjong table" onDismiss={() => setShowAppearance(false)}>
       <div className="mahjong-appearance">
         <div className="mahjong-appearance-sample" aria-hidden="true">{state.tiles.slice(0, 3).map(tile => <span className="mahjong-free-tile" key={tile.id}><MahjongTileFace tile={tile} labels={state.accessibleLabels} /></span>)}</div>
@@ -280,7 +280,6 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
         }}><span className="mahjong-surface-swatch" style={{ backgroundColor: surface.colour }} aria-hidden="true"/><span>{surface.label}</span></button>)}</div></fieldset>
         <label className="mahjong-accessible-toggle"><input type="checkbox" checked={state.accessibleLabels} onChange={event => setState(current => ({ ...current, accessibleLabels: event.target.checked }))} /> Tile labels</label>
         <RewardChoices slots={['mahjong-surface']} />
-        <p className="zen-appearance-note">Saved on this device. Your board stays just as it is.</p>
         <button type="button" className="zen-game-button" onClick={() => setShowAppearance(false)}>Done</button>
       </div>
     </GameDialog> : null}

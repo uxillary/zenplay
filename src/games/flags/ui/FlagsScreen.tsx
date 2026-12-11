@@ -4,7 +4,7 @@ import { FLAG_REGIONS, getCountriesForRegion, type FlagRegion } from '../model/c
 import { getFlagMemoryHook } from '../model/memoryHooks'
 import { FlagCard } from './FlagCard'
 import { FlagLearningFeedback } from './FlagLearningFeedback'
-import { GameIcon } from '../../../components/GameIcon'
+import { CompletionMark } from '../../../components/CompletionMark'
 import { createSessionId } from '../../../persistence/gameSave'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
 
@@ -125,15 +125,13 @@ export const FlagsScreen = ({ onBack }: Props) => {
 
   if (complete) return (
     <section className="flags-screen flags-results mx-auto w-full max-w-2xl space-y-5" aria-labelledby="flags-results-title">
-      <div className="zen-completion-mark" aria-hidden="true"><GameIcon name="check" /></div>
+      <CompletionMark />
       <h2 ref={resultHeading} id="flags-results-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">{session.mode === 'practice' ? 'Practice complete' : 'Round complete'}</h2>
       {session.mode !== 'practice' ? <>
         <p className="text-2xl font-semibold" role="status">{session.game.correctCount} of {ROUND_LENGTH} correct</p>
-        <p className="text-lg">Thanks for playing. You can start another round whenever you like.</p>
       </> : <>
         <p className="text-2xl font-semibold" role="status">{session.game.learnedIds.length} flags learned</p>
-        {session.game.additionalAttempts > 0 ? <p className="text-lg">You took {session.game.additionalAttempts} extra {session.game.additionalAttempts === 1 ? 'attempt' : 'attempts'} along the way.</p> : null}
-        <p className="text-lg">Nice work. Every flag found its way into memory.</p>
+        {session.game.additionalAttempts > 0 ? <p className="text-lg">{session.game.additionalAttempts} extra {session.game.additionalAttempts === 1 ? 'attempt' : 'attempts'}</p> : null}
       </>}
       <div className="flex flex-wrap gap-3">
         <button type="button" className="zen-game-button zen-game-button--primary" onClick={replay}>{session.mode === 'practice' ? 'Practice again' : 'Play again'}</button>

@@ -40,7 +40,7 @@ export const AppearancePanel = ({settings,onSettingChange}:Props) => {
   <fieldset className="zen-decks"><legend>Your cards</legend><div className="zen-deck-choices">
     {collections.map(collection=><button key={collection.id} type="button" className="zen-appearance-choice zen-deck-choice" aria-label={collection.label+' deck'} aria-pressed={collectionFor(settings.solitaireCollection).id===collection.id} onClick={()=>onSettingChange('solitaireCollection',collection.id)}>
       <ArtworkContext.Provider value={collection.artwork}><span className="zen-deck-sample" aria-hidden="true"><CardView card={queen} cardFaces="traditional"/><CardView card={ten} cardFaces="traditional"/></span></ArtworkContext.Provider>
-      <span><strong>{collection.label}</strong><small>{collection.description}</small></span>
+      <span><strong>{collection.label}</strong></span>
     </button>)}
   </div></fieldset>
   <fieldset><legend>Playing surface</legend><div className="zen-appearance-choices zen-surface-choices">{tables.map(table=><button type="button" key={table.id} className="zen-appearance-choice" disabled={rewardData.busy} aria-pressed={!equippedReward(rewardData.record,'solitaire-surface') && settings.solitaireTableTheme===table.id} onClick={()=>void chooseFree('solitaireTableTheme',table.id)}><span className="zen-surface-swatch" style={{backgroundColor:table.colour}} aria-hidden="true"/><span>{table.label}</span></button>)}</div></fieldset>
@@ -51,7 +51,7 @@ export const AppearancePanel = ({settings,onSettingChange}:Props) => {
     <label className="zen-toggle-row"><span>Simplified faces</span><input type="checkbox" checked={settings.solitaireCardFaces==='simplified'} onChange={e=>onSettingChange('solitaireCardFaces',e.target.checked?'simplified':'traditional')}/></label>
     <label className="zen-toggle-row"><span>High contrast</span><input type="checkbox" checked={settings.highContrast} disabled={settings.simpleMode} onChange={e=>onSettingChange('highContrast',e.target.checked)}/></label>
   </fieldset>
-  <div className="zen-appearance-footer"><p className="zen-appearance-note">Saved on this device. Your hand stays just as it is.{settings.simpleMode?' Simple Mode keeps high contrast on.':''}</p><button type="button" className="zen-game-button" disabled={rewardData.busy} onClick={async ()=>{
+  <div className="zen-appearance-footer">{settings.simpleMode ? <p className="zen-appearance-note">Simple Mode keeps high contrast on.</p> : null}<button type="button" className="zen-game-button" disabled={rewardData.busy} onClick={async ()=>{
     if (!await rewardData.clear(['solitaire-back','solitaire-surface'])) return
     onSettingChange('solitaireCollection',defaultSettings.solitaireCollection)
     onSettingChange('solitaireTableTheme',defaultSettings.solitaireTableTheme)

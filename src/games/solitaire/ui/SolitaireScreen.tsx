@@ -700,7 +700,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
       ), document.body) : null}
 
       {isWin(state) ? (
-        <GameDialog completion title="You did it." description="All cards are safely in the foundations.">
+        <GameDialog completion title="Hand won.">
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={startNewGame} className="zen-game-button">New Game</button>
             <button type="button" onClick={onBack} className="zen-game-button">Back to Games</button>

@@ -8,9 +8,9 @@ const categoryNames: Record<string, string> = { easy: 'Easy', medium: 'Medium', 
 export const PlayingJourney = ({ statistics, children }: { statistics?: GameStatistics[]; children?: ReactNode }) => {
   const played = statistics?.filter(stat => stat.gamesStarted > 0 || stat.gamesCompleted > 0) ?? []
   return <section id="journey" className="zp-journey" aria-labelledby="journey-heading">
-    <div className="zp-section-title"><div><p className="zp-eyebrow">On this device</p><h2 id="journey-heading">Your playing journey</h2></div></div>
+    <div className="zp-section-title"><div><h2 id="journey-heading">Yours to keep</h2></div></div>
     {children ?? <div className="zp-personal-entry"><a href="/achievements/">Visit the Achievement Cabinet →</a><a href="/journal/">Open your Playing Journal →</a><a href="/collections/">Your personal collections →</a></div>}
-    {played.length ? <div className="zp-records">{played.map(stat => {
+    {played.length ? <details className="zp-home-records"><summary>Game totals</summary><div className="zp-records">{played.map(stat => {
       const game = gameCatalogue.find(game => game.id === stat.gameId)!
       const categories = Object.entries(stat.completionBreakdown).filter(([, count]) => count > 0)
       return <details className="zp-record" key={stat.gameId}>
@@ -22,7 +22,6 @@ export const PlayingJourney = ({ statistics, children }: { statistics?: GameStat
           {stat.gameId === 'noughts-crosses' ? <p>Rounds are session-only; these totals stay on this device.</p> : null}
         </div>
       </details>
-    })}</div> : <p className="zp-room-note">{statistics ? 'A fresh page. Start a game and your records will appear here.' : 'Your game records appear here when local storage is ready.'}</p>}
-    <p className="zp-room-note">Game statistics are kept per game, across its modes. New Flags results are recorded through progression in your journal. Live Flags and Noughts &amp; Crosses rounds cannot be resumed after leaving.</p>
+    })}</div><p className="zp-room-note">Totals cover each game’s modes. Find recent Flags results in your Journal. Live Flags and Noughts &amp; Crosses rounds cannot be resumed.</p></details> : null}
   </section>
 }

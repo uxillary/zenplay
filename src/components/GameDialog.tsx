@@ -1,5 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
-import { GameIcon } from './GameIcon'
+import { CompletionMark } from './CompletionMark'
 
 type Props = {
   title: string
@@ -57,7 +57,7 @@ export const GameDialog = ({ title, description, alert = false, onDismiss, focus
     aria-labelledby={titleId} aria-describedby={description ? descriptionId : undefined}
     className={`zen-dialog space-y-4 ${completion ? 'zen-dialog--completion' : ''}`}
     onKeyDown={handleKeyDown} onCancel={event => { event.preventDefault(); onDismiss?.() }}>
-    {completion ? <div className="zen-completion-mark" aria-hidden="true"><GameIcon name="check" /></div> : null}
+    {completion ? <CompletionMark /> : null}
     <h2 id={titleId} data-game-dialog-heading tabIndex={-1}>{title}</h2>
     {description ? <p id={descriptionId} className="zen-dialog-description">{description}</p> : null}
     {children}

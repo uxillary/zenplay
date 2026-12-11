@@ -5,6 +5,7 @@ import { AchievementEmblem } from './AchievementEmblem'
 import { shouldHandleLinkClick } from '../app/navigation'
 import { rewards } from '../rewards/catalogue'
 import { RewardPreview } from './RewardPreview'
+import { emblemName } from '../progression/presentation'
 
 export const AchievementFeedback = ({ onCabinet, onCollections }: { onCabinet?: () => void; onCollections?: () => void }) => {
   const [queue, setQueue] = useState<{ ids: string[]; rewardIds: string[] }[]>([])
@@ -48,8 +49,8 @@ export const AchievementFeedback = ({ onCabinet, onCollections }: { onCabinet?: 
       {canShow && (current || reward) ? <section className="zp-achievement" aria-label={reward ? 'Accomplishment and collection' : 'Achievement unlocked'}
         onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false) }}>
-        {current ? <AchievementEmblem key={current.id} reference={current.artworkRef!} earned /> : null}
-        <div className="zp-achievement__copy"><p className="zp-achievement__eyebrow">{reward ? 'A new addition to your collection' : 'Achievement unlocked'}</p><p className="zp-achievement__title">{current?.title ?? reward!.name}</p><p>{current?.description ?? 'A little character, earned through your games.'}</p>{queue[0].ids.length > 1 ? <p className="zp-achievement__additional">And {queue[0].ids.length - 1} more emblems.</p> : null}{reward ? <><RewardPreview reward={reward} compact /><p className="zp-achievement__additional">{reward.name}{queue[0].rewardIds.length > 1 ? ` and ${queue[0].rewardIds.length - 1} more accessories` : ''} · yours to equip.</p><a href="/collections/" onClick={event => { if (onCollections && shouldHandleLinkClick(event)) { event.preventDefault(); setQueue([]); setPaused(false); onCollections() } }}>View collections</a></> : null}{current ? <a href="/achievements/" onClick={event => { if (onCabinet && shouldHandleLinkClick(event)) { event.preventDefault(); setQueue([]); setPaused(false); onCabinet() } }}>View cabinet</a> : null}</div>
+        <div className="zp-unlock-art">{reward ? <RewardPreview reward={reward} compact /> : current ? <AchievementEmblem key={current.id} reference={current.artworkRef!} earned /> : null}{reward && current ? <AchievementEmblem key={current.id} reference={current.artworkRef!} earned /> : null}</div>
+        <div className="zp-achievement__copy"><p className="zp-achievement__eyebrow">{reward ? 'Accessory unlocked' : 'Emblem collected'}</p><p className="zp-achievement__title">{reward?.name ?? emblemName(current!.id, current!.title)}</p>{reward && current ? <p className="zp-achievement__additional">{emblemName(current.id, current.title)}</p> : null}{queue[0].ids.length > 1 || queue[0].rewardIds.length > 1 ? <p className="zp-achievement__additional">{queue[0].ids.length > 1 ? `+${queue[0].ids.length - 1} emblems` : ''}{queue[0].rewardIds.length > 1 ? ` +${queue[0].rewardIds.length - 1} accessories` : ''}</p> : null}{current ? <span className="sr-only">{current.description}</span> : null}{reward ? <a href="/collections/" onClick={event => { if (onCollections && shouldHandleLinkClick(event)) { event.preventDefault(); setQueue([]); setPaused(false); onCollections() } }}>View collections</a> : null}{current ? <a href="/achievements/" onClick={event => { if (onCabinet && shouldHandleLinkClick(event)) { event.preventDefault(); setQueue([]); setPaused(false); onCabinet() } }}>View cabinet</a> : null}</div>
         <button type="button" aria-label="Dismiss achievement" onClick={() => { setQueue(previous => previous.slice(1)); setPaused(false) }}>×</button>
       </section> : null}
     </div>

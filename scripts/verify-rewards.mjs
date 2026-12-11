@@ -13,7 +13,7 @@ import { rewards } from '../src/rewards/catalogue.ts'
 
 const server=await preview({preview:{host:'127.0.0.1',port:0}}),origin=`http://127.0.0.1:${server.httpServer.address().port}`
 const browser=await openBrowser(),{navigate,evaluate,waitFor,click,clickText,viewport,send}=browser
-const output=new URL('../planning/zenplay-2/evidence/zp07d/',import.meta.url);await mkdir(output,{recursive:true})
+const output=new URL(process.env.ZENPLAY_EVIDENCE_DIR ?? '../planning/zenplay-2/evidence/zp07d/',import.meta.url);await mkdir(output,{recursive:true})
 const checks=[],layouts=[],captures=[];let dev
 await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.__RealDate=Date;window.Date=class extends window.__RealDate{constructor(...args){super(...(args.length?args:['2026-12-14T12:00:00Z']))}static now(){return new window.__RealDate('2026-12-14T12:00:00Z').getTime()}}`})
 const get=(store,key)=>evaluate(`new Promise((done,fail)=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result,t=d.transaction(${JSON.stringify(store)}),q=t.objectStore(${JSON.stringify(store)}).get(${JSON.stringify(key)});t.oncomplete=()=>{d.close();done(q.result)};t.onabort=()=>fail(t.error)}})`)
@@ -81,6 +81,7 @@ try {
   await clickText('Appearance');await waitFor(`!!document.querySelector('.zen-appearance-panel')`)
   assert.match(await evaluate(`getComputedStyle(document.querySelector('.zen-appearance-preview .zen-card-back')).backgroundImage`),/laurel-back/)
   await clickText('Classic blue');await equipment('solitaire-back',null)
+  await click('.zp-reward-choices>summary')
   await click('[data-reward-choice="compass-back"]');await equipment('solitaire-back','compass-back')
   await click('[aria-label="Heritage deck"]')
   await clickText('Close Appearance')
@@ -96,6 +97,7 @@ try {
   await navigate(`${origin}/games/mahjong/`);await waitFor(`!!document.querySelector('.mahjong-screen .mahjong-tile')`)
   const mahjongBefore=await get('gameSaves','mahjong')
   await clickText('Appearance');await waitFor(`!!document.querySelector('[data-reward-choice="bamboo-table"]')`)
+  await click('.zp-reward-choices>summary')
   await click('[data-reward-choice="bamboo-table"]');await equipment('mahjong-surface','bamboo-table')
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('main')).getPropertyValue('--mj-felt').trim()`),'#364d32')
   await clickText('Midnight cloth');await equipment('mahjong-surface',null)
@@ -105,6 +107,7 @@ try {
   const puzzleBefore=await get('gameSaves','sudoku')
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.puzzle-workspace')).getPropertyValue('--puzzle-paper').trim()`),'#f3efdc')
   await click('[aria-label="Accessibility preferences"]');await waitFor(`!!document.querySelector('[data-reward-choice="botanical-paper"]')`)
+  await click('.zp-reward-choices>summary')
   assert.equal(await evaluate(`document.querySelector('[data-reward-choice="blueprint-paper"]').disabled`),true)
   await clickText('Use default paper');await equipment('puzzle-paper',null)
   await click('[data-reward-choice="botanical-paper"]');await equipment('puzzle-paper','botanical-paper')

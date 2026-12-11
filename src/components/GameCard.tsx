@@ -2,12 +2,6 @@ import type { MouseEvent } from 'react'
 import type { GameSummary } from '../app/gameCatalogue'
 import { GameArtwork } from './GameArtwork'
 
-const gameTaglines: Record<string, string> = {
-  solitaire: 'A familiar favourite', sudoku: 'A moment of clarity', mahjong: 'Find your next match',
-  pairs: 'Little discoveries', 'word-search': 'Words worth finding', fifteen: 'Everything in its place',
-  'noughts-crosses': 'One more friendly round', flags: 'A world to discover',
-}
-
 type Props = {
   game: GameSummary
   href?: string
@@ -22,8 +16,8 @@ export const GameCard = ({ game, href, onSelect, canContinue = false, onContinue
   const content = <>
     <GameArtwork id={game.id} />
     <div className="zp-game-caption"><h3>{game.id === 'mahjong' ? 'Mahjong' : game.name}</h3>
-      <p>{gameTaglines[game.id]}</p><span className="zp-tile-arrow" aria-hidden="true">↗</span>
-      <span className="zp-tile-action">{canContinue ? 'Saved on this device' : 'Play now'} <span aria-hidden="true">→</span></span>
+      <span className="zp-tile-arrow" aria-hidden="true">↗</span>
+      <span className="zp-tile-action">{canContinue ? 'Saved game' : 'Play'} <span aria-hidden="true">→</span></span>
       <span className="sr-only">{game.description}</span>
     </div>
   </>

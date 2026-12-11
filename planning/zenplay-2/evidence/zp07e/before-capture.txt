@@ -1,0 +1,3 @@
+(node:5568) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS recorded four baseline views and default visible-word counts; fixture-only browser profile

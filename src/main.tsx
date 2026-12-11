@@ -12,6 +12,7 @@ import './styles/solitaire.css'
 import './styles/mahjong.css'
 import './styles/remaining-games.css'
 import './styles/rewards.css'
+import './styles/visual-first.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 

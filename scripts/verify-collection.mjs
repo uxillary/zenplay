@@ -39,7 +39,7 @@ try {
   assert.equal(await progress(),undefined,'a fresh cabinet does not fabricate a record')
   await navigate(`${origin}/journal/`);await ready()
   assert.equal(await evaluate(`document.querySelectorAll('.zp-journal-day').length`),0)
-  assert.match(await evaluate(`document.querySelector('.zp-personal-empty').textContent`),/fresh page/)
+  assert.match(await evaluate(`document.querySelector('.zp-personal-empty').textContent`),/next chapter/)
   const oldStats={schemaVersion:1,gameId:'pairs',gamesStarted:14,gamesCompleted:7,totalMoves:80,bestMoves:8,lastCompletedSessionId:'legacy',completionBreakdown:{easy:7}}
   await put('statistics',null,oldStats)
   await navigate(`${origin}/journal/`);await ready()

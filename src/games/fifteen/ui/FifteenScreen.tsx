@@ -195,7 +195,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
       <div className="flex flex-wrap gap-3"><button type="button" onClick={startNewPuzzle} className="zen-game-button zen-game-button--primary">{challenge ? 'Replay challenge' : 'New Puzzle'}</button><button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">Keep Current Puzzle</button></div>
     </GameDialog> : null}
     {showRules ? <GameHelpExtras>{!settings.simpleMode && !challenge ? <p className="text-lg">{statistics ? `${formatFifteenStartedCount(statistics.gamesStarted)} · ${statistics.gamesCompleted} completed · best: ${statistics.bestMoves ?? 'not yet set'} moves.` : 'Statistics are stored on this device.'}</p> : null}</GameHelpExtras> : null}
-    {complete && showCompletion ? <GameDialog completion title="You did it." description={settings.calmStats ? 'Puzzle solved.' : `Puzzle solved in ${state.moves} moves.`}>
+    {complete && showCompletion ? <GameDialog completion title="Puzzle solved." description={settings.calmStats ? undefined : `${state.moves} moves`}>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={startNewPuzzle} className="zen-game-button zen-game-button--primary">{challenge ? 'Replay challenge' : 'New Puzzle'}</button><button type="button" onClick={onBack} className="zen-game-button">{challenge ? 'Back to Daily Table' : 'Back to Games'}</button></div>
     </GameDialog> : null}
   </div>

@@ -51,35 +51,35 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
     <header className="zp-home-header">
       <a href="/" className="zp-brand" aria-label="ZenPlay home"><span aria-hidden="true">♠</span>ZenPlay</a>
       <nav className="zp-room-nav" aria-label="Games room"><a href="#games">All games</a><a href="#journey">Your records</a></nav>
-      {actions ?? <nav aria-label="ZenPlay options" className="zp-home-options">{utilityRoutes.filter(route => route.screen !== 'support').map(route => <a key={route.path} href={route.path}>{route.heading}</a>)}</nav>}
+      {actions ?? <nav aria-label="ZenPlay options" className="zp-home-options">{utilityRoutes.filter(route => ['profile','settings','install'].includes(route.screen)).map(route => <a key={route.path} href={route.path}>{route.heading}</a>)}</nav>}
     </header>
     <div className="zp-home-content">
       <section className="zp-room-welcome" aria-labelledby="home-title">
         <div><p className="zp-eyebrow">{recent.length || resumable.length || favourites.length ? 'Make yourself at home' : 'A good place to play'}</p>
           <h1 id="home-title" data-screen-heading tabIndex={-1}>Your games room.</h1>
-          <p>Eight familiar games. A little time for yourself.</p></div>
+          <p>Eight games. A little time for yourself.</p></div>
         <a className="zp-browse-link" href="#games">Find a game <span aria-hidden="true">↓</span></a>
       </section>
       {roomMessage ? <p className="zp-room-note" role="status">{roomMessage}</p> : null}
       {resumable.length ? <section className="zp-resume" aria-labelledby="continue-heading">
-        <div className="zp-section-title"><div><p className="zp-eyebrow">Just as you left it</p><h2 id="continue-heading">Continue playing</h2></div><span>Saved on this device</span></div>
+        <div className="zp-section-title"><div><h2 id="continue-heading">Continue playing</h2></div></div>
         <div className="zp-resume-list">{resumable.map((game, index) => <a key={game.id} className={index === 0 ? 'zp-resume-game zp-primary-link' : 'zp-resume-game'} href={game.target} onClick={launch(game)}>
-          <img src={game.identity.icons.apple} alt="" width="48" height="48" /><span>Continue {game.name}<small>Saved game</small></span><span aria-hidden="true">→</span>
+          <img src={game.identity.icons.apple} alt="" width="48" height="48" /><span>Continue {game.name}</span><span aria-hidden="true">→</span>
         </a>)}</div>
-      </section> : <p className="zp-room-note zp-room-empty">No unfinished games yet. Choose a game below; supported games save here automatically when browser storage is available.</p>}
+      </section> : null}
       <div className="zp-personal-shelf">
         <section aria-labelledby="favourites-heading"><h2 id="favourites-heading">Your favourites</h2>
           {favourites.length ? <div className="zp-shelf-links">{favourites.map(game => <a key={game.id} href={game.target} onClick={launch(game)}><span aria-hidden="true">★</span> {game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
-            : <p>Choose a star on any game to keep it close. No account needed.</p>}
+            : <p><span aria-hidden="true">☆</span> Star a game to keep it here.</p>}
         </section>
-        <section aria-labelledby="recent-heading"><div className="zp-shelf-title"><h2 id="recent-heading">Recently played</h2>{recent.length && onClearRecent ? <button type="button" onClick={onClearRecent}>Clear list</button> : null}</div>
+        {recent.length ? <section aria-labelledby="recent-heading"><div className="zp-shelf-title"><h2 id="recent-heading">Recently played</h2>{onClearRecent ? <button type="button" onClick={onClearRecent}>Clear list</button> : null}</div>
           {recent.length ? <div className="zp-shelf-links">{recent.slice(0, 3).map(game => <a key={game.id} href={game.target} onClick={launch(game)}>{game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
             : <p>Your recently opened games will appear here.</p>}
-        </section>
+        </section> : null}
       </div>
       {dailyEntry ?? <aside className="zp-daily-entry"><div><h2>The Daily Table</h2><p>Three puzzles to enjoy at your own pace.</p></div><a href="/daily/">Take a seat →</a></aside>}
       <section id="games" className="zp-library" aria-labelledby="games-heading" tabIndex={-1}>
-        <div className="zp-section-title"><div><p className="zp-eyebrow">The collection</p><h2 id="games-heading">All games</h2></div><span>Pick up &amp; play</span></div>
+        <div className="zp-section-title"><div><h2 id="games-heading">All games</h2></div></div>
         <div className="zen-game-library">
     {available.map((game) => <GameCard key={game.id} game={game}
       href={game.target}
@@ -92,9 +92,9 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
         </div>
       </section>
       <PlayingJourney statistics={statistics}>{personalEntry}</PlayingJourney>
-      <aside className="zp-room-help" aria-label="Make yourself at home"><div><h2>A little help, whenever you need it</h2><p>Find playing guides and tips in each game’s Help &amp; rules. Open a game to bookmark it or find its home-screen guidance.</p></div><a href="/install/">Install &amp; offline play <span aria-hidden="true">↗</span></a></aside>
+      <aside className="zp-room-help" aria-label="Playing help"><details><summary>New to ZenPlay?</summary><p>Each game has Help &amp; rules. Unfinished supported games appear in Continue playing.</p></details><a href="/install/">Install &amp; offline play <span aria-hidden="true">↗</span></a></aside>
     </div>
-    <footer className="zp-home-footer"><span>♠ ZenPlay · A good place to play.</span><span>Local favourites and records. Play offline once your browser’s copy is ready.</span></footer>
+    <footer className="zp-home-footer"><span>♠ ZenPlay · A good place to play.</span><span>Eight games. No adverts.</span></footer>
   </div>
 }
 

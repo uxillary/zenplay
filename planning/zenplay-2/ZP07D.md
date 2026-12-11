@@ -1,5 +1,7 @@
 # ZP07D — Collectible rewards and personalisation collections
 
+**E brief update — 11 December 2026:** The owner is pleased with the overall direction and authorised proceeding to visual-first polish. This is **approval to proceed, not formal D visual acceptance**. D is committed as `c2848ec`; [E](ZP07E.md) is the current owner review gate. Earlier unconfirmed acceptance gates remain. The original handoff below is historical.
+
 10 December 2026 · Europe/London. Implemented in the existing checkout and branch. **Stop for owner visual and functional acceptance; do not begin ZP07E.** The D brief authorises proceeding from C, distinguished from independently verified C visual acceptance. C is committed as `388ea9a`; B remains approved/committed; A's separate acceptance remains unconfirmed. No commit, push, merge, deploy or publication in D.
 
 ## Previews and inspection

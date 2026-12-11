@@ -61,9 +61,9 @@ export const achievementCategory = (achievement: Achievement): AchievementCatego
 export const isAchievementEarned = (value: ProgressionRecord['achievements'][string] | undefined): boolean => Boolean(value?.unlockedAt || value?.recognizedAt)
 
 export const achievementEvidence = (achievement: Achievement): string => ['sudoku-grades', 'pairs-sizes', 'improved-games'].includes(achievement.requirement.type)
-  ? 'Uses retained, dated gameplay evidence and new events. Older events that are no longer retained cannot add missing detail.'
-  : achievement.requirement.type.startsWith('daily-') ? 'Uses recorded Daily Table completions. Replays count as attempts, with one accomplishment per challenge and date.'
-    : 'Uses progression recorded since tracking began. Existing game statistics are shown separately in your journal.'
+  ? 'Uses recorded difficulties, board sizes or improvements. Older totals alone can’t fill missing details.'
+  : achievement.requirement.type.startsWith('daily-') ? 'Each challenge counts once. Replays keep your first completion. Any available edition counts.'
+    : 'Counts recorded play. Earlier undated game totals appear separately in your Journal.'
 
 export const achievementProgress = (record: ProgressionRecord, requirement: Requirement): number => {
   switch (requirement.type) {

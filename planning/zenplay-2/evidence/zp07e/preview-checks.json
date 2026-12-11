@@ -1,0 +1,27 @@
+[
+  {
+    "url": "http://127.0.0.1:4177/",
+    "status": 200,
+    "title": "Free Classic Games, No Adverts — ZenPlay"
+  },
+  {
+    "url": "http://127.0.0.1:4177/daily/",
+    "status": 200,
+    "title": "The Daily Table — ZenPlay"
+  },
+  {
+    "url": "http://127.0.0.1:4177/achievements/",
+    "status": 200,
+    "title": "The Achievement Cabinet — ZenPlay"
+  },
+  {
+    "url": "http://127.0.0.1:4177/journal/",
+    "status": 200,
+    "title": "Your Playing Journal — ZenPlay"
+  },
+  {
+    "url": "http://127.0.0.1:4177/collections/",
+    "status": 200,
+    "title": "Your Personal Collections — ZenPlay"
+  }
+]

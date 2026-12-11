@@ -1,4 +1,14 @@
-# Proposed design principles
+# ZenPlay design principles
+
+## Visual first — permanent guidance, 11 December 2026
+
+Show the game, object or accomplishment before explaining it. Prefer recognition through artwork, familiar materials and a clear visual hierarchy. A browse item normally needs **artwork, a concise name, its state and one next action**. Keep progress truthful and compact. Full requirements, dates and context belong in selected details or contextual Help, not repeated beneath every object.
+
+Keep Home led by Continue, favourites and the game library. Daily play and personal collections use compact, recognisable entries; do not give each feature an oversized promotional section. Use actual game/reward previews and genuine recorded activity. No decorative charts, invented history or fictional completed art packs.
+
+Concise does not mean smaller type or ambiguous icons. Retain clear action labels, visible state text alongside shape/colour, accessible names, keyboard/focus behaviour, at least 44px targets, high contrast, reduced motion and enlarged-text reflow. Never hide essential instructions or errors. Longer explanations stay available through ordinary, keyboard-accessible disclosures. Dedicated game guides and their useful SEO content remain available to all players; no text is hidden solely for crawlers.
+
+Apply this guidance to future milestones and polish. Measure default visible copy and compare representative views when useful; don’t chase a word-count target at the expense of understanding or accessibility.
 
 ## The game is the product
 

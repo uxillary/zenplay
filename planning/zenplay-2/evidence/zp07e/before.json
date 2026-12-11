@@ -1,0 +1,21 @@
+{
+  "metrics": [
+    {
+      "id": "home",
+      "words": 295
+    },
+    {
+      "id": "daily",
+      "words": 131
+    },
+    {
+      "id": "cabinet",
+      "words": 476
+    },
+    {
+      "id": "collections",
+      "words": 396
+    }
+  ],
+  "temporary": "C:\\Users\\trigg\\AppData\\Local\\Temp\\zenplay-zp07e-comparisons"
+}

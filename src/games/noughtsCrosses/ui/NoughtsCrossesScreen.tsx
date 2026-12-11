@@ -166,7 +166,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
     </GameDialog> : null}
 
     {showRules ? <GameHelpExtras>{!settings.simpleMode ? <><p>{statistics ? `${statistics.gamesStarted} rounds played · ${statistics.gamesCompleted} completed.` : 'Statistics are stored on this device.'}</p><p>{statistics ? `Crosses wins: ${statistics.completionBreakdown['crosses-win'] ?? 0} · Noughts wins: ${statistics.completionBreakdown['noughts-win'] ?? 0} · Player wins: ${statistics.completionBreakdown['player-win'] ?? 0} · Computer wins: ${statistics.completionBreakdown['computer-win'] ?? 0} · Draws: ${statistics.completionBreakdown.draw ?? 0}.` : null}</p></> : null}</GameHelpExtras> : null}
-    {state.status !== 'playing' ? <GameDialog completion title={completeMessage} description={mode === 'computer' && state.winner === 'X' ? 'A well played round.' : 'The round is complete.'}>
+    {state.status !== 'playing' ? <GameDialog completion title={completeMessage}>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={startAgain} className="zen-game-button zen-game-button--primary">Play Again</button><button type="button" onClick={onBack} className="zen-game-button">Back to Games</button></div>
     </GameDialog> : null}
   </div>

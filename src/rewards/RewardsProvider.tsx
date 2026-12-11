@@ -30,7 +30,7 @@ export const RewardsProvider = ({ children }: { children: ReactNode }) => {
     writing.current = false
     return saved
   }
-  const equip = (slot: RewardSlot, id: string | null) => change(() => equipReward(slot, id), id ? 'Appearance equipped on this device. Your game stays just as it is.' : 'Your free appearance is in use.')
-  const clear = (slots?: readonly RewardSlot[]) => change(() => clearRewardEquipment(slots), 'Collectible appearances removed. Ownership is kept.')
+  const equip = (slot: RewardSlot, id: string | null) => change(() => equipReward(slot, id), id ? '✓ Equipped.' : 'Free appearance in use.')
+  const clear = (slots?: readonly RewardSlot[]) => change(() => clearRewardEquipment(slots), 'Defaults restored. Accessories kept.')
   return <RewardsContext.Provider value={{ ...data, busy, message, equip, clear }}>{children}</RewardsContext.Provider>
 }
