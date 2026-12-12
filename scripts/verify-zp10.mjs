@@ -5,7 +5,8 @@ import { preview } from 'vite'
 import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 import { editorialCases } from './seoCases.mjs'
 
-const output = new URL('../planning/zenplay-2/evidence/zp10/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_EVIDENCE_DIR || '../planning/zenplay-2/evidence/zp10/', import.meta.url)
+const captures = process.env.ZENPLAY_TEST_CAPTURES !== '0'
 await mkdir(output, { recursive: true })
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
@@ -50,11 +51,11 @@ try {
   await waitFor(`document.querySelector('select').value==='en'`)
   assert.equal(await evaluate(`document.querySelectorAll('select option:disabled').length`), 3)
   await layout('/discover/', 1440)
-  await browser.screenshot(new URL('discovery-1440.png', output), true)
+  if (captures) await browser.screenshot(new URL('discovery-1440.png', output), true)
 
   await open('/guides/solitaire/')
   await layout('/guides/solitaire/', 390)
-  await browser.screenshot(new URL('guide-390.png', output))
+  if (captures) await browser.screenshot(new URL('guide-390.png', output))
   await click('.zp-rule-disclosures summary')
   assert.ok(await evaluate(`document.querySelector('.zp-rule-disclosures details').open`))
 
@@ -67,7 +68,7 @@ try {
   assert.ok(await evaluate(`document.querySelector('.zp-sudoku-lesson details').open`))
   await evaluate(`document.documentElement.classList.add('high-contrast');document.querySelector('.zp-sudoku-lesson').scrollIntoView({block:'center'})`)
   await layout('/discover/sudoku-first-move/', 390)
-  await browser.screenshot(new URL('lesson-contrast-390.png', output))
+  if (captures) await browser.screenshot(new URL('lesson-contrast-390.png', output))
   await evaluate(`document.documentElement.classList.remove('high-contrast');document.documentElement.classList.add('dark')`)
   await layout('/discover/sudoku-first-move/', 320, 1.25)
   await evaluate(`document.documentElement.classList.remove('dark');document.documentElement.style.removeProperty('--zen-ui-scale')`)
@@ -77,7 +78,7 @@ try {
   await viewport(390, 1000)
   await evaluate(`[...document.querySelectorAll('.zen-pwa-notice button')].find(e=>e.textContent==='Dismiss')?.click()`)
   assert.equal(await evaluate(`document.querySelectorAll('.zen-game-card').length`), 8)
-  await browser.screenshot(new URL('home-390.png', output))
+  if (captures) await browser.screenshot(new URL('home-390.png', output))
   await click('.zp-room-nav a[href="/discover/"]')
   await waitFor(`!!document.querySelector('.zp-discovery-hero')`)
   await click('a[href="/guides/sudoku/"]')
@@ -98,6 +99,6 @@ try {
   await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
   const errors = browser.events.filter(event => event.method === 'Runtime.exceptionThrown' || event.method === 'Runtime.consoleAPICalled' && event.params.type === 'error')
   assert.deepEqual(errors, [])
-  await writeFile(new URL('browser-checks.json', output), JSON.stringify({ results, checks: ['all editorial routes', 'canonical and English alternates', 'internal links', '320–1440 and enlarged text', 'browser language fallback and persistent override', 'interactive lesson and disclosures', 'guide-to-game-to-guide and Back', 'all editorial pages offline'], screenshots: 4, errors }, null, 2))
-  console.log(`PASS ZP10: ${editorialCases.length} editorial routes, ${results.length} layouts, lesson, language, links and offline; four captures`)
+  await writeFile(new URL('browser-checks.json', output), JSON.stringify({ results, checks: ['all editorial routes', 'canonical and English alternates', 'internal links', '320–1440 and enlarged text', 'browser language fallback and persistent override', 'interactive lesson and disclosures', 'guide-to-game-to-guide and Back', 'all editorial pages offline'], screenshots: captures ? 4 : 0, errors }, null, 2))
+  console.log(`PASS ZP10: ${editorialCases.length} editorial routes, ${results.length} layouts, lesson, language, links and offline; ${captures ? 4 : 0} captures`)
 } finally { browser.close(); await new Promise(resolve => server.httpServer.close(resolve)) }

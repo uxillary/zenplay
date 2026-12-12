@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "scale": 1.25,
+      "font": "20px",
+      "width": 320,
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "scale": 2,
+      "font": "32px",
+      "width": 320,
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "scale": 4,
+      "font": "64px",
+      "width": 320,
+      "scroll": 320,
+      "clipped": []
+    }
+  ],
+  "game": "pairs",
+  "checks": [
+    "320px reflow at 125/200/400% text",
+    "high contrast",
+    "forced colours",
+    "reduced motion",
+    "labelled calendar states",
+    "touch challenge launch",
+    "Display Escape and focus return"
+  ],
+  "captures": 0
+}

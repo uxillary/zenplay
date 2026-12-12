@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-12T03:33:12.640Z",
+  "project": "zenplay",
+  "rollbackDeployment": "2456f08f-4096-4dd7-b620-6faa09933be0",
+  "productionBranch": "main",
+  "productionIndexingBranch": "main",
+  "productionForceNoindex": null,
+  "previewForceNoindex": "1",
+  "existingVariablesPreserved": true,
+  "checkoutModeUnset": true,
+  "analyticsDisabled": true
+}

@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-12T06:46:28.701Z",
+  "action": "verify-refunded",
+  "paymentId": "3027f4f2-7711-47f9-972c-3b9b2f4c5bcd",
+  "status": "refunded",
+  "amountMinor": 400,
+  "entitled": false,
+  "provider": {
+    "status": "succeeded",
+    "captured": true,
+    "billingCountry": "GB",
+    "refundedAmount": 400
+  },
+  "accountBIsolated": true,
+  "liveCheckoutEnabled": false,
+  "realMoneyTaken": false
+}

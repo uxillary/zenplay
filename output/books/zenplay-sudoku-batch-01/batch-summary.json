@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "Easy": 40,
+    "Medium": 40,
+    "Challenging": 20
+  },
+  "stats": {
+    "attempted": 302,
+    "unsupported": 58,
+    "fingerprintCollisions": 0,
+    "filledTier": 144
+  },
+  "sha256": "37a2f5f201fa5b1991628a51de2cd1038fe5a25baf0460506c656516c2c849ce",
+  "clueRange": [
+    25,
+    39
+  ],
+  "uploadReady": false
+}

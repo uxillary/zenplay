@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-12T06:26:57.823Z",
+  "source": "Observed live Uxillary Dashboard Customer emails page",
+  "successfulPayments": false,
+  "refunds": false,
+  "replyAddress": "support@adamj.link",
+  "settingsChanged": false,
+  "perPaymentReceiptEmailImplemented": true,
+  "refundReceiptPlan": "Manual existing Dashboard until an account-wide change is separately authorised"
+}

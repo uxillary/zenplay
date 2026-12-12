@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-12T00:20:17.547Z",
+  "mode": "apply-test",
+  "beforeCandidates": 0,
+  "reviewed": [],
+  "blocked": [],
+  "counts": {
+    "purge": 0,
+    "unlink": 0,
+    "dry_run": false,
+    "candidates": 0,
+    "blocked_provider_review": 0
+  },
+  "remainingCandidates": 0,
+  "liveCheckoutEnabled": false
+}

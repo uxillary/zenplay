@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-12T05:13:36.166Z",
+  "product": "Meadow profile frame",
+  "testPriceMinor": 199,
+  "currency": "GBP",
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "productionFrontendDeployed": false,
+  "databaseMigrationsApplied": false,
+  "checks": {
+    "unitTests": 331,
+    "lint": "passed",
+    "typeScriptAndProductionBuild": "passed",
+    "seoBuild": "passed",
+    "profileBrowserScenarios": 7,
+    "supportBrowserScenarios": 9,
+    "permanentSolitaireDesign": 8,
+    "allEightGamesOfflineAndWorkerUpdate": "passed",
+    "actualStripeCheckoutEquipAndRefund": "passed",
+    "postRefundSuccessReplay": "passed",
+    "accountIsolation": "passed",
+    "productionPilotHiddenAndCheckoutDisabled": "passed"
+  },
+  "limits": [
+    "Physical phone and owner visual acceptance remain pending",
+    "Profile £1.99 is test data, not a live price approval",
+    "New-frame disputes covered by signed handler regressions; hosted frame run used full refund",
+    "Same-account second browser tested via loopback fixture; hosted restore verified through reload",
+    "No durable offline paid ownership; visible-page recheck every 60 seconds",
+    "Live activation needs separate implementation, customer terms and operational acceptance"
+  ]
+}

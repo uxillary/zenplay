@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-12T03:27:49.978Z",
+  "deployment": "2456f08f-4096-4dd7-b620-6faa09933be0",
+  "privacyUrl": "https://playadfree.games/privacy/",
+  "unitTests": 327,
+  "lint": "passed",
+  "isolatedProductionCandidateBuildSeo": "passed",
+  "candidateAllEightGameOfflineAndPwaSuite": "passed",
+  "publicHttpChecks": 31,
+  "publicBrowserChecks": 5,
+  "realHostedTwoReleaseUpdate": "passed",
+  "exactHandRetained": true,
+  "privacyOfflineAndNoJavaScript": true,
+  "publicScreenshotsInspected": 1,
+  "productionDependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "compatibleWsPatch": "8.23.2",
+  "browserArtifactComparison": 387,
+  "changedArtifacts": 0,
+  "liveCheckoutEnabled": false,
+  "cloudSaveSyncReleased": false,
+  "analyticsEnabled": false,
+  "paidServicesAdded": false,
+  "productionMigrationsApplied": false,
+  "indexingActivated": false,
+  "remaining": [
+    "Physical supported-device/installed PWA and actual assistive-technology acceptance",
+    "Consolidated remaining owner visual/listening acceptance or explicit deferral",
+    "Final free-release approval and production-only indexing rebuild",
+    "Owner to keep portable backup recovery key separately"
+  ]
+}

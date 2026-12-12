@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-12T04:34:49.199Z",
+  "pages": 15,
+  "rawRulePageFindings": 4,
+  "automatedScanHasZeroFindings": false,
+  "reviewedContextualFindings": [
+    {
+      "path": "/games/sudoku/",
+      "rule": "label-content-name-mismatch",
+      "nodes": 9,
+      "review": "The visible number is the primary input label; the smaller remaining-count badge is supplementary and is supplied as aria-description. Enter N contains that primary label.",
+      "humanAssistiveTechnologyAcceptance": "Still pending owner phone checks"
+    },
+    {
+      "path": "/games/mahjong/",
+      "rule": "label-content-name-mismatch",
+      "nodes": 36,
+      "review": "Decorative tile-face glyphs/numerals are represented by descriptive English tile names and free/blocked state; keep these alternatives rather than adding symbolic glyph noise.",
+      "humanAssistiveTechnologyAcceptance": "Still pending owner phone checks"
+    },
+    {
+      "path": "/discover/",
+      "rule": "label-content-name-mismatch",
+      "nodes": 1,
+      "review": "The accessible name now includes the full visible primary link text, One square. Three checks.; the remaining numeric text comes from the decorative Sudoku illustration.",
+      "humanAssistiveTechnologyAcceptance": "Still pending owner phone checks"
+    },
+    {
+      "path": "/collections/",
+      "rule": "label-content-name-mismatch",
+      "nodes": 6,
+      "review": "Button alternatives identify Preview plus the adjacent visible reward name; embedded card letters, tile symbols and paper numbers are decorative preview artwork.",
+      "humanAssistiveTechnologyAcceptance": "Still pending owner phone checks"
+    }
+  ],
+  "incompleteRulePageChecks": 21,
+  "confirmedControlNameAndContrastFindingsResolved": true,
+  "source": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+  "fullAccessibilityConformanceClaimed": false
+}

@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-12T06:47:57.229Z",
+  "amountMinor": 400,
+  "testOnly": true,
+  "paymentId": "3027f4f2-7711-47f9-972c-3b9b2f4c5bcd",
+  "paymentStatus": "refunded",
+  "providerCaptured": true,
+  "billingCountry": "GB",
+  "providerRefundedAmount": 400,
+  "receiptGenerated": true,
+  "accountBIsolated": true,
+  "twoBrowserRefundRemoval": true,
+  "savedPreferenceCannotRegrant": true,
+  "replayedSuccessEvent": "evt_3Ulk2z6tBu6ZlnOP1pMElaM1",
+  "replayRows": 1,
+  "priorPaymentsPreserved": 12,
+  "priorEventsPreserved": 24,
+  "liveCheckoutEnabled": false,
+  "publicFrontendDeployed": false,
+  "paidServicesAdded": false,
+  "verificationNote": "Paid checkout/resumption/equip/two-browser restoration passed in the initial browser run. This completion verifies refund/replay and two-browser revocation without another charge. Same-session offline reconnect after the refund was not re-run; local fixture coverage remains separate."
+}

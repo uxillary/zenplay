@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "Real Classic Simplified faces retained; material comparison, profile view, High Contrast and Large Print work",
+    "320/390/768/1440 layouts and 200% text reflow; three new screenshots",
+    "No storage/database writes, provider requests, ownership grants or enabled purchase control",
+    "Production returns 404 for review URL; prototype code, CSS and inline artwork absent from built assets"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 768,
+      "scroll": 753
+    },
+    {
+      "width": 1440,
+      "scroll": 1425
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.61",
+    "revision": "@933a6f1fcbadb6aa7d2048f66b7228145e38e68d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.5"
+  }
+}

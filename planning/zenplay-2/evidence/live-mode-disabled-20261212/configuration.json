@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-12T06:24:00.496Z",
+  "functions": [
+    "create-profile-checkout",
+    "read-profile-commerce",
+    "stripe-profile-live-webhook"
+  ],
+  "environmentCheckoutSwitch": false,
+  "publicReturnOrigin": "https://playadfree.games",
+  "liveSecretsPresent": [
+    "STRIPE_LIVE_WEBHOOK_SIGNING_SECRET"
+  ],
+  "liveSecretsStillMissing": [
+    "STRIPE_LIVE_SECRET_KEY",
+    "STRIPE_LIVE_PRICE_PROFILE_MEADOW_2_GBP"
+  ],
+  "liveOffersQualified": false,
+  "paidServicesAdded": false,
+  "publicFrontendDeployed": false
+}

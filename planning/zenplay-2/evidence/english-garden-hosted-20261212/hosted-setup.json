@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-12T06:41:16.963Z",
+  "mode": "Approved hosted test configuration",
+  "applied": true,
+  "offerId": "collection_english_garden_gbp",
+  "amountMinor": 400,
+  "databaseOfferPresent": true,
+  "databaseTestQualified": true,
+  "stripeProductId": "prod_VnKe6k1bwUpax3",
+  "stripePriceId": "price_1UljzV6tBu6ZlnOP1CGLjuFO",
+  "functionsUpdated": [
+    "create-support-checkout",
+    "stripe-support-webhook"
+  ],
+  "newTestFlagEnabled": true,
+  "liveCheckoutEnabled": false,
+  "publicFrontendDeployed": false,
+  "paidServicesAdded": false
+}

@@ -1,0 +1,185 @@
+{
+  "created": "2026-12-12",
+  "source": "OpenAI built-in image generation",
+  "direction": "20-stage extension of owner-selected no-fan Jewelled Celestial / Prestige Enamel star",
+  "unitPriceMinor": 200,
+  "currency": "GBP",
+  "thresholds": "Proposed for visual review; final stage 100 stars (£200 total). Existing Amber 1, Emerald 5, Nova 10 retained.",
+  "references": [
+    "assets/source/profile-stars/v1/amber.png",
+    "assets/source/profile-stars/v1/nova.png"
+  ],
+  "preservedOriginals": "Amber, Emerald and Nova remain unchanged in v1.",
+  "assets": [
+    {
+      "id": "rose-quartz",
+      "name": "Rose Quartz",
+      "minimum": 2,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-1b6d9971-9d98-4ddc-b500-4bce967fda9c.png",
+      "original": "rose-quartz.png",
+      "output": "src/stars/artwork/rose-quartz.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: soft blush-pink translucent rose quartz, broad milky crystal facets, plain gold setting, no orbit."
+    },
+    {
+      "id": "peridot",
+      "name": "Peridot",
+      "minimum": 3,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-8efd6f4d-7f69-45e5-9b01-d0cddee1faee.png",
+      "original": "peridot.png",
+      "output": "src/stars/artwork/peridot.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: bright lime and chartreuse peridot crystal with olive depths, plain gold setting, no orbit."
+    },
+    {
+      "id": "aquamarine",
+      "name": "Aquamarine",
+      "minimum": 4,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-95bbed4c-e333-41e7-bf9b-89c393fa89b1.png",
+      "original": "aquamarine.png",
+      "output": "src/stars/artwork/aquamarine.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: pale luminous aqua and seafoam aquamarine crystal, a single tiny inset clear diamond at the top point, no orbit."
+    },
+    {
+      "id": "garnet",
+      "name": "Garnet",
+      "minimum": 6,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-312ff2d5-98cc-4c94-9c63-4cacf5885bf2.png",
+      "original": "garnet.png",
+      "output": "src/stars/artwork/garnet.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: deep cherry-red garnet crystal with fiery ruby highlights, delicate gold prongs and a tiny diamond at the top point, no orbit."
+    },
+    {
+      "id": "opal",
+      "name": "Opal",
+      "minimum": 8,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-4e28e2e9-6619-4c3b-9c05-2bd7157e8314.png",
+      "original": "opal.png",
+      "output": "src/stars/artwork/opal.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: creamy white opal with convincing delicate peach, seafoam and lavender play-of-colour, soft luminous broad facets, three tiny clear diamond accents inset into gold bezel at upper points, no orbit."
+    },
+    {
+      "id": "moonstone",
+      "name": "Moonstone",
+      "minimum": 12,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-25f18b7c-c582-4d0b-95a8-d1d156328e4c.png",
+      "original": "moonstone.png",
+      "output": "src/stars/artwork/moonstone.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: pearl-white moonstone with icy sky-blue internal light and soft lavender edges, one compact fine diagonal gold orbit with two tiny pearl satellites."
+    },
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "minimum": 15,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-97934305-62e3-40db-b74f-e404111a892e.png",
+      "original": "amethyst.png",
+      "output": "src/stars/artwork/amethyst.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: deep royal-purple amethyst crystal with lilac facets, one compact fine diagonal gold orbit with three small lilac satellite gems, a tiny inset clear diamond at the top point."
+    },
+    {
+      "id": "sapphire",
+      "name": "Sapphire",
+      "minimum": 18,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-8e16c075-6aa9-49ec-a353-f53a3dca282e.png",
+      "original": "sapphire.png",
+      "output": "src/stars/artwork/sapphire.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: deep cobalt and cornflower-blue sapphire crystal with bright icy facets, one compact fine diagonal gold orbit with three tiny clear diamond satellites and small diamond corner inlays."
+    },
+    {
+      "id": "tourmaline",
+      "name": "Tourmaline",
+      "minimum": 22,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-96db3446-4b0c-488a-97ba-7379f04909dd.png",
+      "original": "tourmaline.png",
+      "output": "src/stars/artwork/tourmaline.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: watermelon tourmaline with a clearly readable raspberry-pink upper gem transitioning into mint-green lower facets, one compact fine diagonal gold orbit with three tiny pink and mint satellites."
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "minimum": 26,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-7b30ef38-8c4c-408a-bde6-cd649457bf07.png",
+      "original": "aurora.png",
+      "output": "src/stars/artwork/aurora.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: aurora-borealis jewel, luminous jade-green upper facets flowing into cyan and lilac lower facets, gentle internal pearlescence, one compact fine gold diagonal orbit with three brilliant little violet and emerald satellites."
+    },
+    {
+      "id": "solstice",
+      "name": "Solstice",
+      "minimum": 30,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-8997a352-75bc-46df-b1db-0bc555475cf1.png",
+      "original": "solstice.png",
+      "output": "src/stars/artwork/solstice.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: sunset jewel with deep burnt-orange facets, a honey-gold glowing centre and rich ruby lower edges, one compact fine gold diagonal orbit with three tiny citrine and garnet satellites, subtle clear diamond bezel accents."
+    },
+    {
+      "id": "starlight",
+      "name": "Starlight",
+      "minimum": 35,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-eefaf4d7-2277-4452-aa56-cefc79ea4b48.png",
+      "original": "starlight.png",
+      "output": "src/stars/artwork/starlight.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: brilliant clear diamond five-point star with broad icy-white and very pale blue refractive facets, tiny inset diamonds around polished gold bezel, one compact fine diagonal gold orbit holding three small clear diamond satellites."
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse",
+      "minimum": 40,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-fc6c0dc5-b9be-4595-b5be-7bc6871c501c.png",
+      "original": "eclipse.png",
+      "output": "src/stars/artwork/eclipse.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: glossy midnight obsidian gemstone with broad near-black, dark indigo and violet facets and a narrow luminous purple edge, clearly dark gem face, tiny diamonds inset in gold bezel, one compact fine diagonal gold orbit holding three violet satellite gems."
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "minimum": 50,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-f79f18ca-efdf-4add-8e86-cb148fc9dbb1.png",
+      "original": "nebula.png",
+      "output": "src/stars/artwork/nebula.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: cosmic gemstone in magenta-pink and vivid violet with a cyan core and faint deep-space dust held inside the solid crystal, broad readable facets, tiny diamond bezel accents, one fine compact diagonal gold orbit holding three bright amethyst and sapphire satellites."
+    },
+    {
+      "id": "supernova",
+      "name": "Supernova",
+      "minimum": 60,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-0c2e6252-080d-4cbb-95db-34e5be3292ad.png",
+      "original": "supernova.png",
+      "output": "src/stars/artwork/supernova.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: exceptional fiery pink-orange crystal with an ice-blue brilliant core, broad readable facets and warm fuchsia lower points, tiny diamond bezel accents, one fine compact diagonal gold orbit holding three citrine and ruby satellites."
+    },
+    {
+      "id": "polaris",
+      "name": "Polaris",
+      "minimum": 75,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-1c848d1e-ef38-4b56-a5e2-deff7ed342fc.png",
+      "original": "polaris.png",
+      "output": "src/stars/artwork/polaris.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: exceptional icy north-star diamond in luminous glacier blue and brilliant white, broad deep crystal facets and a cool blue core, tiny diamond bezel accents, one fine compact diagonal gold orbit holding three ice-blue diamond satellites."
+    },
+    {
+      "id": "celestial",
+      "name": "Celestial",
+      "minimum": 100,
+      "generatedPath": "C:\\Users\\trigg\\.codex\\generated_images\\01a268ae-fac8-72c0-9d80-877aa705d6bb\\exec-51867d4d-a010-4560-948e-09445e678237.png",
+      "original": "celestial.png",
+      "output": "src/stars/artwork/celestial.webp",
+      "derivation": "Proportional 320px WebP quality 90, alpha quality 100; original PNG preserved.",
+      "prompt": "Use case: precise-object-edit. Asset type: original ZenPlay collectible profile badge with real transparency. Use image 1 (Amber) and image 2 (Nova) as STYLE REFERENCES for the same original jewellery family. Produce ONE NEW star with the stage specification below, keeping a recognisable FIVE-point symmetrical gemstone star, cute subtly rounded edges, broad readable crystal facets, thin champagne-gold bezel and minimal dark-teal enamel edging. Front view, centred, consistent geometry and light from upper left. Tactile high-end 3D jewellery render, rich saturated material, restrained clean highlights. This will display at 32px beside a username, so keep the silhouette clean and detail legible. No fan, rays, backplate, wings, additional large ring or crown. No surrounding glow, scattered stars or loose effects. Only the requested compact orbital line if the specification includes one; that orbit should stay close to the star, never overwhelm it. No words, letters, UI, floor, cast ground shadow, labels or watermark. Square canvas with even safe transparent padding, icon fills most of the frame without cropping tips or orbit. Genuinely transparent alpha background, not a checkerboard or black background. Stage specification: grand final celestial jewel with luminous peacock-blue, emerald and violet crystal facets, a small brilliant diamond-like core contained within the face, a refined diamond-set champagne-gold bezel, ONE fine compact diagonal gold orbit holding five tiny alternating emerald, amethyst and diamond satellites. Richest detail in this family, but restrained and cute."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-12T00:23:08.610Z",
+  "existingPaymentsEventsProfilesPreserved": true,
+  "paymentRows": 6,
+  "eventRows": 13,
+  "authWholeRowHashUnchanged": false,
+  "authHashDifferenceExplainedBy": "Dedicated test SDK sign-ins update authentication timestamps",
+  "accountDeletionAuditEvents": 0,
+  "dedicatedTestUsersPresent": 2,
+  "ordinaryAccountsUpdatedDuringVerification": 0,
+  "retentionFunctionDeletesAuthUsers": false
+}

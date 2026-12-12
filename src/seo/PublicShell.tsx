@@ -11,6 +11,7 @@ import { gameContent, gameTips } from './publicContent'
 import { EditorialPage } from '../editorial/Editorial'
 import { guidePath } from '../editorial/catalogue'
 import { english } from '../i18n/languages'
+import { PrivacyPage } from '../privacy/PrivacyPage'
 
 const homeGameOrder: readonly GameId[] = ['solitaire', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
 
@@ -97,7 +98,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
       <PlayingJourney statistics={statistics}>{personalEntry}</PlayingJourney>
       <aside className="zp-room-help" aria-label="Playing help"><details><summary>New to ZenPlay?</summary><p>Each game has Help &amp; rules. Unfinished supported games appear in Continue playing.</p></details><a href="/install/">Install &amp; offline play <span aria-hidden="true">↗</span></a></aside>
     </div>
-    <footer className="zp-home-footer"><span>♠ ZenPlay · A good place to play.</span><span>Eight games. No adverts.</span></footer>
+    <footer className="zp-home-footer"><span>♠ ZenPlay · A good place to play.</span><a href="/privacy/" className="underline">Privacy notice</a><span>Eight games. No adverts.</span></footer>
   </div>
 }
 
@@ -155,7 +156,7 @@ export const NotFoundPage = () => <section className="space-y-4">
 export const PublicShell = ({ navigation }: { navigation: AppNavigation }) => {
   const game = gameCatalogue.find(entry => navigation.screen === 'game' && entry.id === navigation.gameId)
   return <AppFrame workspace={Boolean(game)} solitaire={game?.id === 'solitaire'}>
-    {['discover', 'guide', 'article'].includes(navigation.screen) ? <EditorialPage navigation={navigation} /> : navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />
+    {navigation.screen === 'privacy' ? <PrivacyPage /> : ['discover', 'guide', 'article'].includes(navigation.screen) ? <EditorialPage navigation={navigation} /> : navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />
       : utilityRoutes.some(route => route.screen === navigation.screen) ? <UtilityShell screen={navigation.screen} /> : <NotFoundPage />}
   </AppFrame>
 }

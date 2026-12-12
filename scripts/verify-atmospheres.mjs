@@ -26,7 +26,7 @@ try{
   }
   assert.equal((await audio()).created,0);assert.equal(requests().length,0)
   assert.equal(await evaluate(`document.querySelector('[data-atmosphere="off"]').getAttribute('aria-pressed')`),'true')
-  await click('[aria-label="Enable sound"]');assert.equal(requests().length,0,'enabling existing effects does not download an atmosphere')
+  await click('[aria-label="Sound off: Enable sound"]');assert.equal(requests().length,0,'enabling existing effects does not download an atmosphere')
   await select('rainy-afternoon');await playing()
   assert.ok(requests().length===1&&requests()[0].endsWith('rainy-afternoon-v1.opus'))
   assert.deepEqual((await audio()).durations,[{duration:30,channels:2}])
@@ -62,8 +62,8 @@ try{
   await evaluate(`Object.defineProperty(document,'hidden',{configurable:true,value:false});document.dispatchEvent(new Event('visibilitychange'))`)
   await pause(200);assert.equal((await audio()).starts,beforeHide)
   await clickTextPreview();await playing()
-  await click('[aria-label="Mute sound"]');await waitFor('__amb.live===0');assert.equal((await audio()).state,'suspended')
-  await click('[aria-label="Enable sound"]');await playing()
+  await click('[aria-label="Sound on: Mute sound"]');await waitFor('__amb.live===0');assert.equal((await audio()).state,'suspended')
+  await click('[aria-label="Sound off: Enable sound"]');await playing()
   checks.push('Simulated background hides stop loop/context, visibility alone never resumes, next trusted gesture resumes selected scene; master mute stops effects and ambient, unmute restores selection')
 
   // A real terminal move retains its completion visuals and accepted sound while
@@ -71,7 +71,7 @@ try{
   await select('off')
   await evaluate(`new Promise((resolve,reject)=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const db=r.result,t=db.transaction('gameSaves','readwrite');t.objectStore('gameSaves').put({schemaVersion:1,gameId:'fifteen',sessionId:'zp08b-finish',createdAt:'2026-12-11T12:00:00Z',updatedAt:'2026-12-11T12:00:00Z',state:{tiles:[1,2,3,4,5,6,7,8,9,10,11,12,13,null,14,15],moves:20}});t.oncomplete=()=>{db.close();resolve(true)};t.onabort=()=>reject(t.error)}})`)
   await navigate(origin+'/games/fifteen/');await waitFor(`!!document.querySelector('[data-tile="14"]')`)
-  await click('[aria-label="Accessibility preferences"]');await waitFor(`!!document.querySelector('dialog:modal .zen-atmospheres')`)
+  await click('[aria-label="Display and accessibility preferences"]');await waitFor(`!!document.querySelector('dialog:modal .zen-atmospheres')`)
   await select('midnight');await playing();await viewport(1440,1000)
   await evaluate(`document.querySelector('dialog:modal').scrollTop=document.querySelector('dialog:modal .zen-audio-controls').offsetTop-40`)
   if(process.env.ZENPLAY_ATMOSPHERE_CAPTURES!=='0')await browser.screenshot(new URL('atmosphere-game-preferences.png',output))

@@ -27,7 +27,7 @@ test('adds ZenPlay navigation without discarding other history state', () => {
 })
 
 test('public paths round-trip and aliases resolve without accepting unknown games', () => {
-  for (const navigation of [homeNavigation, ...gameCatalogue.map(game => ({ screen: 'game' as const, gameId: game.id })), ...['settings', 'profile', 'support', 'install'].map(screen => ({ screen, gameId: null }) as AppNavigation)]) {
+  for (const navigation of [homeNavigation, ...gameCatalogue.map(game => ({ screen: 'game' as const, gameId: game.id })), ...['settings', 'profile', 'support', 'install', 'privacy'].map(screen => ({ screen, gameId: null }) as AppNavigation)]) {
     assert.deepEqual(parseAppPath(appPathForNavigation(navigation)), navigation)
   }
   for (const path of ['/games/solitaire', '/games/solitaire/', '/games/solitaire/index.html']) {

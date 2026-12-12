@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-12T03:11:36.088Z",
+  "name": "zenplay",
+  "productionBranch": "main",
+  "domains": [
+    "zenplay.pages.dev",
+    "playadfree.games"
+  ],
+  "productionDeployment": "60a02c3d-15e2-4abc-8613-c29e96a10795",
+  "productionStatus": {
+    "name": "deploy",
+    "started_on": "2026-12-11T23:56:53.338685Z",
+    "ended_on": "2026-12-11T23:56:58.139186Z",
+    "status": "success"
+  },
+  "source": "github",
+  "configs": {
+    "preview": {
+      "variableNames": [],
+      "checkoutModeUnset": true,
+      "productionBranch": null,
+      "forceNoindex": null,
+      "browserSupabaseConfigured": false,
+      "analyticsTagSet": false,
+      "analyticsTokenSet": false
+    },
+    "production": {
+      "variableNames": [
+        "VITE_SUPABASE_PUBLISHABLE_KEY",
+        "VITE_SUPABASE_URL"
+      ],
+      "checkoutModeUnset": true,
+      "productionBranch": null,
+      "forceNoindex": null,
+      "browserSupabaseConfigured": true,
+      "analyticsTagSet": false,
+      "analyticsTokenSet": false
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://playadfree.games/games/sudoku/",
+  "method": "HEAD",
+  "result": "unverified",
+  "reason": "This environment could not resolve playadfree.games",
+  "required_later": "Check the live destination and scan the printed QR before final proof acceptance"
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-12T03:33:41.285Z",
+  "stage": "C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\node_modules\\.tmp\\zenplay-privacy-deployment-20261212",
+  "sourceManifest": "../privacy-deployment-20261212/candidate.json",
+  "gameAndPaymentSourceUnchanged": true,
+  "indexingSourceSha256": {
+    "src/seo/discovery.ts": "31676a6d02ff58d2e44bd32d66d5cbfc2f317ed25a7eda105b0531353cb2ebe3",
+    "src/seo/discovery.test.ts": "0736f3fea9e207a5a4ab34d921f8835641e850302f602f32ba0c663a444caa99"
+  },
+  "sourceBaseCommit": "7ba88b755256d42027a698c549396a7f0cbeea9f",
+  "rollbackDeployment": "2456f08f-4096-4dd7-b620-6faa09933be0",
+  "productionIndexing": true,
+  "privateRoutesNoindex": true,
+  "checkoutModeUnset": true,
+  "cloudSaveSyncReleased": false,
+  "analyticsDisabled": true,
+  "productionMigrationsApplied": false
+}

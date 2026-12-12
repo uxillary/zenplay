@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-12T06:16:50.989Z",
+  "checks": [
+    "Migration preserves Meadow rows and leaves live product/control disabled",
+    "Only service role can reserve; catalogue and ownership remain inaccessible to browser roles",
+    "Eight concurrent connections reserve one canonical GBP 6.99 bundle payment",
+    "Accounts and products stay separate; Meadow cannot use the Garden reservation",
+    "Retry keeps the payment/session association rather than creating another checkout",
+    "Paid webhook race cannot create a second reservation; ownership is account-scoped",
+    "Partial refunds and open/lost disputes remove the bundle and prevent another charge pending review",
+    "Real ledger projection retains refund removal through late success/replay; a new purchase uses a new reservation",
+    "Withdrawing test qualification blocks checkout without removing free play",
+    "All existing Meadow financial rows remain exact; no live payment is created"
+  ],
+  "migrationSha256": "665177676b772ddf95cdfb0a72d79a9942242015619648f949f6ce80212c5810",
+  "mode": "Synthetic loopback PostgreSQL; eight independent connections",
+  "productionWritten": false,
+  "temporaryClusterStoppedAndRemoved": true
+}

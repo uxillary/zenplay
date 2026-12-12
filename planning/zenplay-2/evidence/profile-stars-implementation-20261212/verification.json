@@ -1,0 +1,22 @@
+{
+  "unitTests": 350,
+  "typeScript": "PASS",
+  "lint": "PASS",
+  "productionBuild": "PASS",
+  "starBrowserScenarios": 7,
+  "meadowBrowserScenarios": 8,
+  "solitaireDesignChecks": 8,
+  "productionGuards": {
+    "publicBuildStarsHidden": true,
+    "forgedQueryCannotGrant": true,
+    "noUncaughtBrowserExceptions": true,
+    "hostedStarCheckout": "Denied by default (unit verified)"
+  },
+  "supportBrowser": "UNCONFIRMED: first attempt sign-out navigation race; explicit wait added; rerun CDP Runtime.evaluate timeout",
+  "hostedChanges": false,
+  "livePurchases": false,
+  "starPriceMinor": 200,
+  "currency": "GBP",
+  "stageThresholds": "Provisional 1/5/10",
+  "physicalDeviceReview": false
+}

@@ -32,13 +32,13 @@ export const GameShell = ({ title, onBack, children, help, onPreferences, backLa
       <details ref={details} className="zen-game-help" onToggle={event => { if (event.target === event.currentTarget) setIsOpen(event.currentTarget.open) }} onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeHelp() }
       }}>
-        <summary className="zen-game-button" aria-label="Help and rules"><span aria-hidden="true" className="zen-help-icon">?</span><span>Help<span className="zen-workspace-label"> &amp; rules</span></span></summary>
+        <summary className="zen-game-button" aria-label="Help & rules"><span aria-hidden="true" className="zen-help-icon">?</span><span>Help<span className="zen-workspace-label"> &amp; rules</span></span></summary>
         <div className="zen-game-help__content" id="how-to-play">
         {isOpen ? <GameDialog id="game-help-dialog" title="Help & rules" onDismiss={closeHelp} returnFocusSelector=".zen-game-help summary" focusHeading>{helpContent}</GameDialog> : helpContent}
         </div>
       </details>
-      {onPreferences ? <button type="button" className="zen-game-button zen-workspace-preferences" aria-label="Accessibility preferences" title="Accessibility preferences" aria-haspopup="dialog" onClick={onPreferences}>{preferencesIcon}<span className="zen-workspace-label">Display</span></button>
-        : <a href="/settings/" className="zen-game-button zen-workspace-preferences" aria-label="Accessibility preferences" title="Accessibility preferences">{preferencesIcon}<span className="zen-workspace-label">Display</span></a>}
+      {onPreferences ? <button type="button" className="zen-game-button zen-workspace-preferences" aria-label="Display and accessibility preferences" title="Accessibility preferences" aria-haspopup="dialog" onClick={onPreferences}>{preferencesIcon}<span className="zen-workspace-label">Display</span></button>
+        : <a href="/settings/" className="zen-game-button zen-workspace-preferences" aria-label="Display and accessibility preferences" title="Accessibility preferences">{preferencesIcon}<span className="zen-workspace-label">Display</span></a>}
     </header>
     {children}
   </section>

@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-12T03:22:42.440Z",
+  "origin": "https://playadfree.games",
+  "previousEntry": "/assets/index-By6QNCsq.js",
+  "currentEntry": "/assets/index-DLKpj-Vg.js",
+  "checks": [
+    "Hosted new worker waits while the old public game and saved hand remain active",
+    "Later defers; explicit update loads changed public assets and preserves the exact saved hand/local storage",
+    "All four public entry links open the full hydrated privacy notice; phone layout fits",
+    "Existing optional account configuration survives; cloud saves and public checkout stay disabled; no analytics beacon",
+    "New hosted privacy page and retained game reopen offline; no runtime errors or continuity requests"
+  ],
+  "passed": true,
+  "isolatedDesktopBrowser": true,
+  "physicalInstalledPwaVerified": false,
+  "screenshots": 1,
+  "liveCheckoutEnabled": false,
+  "analyticsEnabled": false,
+  "signedIn": false,
+  "realPayment": false
+}

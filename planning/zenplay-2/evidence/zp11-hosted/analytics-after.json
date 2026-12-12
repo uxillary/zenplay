@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-11T23:53:21.306Z",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "cloudflareBeacon": true,
+      "rum": false,
+      "cache": "DYNAMIC"
+    },
+    {
+      "path": "/profile/",
+      "status": 200,
+      "cloudflareBeacon": true,
+      "rum": false,
+      "cache": "DYNAMIC"
+    },
+    {
+      "path": "/support/",
+      "status": 200,
+      "cloudflareBeacon": true,
+      "rum": false,
+      "cache": "DYNAMIC"
+    }
+  ]
+}

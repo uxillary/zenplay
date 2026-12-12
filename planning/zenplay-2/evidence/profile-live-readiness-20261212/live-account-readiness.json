@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-12T05:47:04.743Z",
+  "account": "acct_1UbiSV6tBu6ZlnOP",
+  "chargesEnabled": true,
+  "payoutsEnabled": true,
+  "detailsSubmitted": true,
+  "cardPayments": "active",
+  "currentlyDue": [],
+  "pastDue": [],
+  "disabledReason": null,
+  "readOnly": true,
+  "settingsChanged": false,
+  "zenPlayLiveCheckoutEnabled": false,
+  "receiptEmailSettingsExposed": false
+}

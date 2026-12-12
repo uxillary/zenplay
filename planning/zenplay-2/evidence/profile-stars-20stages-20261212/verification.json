@@ -1,0 +1,25 @@
+{
+  "stageCount": 20,
+  "unitPriceMinor": 200,
+  "currency": "GBP",
+  "milestones": "Proposed 1–100 stars; £2–£200 total",
+  "artwork": {
+    "new": 17,
+    "preserved": 3,
+    "newWebPBytes": 486538,
+    "sourcePrompts": "assets/source/profile-stars/v2/provenance.json"
+  },
+  "focusedUnitTests": 6,
+  "build": "PASS",
+  "typeScript": "PASS",
+  "scopedLint": "PASS",
+  "starBrowserScenarios": 9,
+  "solitaireDesignChecks": 8,
+  "productionGuards": {
+    "productionStarsHidden": true,
+    "forgedQueryCannotGrant": true
+  },
+  "hostedChanges": false,
+  "livePurchases": false,
+  "physicalDeviceReview": false
+}

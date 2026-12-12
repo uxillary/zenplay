@@ -1,0 +1,7 @@
+{
+  "independentSudokuValidation": "3 puzzles passed existing application rules and unique-solution counter",
+  "desktopReview": "9 images loaded with alt text and PDF link",
+  "mobileReview": "390px, single column, no horizontal overflow",
+  "screenshot": "browser-overview.png",
+  "browser": "Edg/158.0.4370.61"
+}

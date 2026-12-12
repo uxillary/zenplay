@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-11T23:56:12.479Z",
+  "ownerApprovedExistingCommitRebuild": true,
+  "id": "60a02c3d-15e2-4abc-8613-c29e96a10795",
+  "commit": "7ba88b755256d42027a698c549396a7f0cbeea9f",
+  "predecessor": "361155e8-ea7d-4b4c-8db1-149685e5c10d",
+  "environment": "production",
+  "url": "https://60a02c3d.zenplay.pages.dev",
+  "stage": {
+    "name": "queued",
+    "started_on": null,
+    "ended_on": null,
+    "status": "idle"
+  },
+  "analyticsTagPresent": false,
+  "analyticsTokenPresent": false,
+  "browserCheckoutMode": null,
+  "localUncommittedChangesPublished": false,
+  "liveCheckoutEnabled": false,
+  "finalStage": {
+    "name": "deploy",
+    "started_on": "2026-12-11T23:56:53.338685Z",
+    "ended_on": "2026-12-11T23:56:58.139186Z",
+    "status": "success"
+  },
+  "succeeded": true
+}

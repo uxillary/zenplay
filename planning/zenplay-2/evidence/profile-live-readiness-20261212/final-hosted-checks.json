@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-12T05:45:44.636Z",
+  "testOnly": true,
+  "paymentId": "84daf56b-59ad-4368-b2de-1716ed7bf4e7",
+  "replayedSuccessEvent": "evt_3Ulj5l6tBu6ZlnOP1CcifIY0",
+  "replayedEventRows": 1,
+  "refundedFrameNotRestored": true,
+  "accountBIsolated": true,
+  "priorSixPaymentsAndThirteenEventsPreserved": true,
+  "publicCheckoutDisabled": true,
+  "publicAnalyticsAbsent": true,
+  "paidServicesAdded": false,
+  "newDatabaseMigrations": false
+}

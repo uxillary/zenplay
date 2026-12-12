@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-12T06:09:00.110Z",
+  "migration": "20261212120000_live_commerce_disabled.sql",
+  "applied": false,
+  "before": {
+    "liveControlInstalled": false,
+    "liveRecorderInstalled": false,
+    "livePayments": 0
+  },
+  "after": {
+    "liveControlInstalled": false,
+    "liveRecorderInstalled": false,
+    "livePayments": 0
+  },
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "mode": "Read-only hosted preflight; no DDL executed"
+}

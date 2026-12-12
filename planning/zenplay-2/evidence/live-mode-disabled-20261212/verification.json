@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-12T06:26:57.826Z",
+  "approvedMigrationApplied": "20261212120000_live_commerce_disabled.sql",
+  "separateLiveFunctionsDeployed": 3,
+  "liveCheckoutEnabled": false,
+  "databaseCheckoutEnabled": false,
+  "policiesReady": false,
+  "contractDeliveryReady": false,
+  "liveQualifiedOffers": 0,
+  "livePaymentRows": 0,
+  "liveStripeSessionsCreated": 0,
+  "liveWebhookStatus": "disabled",
+  "liveSigningSecretStored": true,
+  "liveRestrictedKeyStored": false,
+  "actualProductLivePriceConfigured": false,
+  "paidServicesAdded": false,
+  "publicFrontendDeployed": false,
+  "tests": {
+    "fullUnitSuite": 354,
+    "focusedLiveModeAndBrowserValidation": 8,
+    "localDatabaseScenarios": 8,
+    "hostedChecks": 5,
+    "actualPublicOriginBrowser": "passed after CORS correction",
+    "permanentSolitaireDesign": 8,
+    "lint": "clean",
+    "productionBuild": "passed",
+    "seo": "passed"
+  },
+  "remaining": [
+    "Owner creates prepared restricted key and stores directly as STRIPE_LIVE_SECRET_KEY",
+    "Accept and integrate actual product/quantity/refund semantics before a live Price and qualification",
+    "Publish matching live purchase/refund/privacy and complete durable contract delivery",
+    "Actual phone/visual and final operational/activation acceptance"
+  ],
+  "limits": [
+    "Synthetic live-mode success/refund/capture tests; no real payment was attempted",
+    "Meadow is a fixed-item plumbing pilot; evolving stars require hosted quantity integration",
+    "Live webhook is staged disabled and must be enabled before real sales, then remain on for financial maintenance even when checkout is switched off"
+  ]
+}

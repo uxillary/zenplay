@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-12T05:43:49.842Z",
+  "action": "pay",
+  "payment": {
+    "id": "84daf56b-59ad-4368-b2de-1716ed7bf4e7",
+    "offer_id": "profile_meadow_2_gbp",
+    "amount_minor": 200,
+    "status": "paid",
+    "provider_livemode": false
+  },
+  "events": [
+    {
+      "provider_event_id": "evt_1Ulj5n6tBu6ZlnOPc1OfG6N9",
+      "provider_event_type": "checkout.session.completed",
+      "event_type": "payment_initiated"
+    },
+    {
+      "provider_event_id": "evt_3Ulj5l6tBu6ZlnOP1CcifIY0",
+      "provider_event_type": "payment_intent.succeeded",
+      "event_type": "payment_succeeded"
+    }
+  ],
+  "providerStatus": "succeeded",
+  "amountReceived": 200,
+  "billingCountry": "GB",
+  "receiptGenerated": true,
+  "accountBIsolated": true,
+  "concurrentPendingResumption": 3,
+  "termsVersion": "meadow-gbp2-20261212-v1",
+  "cancellationWaived": false,
+  "duplicateOwnedPurchaseBlocked": true,
+  "frameDisplayed": true,
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "publicFrontendDeployed": false
+}

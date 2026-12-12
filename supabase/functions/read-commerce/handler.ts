@@ -1,7 +1,9 @@
 export type CommerceReadDependencies = {
+  mode?: 'test' | 'live'
   authenticate(request: Request): Promise<string | null>
   readPayments(accountId: string): Promise<unknown[]>
   readEntitlements(accountId: string): Promise<unknown[]>
+  readStarCount?(accountId: string): Promise<number>
 }
 const origins = new Set(['https://playadfree.games', 'http://localhost:5173', 'http://127.0.0.1:5173'])
 export const createCommerceReadHandler = (deps: CommerceReadDependencies) => async (request: Request) => {
@@ -19,6 +21,11 @@ export const createCommerceReadHandler = (deps: CommerceReadDependencies) => asy
     if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length) return json({ error: 'Invalid request' }, 400)
     const payments = await deps.readPayments(accountId)
     const entitlements = await deps.readEntitlements(accountId)
-    return json({ payments, entitlements })
+    if (deps.readStarCount) {
+      const starCount = await deps.readStarCount(accountId)
+      if (!Number.isSafeInteger(starCount) || starCount < 0) throw Error('Invalid star count')
+      return json({ payments, entitlements, starCount })
+    }
+    return json({ payments, entitlements, ...(deps.mode ? { mode: deps.mode } : {}) })
   } catch { return json({ error: 'Account records unavailable' }, 503) }
 }

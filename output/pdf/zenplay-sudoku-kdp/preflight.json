@@ -1,0 +1,65 @@
+{
+  "stage": "KDP print-layout sample and provisional full-wrap study",
+  "upload_ready": false,
+  "interior": {
+    "pages": 8,
+    "page_points": [
+      612,
+      792
+    ],
+    "embedded_fonts": [
+      "/AAAAAA+Arial-BoldMT",
+      "/AAAAAA+ArialMT",
+      "/AAAAAA+Georgia",
+      "/AAAAAA+Georgia-Italic"
+    ],
+    "colour_operators": [
+      "G",
+      "g"
+    ],
+    "raster_images": 0,
+    "annotations": 0,
+    "encrypted": false,
+    "sha256": "bac81bfe05140536aa3ab414256e79d49e5663c86d57659fcb505e880940e81a"
+  },
+  "cover": {
+    "pages": 1,
+    "page_points": [
+      1267.94304,
+      810
+    ],
+    "embedded_fonts": [
+      "/AAAAAA+Arial-BoldMT",
+      "/AAAAAA+ArialMT",
+      "/AAAAAA+Georgia",
+      "/AAAAAA+Georgia-Italic"
+    ],
+    "colour_operators": [
+      "K",
+      "k"
+    ],
+    "raster_images": 0,
+    "annotations": 0,
+    "encrypted": false,
+    "sha256": "979e4876358820f9d66a6eb50040b41ff8d9fe140bf5c7d37b80e58f949862f2"
+  },
+  "cover_based_on_pages": 160,
+  "cover_spine_inches": "0.360320",
+  "cover_full_inches": [
+    "17.610320",
+    "11.25"
+  ],
+  "barcode_reserved_points": {
+    "x": 459,
+    "y": 27,
+    "width": 144,
+    "height": 86.4
+  },
+  "blockers": [
+    "Sample interior has only 3 puzzles and 8 pages; KDP requires at least 24 pages.",
+    "Generate and independently validate the complete varied 100-puzzle manuscript with technique-based difficulty grading.",
+    "Confirm final page count and compare cover against official KDP cover template.",
+    "Confirm author/rights/ISBN choice and disclosure in the actual KDP form.",
+    "Run KDP Print Previewer, check live QR destination, and inspect a physical proof."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "approvedOn": "2026-12-11",
+  "ownerInstruction": "Use recommended retention periods, support targets and minimum refund policy; disable Cloudflare analytics; keep live checkout disabled",
+  "retention": {
+    "realPaymentAccounting": "Normally five years after the relevant 31 January tax filing deadline; adviser-confirmed exceptions and documented holds",
+    "ordinarySupportMonthsAfterClosure": 12,
+    "failedAbandonedCheckoutDaysAfterClosure": 90,
+    "unnecessaryAccountLinkReviewDaysAfterDeletion": 30,
+    "testDataReviewDaysAfterOwnerAcceptance": 30,
+    "routineLogPolicyMaximumDays": 30,
+    "providerLogBackupCyclesVerified": false,
+    "retentionAutomationImplemented": true,
+    "automationScope": "Guarded database expiry/unlink only; current provider review required; no Auth-user or mailbox deletion",
+    "mailboxAutomationVerified": false,
+    "activeScheduleUtc": "03:17 daily while project active",
+    "firstDisposableUserReview": "2027-01-11",
+    "verifiedSupabasePlanFacts": {
+      "plan": "Free",
+      "apiDatabaseLogDays": 1,
+      "projectBackupsIncluded": false,
+      "remainingSupplierReviewRequired": true
+    }
+  },
+  "support": {
+    "acknowledgementWorkingDays": 2,
+    "refundDecisionWorkingDaysAfterSufficientInformation": 5,
+    "approvedRefundSubmissionWorkingDays": 5,
+    "workingDays": "Monday-Friday excluding Scottish bank holidays",
+    "statutoryDeadlinesTakePriority": true,
+    "mailboxDestination": "Proton Mail",
+    "forwardingLayer": "Cloudflare Email Routing (public MX records)"
+  },
+  "refundMinimum": {
+    "noReasonFullRefundCalendarDaysAfterPayment": 14,
+    "processingFeesDeducted": false,
+    "statutoryRightsUnaffected": true,
+    "freeAndEarnedContentUnaffected": true
+  },
+  "cloudflareAnalyticsDisablementAuthorised": true,
+  "existingCommitRebuildSubsequentlyAuthorised": true,
+  "liveCheckoutEnabled": false,
+  "policiesPublished": false,
+  "newProductionMigrationApplied": true,
+  "remainingOwnerFacts": [],
+  "remainingImplementationReview": [
+    "Proton plan/rules and scoped 12-month case-closure cleanup; provider review remains operational",
+    "Provider transfer arrangements, remaining log/record cycles and recovery approach",
+    "Separate live eligibility acceptance; broader free/account children-information review",
+    "Accounting exceptions, legal classification and pre-contract requirements for the support offer",
+    "Final policy publication acceptance and separately approved live receipt configuration/commercial release"
+  ],
+  "cloudflareAnalyticsDisabledAndVerified": true,
+  "analyticsEvidence": "analytics-final.json",
+  "plannedPolicyUrls": [
+    "/privacy/",
+    "/refunds/"
+  ],
+  "effectiveDate": "Set on approved publication",
+  "updatedOn": "2026-12-12",
+  "retentionMigrations": [
+    "20261212090000_payment_retention.sql",
+    "20261212093000_preserve_retention_subject_reviews.sql"
+  ],
+  "paymentEligibility": {
+    "minimumAge": 18,
+    "initialResidenceCountries": [
+      "GB"
+    ],
+    "technicalEnforcementImplemented": true,
+    "requiredBeforeLiveCheckout": true,
+    "enforcementScope": "Restricted test flow: explicit adult/payment-authority and UK-residence declarations; fresh GB card billing-country check before capture",
+    "independentAgeResidenceVerification": false,
+    "liveImplementationEnabled": false,
+    "businessPolicyNotGamblingRequirement": true
+  },
+  "retentionEvidence": "retention-registration-final.json",
+  "backupRecommendation": {
+    "updatedOn": "2026-12-12",
+    "ownerDeclinedPaidPlan": true,
+    "paidServicesAuthorised": false,
+    "plan": "Supabase Free; encrypted consistent logical exports on owner PC plus verified external HDD E: copy",
+    "newSubscriptionCost": 0,
+    "rollingCopies": 7,
+    "maximumCopyAgeDays": 30,
+    "automationDeferred": false,
+    "freeGameReleaseBlockedByBackupProject": false,
+    "basicRestoreCheckRecommendedBeforeLivePayments": true,
+    "activated": true,
+    "runbook": "ZP11-BACKUP-RECOVERY.md",
+    "ownerApprovedLocalSetup": true,
+    "dailyLocalTime": "03:45",
+    "requiresOwnerSignedIn": true,
+    "startWhenAvailable": true,
+    "secondCopyRoot": "E:/ZenPlayBackups",
+    "encryption": "age; Windows-protected local identity; authenticated manifests",
+    "portableRecoveryKeyMustBeSavedSeparately": true,
+    "restoreCheckPassed": true,
+    "restoreTableCount": 45,
+    "restoreScope": "Isolated PostgreSQL database/schema/data/access controls; not a running hosted Supabase platform",
+    "evidence": "../zp11-backups/setup.json"
+  },
+  "paymentEligibilityEvidence": "../zp11-eligibility/hosted-verification-final.json"
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { continuity, subscribeContinuity, exportPlayerData, startSeparateWorkspace } from '../sync/browser.ts'
+import { continuity, subscribeContinuity, exportPlayerData, startSeparateWorkspace, cloudSyncEnabled } from '../sync/browser.ts'
 import type { Choices, Conflict } from '../sync/contracts.ts'
 import { GameIcon } from './GameIcon.tsx'
 import { GameDialog } from './GameDialog.tsx'
@@ -30,6 +30,12 @@ export const ContinuityPanel = () => {
   useEffect(() => subscribeContinuity(next => { setState(next); setChoices({}) }), [])
   const act = (action: () => Promise<unknown>) => { setError(''); void action().catch(() => setError('That could not finish. Your local play is safe; please retry.')) }
   const choose = (conflict: Conflict, side: 'local' | 'remote') => setChoices(current => ({ ...current, [conflict.key]: side }))
+  if (!cloudSyncEnabled) return <section className="zen-continuity space-y-3" aria-label="Progress on this device">
+    <p className="flex items-center gap-2 font-semibold"><GameIcon name="check" />On this device</p>
+    <p>Your games and playing record are saved in this browser. Cloud saves are not available yet.</p>
+    <button className="zen-game-button" onClick={() => act(exportPlayerData)}><GameIcon name="download" />Export progress</button>
+    {error ? <p role="alert">{error}</p> : null}
+  </section>
   return <section className="zen-continuity space-y-3" aria-label="Cross-device progress">
     <div className="flex flex-wrap items-center justify-between gap-3"><p role="status" className="flex items-center gap-2 font-semibold"><GameIcon name={state.status === 'saved' ? 'check' : 'sync'} />{statusLabels[state.status]}</p>
       {['saved', 'retry', 'offline', 'conflict'].includes(state.status) ? <button className="zen-game-button" onClick={() => act(() => continuity.sync())}><GameIcon name="sync" />{state.status === 'saved' ? 'Sync now' : 'Retry'}</button> : null}</div>

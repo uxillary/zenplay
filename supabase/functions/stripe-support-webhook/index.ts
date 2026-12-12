@@ -1,5 +1,6 @@
 import { createSupabaseContext } from 'npm:@supabase/server@1'
 import { createStripeSupportWebhookHandler } from './handler.ts'
+import { settleEligibleSupportAuthorization } from './captureEligibility.ts'
 
 declare const Deno: { serve(handler: (request: Request) => Response | Promise<Response>): void; env: { get(name: string): string | undefined } }
 
@@ -9,8 +10,12 @@ Deno.serve(async (request) => {
   const admin = context.supabaseAdmin
   const handler = createStripeSupportWebhookHandler({
     secret: Deno.env.get('STRIPE_WEBHOOK_SIGNING_SECRET'),
+    authorizePayment: (payment, intentId) => settleEligibleSupportAuthorization({
+      secret: Deno.env.get('STRIPE_SECRET_KEY'),
+      stripeFetch: (input, init) => fetch(input, { ...init, redirect: 'error', signal: AbortSignal.timeout(10000) }),
+    }, payment, intentId),
     async lookupPayment(query) {
-      let select = admin.from('support_payments').select('id, account_id, offer_id, amount_minor, currency, payment_intent_id')
+      let select = admin.from('support_payments').select('id, account_id, offer_id, amount_minor, currency, payment_intent_id, account_unlinked_at').eq('provider_livemode', false)
       select = query.id ? select.eq('id', query.id) : select.eq('payment_intent_id', query.paymentIntentId!)
       const { data, error: lookupError } = await select.maybeSingle()
       if (lookupError) throw lookupError

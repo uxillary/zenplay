@@ -1,0 +1,74 @@
+/* DEV-only collection study. Every rule is scoped; existing games keep their styles. */
+.garden-review { min-height:100vh; background:#f6f3eb; color:#243e33; font:16px/1.6 system-ui,sans-serif; padding:0 40px 36px; }
+.garden-review * { box-sizing:border-box; }
+.garden-review :where(h1,h2,h3,p) { margin:0; }
+.garden-review :where(h1,h2,h3) { font-family:Georgia,'Times New Roman',serif; font-weight:400; line-height:1.1; }
+.garden-review button,.garden-review a,.garden-review summary { min-height:44px; }
+.garden-review button { cursor:pointer; }
+.garden-review :where(button,a,summary,input):focus-visible { outline:3px solid #975e17; outline-offset:4px; }
+.garden-review-note { padding:9px 12px; text-align:center; font-size:.8rem; background:#e7eadd; margin:0 -40px; color:#364838; }
+.garden-header { max-width:1200px; margin:auto; display:flex; flex-wrap:wrap; gap:28px; align-items:center; padding:18px 0; border-bottom:1px solid #d6d8c9; }
+.garden-header a { color:inherit; display:inline-flex; align-items:center; text-decoration:none; }
+.garden-header>a:last-child { margin-left:auto; font-size:.875rem; }
+.garden-brand { font:30px Georgia,serif; letter-spacing:-1px; }
+.garden-header>span { font-size:.8rem; color:#596959; }
+.garden-intro { text-align:center; padding:44px 0 38px; }
+.garden-eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:.7rem; font-weight:650; color:#5a6b57; }
+.garden-intro h1 { font-size:clamp(2.2rem,4vw,3.7rem); letter-spacing:-.045em; margin:12px 0; }
+.garden-intro>p:last-child { color:#5d685c; }
+.garden-feature { max-width:1200px; margin:auto; display:grid; grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr); gap:56px; align-items:center; }
+.garden-preview-panel { min-width:0; }
+.garden-preview-controls,.garden-view-controls { display:flex; justify-content:center; gap:6px; flex-wrap:wrap; }
+.garden-preview-controls { margin-bottom:14px; }
+.garden-review :is(.garden-preview-controls,.garden-view-controls) button { border:1px solid transparent; border-radius:30px; padding:9px 18px; color:#334b3b; background:transparent; font-size:.875rem; }
+.garden-review :is(.garden-preview-controls,.garden-view-controls) button[aria-pressed='true'] { border-color:#aab59c; background:#e5e9dc; }
+.garden-board { container-type:inline-size; border-radius:14px; overflow:hidden; background:#1d523d; color:#faf6e7; box-shadow:0 20px 40px #273d3526,inset 0 0 0 1px #ffffff26; }
+.garden-board[data-garden='true'] { background:radial-gradient(ellipse at 45% 20%,#42624c,#264e3d 65%,#204234); }
+.garden-board-heading { display:flex; justify-content:space-between; gap:12px; padding:18px 20px; font-size:.85rem; border-bottom:1px solid #ffffff1c; }
+.garden-board-heading>span:first-child { font-family:Georgia,serif; font-size:1.2rem; }
+.garden-table { --zen-card-width:min(76px,calc((100cqw - 48px)/7)); --zen-card-height:calc(var(--zen-card-width) * 1.4); display:block; padding:24px 12px 18px; min-height:300px; background-color:transparent; }
+.garden-card-row { display:grid; grid-template-columns:repeat(7,var(--zen-card-width)); justify-content:center; gap:4px; }
+.garden-tableau { margin-top:32px; }
+.garden-sample-pile { position:relative; }
+.garden-sample-pile>.zen-card-back { position:absolute; top:0; left:0; }
+.garden-table .zen-card-back { background-image:var(--zen-card-back-image); }
+.garden-board-caption { padding:16px; margin:0; text-align:center; font-size:.75rem; color:#f3efdc; }
+.garden-view-controls { margin-top:12px; }
+.garden-offer h2 { font-size:clamp(3rem,5vw,4.5rem); letter-spacing:-.045em; margin:14px 0 20px; }
+.garden-description { color:#566252; max-width:34ch; }
+.garden-offer ul { list-style:none; margin:20px 0; padding:0; font-size:.9rem; }
+.garden-offer li { padding:3px 0; }
+.garden-offer li::before { content:'✓'; margin-right:10px; color:#506b3f; }
+.garden-price { font:2.2rem Georgia,serif; }
+.garden-price span { display:block; font:.8rem/1.5 system-ui,sans-serif; color:#5a6756; margin-top:5px; }
+.garden-ownership { font-size:.85rem; margin-top:10px; }
+.garden-unavailable { width:100%; max-width:330px; min-height:50px; margin:18px 0 10px; border:1px solid #b7c2ad; border-radius:6px; color:#3f553b; background:#e3e8db; font:600 .9rem system-ui,sans-serif; }
+.garden-review .garden-unavailable { cursor:default; }
+.garden-free-promise { font-size:.8rem; color:#5a6756; }
+.garden-included { max-width:1100px; margin:70px auto 0; border-top:1px solid #d6d8c9; padding-top:36px; }
+.garden-included>h2 { font-size:2rem; text-align:center; margin-bottom:28px; }
+.garden-details-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.garden-details-grid article { text-align:center; }
+.garden-object { min-height:210px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:#eceee3; }
+.garden-object--cards { background:#e7e9de; }
+.garden-object img { height:165px; width:auto; transform:rotate(-9deg); box-shadow:5px 8px 12px #1e342c33; border:3px solid #f8f2e1; border-radius:8px; }
+.garden-details-grid h3 { margin:18px 0 10px; font-size:1.45rem; }
+.garden-details-grid p { color:#5a6756; max-width:30ch; margin:auto; font-size:.875rem; }
+.garden-felt-swatch { width:78%; height:140px; border-radius:10px; display:grid; place-items:center; box-shadow:0 8px 16px #263c3024; background:repeating-linear-gradient(35deg,#ffffff03 0 1px,transparent 1px 4px),radial-gradient(ellipse at 40% 10%,#42624c,#264e3d 75%); color:#eee9d4; }
+.garden-felt-swatch span { border:1px solid #c3b47d80; padding:10px; font:.85rem Georgia,serif; }
+.garden-avatar { width:112px; height:112px; display:grid; place-items:center; border-radius:50%; border:3px solid #a4b39b; background:#f5f0df; color:#244638; font:3.2rem Georgia,serif; }
+.garden-avatar--botanical { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%23789173' stroke='%23bbac72' stroke-width='1'%3E%3Cpath d='M29 95Q4 58 29 25M91 95Q116 58 91 25' fill='none' stroke-width='2'/%3E%3Cpath d='M24 78Q5 78 14 63Q25 64 24 78M20 58Q3 52 16 41Q26 46 20 58M25 40Q15 21 31 21Q38 34 25 40M96 78Q115 78 106 63Q95 64 96 78M100 58Q117 52 104 41Q94 46 100 58M95 40Q105 21 89 21Q82 34 95 40'/%3E%3C/g%3E%3Ccircle cx='60' cy='12' r='4' fill='%23c0a361'/%3E%3Ccircle cx='60' cy='108' r='4' fill='%23c0a361'/%3E%3C/svg%3E"); border-color:#b5a775; box-shadow:0 0 0 6px #d8dfce; }
+.garden-profile-scene { min-height:300px; display:flex; gap:12px; flex-direction:column; align-items:center; justify-content:center; }
+.garden-profile-scene strong { font:1.6rem Georgia,serif; margin-top:12px; }
+.garden-profile-scene>span { font-size:.8rem; }
+.garden-accessibility { max-width:1100px; margin:36px auto 0; padding:16px 0; border-top:1px solid #d6d8c9; }
+.garden-accessibility summary { cursor:pointer; padding:10px 0; }
+.garden-accessibility label { display:inline-flex; gap:10px; align-items:center; min-height:44px; margin-right:28px; }
+.garden-accessibility input { width:20px; height:20px; accent-color:#244638; }
+.garden-accessibility p,.garden-footer { color:#5a6756; font-size:.85rem; }
+.garden-footer { text-align:center; margin-top:30px; }
+.garden-board[data-contrast='true'] { background:#000; color:#fff; }
+.garden-board[data-contrast='true'] .garden-table { --zen-card-back-image:url('/cards/english-pattern/back-high-contrast.svg'); background-image:none; }
+.garden-board[data-contrast='true'] .garden-avatar { background:#fff; color:#000; border-color:#fff; }
+@media(max-width:900px) { .garden-feature { gap:28px; grid-template-columns:minmax(0,1.3fr) minmax(240px,1fr); }.garden-table { min-height:250px; } }
+@media(max-width:700px) { .garden-review { padding:0 16px 28px; }.garden-review-note { margin:0 -16px; }.garden-header { gap:12px; }.garden-header>span { display:none; }.garden-brand { font-size:25px; }.garden-header>a:last-child { font-size:.8rem; }.garden-intro { padding:30px 0; }.garden-feature { grid-template-columns:minmax(0,1fr); gap:30px; }.garden-offer { padding:0 8px; }.garden-offer h2 br { display:none; }.garden-offer h2 br::after { content:' '; }.garden-offer h2 { font-size:3.2rem; }.garden-offer h2 { max-width:10ch; }.garden-description { max-width:none; }.garden-offer ul { margin:16px 0; }.garden-table { min-height:255px; }.garden-unavailable { max-width:none; }.garden-details-grid { grid-template-columns:minmax(0,1fr); gap:28px; }.garden-object { min-height:190px; }.garden-object img { height:150px; }.garden-included { margin-top:38px; }.garden-accessibility label { display:flex; }.garden-review-note { font-size:.72rem; } }

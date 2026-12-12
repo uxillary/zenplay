@@ -1,0 +1,49 @@
+{
+  "checkedOn": "2026-12-11",
+  "ownerApprovedExistingUxillaryDetailsForZenPlay": true,
+  "source": "Read-only Stripe account profile and prior real test receipt",
+  "accountId": "acct_1UbiSV6tBu6ZlnOP",
+  "sellerName": "Adam Johnston trading as Uxillary",
+  "businessType": "individual",
+  "country": "GB",
+  "publicSupportAddressPresent": true,
+  "addressCopiedToRepository": true,
+  "supportEmail": "support@adamj.link",
+  "existingSupportTelephoneApproved": true,
+  "website": "https://adamj.link",
+  "statementDescriptor": "ADMJSKI",
+  "localConfigurationApplied": true,
+  "browserVerifiedSellerAndMailto": true,
+  "checkoutFlagAdded": false,
+  "stripeSettingsChanged": false,
+  "publicFrontendDeployed": false,
+  "liveCheckoutEnabled": false,
+  "remaining": [
+    "Proton plan/rules, scoped case-closure cleanup and supplier transfer/recovery arrangements",
+    "Separate live eligibility acceptance and broader free/account privacy review",
+    "Final policy publication/effective date and remaining operational checks",
+    "Separate live receipt settings and commercial release acceptance"
+  ],
+  "addressUse": "Owner-authorised seller address included in unpublished policy drafts",
+  "policyDrafts": [
+    "ZP11-PRIVACY-DRAFT.md",
+    "ZP11-REFUNDS-SUPPORT-DRAFT.md"
+  ],
+  "approvedPolicyChoices": {
+    "retention": true,
+    "supportTargets": true,
+    "minimumGoodwillRefund": true,
+    "disableCloudflareAnalytics": true
+  },
+  "updatedOn": "2026-12-12",
+  "supportMailboxDestination": "Proton Mail",
+  "forwardingLayer": "Cloudflare Email Routing (public MX records)",
+  "initialPaymentsMinimumAge": 18,
+  "initialPaymentsResidenceCountries": [
+    "GB"
+  ],
+  "paymentEligibilityEnforced": true,
+  "retentionSetupEvidence": "retention-registration-final.json",
+  "eligibilityScope": "Test-only declarations and GB billing-country guard before capture; not independent age/residence verification",
+  "eligibilityEvidence": "../zp11-eligibility/hosted-verification-final.json"
+}

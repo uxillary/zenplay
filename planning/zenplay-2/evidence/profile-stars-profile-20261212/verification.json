@@ -1,0 +1,27 @@
+{
+  "focusedUnitTests": 12,
+  "typeScript": "PASS",
+  "productionBuild": "PASS",
+  "scopedLint": "PASS",
+  "starBrowserScenarios": 10,
+  "accountBrowserScenarios": 10,
+  "solitaireDesignChecks": 8,
+  "productionGuards": {
+    "pilotShowroomHidden": true,
+    "forgedReturnCannotGrant": true,
+    "noUncaughtExceptions": true
+  },
+  "priceMinor": 200,
+  "currency": "GBP",
+  "stageCount": 20,
+  "newFinancialLogic": false,
+  "hostedChanges": false,
+  "publicDeployment": false,
+  "liveStarPurchases": false,
+  "finalCaptures": [
+    "profile-desktop.png",
+    "profile-phone.png"
+  ],
+  "ownerVisualAcceptance": "Pending current profile refinement",
+  "physicalDeviceReview": false
+}

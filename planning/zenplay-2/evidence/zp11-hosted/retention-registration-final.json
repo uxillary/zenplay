@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-12T00:29:51.462Z",
+  "migration": "20261212093000_preserve_retention_subject_reviews.sql",
+  "reason": "Preserve review markers while the registered Auth user exists, including users with no payments",
+  "activeJob": {
+    "active": true,
+    "schedule": "17 3 * * *"
+  },
+  "dryRun": {
+    "blocked_provider_review": 0,
+    "candidates": 0,
+    "dry_run": true,
+    "purge": 0,
+    "unlink": 0
+  },
+  "registeredTestAccounts": 2,
+  "firstReview": "2027-01-11T00:19:41.128146+00:00",
+  "liveCheckoutEnabled": false,
+  "finalVerifiedAt": "2026-12-12T00:32:51.246Z",
+  "existingFinancialAndProfileDataPreserved": true,
+  "paymentRows": 6,
+  "eventRows": 13,
+  "publicSupportStatus": 200,
+  "publicAnalyticsBeaconAbsent": true,
+  "publicBrowserObservation": {
+    "url": "https://playadfree.games/support/",
+    "paymentCopy": "Preview · payments are not available",
+    "disabledButton": "Continue with £5"
+  },
+  "databaseAssertions": 38,
+  "applicationAndFunctionTests": 315,
+  "lintPassed": true
+}

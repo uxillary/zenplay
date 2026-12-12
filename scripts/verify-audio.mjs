@@ -23,9 +23,9 @@ try {
   const open = async (game, selector) => { await navigate(`${origin}/games/${game}/`); await waitFor(`!!document.querySelector('${selector}')`); await attach() }
   await viewport(390, 844); await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('.zen-audio-controls')`)
   assert.equal((await readAudio()).created, 0)
-  assert.equal(await evaluate(`document.querySelector('[aria-label="Enable sound"]').getAttribute('aria-pressed')`), 'false')
+  assert.equal(await evaluate(`document.querySelector('[aria-label="Sound off: Enable sound"]').getAttribute('aria-pressed')`), 'false')
   assert.equal(await evaluate(`!!document.querySelector('[aria-label="Ambient volume"]')`), false)
-  await click('[aria-label="Enable sound"]', true); await waitFor('__audio.starts===1')
+  await click('[aria-label="Sound off: Enable sound"]', true); await waitFor('__audio.starts===1')
   await evaluate(`document.querySelector('[aria-label="Effects volume"]').focus()`); await key('ArrowRight')
   assert.equal(await evaluate(`JSON.parse(localStorage.getItem('zenplay-audio-v1')).effectsVolume`), .5)
   if (process.env.ZENPLAY_AUDIO_CAPTURES !== '0') await browser.screenshot(new URL('sound-settings-phone.png', output))
@@ -40,8 +40,8 @@ try {
   await evaluate(`document.documentElement.style.setProperty('--zen-ui-scale','1')`)
   await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('.zen-audio-controls')`)
   assert.equal((await readAudio()).created,0,'remembered enable never autoplays or creates a context on reload')
-  await click('[aria-label="Mute sound"]'); assert.equal((await readAudio()).starts,0)
-  await evaluate(`document.querySelector('[aria-label="Enable sound"]').focus()`); await key('Enter'); await waitFor('__audio.starts===1')
+  await click('[aria-label="Sound on: Mute sound"]'); assert.equal((await readAudio()).starts,0)
+  await evaluate(`document.querySelector('[aria-label="Sound off: Enable sound"]').focus()`); await key('Enter'); await waitFor('__audio.starts===1')
   checks.push('Silent default; touch/keyboard enable and volume preview; persistence without autoplay; mute; hidden ambient control; 320–1440px and 100/200/400% text without overflow')
 
   await viewport(1440,1000); await navigate(`${origin}/dev/audio/`); await waitFor(`document.querySelectorAll('[data-sound-event]').length===12`)
@@ -54,9 +54,13 @@ try {
   assert.equal((await readAudio()).starts, stopped)
   await pause(800); await clickText('Preview sound'); await waitFor(`__audio.starts>${stopped}`)
   // Reviewed-file integration boundary: both missing formats safely fall back.
-  await evaluate(`import('/src/audio/catalogue.ts').then(module=>{module.effectAssets['tile-select']={opus:'/audio/effects/missing/tap.opus',mp3:'/audio/effects/missing/tap.mp3'};const nativeFetch=window.fetch;window.fetch=(url,...args)=>String(url).endsWith('/missing/tap.opus')?Promise.resolve(new Response(new Uint8Array([1,2,3]),{status:200})):nativeFetch(url,...args)})`)
+  await evaluate(`import('/src/audio/catalogue.ts').then(module=>{module.effectAssets['tile-select']={opus:'/audio/effects/missing/tap.opus',mp3:'/audio/effects/missing/tap.mp3'};const nativeFetch=window.fetch;window.__missingResponses=0;window.fetch=(url,...args)=>{const request=String(url).endsWith('/missing/tap.opus')?Promise.resolve(new Response(new Uint8Array([1,2,3]),{status:200})):nativeFetch(url,...args);return String(url).includes('/missing/tap.')?request.finally(()=>window.__missingResponses++):request}})`)
   await pause(120); const beforeMissing=(await readAudio()).starts
-  await evaluate(`__service.play('tile-select')`); await waitFor(`__audio.starts>${beforeMissing}`)
+  await evaluate(`__service.play('tile-select')`)
+  await waitFor(`__missingResponses===2`)
+  // The first cold request may exceed the intentional 180ms stale-sound budget.
+  // A later tap must use the cached procedural fallback without waiting again.
+  await pause(120); await evaluate(`__service.play('tile-select')`); await waitFor(`__audio.starts>${beforeMissing}`)
   checks.push('Development audition uses real Web Audio; simulated visibility suspension, no background catch-up; missing/unsupported file formats fall back to original synthesis')
 
   await open('solitaire','.zen-solitaire-table'); await click('button[aria-label^="Stock,"]'); await heard('solitaire','card-turn')
@@ -90,14 +94,14 @@ try {
   await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0})
   await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('.zen-audio-controls')`)
   assert.equal((await readAudio()).created,0)
-  await click('[aria-label="Enable sound"]'); await waitFor('__audio.starts>0')
+  await click('[aria-label="Sound off: Enable sound"]'); await waitFor('__audio.starts>0')
   await navigate(`${origin}/games/noughts-crosses/`); await waitFor(`!!document.querySelector('.noughts-board')`); await click('.noughts-cell:first-child'); await waitFor('__audio.starts>0')
-  await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('.zen-audio-controls')`); await click('[aria-label="Mute sound"]'); await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('[aria-label="Enable sound"]')`)
+  await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('.zen-audio-controls')`); await click('[aria-label="Sound on: Mute sound"]'); await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('[aria-label="Sound off: Enable sound"]')`)
   assert.equal((await readAudio()).created,0)
   checks.push('Production worker offline reload and gameplay audio after cached application shell, persisted mute, zero audio files precached; initial procedural set needs no audio fetch or decoding')
   await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})
   const blocked=await send('Page.addScriptToEvaluateOnNewDocument',{source:'window.AudioContext=undefined'})
-  await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('.zen-audio-controls')`); await click('[aria-label="Enable sound"]'); await waitFor(`document.querySelector('.zen-audio-controls').textContent.includes('Sound is unavailable')`)
+  await navigate(`${origin}/settings/`); await waitFor(`!!document.querySelector('.zen-audio-controls')`); await click('[aria-label="Sound off: Enable sound"]'); await waitFor(`document.querySelector('.zen-audio-controls').textContent.includes('Sound is unavailable')`)
   await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:blocked.identifier})
   checks.push('Unsupported AudioContext reports concise status and keeps settings/gameplay usable')
   const errors=browser.events.filter(event=>event.method==='Runtime.exceptionThrown'); assert.deepEqual(errors,[])

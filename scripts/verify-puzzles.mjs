@@ -73,10 +73,10 @@ try {
     await geometry(game,320,1000)
     await evaluate(`document.documentElement.style.removeProperty('--zen-ui-scale')`)
     await viewport(390,844)
-    await click('button[aria-label="Accessibility preferences"]')
+    await click('button[aria-label="Display and accessibility preferences"]')
     await waitFor(`!!document.querySelector('dialog:modal')`)
     await key('Escape')
-    assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label')`),'Accessibility preferences')
+    assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label')`),'Display and accessibility preferences')
     const cell = game==='sudoku'?'.sudoku-cell':'.word-search-cell'
     assert.equal(await evaluate(`getComputedStyle(document.querySelector('${cell}')).animationName`),'none')
     await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'}]})
@@ -215,6 +215,6 @@ try {
   await writeFile(new URL('checks.json',output),JSON.stringify({checks,measurements,captures,errors},null,2))
   console.log(`PASS ZP05B; ${captures.length} captures; no runtime exceptions`)
 } catch(error) {
-  console.log('Failure context',await evaluate(`({url:location.href,width:innerWidth,scroll:scrollY,active:document.activeElement?.outerHTML.slice(0,300),dialog:!!document.querySelector('dialog'),button:document.querySelector('[aria-label="Accessibility preferences"]')?.getBoundingClientRect().toJSON()})`))
+  console.log('Failure context',await evaluate(`({url:location.href,width:innerWidth,scroll:scrollY,active:document.activeElement?.outerHTML.slice(0,300),dialog:!!document.querySelector('dialog'),button:document.querySelector('[aria-label="Display and accessibility preferences"]')?.getBoundingClientRect().toJSON()})`))
   throw error
 } finally { browser.close();await server.close() }

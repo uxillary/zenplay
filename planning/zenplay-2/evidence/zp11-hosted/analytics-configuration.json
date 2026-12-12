@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-11T23:53:10.506Z",
+  "ownerAuthorised": true,
+  "accountId": "09ac9e23a76d7b3e7290b630f2e90055",
+  "project": "zenplay",
+  "domain": "playadfree.games",
+  "changedFields": [
+    "build_config.web_analytics_tag",
+    "build_config.web_analytics_token"
+  ],
+  "before": {
+    "analyticsTagPresent": true,
+    "analyticsTokenPresent": true
+  },
+  "after": {
+    "analyticsTagPresent": false,
+    "analyticsTokenPresent": false
+  },
+  "productionDeploymentUnchanged": true,
+  "productionDeploymentId": "361155e8-ea7d-4b4c-8db1-149685e5c10d",
+  "frontendDeployed": false,
+  "buildEnvironmentUnchanged": true,
+  "liveCheckoutEnabled": false,
+  "rumAccountEndpointAccessible": false
+}

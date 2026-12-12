@@ -1,4 +1,5 @@
 import { rewards } from '../rewards/catalogue.ts'
+export { profileFrameOffer } from '../../supabase/functions/_shared/supportOffers.ts'
 // Commercial proposals are deliberately separate from free/earned reward IDs.
 export type CosmeticProduct = { id: string; name: string; proposedAmountMinor: number | null; currency: 'GBP'; qualification: 'artwork-and-rights-required'; purchasable: false; rewardIds: readonly string[] }
 export const cosmeticProposals: readonly CosmeticProduct[] = [
@@ -14,4 +15,4 @@ export const purchasedOwnership = (verified: readonly PurchasedEntitlement[], pr
 export const contentOrigin = (id: string): 'free' | 'earned' | 'purchased' | 'unknown' =>
   ['classic', 'heritage'].includes(id) ? 'free' :
     rewards.some(reward => reward.id === id) ? 'earned' :
-      cosmeticProposals.some(item => item.id === id) ? 'purchased' : 'unknown'
+      id === 'profile-meadow' || cosmeticProposals.some(item => item.id === id) ? 'purchased' : 'unknown'

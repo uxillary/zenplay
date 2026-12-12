@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-12T02:37:59.293Z",
+  "readOnly": true,
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "beacon": false,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/games/solitaire/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "beacon": false,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/discover/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "beacon": false,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/privacy/",
+      "status": 404,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "beacon": false,
+      "contentType": "text/html; charset=utf-8",
+      "heading": "Page not found"
+    },
+    {
+      "path": "/refunds/",
+      "status": 404,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "beacon": false,
+      "contentType": "text/html; charset=utf-8",
+      "heading": "Page not found"
+    },
+    {
+      "path": "/profile/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "beacon": false,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/support/",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "beacon": false,
+      "contentType": "text/html; charset=utf-8",
+      "paymentsUnavailable": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": null,
+      "beacon": false,
+      "contentType": "text/plain; charset=utf-8",
+      "body": "User-agent: *\nDisallow: /\n"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": null,
+      "beacon": false,
+      "contentType": "application/xml",
+      "urls": [
+        "https://playadfree.games/",
+        "https://playadfree.games/games/solitaire/",
+        "https://playadfree.games/games/sudoku/",
+        "https://playadfree.games/games/pairs/",
+        "https://playadfree.games/games/word-search/",
+        "https://playadfree.games/games/noughts-crosses/",
+        "https://playadfree.games/games/fifteen/",
+        "https://playadfree.games/games/mahjong/",
+        "https://playadfree.games/games/flags/",
+        "https://playadfree.games/discover/",
+        "https://playadfree.games/guides/solitaire/",
+        "https://playadfree.games/guides/sudoku/",
+        "https://playadfree.games/guides/pairs/",
+        "https://playadfree.games/guides/word-search/",
+        "https://playadfree.games/guides/noughts-crosses/",
+        "https://playadfree.games/guides/fifteen/",
+        "https://playadfree.games/guides/mahjong/",
+        "https://playadfree.games/guides/flags/",
+        "https://playadfree.games/discover/sudoku-first-move/",
+        "https://playadfree.games/discover/choosing-a-game/",
+        "https://playadfree.games/discover/comfortable-play/"
+      ]
+    }
+  ],
+  "liveCheckoutEnabled": false
+}

@@ -6,9 +6,11 @@ import { supabaseTransport } from './transport.ts'
 import { emptyDocument, type SyncTransport } from './contracts.ts'
 import { audio } from '../audio/service.ts'
 import { AUDIO_KEY, parseAudioPreferences } from '../audio/preferences.ts'
+import { cloudSyncEnabledForRuntime } from './availability.ts'
 
 // One auth client and coordinator for the application, independent of Profile mounting.
 export const accountService = createBrowserAccountService()
+export const cloudSyncEnabled = cloudSyncEnabledForRuntime(import.meta.env.DEV, import.meta.env.VITE_ACCOUNT_PREVIEW)
 const client = getBrowserSupabaseClient()
 const unavailable: SyncTransport = { async read() { throw Error('Accounts unavailable') }, async compareAndSet() { throw Error('Accounts unavailable') } }
 const port = {
@@ -19,13 +21,13 @@ const port = {
   apply: (token: Capture, document: Parameters<typeof applyLocal>[1]) => applyLocal(token, document),
   commit: (owner: string, checkpoint: Checkpoint) => writeContinuityState(`checkpoint/${owner}`, checkpoint),
 }
-export const continuity = new ContinuityService(port, client ? supabaseTransport(client) : unavailable, () => navigator.onLine)
+export const continuity = new ContinuityService(port, cloudSyncEnabled && client ? supabaseTransport(client) : unavailable, () => navigator.onLine)
 const listeners = new Set<(state: SyncState) => void>()
 continuity.onChange = state => { for (const listener of listeners) listener(state) }
 export const subscribeContinuity = (listener: (state: SyncState) => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }
 let currentUser: string | undefined
 export const observeAccounts = () => {
-  if (!accountService.configured) return () => {}
+  if (!cloudSyncEnabled || !accountService.configured) return () => {}
   let active = true, changed = false
   const update = (id?: string) => { currentUser = id; void continuity.authenticate(id).catch(() => {}) }
   const unsubscribe = accountService.subscribeToAuthChanges(user => { changed = true; if (active) update(user?.id) })
@@ -33,6 +35,7 @@ export const observeAccounts = () => {
   return () => { active = false; unsubscribe() }
 }
 export const syncWhenSafe = async () => {
+  if (!cloudSyncEnabled) return
   if (continuity.state.status === 'conflict') return
   // Cross-tab serialisation is additional protection; local and remote CAS remain authoritative.
   if (navigator.locks) await navigator.locks.request('zenplay-continuity', { ifAvailable: true }, async lock => { if (lock) await continuity.sync() })
@@ -40,6 +43,7 @@ export const syncWhenSafe = async () => {
 }
 export const refreshSyncedPreferences = () => { audio.update(parseAudioPreferences(localStorage.getItem(AUDIO_KEY))) }
 export const startSeparateWorkspace = async () => {
+  if (!cloudSyncEnabled) throw Error('Cloud saves are not available in this release.')
   const user = currentUser
   if (!user) throw Error('Sign in first.')
   continuity.setPaused(true)

@@ -2,6 +2,7 @@ create table public.support_payments (
   id uuid primary key default gen_random_uuid(),
   account_id uuid,
   provider text not null default 'stripe' check (provider = 'stripe'),
+  provider_livemode boolean not null default false,
   offer_id text not null check (offer_id in ('support_2_gbp', 'support_5_gbp', 'support_10_gbp')),
   amount_minor integer not null check (amount_minor > 0),
   currency text not null check (currency = 'GBP'),
@@ -28,6 +29,7 @@ comment on column public.support_payments.account_id is
 create table public.support_payment_events (
   id uuid primary key default gen_random_uuid(),
   provider text not null check (provider = 'stripe'),
+  provider_livemode boolean not null default false,
   provider_event_id text not null,
   provider_event_type text not null,
   provider_object_id text,

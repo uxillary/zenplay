@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-12T00:19:43.972Z",
+  "ownerApproved": true,
+  "project": "lwdgvjyodnzmfcdrpsbl",
+  "migration": "20261212090000_payment_retention.sql",
+  "webhookDeployed": true,
+  "cronTimezone": "GMT",
+  "dryRun": {
+    "blocked_provider_review": 0,
+    "candidates": 0,
+    "dry_run": true,
+    "purge": 0,
+    "unlink": 0
+  },
+  "earliestTestReview": "2027-01-11T00:19:41.128146+00:00",
+  "job": {
+    "active": true,
+    "jobname": "zenplay-commerce-retention",
+    "schedule": "17 3 * * *",
+    "username": "postgres"
+  },
+  "livePaymentRows": 0,
+  "registeredTestAccounts": 2,
+  "liveCheckoutEnabled": false
+}

@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-12T06:14:57.520Z",
+  "id": "we_1UljXx6tBu6ZlnOPP9Hv57zV",
+  "url": "https://lwdgvjyodnzmfcdrpsbl.supabase.co/functions/v1/stripe-profile-live-webhook",
+  "status": "disabled",
+  "livemode": true,
+  "signingSecretStored": true,
+  "checkoutEnabled": false,
+  "paidServicesAdded": false
+}

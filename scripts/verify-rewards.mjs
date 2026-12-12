@@ -120,7 +120,7 @@ try {
   await navigate(`${origin}/games/sudoku/`);await waitFor(`!!document.querySelector('.sudoku-board')`)
   const puzzleBefore=await get('gameSaves','sudoku')
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.puzzle-workspace')).getPropertyValue('--puzzle-paper').trim()`),'#f3efdc')
-  await click('[aria-label="Accessibility preferences"]');await waitFor(`!!document.querySelector('[data-reward-choice="botanical-paper"]')`)
+  await click('[aria-label="Display and accessibility preferences"]');await waitFor(`!!document.querySelector('[data-reward-choice="botanical-paper"]')`)
   await click('.zp-reward-choices>summary')
   assert.equal(await evaluate(`document.querySelector('[data-reward-choice="blueprint-paper"]').disabled`),true)
   await clickText('Use default paper');await equipment('puzzle-paper',null)

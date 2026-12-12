@@ -1,10 +1,31 @@
 // ZP01 evidence tooling. Real Edge, isolated temporary profile; never a user profile.
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 export const pause = ms => new Promise(r => setTimeout(r, ms))
+export const stopBrowserProcess = child => {
+  if (!child?.pid || child.exitCode !== null || child.signalCode !== null) return
+  const profile = child.spawnargs.find(arg => arg.startsWith('--user-data-dir='))?.slice('--user-data-dir='.length)
+  if (!profile?.toLowerCase().startsWith(join(tmpdir(), 'zenplay-').toLowerCase()) || !child.spawnargs.includes('--headless=new')) throw Error('Refusing to stop a browser outside the disposable ZenPlay test profile')
+  if (globalThis.process.platform === 'win32') {
+    const result = spawnSync('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore', timeout: 10000 })
+    if (result.status !== 0) child.kill()
+  } else child.kill()
+}
+export const closeBrowserConnection = async (socket, child) => {
+  if (!socket || socket.readyState !== 1) { stopBrowserProcess(child); return }
+  // Edge's Windows launcher can exit before its real browser process. Closing
+  // the owned CDP browser is reliable even when that launcher PID is gone.
+  await new Promise(resolve => {
+    let settled = false
+    const finish = () => { if (settled) return; settled = true; clearTimeout(timer); socket.close(); resolve() }
+    const timer = setTimeout(() => { stopBrowserProcess(child); finish() }, 3000)
+    socket.addEventListener('close', finish, { once: true })
+    try { socket.send(JSON.stringify({ id: 1000000000, method: 'Browser.close' })) } catch { stopBrowserProcess(child); finish() }
+  })
+}
 export async function openBrowser() {
   const profile = await mkdtemp(join(tmpdir(), 'zenplay-zp01-'))
   const process = spawn(globalThis.process.env.ZENPLAY_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -12,7 +33,7 @@ export async function openBrowser() {
     { windowsHide: true, stdio: 'ignore' })
   let port
   for (let i=0; i<100; i++) { try { port=Number((await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]); break } catch { await pause(100) } }
-  if (!port) throw Error('Edge debug port unavailable')
+  if (!port) { stopBrowserProcess(process); throw Error('Edge debug port unavailable') }
   const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {method:'PUT'})).json()
   const socket = new WebSocket(target.webSocketDebuggerUrl)
   await new Promise((r,j)=>{socket.onopen=r;socket.onerror=j})
@@ -68,5 +89,5 @@ export async function openBrowser() {
   }
   for(const method of ['Page.enable','Runtime.enable','Network.enable','Performance.enable'])await send(method)
   await send('Page.setLifecycleEventsEnabled',{enabled:true})
-  return {send,evaluate,waitFor,navigate,viewport,screenshot,click,clickText,point,events,profile,version:await send('Browser.getVersion'),close(){socket.close();process.kill()}}
+  return {send,evaluate,waitFor,navigate,viewport,screenshot,click,clickText,point,events,profile,version:await send('Browser.getVersion'),close(){return closeBrowserConnection(socket,process)}}
 }

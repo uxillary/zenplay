@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-12T06:22:52.111Z",
+  "browserLiveReadAndDisabledCheckout": {
+    "mode": "live",
+    "payments": 0,
+    "entitlements": 0,
+    "readError": false,
+    "checkoutStatus": 503
+  },
+  "publicCheckoutDisabled": true,
+  "screenshots": 1,
+  "realStripeSessionsCreated": 0
+}

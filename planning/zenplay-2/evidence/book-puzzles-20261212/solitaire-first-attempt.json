@@ -1,0 +1,9 @@
+{
+  "command": "npm run test:solitaire-design",
+  "result": "failed",
+  "point": "Recommended Simplified faces control lookup after heritage drag",
+  "error": "Cannot read properties of undefined (reading scrollIntoView)",
+  "observed_page": "Game shell showed Loading game and no buttons at failure capture",
+  "scope": "Book-only content changes; application source not changed by this step",
+  "action": "Retry once with fresh browser/profile and new evidence path; do not change unrelated app code"
+}

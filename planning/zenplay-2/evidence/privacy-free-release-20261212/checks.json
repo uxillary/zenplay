@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-12T03:05:04.762Z",
+  "checks": [
+    "Full notice is prerendered and readable without JavaScript",
+    "Findable links from Home, Profile, Settings and Discover open the hydrated notice",
+    "Desktop/phone/320px and enlarged-text layouts fit; section links work; two screenshots",
+    "Notice reopens offline with disabled-payment wording and no runtime errors"
+  ],
+  "screenshots": 2,
+  "paidServicesAdded": false,
+  "liveCheckoutEnabled": false,
+  "deployment": false
+}

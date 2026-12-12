@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-12",
+  "timeZone": "Europe/London",
+  "scope": "Local free/offline release preflight; cloud saves deferred by owner",
+  "unitTests": 326,
+  "lint": "passed",
+  "typecheck": "passed",
+  "build": "passed",
+  "seoBuild": "passed",
+  "browser": {
+    "allEightGamesOfflineAndWorker": "passed",
+    "solitaireDesignChecks": 8,
+    "freeBuildChecks": 4,
+    "editorialRoutes": 12,
+    "editorialLayouts": 64,
+    "developmentAccountFixtureChecks": 10,
+    "actualTwoBuildUpdateChecks": 4,
+    "representativeScreenshotsInspected": 3
+  },
+  "publicProbe": "public-check.json",
+  "sourceSha256": {
+    "src/sync/availability.ts": "7738c2b81b4c6a7daaf08f3e26591f814454bf029b78e56c6a7c3e7538db7e47",
+    "src/sync/availability.test.ts": "d5fcbd807ecb3996d9764f9bbbddea545b4143cb06476e29e46f40b6103467ea",
+    "src/sync/browser.ts": "5bf85649cfa7d9c2b9ec79787e3fa8916db1e0670b1d7fed171430b923759aa6",
+    "src/components/AccountPanel.tsx": "b2e99157fa7dfcee148f996e491f2577a43c8beeadd5fcfd17fbd3a64ccbd7e8",
+    "src/components/ContinuityPanel.tsx": "c8f2213167c57f33acf40ebf072465802b66e81a1094919d10e53670d317425b",
+    "src/editorial/Editorial.tsx": "84bb696adb63ce77cc005bd93670c83341e5db9facc7b79f82b5dae17fdacbbf"
+  },
+  "remaining": [
+    "Privacy notice review, route/link and publication",
+    "Physical supported-device, installed PWA and assistive-technology acceptance",
+    "Consolidated remaining owner visual/listening acceptance or explicit deferral",
+    "Approved release candidate and production indexing/deployment verification",
+    "Owner to store portable backup recovery key separately"
+  ],
+  "cloudSaveSyncReleased": false,
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "productionMigrationsApplied": false,
+  "publicDeploymentPerformed": false
+}

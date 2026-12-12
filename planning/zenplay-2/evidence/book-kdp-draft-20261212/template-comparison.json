@@ -1,0 +1,33 @@
+{
+  "source": "Official KDP Cover Calculator download for paperback, 8.5x11, 156 pages, black/white, white paper, left to right",
+  "template_pdf_sha256": "06e95e15732595dace8ac1282b5e07c43c9bf7db010a9521b67a522eee235a73",
+  "cover_pdf_sha256": "52cd662a19e242ba37de956116e811f45bcf2f6debcd5d5b341eac434bf331c3",
+  "template_points": [
+    1267.0,
+    810.0
+  ],
+  "cover_points": [
+    1267.294,
+    810.0
+  ],
+  "absolute_delta_points": [
+    0.2940000000000964,
+    0.0
+  ],
+  "comparison": "Matches to calculator display precision; template PDF truncates page bounds to integer points. Fractional formula precision retained in artwork.",
+  "calculator_display_inches": {
+    "width": 17.601,
+    "height": 11.25,
+    "spine": 0.351
+  },
+  "template_barcode_rectangle": {
+    "x0": 459.0,
+    "y0": 27.0,
+    "x1": 603.0,
+    "y1": 113.4
+  },
+  "template_artwork_width_points": 1267.2944,
+  "text_in_template_live_areas": true,
+  "guide_layer_added_to_artwork": false,
+  "amazon_print_previewer_complete": false
+}

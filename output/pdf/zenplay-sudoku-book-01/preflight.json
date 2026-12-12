@@ -1,0 +1,89 @@
+{
+  "stage": "complete manuscript and matching cover for local review",
+  "upload_ready": false,
+  "puzzle_batch_sha256": "37a2f5f201fa5b1991628a51de2cd1038fe5a25baf0460506c656516c2c849ce",
+  "interior": {
+    "pages": 156,
+    "page_points": [
+      612,
+      792
+    ],
+    "embedded_fonts": [
+      "/AAAAAA+Arial-BoldMT",
+      "/AAAAAA+ArialMT",
+      "/AAAAAA+Georgia",
+      "/AAAAAA+Georgia-Italic"
+    ],
+    "colour_operators": [
+      "G",
+      "g"
+    ],
+    "raster_images": 0,
+    "annotations": 0,
+    "encrypted": false,
+    "sha256": "7cc50935b8bc34c1435c4a161817b88d4b4104f2825f23b1ec78ad4f8828fb93"
+  },
+  "cover": {
+    "pages": 1,
+    "page_points": [
+      1267.294464,
+      810
+    ],
+    "embedded_fonts": [
+      "/AAAAAA+Arial-BoldMT",
+      "/AAAAAA+ArialMT",
+      "/AAAAAA+Georgia",
+      "/AAAAAA+Georgia-Italic"
+    ],
+    "colour_operators": [
+      "K",
+      "k"
+    ],
+    "raster_images": 0,
+    "annotations": 0,
+    "encrypted": false,
+    "sha256": "52cd662a19e242ba37de956116e811f45bcf2f6debcd5d5b341eac434bf331c3"
+  },
+  "cover_based_on_pages": 156,
+  "cover_spine_inches": "0.351312",
+  "cover_full_inches": [
+    "17.601312",
+    "11.25"
+  ],
+  "barcode_reserved_points": {
+    "x": 459,
+    "y": 27,
+    "width": 144,
+    "height": 86.4
+  },
+  "page_map": {
+    "opening": [
+      1,
+      4
+    ],
+    "easy": [
+      5,
+      44
+    ],
+    "medium": [
+      45,
+      84
+    ],
+    "challenging": [
+      85,
+      104
+    ],
+    "solutions": [
+      105,
+      154
+    ],
+    "free_site": 155,
+    "notes": 156
+  },
+  "remaining": [
+    "Owner visual and difficulty feedback",
+    "Confirm author/rights-holder and ISBN choice; no invented identifiers are printed",
+    "Compare cover to the exact official KDP template and run Amazon Print Previewer",
+    "Verify live QR destination and inspect a physical proof before publication"
+  ]
+}

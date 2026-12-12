@@ -1,0 +1,28 @@
+{
+  "purpose": "zenplay-payment-verification",
+  "ownerConfirmed": true,
+  "supabaseProjectRef": "lwdgvjyodnzmfcdrpsbl",
+  "sharedDatabaseApproved": true,
+  "testAccountsRestricted": true,
+  "paymentModeSeparated": true,
+  "stripeAccountId": "acct_1UbiSV6tBu6ZlnOP",
+  "existingStripeTestModeApproved": true,
+  "stripeLivemode": false,
+  "liveCheckoutEnabled": false,
+  "migrationScope": [
+    "20261004090000",
+    "20261211100000",
+    "20261212090000",
+    "20261212093000"
+  ],
+  "functionScope": [
+    "create-support-checkout",
+    "stripe-support-webhook",
+    "read-commerce"
+  ],
+  "ownerDirection": "Reuse the existing Supabase database and Stripe account; no replacement production database. Verification must not create real charges.",
+  "retentionSetupApproved": true,
+  "retentionScope": "Guarded existing-payment retention and preservation of disposable-user review registrations; daily 03:17 UTC cleanup; no Auth-user deletion",
+  "eligibilityControlsApproved": true,
+  "eligibilityScope": "Adult-payer and UK-residence declarations; test-only GB billing-country card capture gate; no live checkout"
+}

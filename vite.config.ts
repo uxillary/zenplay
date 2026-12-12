@@ -15,7 +15,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       configureServer(server) {
         server.middlewares.use(async (request, response, next) => {
           const path = request.url?.split('?')[0]
-          if (path !== '/dev/solitaire-artwork/' && path !== '/dev/rewards/' && path !== '/dev/audio/') return next()
+          if (path !== '/dev/solitaire-artwork/' && path !== '/dev/rewards/' && path !== '/dev/audio/' && path !== '/dev/english-garden/' && path !== '/dev/english-garden-purchase/') return next()
           response.setHeader('X-Robots-Tag', 'noindex, nofollow')
           response.setHeader('Content-Type', 'text/html')
           response.end(await server.transformIndexHtml(path, '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>'))

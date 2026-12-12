@@ -4,7 +4,7 @@ import { openBrowser, pause } from '../planning/zenplay-2/tools/browser.mjs'
 import { startAccountPreview } from './account-preview-server.mjs'
 const output = new URL(process.env.ZENPLAY_EVIDENCE_DIR ?? '../planning/zenplay-2/evidence/zp09/', import.meta.url)
 await mkdir(output, { recursive: true })
-const fixture = await startAccountPreview(), a = await openBrowser(), b = await openBrowser(), checks = []
+const fixture = await startAccountPreview({ hotReload: false, cacheDir: process.env.ZENPLAY_ACCOUNT_TEST_CACHE }), a = await openBrowser(), b = await openBrowser(), checks = []
 const input = async (browser, selector, value) => {
   await browser.click(selector)
   await browser.evaluate(`document.querySelector(${JSON.stringify(selector)}).select()`)

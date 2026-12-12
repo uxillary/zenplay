@@ -56,10 +56,10 @@ const geometry = async (game,w,h,scale=1) => {
   measurements.push({game,w,h,scale,...result})
 }
 const modalReturn = async () => {
-  await click('button[aria-label="Accessibility preferences"]')
+  await click('button[aria-label="Display and accessibility preferences"]')
   await waitFor(`!!document.querySelector('dialog:modal')`)
   await key('Escape')
-  assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label')`),'Accessibility preferences')
+  assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label')`),'Display and accessibility preferences')
 }
 const observeSlides = () => evaluate(`(()=>{window.__slides=[];const animate=Element.prototype.animate;Element.prototype.animate=function(...args){if(this.matches('.fifteen-tile'))window.__slides.push(args);return animate.apply(this,args)}})()`)
 const flagsStart = async (mode='Classic',region='All countries') => {

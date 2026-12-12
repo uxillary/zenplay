@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-12T06:17:58.058Z",
+  "mode": "Read-only catalogue/provider inspection",
+  "applied": false,
+  "offerId": "collection_english_garden_gbp",
+  "amountMinor": 699,
+  "databaseOfferPresent": false,
+  "databaseTestQualified": false,
+  "stripeProductId": null,
+  "stripePriceId": null,
+  "functionsUpdated": [],
+  "newTestFlagEnabled": false,
+  "liveCheckoutEnabled": false,
+  "publicFrontendDeployed": false,
+  "paidServicesAdded": false
+}

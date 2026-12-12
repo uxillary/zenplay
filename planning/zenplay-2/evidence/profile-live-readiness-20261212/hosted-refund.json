@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-12T05:44:48.678Z",
+  "action": "refund",
+  "payment": {
+    "id": "84daf56b-59ad-4368-b2de-1716ed7bf4e7",
+    "offer_id": "profile_meadow_2_gbp",
+    "amount_minor": 200,
+    "status": "refunded",
+    "provider_livemode": false
+  },
+  "events": [
+    {
+      "provider_event_id": "evt_1Ulj5n6tBu6ZlnOPc1OfG6N9",
+      "provider_event_type": "checkout.session.completed",
+      "event_type": "payment_initiated"
+    },
+    {
+      "provider_event_id": "evt_3Ulj5l6tBu6ZlnOP1CcifIY0",
+      "provider_event_type": "payment_intent.succeeded",
+      "event_type": "payment_succeeded"
+    },
+    {
+      "provider_event_id": "evt_3Ulj5l6tBu6ZlnOP1jla5vXH",
+      "provider_event_type": "charge.refunded",
+      "event_type": "refund_full"
+    }
+  ],
+  "providerStatus": "succeeded",
+  "amountReceived": 200,
+  "billingCountry": "GB",
+  "receiptGenerated": true,
+  "accountBIsolated": true,
+  "concurrentPendingResumption": null,
+  "termsVersion": "meadow-gbp2-20261212-v1",
+  "cancellationWaived": false,
+  "duplicateOwnedPurchaseBlocked": null,
+  "frameDisplayed": false,
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "publicFrontendDeployed": false
+}

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-12T03:21:51.031Z",
+  "success": true,
+  "project": "zenplay",
+  "deploymentId": "2456f08f-4096-4dd7-b620-6faa09933be0",
+  "deploymentUrl": "https://2456f08f.zenplay.pages.dev",
+  "productionBranch": "main",
+  "sourceCommitBase": "7ba88b755256d42027a698c549396a7f0cbeea9f",
+  "privacyUrl": "https://playadfree.games/privacy/",
+  "privacy": {
+    "status": 200,
+    "noTransform": true,
+    "plainEmailWithoutJavaScript": true,
+    "analyticsAbsent": true
+  },
+  "rollbackDeployment": "60a02c3d-15e2-4abc-8613-c29e96a10795",
+  "interimDeployment": "f3b1820d",
+  "checkoutModeUnset": true,
+  "analyticsDisabled": true,
+  "cloudSavesDisabled": true,
+  "indexingPolicyChanged": false,
+  "productionMigrationsApplied": false
+}

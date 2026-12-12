@@ -1,0 +1,212 @@
+{
+  "at": "2026-12-12T00:20:25.516Z",
+  "action": "replay",
+  "receiptAvailable": true,
+  "eventId": "evt_1Uld3b6tBu6ZlnOPvVz154fy",
+  "eventRowsBefore": 1,
+  "eventRowsAfter": 1,
+  "payments": [
+    {
+      "id": "795c549c-f8f0-4a25-ae59-9a539d5c53a0",
+      "status": "refunded",
+      "amount_minor": 200,
+      "checkout_session_id": "cs_test_a02IPfuz3YmXqzcePNBEu1wzG9jniBE0eJYBErjxiRs91OIaiJJtcBwyBg",
+      "payment_intent_id": "pi_3Uld3Z6tBu6ZlnOP1mbjRO7M",
+      "provider_livemode": false
+    },
+    {
+      "id": "c0133f9b-17ce-4192-95f1-89d22590b19e",
+      "status": "cancelled",
+      "amount_minor": 500,
+      "checkout_session_id": "cs_test_a0GuCGbJguISqLvxWFGawxuWFpReAsUOVTfZrZVr8pFUlPphQEnRGpfbIS",
+      "payment_intent_id": null,
+      "provider_livemode": false
+    },
+    {
+      "id": "a01952e9-71ac-4fb7-8678-b416e6261b22",
+      "status": "failed",
+      "amount_minor": 1000,
+      "checkout_session_id": "cs_test_a0NA1IpYyzzgtPwBtQQwTWn9SyiCoaj9fap862IhKgvrvzLz8YpUBbRvZr",
+      "payment_intent_id": "pi_3Uld736tBu6ZlnOP0qzM0MZq",
+      "provider_livemode": false
+    },
+    {
+      "id": "c9d135dc-2b73-4db9-9b0f-716fcb2eedf7",
+      "status": "paid",
+      "amount_minor": 1000,
+      "checkout_session_id": "cs_test_a0e8O4oPTp9tcKtqx6SQGpcMCEvMu5Ew5kqa79KkwwP4oiwp9LXHA1bizM",
+      "payment_intent_id": "pi_3Uld7q6tBu6ZlnOP0Dbrz1NG",
+      "provider_livemode": false
+    },
+    {
+      "id": "18d7218a-9c54-423c-845f-62f1e3dcbd61",
+      "status": "cancelled",
+      "amount_minor": 500,
+      "checkout_session_id": "cs_test_a0RECUmXFjUWWVytpOAtN40YPtEHCTQJVaitGxb6xpD6MjtwsjXG53k2E0",
+      "payment_intent_id": null,
+      "provider_livemode": false
+    },
+    {
+      "id": "e406ed76-464e-4502-9f16-9fd816ae1dce",
+      "status": "paid",
+      "amount_minor": 200,
+      "checkout_session_id": "cs_test_a0VHt1iyv1rfYpbPgLyHSwR8KLTVIW9wAEREVgVitJzFqu0yrtBV7zmcrU",
+      "payment_intent_id": "pi_3UldDN6tBu6ZlnOP0jnWQHIE",
+      "provider_livemode": false
+    }
+  ],
+  "events": [
+    {
+      "provider_event_id": "evt_3Uld3Z6tBu6ZlnOP1XviNEqy",
+      "provider_event_type": "payment_intent.succeeded",
+      "event_type": "payment_succeeded",
+      "payment_id": "795c549c-f8f0-4a25-ae59-9a539d5c53a0",
+      "amount_minor": 200
+    },
+    {
+      "provider_event_id": "evt_1Uld3b6tBu6ZlnOPvVz154fy",
+      "provider_event_type": "checkout.session.completed",
+      "event_type": "payment_succeeded",
+      "payment_id": "795c549c-f8f0-4a25-ae59-9a539d5c53a0",
+      "amount_minor": 200
+    },
+    {
+      "provider_event_id": "evt_3Uld736tBu6ZlnOP0qHa2zsL",
+      "provider_event_type": "payment_intent.payment_failed",
+      "event_type": "payment_failed",
+      "payment_id": "a01952e9-71ac-4fb7-8678-b416e6261b22",
+      "amount_minor": 1000
+    },
+    {
+      "provider_event_id": "evt_3Uld7q6tBu6ZlnOP0Ys3bzsD",
+      "provider_event_type": "payment_intent.succeeded",
+      "event_type": "payment_succeeded",
+      "payment_id": "c9d135dc-2b73-4db9-9b0f-716fcb2eedf7",
+      "amount_minor": 1000
+    },
+    {
+      "provider_event_id": "evt_1Uld7s6tBu6ZlnOPiWZ8eZTI",
+      "provider_event_type": "checkout.session.completed",
+      "event_type": "payment_succeeded",
+      "payment_id": "c9d135dc-2b73-4db9-9b0f-716fcb2eedf7",
+      "amount_minor": 1000
+    },
+    {
+      "provider_event_id": "evt_1Uld7s6tBu6ZlnOPSzW5gT1q",
+      "provider_event_type": "charge.dispute.created",
+      "event_type": "dispute_opened",
+      "payment_id": "c9d135dc-2b73-4db9-9b0f-716fcb2eedf7",
+      "amount_minor": 1000
+    },
+    {
+      "provider_event_id": "evt_3Uld3Z6tBu6ZlnOP1zdyOpWo",
+      "provider_event_type": "charge.refunded",
+      "event_type": "refund_partial",
+      "payment_id": "795c549c-f8f0-4a25-ae59-9a539d5c53a0",
+      "amount_minor": 100
+    },
+    {
+      "provider_event_id": "evt_3Uld3Z6tBu6ZlnOP1SFPJkcn",
+      "provider_event_type": "charge.refunded",
+      "event_type": "refund_full",
+      "payment_id": "795c549c-f8f0-4a25-ae59-9a539d5c53a0",
+      "amount_minor": 200
+    },
+    {
+      "provider_event_id": "evt_1Uld9u6tBu6ZlnOP920I0Cyx",
+      "provider_event_type": "charge.dispute.closed",
+      "event_type": "dispute_won",
+      "payment_id": "c9d135dc-2b73-4db9-9b0f-716fcb2eedf7",
+      "amount_minor": 1000
+    },
+    {
+      "provider_event_id": "evt_1UldAV6tBu6ZlnOPf9YLEnl8",
+      "provider_event_type": "checkout.session.expired",
+      "event_type": "payment_cancelled",
+      "payment_id": "c0133f9b-17ce-4192-95f1-89d22590b19e",
+      "amount_minor": 500
+    },
+    {
+      "provider_event_id": "evt_1UldAX6tBu6ZlnOPKQWl3cJ3",
+      "provider_event_type": "checkout.session.expired",
+      "event_type": "payment_cancelled",
+      "payment_id": "18d7218a-9c54-423c-845f-62f1e3dcbd61",
+      "amount_minor": 500
+    },
+    {
+      "provider_event_id": "evt_3UldDN6tBu6ZlnOP0K5CwJYy",
+      "provider_event_type": "payment_intent.succeeded",
+      "event_type": "payment_succeeded",
+      "payment_id": "e406ed76-464e-4502-9f16-9fd816ae1dce",
+      "amount_minor": 200
+    },
+    {
+      "provider_event_id": "evt_1UldDP6tBu6ZlnOPH6KJtqXD",
+      "provider_event_type": "checkout.session.completed",
+      "event_type": "payment_succeeded",
+      "payment_id": "e406ed76-464e-4502-9f16-9fd816ae1dce",
+      "amount_minor": 200
+    }
+  ],
+  "reads": [
+    {
+      "account": "ff91ccc7-0da0-48d8-83fc-01c216724e5d",
+      "payments": [
+        {
+          "id": "e406ed76-464e-4502-9f16-9fd816ae1dce",
+          "amount_minor": 200,
+          "currency": "GBP",
+          "status": "paid",
+          "created_at": "2026-12-11T23:26:30.138028+00:00",
+          "checkout_session_id": "cs_test_a0VHt1iyv1rfYpbPgLyHSwR8KLTVIW9wAEREVgVitJzFqu0yrtBV7zmcrU"
+        },
+        {
+          "id": "18d7218a-9c54-423c-845f-62f1e3dcbd61",
+          "amount_minor": 500,
+          "currency": "GBP",
+          "status": "cancelled",
+          "created_at": "2026-12-11T23:21:36.847555+00:00",
+          "checkout_session_id": "cs_test_a0RECUmXFjUWWVytpOAtN40YPtEHCTQJVaitGxb6xpD6MjtwsjXG53k2E0"
+        },
+        {
+          "id": "c9d135dc-2b73-4db9-9b0f-716fcb2eedf7",
+          "amount_minor": 1000,
+          "currency": "GBP",
+          "status": "paid",
+          "created_at": "2026-12-11T23:17:59.894827+00:00",
+          "checkout_session_id": "cs_test_a0e8O4oPTp9tcKtqx6SQGpcMCEvMu5Ew5kqa79KkwwP4oiwp9LXHA1bizM"
+        },
+        {
+          "id": "a01952e9-71ac-4fb7-8678-b416e6261b22",
+          "amount_minor": 1000,
+          "currency": "GBP",
+          "status": "failed",
+          "created_at": "2026-12-11T23:17:55.294177+00:00",
+          "checkout_session_id": "cs_test_a0NA1IpYyzzgtPwBtQQwTWn9SyiCoaj9fap862IhKgvrvzLz8YpUBbRvZr"
+        },
+        {
+          "id": "c0133f9b-17ce-4192-95f1-89d22590b19e",
+          "amount_minor": 500,
+          "currency": "GBP",
+          "status": "cancelled",
+          "created_at": "2026-12-11T23:17:49.972671+00:00",
+          "checkout_session_id": "cs_test_a0GuCGbJguISqLvxWFGawxuWFpReAsUOVTfZrZVr8pFUlPphQEnRGpfbIS"
+        },
+        {
+          "id": "795c549c-f8f0-4a25-ae59-9a539d5c53a0",
+          "amount_minor": 200,
+          "currency": "GBP",
+          "status": "refunded",
+          "created_at": "2026-12-11T23:13:34.24429+00:00",
+          "checkout_session_id": "cs_test_a02IPfuz3YmXqzcePNBEu1wzG9jniBE0eJYBErjxiRs91OIaiJJtcBwyBg"
+        }
+      ],
+      "entitlements": []
+    },
+    {
+      "account": "15a2af00-e088-4017-8828-a12a3d5d8f8d",
+      "payments": [],
+      "entitlements": []
+    }
+  ]
+}

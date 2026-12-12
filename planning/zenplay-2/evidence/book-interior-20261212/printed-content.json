@@ -1,0 +1,22 @@
+{
+  "interior_pages": 156,
+  "printed_puzzles_reconstructed": 100,
+  "printed_solutions_reconstructed": 100,
+  "puzzle_to_solution_references": 100,
+  "solution_to_puzzle_references": 100,
+  "sequential_folios": 156,
+  "contents_starts": {
+    "Easy": 5,
+    "Medium": 45,
+    "Challenging": 85,
+    "Solutions": 105
+  },
+  "cover_matches_manuscript_pages": 156,
+  "cover_grid_matches_puzzle": "001",
+  "cover_barcode_text_clear": true,
+  "spine_inches": "0.351312",
+  "interior_sha256": "7cc50935b8bc34c1435c4a161817b88d4b4104f2825f23b1ec78ad4f8828fb93",
+  "cover_sha256": "52cd662a19e242ba37de956116e811f45bcf2f6debcd5d5b341eac434bf331c3",
+  "amazon_previewer_complete": false,
+  "physical_proof_complete": false
+}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-12T06:15:36.061Z",
+  "checks": [
+    "Database checkout/policy/delivery flags and all live offer qualifications are OFF",
+    "Both approved accounts receive explicit live-checkout-disabled HTTP 503, and cannot read the server control table",
+    "Fresh live ownership reads stay empty and never expose test payments/entitlements",
+    "Deployed live webhook rejects an invalid signature with HTTP 400",
+    "Public support page remains checkout-disabled and analytics-free"
+  ],
+  "livePaymentRowsBefore": 0,
+  "livePaymentRowsAfter": 0,
+  "realStripeSessionsCreated": 0,
+  "paidServicesAdded": false,
+  "publicFrontendDeployed": false
+}

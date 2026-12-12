@@ -10,7 +10,7 @@ export const AudioControls = () => {
   return <section className="zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4" aria-label="Sound">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="text-xl font-semibold">Sound</h2>
-      <button type="button" className="zen-game-button" aria-label={on ? 'Mute sound' : 'Enable sound'} aria-pressed={on} onClick={() => {
+      <button type="button" className="zen-game-button" aria-label={on ? 'Sound on: Mute sound' : 'Sound off: Enable sound'} aria-pressed={on} onClick={() => {
         audio.update(on ? { muted: true } : { enabled: true, muted: false }); if (!on) void preview()
       }}><GameIcon name={on ? 'sound' : 'muted'} /><span>Sound {on ? 'on' : 'off'}</span></button>
     </div>

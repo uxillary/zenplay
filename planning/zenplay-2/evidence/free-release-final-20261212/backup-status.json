@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-12T03:54:23.621Z",
+  "last-run.json": {
+    "at": "2026-12-12T03:45:19.882Z",
+    "status": "complete",
+    "backup": "zenplay-20261212T034511348Z-3a3fcb96",
+    "external": {
+      "status": "verified",
+      "copies": 5
+    },
+    "encrypted": true
+  },
+  "last-backup.json": {
+    "at": "2026-12-12T03:45:19.882Z",
+    "status": "complete",
+    "backup": "zenplay-20261212T034511348Z-3a3fcb96",
+    "external": {
+      "status": "verified",
+      "copies": 5
+    },
+    "encrypted": true
+  },
+  "last-restore-check.json": {
+    "at": "2026-12-12T02:25:45.784Z",
+    "backup": "zenplay-20261212T022515021Z-49292986",
+    "passed": true,
+    "snapshotTablesVerified": 45,
+    "temporaryDatabaseStopped": true,
+    "temporaryPlaintextRemoved": true
+  }
+}

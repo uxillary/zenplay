@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-12T06:05:44.684Z",
+  "checks": [
+    "Migration defaults to disabled and creates no live payment",
+    "Browser roles cannot reserve or directly project live ownership",
+    "A separately unqualified live offer stays closed even if the control is enabled locally",
+    "Eight independent local connections reserve one live-mode row independently of test ownership",
+    "Verified live facts grant only live ownership and event mode is persisted correctly",
+    "Test and live recorder functions reject each other’s financial rows",
+    "Disabling new checkout preserves refunds and replay cannot restore a refunded live item or alter test ownership",
+    "Live account ownership is isolated"
+  ],
+  "localSyntheticDatabaseOnly": true,
+  "productionWritten": false,
+  "realProviderCalls": 0,
+  "temporaryClusterStoppedAndRemoved": true
+}

@@ -6,7 +6,7 @@
   "tool": "src/audio/synthesis.ts; deterministic seed 173; 48 kHz mono 24-bit PCM",
   "recipeSha256": "9aa6409014f5da3ba6093080d8318ae97831324178bc1fe0d3cda1b41d4a8e23",
   "optimisation": "None: browser playback lazily synthesises these exact recipes; archived PCM WAVs are never shipped",
-  "reviewStatus": "ZP08A owner listening acceptance pending; replaceable placeholders",
+  "reviewStatus": "ZP08A owner listening and functional acceptance confirmed 11 December 2026; G8A closed",
   "entries": [
     {
       "recipe": "brush",

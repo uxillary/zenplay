@@ -1,0 +1,18 @@
+{
+  "pages": 7,
+  "trim_inches": [
+    8.5,
+    11
+  ],
+  "puzzles": 3,
+  "unique_solutions": [
+    1,
+    1,
+    1
+  ],
+  "puzzle_digit_pt": 30,
+  "solution_digit_pt": 18,
+  "body_pt": 16,
+  "qr_destination": "https://playadfree.games/games/sudoku/",
+  "pdf_sha256": "ec6642461efeb3f962c9c93a4ddcc6b7ff1f60bf1823df1e2bce2aa21c2d55d5"
+}

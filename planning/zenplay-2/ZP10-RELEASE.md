@@ -1,5 +1,7 @@
 # ZP10 — indexing, languages and measurement release steps
 
+**12 December 2026 — owner-approved indexing activation completed.** The 21 intended public URLs are now indexable on the custom domain; private routes and all Pages hosts stay noindex. Production branch configuration, rebuild and 42 hosted probes passed; checkout remains disabled. [Current verification and phone acceptance checklist](INDEXING-RELEASE-20261212.md). The earlier restriction/procedure sections below are historical preparation, retained for evidence and rollback.
+
 11 December 2026. Preparation only; production settings and services unchanged.
 
 ## Indexing readiness
@@ -43,3 +45,13 @@ This is a foundation, not full gameplay string extraction or a reviewed translat
 Puzzle-content boundary: language preference does not change engines, seeds, `GameId`, country IDs, saves, challenge version/date or vocabulary. Existing Word Search grids/Daily challenges remain English and guides say so. Future language-specific word banks require separate versioned content IDs and their own deterministic fixtures, with existing English daily challenges retained. Translate Flags country display labels against stable IDs; never seed from translated names. Locale must not enter existing daily IDs or replace a saved puzzle. Web/native clients can share the pure registry/message/formatting contracts; no Android application is implemented.
 
 English guides and assets use the existing offline precache. Future complete dictionaries should be bundled with their published routes and fall back to English offline. Do not silently sync this device-local language preference until a separate sync-contract decision supports it.
+
+## Subsequent owner-approved analytics disablement
+
+On 11 December 2026 the owner instructed disabling Cloudflare analytics and approved the required rebuild. ZenPlay Pages analytics tag/token were cleared, then the already-published commit `7ba88b7` was rebuilt as deployment `60a02c3d-15e2-4abc-8613-c29e96a10795`. Public home/profile/support responses and a browser check now show no beacon. Public checkout remains unavailable. No uncommitted local work, indexing-policy change or new payment activation was published. [Evidence](evidence/zp11-hosted/analytics-final.json). Earlier beacon findings above remain historical evidence; disabling future collection does not imply historical data erasure.
+
+## 12 December 2026 release preflight
+
+**Subsequent authorised publication:** `/privacy/` and its links are now live and verified in deployment `2456f08f-4096-4dd7-b620-6faa09933be0`; [deployment report](PRIVACY-DEPLOYMENT-20261212.md). Public indexing remains unchanged/blocked, while the actual hosted offline/update check passed. The 404 observation below describes the earlier probe.
+
+The new [read-only public check](evidence/release-readiness-20261212/public-check.json) confirms that sampled public pages still have both header/meta noindex and robots still disallows `/`. The live sitemap now contains **21 URLs**, superseding the historical nine-URL observation above. Analytics remains absent and checkout unavailable. `/privacy/` and `/refunds/` return 404. A privacy notice matching the actual free release and a fresh approved production build/configuration change remain release work; refund terms/live commercial checks can remain deferred while payments are disabled. Search Console/Bing verification is a later discoverability operation, not a paid-service requirement. See the [current scope and evidence](RELEASE-READINESS-20261212.md).

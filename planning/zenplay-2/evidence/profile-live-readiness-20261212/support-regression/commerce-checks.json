@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Guest preview and forged success return grant no payment or purchase",
+    "Two unchecked payer declarations are required; one alone cannot enable checkout",
+    "£2 initiation uses real checkout handler; leaving checkout does not assert a payment",
+    "£5 success is confirmed from signed webhook records; duplicate event fixture deduplicates",
+    "£10 failure is shown without inventing a receipt",
+    "Offline clears verified account state; reconnect restores it",
+    "Signed refund updates account status; a second signed-in account cannot read the first account’s payments",
+    "Separate browser account and sign-out cannot see prior payment history",
+    "Six responsive widths and enlarged/high-contrast layout fit"
+  ],
+  "mode": "Loopback SDK + real handlers + volatile ledger fixture. Not remote Stripe or PostgreSQL verification.",
+  "stripeCalls": 6,
+  "screenshots": 3
+}

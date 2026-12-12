@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { startCommercePreview } from './commerce-preview-server.mjs'
 import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
-const output = new URL('../planning/zenplay-2/evidence/zp11/',import.meta.url)
+const output = new URL(process.env.ZENPLAY_COMMERCE_EVIDENCE || '../planning/zenplay-2/evidence/zp11/',import.meta.url)
 await mkdir(output,{recursive:true})
 const fixture=await startCommercePreview(), browser=await openBrowser(), other=await openBrowser(), checks=[]
 const {navigate,waitFor,clickText,evaluate,viewport,send}=browser
 const fill=async(selector,text)=>{await browser.click(selector);await send('Input.insertText',{text})}
+const allowPayer=async()=>{await waitFor(`!!document.querySelector('#payment-adult-payer')`);for(const id of ['payment-adult-payer','payment-uk-resident'])if(!await evaluate(`document.querySelector('#${id}').checked`))await browser.click('#'+id)}
 const open=async path=>{await navigate(fixture.origin+path);await waitFor(`!!document.querySelector('.zp-support')`)}
 try {
   await viewport(1440,1050);await open('/support/?checkout=success&session_id=forged')
@@ -20,6 +21,11 @@ try {
   await waitFor(`!!document.querySelector('#account-code')`);await fill('#account-code','123456');await clickText('Verify code and sign in')
   await waitFor(`[...document.querySelectorAll('button')].some(b=>b.textContent==='Sign out')`)
   await open('/support/')
+  assert.equal(await evaluate(`[...document.querySelectorAll('button')].some(e=>e.textContent.startsWith('Continue with')&&!e.disabled)`),false)
+  await browser.click('#payment-adult-payer')
+  assert.equal(await evaluate(`[...document.querySelectorAll('button')].some(e=>e.textContent.startsWith('Continue with')&&!e.disabled)`),false)
+  await allowPayer()
+  checks.push('Two unchecked payer declarations are required; one alone cannot enable checkout')
   await waitFor(`[...document.querySelectorAll('button')].some(e=>e.textContent.startsWith('Continue with')&&!e.disabled)`)
   await browser.screenshot(new URL('support-desktop.png',output),true)
   await clickText('£2');await clickText('Continue with £2 · test')
@@ -28,14 +34,14 @@ try {
   await clickText('Leave checkout');await waitFor(`document.body.textContent.includes('You left checkout')`)
   assert.equal([...fixture.payments.values()][0].status,'initiated')
   checks.push('£2 initiation uses real checkout handler; leaving checkout does not assert a payment')
-  await clickText('£5');await clickText('Continue with £5 · test');await waitFor(`document.body.textContent.includes('Local checkout simulation')`)
+  await allowPayer();await clickText('£5');await clickText('Continue with £5 · test');await waitFor(`document.body.textContent.includes('Local checkout simulation')`)
   await clickText('Simulate payment success');await waitFor(`document.querySelector('.zp-support')?.textContent.includes('Payment confirmed')`)
   const paid=[...fixture.payments.values()].find(p=>p.status==='paid')
   assert.ok(paid);assert.equal(paid.amount_minor,500)
   const count=fixture.events.size;await fixture.settle(paid);assert.equal(fixture.events.size,count)
   checks.push('£5 success is confirmed from signed webhook records; duplicate event fixture deduplicates')
   await viewport(390,1100);await browser.screenshot(new URL('support-confirmed-phone.png',output),true)
-  await clickText('£10');await clickText('Continue with £10 · test');await waitFor(`document.body.textContent.includes('Local checkout simulation')`)
+  await allowPayer();await clickText('£10');await clickText('Continue with £10 · test');await waitFor(`document.body.textContent.includes('Local checkout simulation')`)
   await clickText('Simulate payment failure');await waitFor(`document.querySelector('.zp-support')?.textContent.includes('Payment failed')`)
   assert.ok([...fixture.payments.values()].some(p=>p.status==='failed'&&p.amount_minor===1000))
   checks.push('£10 failure is shown without inventing a receipt')
@@ -59,7 +65,7 @@ try {
   await waitFor(`document.querySelector('.zp-support-account').textContent.includes('Partially refunded')`)
   checks.push('Signed refund updates account status; a second signed-in account cannot read the first account’s payments')
   await navigate(fixture.origin+'/profile/');await waitFor(`[...document.querySelectorAll('button')].some(b=>b.textContent==='Sign out')`)
-  await clickText('Sign out');await open('/support/')
+  await clickText('Sign out');await waitFor(`!!document.querySelector('#account-email')`);await open('/support/')
   await waitFor(`document.querySelector('.zp-support').textContent.includes('Sign in through Profile')`)
   assert.equal(await evaluate(`document.querySelectorAll('.zp-support-account li').length`),0)
   checks.push('Separate browser account and sign-out cannot see prior payment history')

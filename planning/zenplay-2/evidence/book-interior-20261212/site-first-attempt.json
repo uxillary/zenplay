@@ -1,0 +1,7 @@
+{
+  "command": "npm run test:solitaire-design",
+  "result": "failed",
+  "error": "CDP timeout Runtime.evaluate",
+  "scope": "This step changes book files only; no application source was changed",
+  "action": "Retry once with a fresh browser and a separate evidence path"
+}

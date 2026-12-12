@@ -1,0 +1,7 @@
+{
+  "results": [
+    "Quantity boundaries and zero state passed",
+    "Preset selection, touch selection and 320/390px reflow passed",
+    "Reduced motion disables entrance animation"
+  ]
+}

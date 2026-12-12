@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-12T04:39:57.201Z",
+  "deploymentId": "d55af5b0-8568-4bb7-be7c-d93ac7072626",
+  "baseGitCommit": "7ba88b755256d42027a698c549396a7f0cbeea9f",
+  "sourceFiles": 35,
+  "artifactFiles": 387,
+  "snapshotPath": "scripts/backup/recovery/deployed-free-release.json",
+  "sha256": "a815ae5cca818d6cbe60ae4eed1221037dfbe7ab2155f9d8635d90b3647970ae",
+  "embeddedFileHashesVerified": true,
+  "credentialsIncluded": false,
+  "databaseRecordsIncluded": false,
+  "includedByExistingEncryptedBackup": "scripts/backup/recovery/deployed-free-release.json"
+}

@@ -9,7 +9,7 @@ const before = process.argv.includes('--before')
 const phase = before ? 'before' : 'after'
 const output = new URL(process.env.ZENPLAY_DESIGN_EVIDENCE || `../planning/zenplay-2/evidence/solitaire-recovery/${phase}/`, import.meta.url)
 await mkdir(output, { recursive: true })
-const server = await createServer({ server: { host: '127.0.0.1', port: 0 } })
+const server = await createServer({ cacheDir: process.env.ZENPLAY_DESIGN_CACHE_DIR, server: { host: '127.0.0.1', port: 0 } })
 await server.listen()
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()

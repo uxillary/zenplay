@@ -1,0 +1,96 @@
+{
+  "projectRef": "lwdgvjyodnzmfcdrpsbl",
+  "functionsDeployed": [
+    "create-support-checkout",
+    "read-commerce",
+    "stripe-support-webhook"
+  ],
+  "ordinaryUsersAllowed": false,
+  "dedicatedDisposableTestUsers": 2,
+  "checks": [
+    {
+      "check": "Authenticated allowlisted account reads its empty payment/entitlement snapshot",
+      "status": 200
+    },
+    {
+      "check": "Client amount injection rejected",
+      "status": 400
+    },
+    {
+      "check": "Unknown offer rejected",
+      "status": 400
+    },
+    {
+      "check": "Anonymous read rejected",
+      "status": 401
+    },
+    {
+      "check": "Unapproved checkout origin rejected",
+      "status": 403
+    },
+    {
+      "check": "Authenticated browser role denied raw ledger SELECT",
+      "postgresCode": "42501"
+    },
+    {
+      "check": "Invalid signature rejected by configured hosted webhook",
+      "status": 400
+    }
+  ],
+  "stripeCli": {
+    "accountId": "acct_1UbiSV6tBu6ZlnOP",
+    "mode": "test",
+    "liveAccessAuthorized": false
+  },
+  "webhook": {
+    "id": "we_1Ulcwq6tBu6ZlnOPUdA8onxj",
+    "livemode": false,
+    "serverSigningSecretStored": true
+  },
+  "localChecks": {
+    "applicationAndFunctionTests": 313,
+    "lintPassed": true,
+    "buildPassed": true,
+    "solitaireDesignChecks": 8
+  },
+  "remaining": [
+    "Approved commercial terms, privacy/retention and support process",
+    "Final shared receipt settings at separately approved live release",
+    "Owner/device acceptance",
+    "Operations/reconciliation",
+    "Separately qualified premium cosmetic lifecycle"
+  ],
+  "secretsPrinted": false,
+  "liveChargesCreated": false,
+  "publicCheckoutEnabled": false,
+  "serverTestKeyVerified": true,
+  "hostedPaymentVerification": "final-verification.json",
+  "receiptEmailEvidence": "receipt-email.json",
+  "receiptEmailSendRecorded": true,
+  "receiptInboxConfirmed": true,
+  "sellerSupportApproved": true,
+  "sellerSupportEvidence": "seller-support.json",
+  "retentionFollowup": {
+    "updatedOn": "2026-12-12",
+    "evidence": "retention-registration-final.json",
+    "databaseAssertions": 38,
+    "applicationAndFunctionTests": 315,
+    "liveCheckoutEnabled": false,
+    "policiesPublished": false,
+    "mailboxAutomationVerified": false,
+    "eligibilityEnforcementBeforeLiveRequired": true
+  },
+  "eligibilityFollowup": {
+    "updatedOn": "2026-12-12",
+    "evidence": "../zp11-eligibility/hosted-verification-final.json",
+    "testControlsDeployed": true,
+    "adultPayerPolicy": true,
+    "residenceDeclarationCountry": "GB",
+    "gbCardBillingBeforeCapture": true,
+    "independentAgeResidenceVerification": false,
+    "applicationAndFunctionTests": 324,
+    "liveCheckoutEnabled": false,
+    "publicFrontendDeployed": false,
+    "backupServicesActivated": false
+  }
+}

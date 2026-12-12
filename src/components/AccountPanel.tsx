@@ -11,7 +11,7 @@ import {
   isEmailCodeResendBlocked,
   resendGuidance,
 } from '../lib/emailCodeCopy'
-import { accountService } from '../sync/browser'
+import { accountService, cloudSyncEnabled } from '../sync/browser'
 import { ContinuityPanel } from './ContinuityPanel'
 import { GameDialog } from './GameDialog'
 
@@ -284,7 +284,8 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
     <section className="space-y-3 border-t border-[var(--zp-border)] pt-4" aria-labelledby="account-title">
       <h2 id="account-title" className="text-xl font-semibold">Your account</h2>
       {import.meta.env.DEV && import.meta.env.VITE_ACCOUNT_PREVIEW ? <p className="text-sm font-semibold">Local preview · simulated accounts</p> : null}
-      <p className="text-sm">Optional, private progress across devices. Play freely offline.</p>
+      <p className="text-sm">{cloudSyncEnabled ? 'Optional, private progress across devices. Play freely offline.' : 'Accounts are optional. Your playing progress stays on this device.'}</p>
+      <p className="text-sm"><a href="/privacy/" className="underline">Privacy notice</a> · How accounts and local progress use your information.</p>
       <ContinuityPanel />
 
       {message ? <p role="status" aria-live="polite" className="rounded-lg border border-[var(--zp-border)] p-3">{message}</p> : null}
@@ -373,7 +374,7 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
           {profileLoadState === 'error' ? <p role="status">The remote profile could not be refreshed. Any details shown below are the last successfully loaded values.</p> : null}
           <details><summary className="cursor-pointer py-3 font-semibold">Manage account</summary><div className="space-y-3">
           <button type="button" className="zen-game-button" disabled={busy || profileLoadState === 'loading'} onClick={() => void loadRemoteProfile()}>Refresh profile</button>
-          {profileLoadState === 'missing' && !localProfile ? <p>You can add a local display name above. Progress sync works without a name.</p> : null}
+          {profileLoadState === 'missing' && !localProfile ? <p>You can add a local display name above. {cloudSyncEnabled ? 'Progress sync works without a name.' : 'Playing progress stays on this device.'}</p> : null}
 
           {(profileLoadState === 'missing' && localProfile) || Boolean(currentRemoteProfile) ? (
             <form className="space-y-3" onSubmit={(event) => void saveRemoteProfile(event)}>
@@ -417,7 +418,7 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
                     onChange={(event) => setConnectConfirmed(event.target.checked)}
                     className="mt-1 min-h-5 min-w-5"
                   />
-                  <span>Save this name and favourite game to my private account. Progress sync is a separate choice above.</span>
+                  <span>Save this name and favourite game to my private account. {cloudSyncEnabled ? 'Progress sync is a separate choice above.' : 'Playing progress stays on this device.'}</span>
                 </label>
               )}
               <button type="submit" className="zen-game-button zen-game-button--primary" disabled={busy || (!remoteProfile && !connectConfirmed)}>
@@ -438,7 +439,7 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
       {confirmDeleteAccount ? <GameDialog
         alert
         title="Delete online account?"
-        description="Permanently delete your account, private profile and all synchronised progress, including saved alternatives. Local games, earned accessories and preferences stay on this device. Other devices keep their local copies. Export first if you want a copy."
+        description={cloudSyncEnabled ? 'Permanently delete your account, private profile and all synchronised progress, including saved alternatives. Local games, earned accessories and preferences stay on this device. Other devices keep their local copies. Export first if you want a copy.' : 'Permanently delete your online account and private profile. Local games, earned accessories and preferences stay on this device. Export first if you want a copy.'}
         onDismiss={busy ? undefined : () => setConfirmDeleteAccount(false)}
       >
         <div className="flex flex-wrap gap-3">

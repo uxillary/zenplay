@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-12T05:48:55.940Z",
+  "offer": "Meadow profile frame",
+  "ownerApprovedPriceMinor": 200,
+  "currency": "GBP",
+  "ownerApprovedRefund": "Full no-reason 14 days; no fee deduction; immediate delivery without cancellation waiver",
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "publicFrontendDeployed": false,
+  "approvedMigrationApplied": "20261212110000_profile_checkout_reservation.sql",
+  "checks": {
+    "unitTestsPassed": 334,
+    "lint": "passed",
+    "productionBuildAndSEO": "passed",
+    "profileBrowserScenarios": 8,
+    "supportBrowserScenarios": 9,
+    "solitairePermanentChecks": 8,
+    "localPostgresConcurrencyChecks": 9,
+    "hostedPendingConcurrentResumptions": 3,
+    "hostedGBP2PaymentEquipRefund": "passed",
+    "postRefundReplay": "passed",
+    "providerLedgerDiscrepancies": 0,
+    "productionPilotHidden": true,
+    "stripeCardPaymentsAndPayoutsReadyReadOnly": true
+  },
+  "remaining": [
+    "Live-mode implementation and explicit disabled-by-default activation gate with separate live configuration",
+    "Publish live terms/refund/privacy and verify full contract confirmation delivery",
+    "Dashboard live receipt/refund email settings and final operational acceptance",
+    "Owner actual phone/visual acceptance and explicit launch approval"
+  ],
+  "decisionsSettled": [
+    "Meadow GBP 2 one time",
+    "14-day full refund and no waiver",
+    "Uxillary seller/support details",
+    "UK-only 18+ payments",
+    "Not VAT-registered and below thresholds, owner confirmed",
+    "Existing no-cost backup/retention setup"
+  ],
+  "limits": [
+    "New profile dispute paths covered by signed-handler tests; hosted profile run used full refunds",
+    "Independent-browser restoration exercised with loopback fixture; actual hosted equip/restoration verified through reload",
+    "No offline paid-entitlement cache; online ownership verification required",
+    "No live setting, charge, public frontend deployment or paid infrastructure added"
+  ]
+}

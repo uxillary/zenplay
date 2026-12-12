@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-12T05:45:52.819Z",
+  "readOnly": true,
+  "testOnly": true,
+  "rows": [
+    {
+      "paymentId": "27af5af2-8fe8-4cf9-911c-334a8df4dbf4",
+      "ledgerStatus": "refunded",
+      "amountMinor": 199,
+      "providerStatus": "succeeded",
+      "refundAmount": 199
+    },
+    {
+      "paymentId": "84daf56b-59ad-4368-b2de-1716ed7bf4e7",
+      "ledgerStatus": "refunded",
+      "amountMinor": 200,
+      "providerStatus": "succeeded",
+      "refundAmount": 200
+    }
+  ],
+  "issues": [],
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "automaticCorrections": false
+}

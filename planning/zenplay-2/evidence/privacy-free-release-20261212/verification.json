@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-12",
+  "noticeVersion": "2026-12-12",
+  "route": "/privacy/",
+  "links": [
+    "Home footer",
+    "Profile account introduction",
+    "Settings",
+    "Discover and guide/article footer"
+  ],
+  "unitTests": 326,
+  "lint": "passed",
+  "productionTypeScriptBuild": "passed",
+  "seoBuild": "passed",
+  "dedicatedBrowserChecks": 4,
+  "solitaireDesignChecks": 8,
+  "allEightGamesOfflineAndWorker": "passed",
+  "editorialRoutes": 12,
+  "editorialLayouts": 64,
+  "screenshotsInspected": 2,
+  "noticeSourceSha256": "ca060101886531034ea869212bec4dc8889cc17b07c44c19c2fa4b436e9eb596",
+  "liveCheckoutEnabled": false,
+  "cloudSavesReleased": false,
+  "paidInfrastructureAdded": false,
+  "purchaseFoundationsPreserved": true,
+  "publicDeploymentPerformed": false,
+  "productionMigrationsApplied": false
+}

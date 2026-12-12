@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-12T05:30:37.663Z",
+  "checks": [
+    "Eight concurrent PostgreSQL connections reserve one canonical GBP 2 payment",
+    "Browser roles cannot call reservation; service role can",
+    "Account reservations remain separate",
+    "Failed provider attempt retains the same pending reservation",
+    "Concurrent paid projection cannot slip between ownership and pending lookup",
+    "Dispute requires review before another payment",
+    "Refunded payment permits a new independent reservation",
+    "Historical GBP 1.99 ownership and amounts survive versioned GBP 2 price",
+    "Withdrawn qualification blocks checkout"
+  ],
+  "postgres": "Local PostgreSQL synthetic schema/data; eight independent connections",
+  "productionWritten": false,
+  "liveCheckoutEnabled": false,
+  "temporaryClusterStoppedAndRemoved": true
+}

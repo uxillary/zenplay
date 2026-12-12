@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-12T01:12:07.547Z",
+  "results": [
+    {
+      "label": "eligibility-gb",
+      "paymentId": "de1b349e-5699-4612-854f-e7bebf7e53bc",
+      "paymentIntentId": "pi_3UleiX6tBu6ZlnOP1rx4Re1j",
+      "billingCountry": "GB",
+      "cardIssuerCountry": "US",
+      "status": "succeeded",
+      "ledgerStatus": "paid",
+      "captured": true,
+      "amountReceived": 200,
+      "livemode": false,
+      "replayedEvent": "evt_3UleiX6tBu6ZlnOP1PIG5swp"
+    },
+    {
+      "label": "eligibility-us",
+      "paymentId": "f8a03f75-2c16-402f-a3d8-e0e6d5984b81",
+      "paymentIntentId": "pi_3Uleje6tBu6ZlnOP1y4V5sHV",
+      "billingCountry": "US",
+      "cardIssuerCountry": "US",
+      "status": "canceled",
+      "ledgerStatus": "cancelled",
+      "captured": false,
+      "amountReceived": 0,
+      "livemode": false,
+      "replayedEvent": "evt_3Uleje6tBu6ZlnOP15t0ahsL"
+    }
+  ],
+  "methodConfiguration": {
+    "paymentId": "c610fc34-5e1a-4a04-845f-464942ffbccf",
+    "cardAndCardWalletsOnly": true,
+    "linkDisplay": "never",
+    "configuredProviderTypes": [
+      "card",
+      "link"
+    ],
+    "sessionExpiredWithoutPayment": true,
+    "livemode": false
+  },
+  "priorSixPaymentsAndThirteenEventsPreserved": true,
+  "accountBEmpty": true,
+  "paymentRows": 10,
+  "eventRows": 18,
+  "testOnly": true,
+  "liveCheckoutEnabled": false,
+  "publicFrontendDeployed": false,
+  "publicDisabledPaymentMetadataPresent": true,
+  "publicAnalyticsBeaconAbsent": true,
+  "noDatabaseMigration": true,
+  "backupServicesActivated": false
+}

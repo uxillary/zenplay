@@ -1,0 +1,451 @@
+{
+  "at": "2026-12-12T03:37:08.983Z",
+  "passed": true,
+  "deploymentId": "57cf180e-e6fb-4d7a-bd6e-177a748059f4",
+  "deploymentUrl": "https://57cf180e.zenplay.pages.dev",
+  "publicUrl": "https://playadfree.games",
+  "publicIndexableUrls": 21,
+  "httpChecks": 42,
+  "rows": [
+    {
+      "url": "https://playadfree.games/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/solitaire/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/solitaire/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/pairs/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/pairs/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/sudoku/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/sudoku/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/word-search/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/word-search/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/mahjong/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/mahjong/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/noughts-crosses/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/noughts-crosses/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/fifteen/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/fifteen/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/discover/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/discover/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/solitaire/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/solitaire/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/flags/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/flags/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/sudoku/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/sudoku/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/word-search/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/word-search/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/pairs/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/pairs/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/noughts-crosses/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/noughts-crosses/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/fifteen/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/fifteen/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/flags/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/flags/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/discover/sudoku-first-move/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/discover/sudoku-first-move/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/discover/choosing-a-game/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/discover/choosing-a-game/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/mahjong/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/mahjong/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/discover/comfortable-play/",
+      "kind": "public",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/discover/comfortable-play/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/profile/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/profile/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/settings/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/settings/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/support/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/support/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/install/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/install/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/privacy/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/privacy/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/collections/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/collections/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/achievements/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/achievements/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/journal/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/journal/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/daily/",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/daily/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/daily/?date=2026-12-12&game=sudoku&v=1",
+      "kind": "private",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow, noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/daily/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/profile/index.html",
+      "kind": "private",
+      "status": 308,
+      "location": "/profile/",
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": null,
+      "canonical": null,
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/profile",
+      "kind": "private",
+      "status": 301,
+      "location": "/profile/",
+      "robotsHeader": null,
+      "robotsMeta": null,
+      "canonical": null,
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/robots.txt",
+      "kind": "robots",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": null,
+      "canonical": null,
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/sitemap.xml",
+      "kind": "sitemap",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": null,
+      "canonical": null,
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/not-a-zenplay-page/",
+      "kind": "unknown",
+      "status": 404,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "noindex,follow",
+      "canonical": null,
+      "beacon": false
+    },
+    {
+      "url": "https://zenplay.pages.dev/",
+      "kind": "pages-host",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/",
+      "beacon": false
+    },
+    {
+      "url": "https://57cf180e.zenplay.pages.dev/",
+      "kind": "pages-host",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/",
+      "kind": "crawler-user-agent",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/games/solitaire/",
+      "kind": "crawler-user-agent",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/games/solitaire/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/guides/sudoku/",
+      "kind": "crawler-user-agent",
+      "status": 200,
+      "location": null,
+      "robotsHeader": null,
+      "robotsMeta": "index,follow",
+      "canonical": "https://playadfree.games/guides/sudoku/",
+      "beacon": false
+    },
+    {
+      "url": "https://playadfree.games/privacy/",
+      "kind": "privacy-contact",
+      "status": 200,
+      "location": null,
+      "robotsHeader": "noindex, follow",
+      "robotsMeta": "noindex,follow",
+      "canonical": "https://playadfree.games/privacy/",
+      "beacon": false
+    }
+  ],
+  "browserChecks": [
+    "Client navigation changes public/private robots correctly and returns to indexable Home; cloud saves stay off",
+    "Public checkout remains disabled, with no analytics beacon or runtime exceptions"
+  ],
+  "screenshotsInspected": 1,
+  "productionBranch": "main",
+  "previewForceNoindex": true,
+  "pagesHostsNoindex": true,
+  "liveCheckoutEnabled": false,
+  "cloudSaveSyncReleased": false,
+  "analyticsEnabled": false,
+  "paidServicesAdded": false,
+  "productionMigrationsApplied": false,
+  "indexedBySearchEnginesVerified": false,
+  "unitTests": 328,
+  "lint": "passed",
+  "candidateTypeScriptBuildSeo": "passed",
+  "gameAndPaymentSourceUnchanged": true,
+  "physicalPhoneAcceptance": "pending owner checklist",
+  "phoneChecklist": "../../PHONE-RELEASE-CHECKLIST.md"
+}

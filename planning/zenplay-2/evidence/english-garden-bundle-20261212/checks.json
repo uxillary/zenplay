@@ -1,0 +1,18 @@
+{
+  "mode": "Local loopback protocol and real handlers; no hosted provider purchase",
+  "checks": [
+    "Forged successful return and stored selection do not prove ownership",
+    "Cancellation resumes one reserved checkout; signed simulated payment grants all three pieces without changing hand/settings/earned record",
+    "Standard appearance restoration, same-device reload and independent-browser account restoration work",
+    "High Contrast takes priority; four responsive widths fit; verified decoration and real Hint remain usable during same-session disconnect",
+    "Signed refund removes the complete bundle on reconnect and on another device; late success cannot regrant it",
+    "Sign-out and account switch remove ownership; no browser runtime exceptions"
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.61",
+    "revision": "@933a6f1fcbadb6aa7d2048f66b7228145e38e68d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.5"
+  }
+}

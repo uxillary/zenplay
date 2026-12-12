@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { preview } from 'vite'
 import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 
@@ -8,6 +8,8 @@ const origin=`http://127.0.0.1:${server.httpServer.address().port}`
 const browser=await openBrowser()
 const {navigate,evaluate,waitFor,viewport,send,click}=browser
 const results=[]
+const output = new URL(process.env.ZENPLAY_DAILY_A11Y_EVIDENCE || '../planning/zenplay-2/evidence/zp07b/', import.meta.url)
+await mkdir(output, { recursive: true })
 const frame=()=>evaluate(`new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))`)
 try {
   await navigate(`${origin}/daily/`)
@@ -32,12 +34,20 @@ try {
   const game=await evaluate(`document.querySelector('[data-daily-game]').dataset.dailyGame`)
   await click('[data-daily-game] a',true)
   await waitFor(`!!document.querySelector('.zp-daily-attempt') && !document.body.textContent.includes('Checking your saved attempt')`)
-  await click('button[aria-label="Accessibility preferences"]',true)
+  await click('button[aria-label="Display and accessibility preferences"]',true)
   await waitFor(`!!document.querySelector('dialog:modal')`)
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27})
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27})
   await waitFor(`!document.querySelector('dialog:modal')`)
-  assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label')`),'Accessibility preferences')
-  await writeFile(new URL('../planning/zenplay-2/evidence/zp07b/accessibility.json',import.meta.url),JSON.stringify({results,game,checks:['320px reflow at 125/200/400% text','high contrast','forced colours','reduced motion','labelled calendar states','touch challenge launch','Display Escape and focus return'],captures:0},null,2))
+  assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label')`),'Display and accessibility preferences')
+  await navigate(`${origin}/games/solitaire/`)
+  await waitFor(`!!document.querySelector('.zen-solitaire-table')`)
+  await click('button.zen-workspace-preferences',true)
+  await waitFor(`!!document.querySelector('dialog:modal')`)
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27})
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27})
+  await waitFor(`!document.querySelector('dialog:modal')`)
+  assert.equal(await evaluate(`document.activeElement.matches('button.zen-workspace-preferences')`),true)
+  await writeFile(new URL('accessibility.json',output),JSON.stringify({results,game,checks:['320px reflow at 125/200/400% text','high contrast','forced colours','reduced motion','labelled calendar states','touch challenge launch','Display Escape and focus return'],captures:0},null,2))
   console.log('PASS Daily Table enlarged text, contrast/forced colours, reduced motion, labelled calendar, touch and keyboard focus. No additional captures.')
 } finally {browser.close();await server.close()}

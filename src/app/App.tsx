@@ -1,5 +1,6 @@
 import { audio, installAudioLifecycle } from '../audio/service'
 import { EditorialPage } from '../editorial/Editorial'
+import { PrivacyPage } from '../privacy/PrivacyPage'
 import { defaultAudio } from '../audio/preferences'
 import { continuity, observeAccounts, syncWhenSafe, refreshSyncedPreferences } from '../sync/browser'
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
@@ -293,7 +294,7 @@ const Application = () => {
                 {selectedGame.id === 'flags' ? <FlagsScreen onBack={returnHome} /> : null}
               </Suspense>
             </GameScreenErrorBoundary>
-            {showGamePreferences ? <GameDialog title="Accessibility preferences" onDismiss={() => setShowGamePreferences(false)} returnFocusSelector="button[aria-label='Accessibility preferences']" focusHeading>
+            {showGamePreferences ? <GameDialog title="Accessibility preferences" onDismiss={() => setShowGamePreferences(false)} returnFocusSelector="button.zen-workspace-preferences" focusHeading>
               <SettingsPanel settings={settings} onChange={setSetting} embedded />
               <button type="button" className="zen-game-button" onClick={() => setShowGamePreferences(false)}>Return to game</button>
             </GameDialog> : null}
@@ -318,6 +319,7 @@ const Application = () => {
               }}
               onPreferencesReset={async () => { if (!await rewardData.clear()) return false; restoreAppearanceDefaults(); audio.update(defaultAudio); return resetSettings() }}
             />
+            <p className="text-sm"><a href="/privacy/" className="underline">Privacy notice</a></p>
           </section>
         ) : null}
 
@@ -331,6 +333,8 @@ const Application = () => {
         {screen === 'support' ? (
           <SupportZenPlayPanel onBack={() => navigateTo('profile')} />
         ) : null}
+
+        {screen === 'privacy' ? <PrivacyPage /> : null}
 
         {screen === 'install' ? (
           <section className="mx-auto max-w-2xl space-y-4 text-lg" aria-labelledby="install-title">

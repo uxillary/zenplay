@@ -1,0 +1,38 @@
+# Privacy published and free-release checks — 12 December 2026
+
+**Subsequent indexing activation:** the owner approved public indexing after this privacy deployment. It is now live in `57cf180e-e6fb-4d7a-bd6e-177a748059f4`; [indexing verification](INDEXING-RELEASE-20261212.md) and [phone checklist](PHONE-RELEASE-CHECKLIST.md). Earlier statements below that indexing remains blocked describe the privacy-only stage. Checkout remains disabled.
+
+The owner explicitly authorised deploying the completed privacy page and links, with live checkout disabled, then continuing the free-release checks.
+
+**Live:** [playadfree.games/privacy/](https://playadfree.games/privacy/). Cloudflare Pages production deployment **`2456f08f-4096-4dd7-b620-6faa09933be0`** succeeded at approximately **03:22 UK time on 12 December 2026**. The Home footer, Profile account introduction, Settings and Discover/guide/article footer links are public. Optional accounts retain the existing public Supabase configuration. Cloud-save sync remains deferred and its public controls/transport are disabled. Live checkout remains unavailable, and analytics remains off.
+
+## Scope and recovery
+
+The upload was built from the live base `7ba88b755256d42027a698c549396a7f0cbeea9f` plus an explicit set of privacy/navigation/link/local-progress files. The [candidate manifest](evidence/privacy-deployment-20261212/candidate.json) records the copied files and hashes. Unrelated uncommitted payment UI, Edge Function, migration, draft and artwork changes were excluded. The deployment metadata records a dirty source delta over that base; it is not represented as a new committed revision.
+
+The existing production Supabase browser URL/public key were preserved in memory during the build. No secret/service-role key was included or printed. Public checkout mode remains unset. Analytics injection fields are empty. No database migration, Edge Function deployment, payment, new infrastructure service, billing change, commit/push/merge or general search-indexing activation was performed.
+
+The previous deployment **`60a02c3d-15e2-4abc-8613-c29e96a10795`** is recorded for rollback. The first privacy upload (`f3b1820d…`) exposed an existing Cloudflare transformation: email obfuscation replaced the contact address and inserted an email-decoder script. A **privacy-path-only `Cache-Control: no-transform` header** fixed it; no global zone-security setting was changed. The [documented Cloudflare behaviour](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/) and the final real HTTP response confirm that the support address now stays readable without JavaScript and the injected decoder is absent. The final deployment supersedes that intermediate upload.
+
+## Completed checks
+
+| Check | Result |
+| --- | --- |
+| Exact deployment candidate | TypeScript/build/SEO passed with the actual production browser account configuration and preserved noindex policy. The existing all-eight-game suite passed all saves, navigation, gameplay, emulated input, reflow, offline games/nine utilities and worker-update checks, with no runtime errors or console warnings. [Candidate log](evidence/privacy-deployment-20261212/candidate-browser.log). |
+| Public HTTP | **31 read-only probes passed**: all 21 game/discovery sitemap URLs and sampled utilities return 200; privacy returns the complete notice with plaintext support email/no-transform. `/privacy` returns 301 and `/privacy/index.html` uses Cloudflare's native 308, both to `/privacy/`. Unknown path remains 404. No analytics beacon. [Evidence](evidence/privacy-deployment-20261212/public-http.json). |
+| Real hosted A → B update | An isolated guest Edge browser installed the old public version, kept a Solitaire hand open across deployment, and observed the new worker waiting without a forced game reload. Later kept the old entry; Update now loaded the changed public entry. The exact hand and a local-storage canary survived. [Five public browser checks](evidence/privacy-deployment-20261212/public-browser.json). |
+| Links and offline notice | All four public entry links opened the hydrated privacy page. The new public notice and retained Solitaire game reopened offline. No runtime errors or continuity API calls. One [public phone capture](evidence/privacy-deployment-20261212/public-privacy-phone.png) was inspected. |
+| Account/payment/analytics boundaries | The existing optional sign-in form is still configured, but no account was signed in/created and no email was sent during this check. Cloud-save controls are absent. The public checkout button remains disabled with the unavailable preview; no beacon script is present. [Deployment/settings record](evidence/privacy-deployment-20261212/deployed.json). |
+| Automated application checks | **327 tests passed**, lint passed, and the refined candidate build/SEO passed. The additional test protects the privacy-path no-transform response under both indexing policies. The prior privacy delivery's eight permanent Solitaire design checks and 12-route/64-layout editorial checks passed; the header/dependency follow-up does not alter layouts. |
+| Dependency advisory | The production audit found transitive `ws@8.22.0` affected by [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr). It was updated to **8.23.2** within Supabase Realtime's existing `^8.18.2` range. Only that package-lock entry changed; no direct dependency or service was added. The final production audit reports **zero known vulnerabilities**. All **387** rebuilt browser artifacts are byte-identical to the deployed candidate, so another upload was unnecessary. [Audit/byte comparison](evidence/privacy-deployment-20261212/dependency-patch.json). |
+| Free backups | Read-only status reconfirmed a complete encrypted PC/E: backup and a passed external-copy restore with all 45 table contents matching. E: is accessible. No redundant backup/restore or schedule change was performed. The owner still needs to keep the portable recovery key separately; see [runbook](ZP11-BACKUP-RECOVERY.md). |
+
+The real public offline pack takes longer to install than loopback fixtures; the browser check allowed it to finish rather than treating an in-progress worker as a failed installation. This is a real HTTPS/CDN and changed-assets update check in a disposable desktop browser. It does **not** claim physical Android/iPhone or installed-phone acceptance.
+
+## Remaining first-release gates
+
+1. Record physical supported-device checks: touch, rotation/safe areas, background/reopen, installation, offline resume and update behaviour. Record actual assistive-technology/keyboard/browser-zoom and player-comfort acceptance on the setups claimed. Headless emulation is not a substitute.
+2. Consolidate outstanding owner visual/listening acceptance or explicit deferrals from the [readiness report](RELEASE-READINESS-20261212.md). Previously accepted games/audio are not reopened by this deployment.
+3. Approve the final free release and enable indexing through the production-only branch configuration/rebuild procedure. Current public pages deliberately remain **noindex**, robots disallows `/`, and the sitemap contains 21 URLs. Previews/private utilities must stay protected. Search Console/Bing verification/submission can follow; no paid service is required.
+
+The privacy-copy/page/publication gate is complete. Hosted cloud-save migration/two-device sync, live commercial acceptance, real-purchase profile/collection customisation, cosmetic qualification, translations and native packaging remain separate work. Optional future profile/collection purchases are still planned without paid gameplay advantages; checkout remains disabled today.

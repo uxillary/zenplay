@@ -1,6 +1,7 @@
 import { verifyStripeSignature } from './signature.ts'
+import { isPaymentOfferId, paymentOffers } from '../_shared/supportOffers.ts'
 
-type PaymentRecord = { id: string; account_id: string | null; offer_id: string; amount_minor: number; currency: string; payment_intent_id?: string | null }
+type PaymentRecord = { id: string; account_id: string | null; offer_id: string; amount_minor: number; currency: string; payment_intent_id?: string | null; account_unlinked_at?: string | null }
 type NormalizedEvent = 'payment_initiated' | 'payment_succeeded' | 'payment_failed' | 'payment_cancelled'
   | 'refund_partial' | 'refund_full' | 'dispute_opened' | 'dispute_won' | 'dispute_lost'
 type JsonObject = Record<string, unknown>
@@ -11,9 +12,12 @@ type EventInput = {
 }
 
 export type WebhookDependencies = {
+  mode?: 'test' | 'live'
+  ignoreUnrelatedEvents?: boolean
   secret: string | undefined
   lookupPayment(query: { id?: string; paymentIntentId?: string }): Promise<PaymentRecord | null>
   recordEvent(input: EventInput): Promise<void>
+  authorizePayment?(payment: PaymentRecord, intentId: string): Promise<string>
   nowSeconds?: () => number
 }
 
@@ -34,6 +38,8 @@ const normalized = (type: string, object: JsonObject): { type: NormalizedEvent; 
     case 'checkout.session.expired': return { type: 'payment_cancelled', amount: amount('amount_total'), currency }
     case 'payment_intent.succeeded': return { type: 'payment_succeeded', amount: amount('amount_received') ?? amount('amount'), currency }
     case 'payment_intent.payment_failed': return { type: 'payment_failed', amount: amount('amount'), currency }
+    case 'payment_intent.canceled': return { type: 'payment_cancelled', amount: amount('amount'), currency }
+    case 'payment_intent.amount_capturable_updated': return { type: 'payment_initiated', amount: amount('amount'), currency }
     case 'charge.refunded': {
       const refunded = amount('amount_refunded')
       const chargeAmount = amount('amount')
@@ -49,6 +55,7 @@ const normalized = (type: string, object: JsonObject): { type: NormalizedEvent; 
 }
 
 export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => async (request: Request) => {
+  const live = deps.mode === 'live'
   if (request.method !== 'POST') return respond(405, { error: 'Method not allowed' })
   if (!deps.secret) return respond(503, { error: 'Webhook is not configured' })
   const rawBody = await request.text()
@@ -63,7 +70,7 @@ export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => 
   const object = asObject(data?.object)
   if (!event || !object || typeof event.id !== 'string' || typeof event.type !== 'string'
     || !Number.isSafeInteger(event.created) || (event.created as number) < 0 || (event.created as number) > 4102444800
-    || event.livemode !== false || object.livemode === true) {
+    || event.livemode !== live || (live ? object.livemode !== true : object.livemode === true)) {
     return respond(400, { error: 'Invalid event' })
   }
   const fact = normalized(event.type, object)
@@ -82,13 +89,18 @@ export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => 
   } catch { return respond(503, { error: 'Payment lookup unavailable' }) }
   // Do not acknowledge a refund/dispute before its Checkout/PaymentIntent association.
   // Stripe retries after the earlier success event has linked the payment.
-  if (!payment) return respond(503, { error: 'Payment association pending' })
+  if (!payment) return deps.ignoreUnrelatedEvents && typeof metadata.zenplay_payment_id !== 'string'
+    ? respond(200, { received: true, ignored: true }) : respond(503, { error: 'Payment association pending' })
   if (payment.payment_intent_id && payment.payment_intent_id !== paymentIntentId) return respond(400, { error: 'Payment intent mismatch' })
 
   if (payment && typeof metadata.zenplay_payment_id === 'string') {
-    const offerAmount: Record<string, number> = { support_2_gbp: 200, support_5_gbp: 500, support_10_gbp: 1000 }
-    if (metadata.zenplay_payment_id !== payment.id || metadata.zenplay_account_id !== payment.account_id
-      || metadata.zenplay_offer_id !== payment.offer_id || offerAmount[payment.offer_id] !== payment.amount_minor) {
+    const unlinked = payment.account_id === null && typeof payment.account_unlinked_at === 'string'
+    // Provider metadata can be minimised before the database link is removed.
+    // A missing account label is safe only once this exact intent is bound.
+    const knownIntentWithoutAccount = metadata.zenplay_account_id === undefined
+      && payment.payment_intent_id != null && payment.payment_intent_id === paymentIntentId
+    if (metadata.zenplay_payment_id !== payment.id || (!unlinked && !knownIntentWithoutAccount && metadata.zenplay_account_id !== payment.account_id)
+      || metadata.zenplay_offer_id !== payment.offer_id || !isPaymentOfferId(payment.offer_id) || paymentOffers[payment.offer_id].amountMinor !== payment.amount_minor) {
       return respond(400, { error: 'Payment metadata mismatch' })
     }
   }
@@ -99,6 +111,13 @@ export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => 
     && (fact.amount !== payment.amount_minor || fact.currency !== 'GBP')) return respond(400, { error: 'Payment facts mismatch' })
 
   try {
+    if (event.type === 'payment_intent.amount_capturable_updated') {
+      if (!paymentIntentId || !deps.authorizePayment) return respond(503, { error: 'Eligibility check unavailable' })
+      const result = await deps.authorizePayment(payment, paymentIntentId)
+      // Authorization is not a completed payment. Success/cancellation events
+      // retain the actual financial result through the ordinary ledger path.
+      return respond(200, { received: true, authorization: result })
+    }
     await deps.recordEvent({
       providerEventId: event.id,
       providerEventType: event.type,

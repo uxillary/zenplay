@@ -2,7 +2,7 @@
 // Exercises the existing Supabase SDK/transport without remote credentials.
 import { createServer as httpServer } from 'node:http'
 import { createServer } from 'vite'
-export async function startAccountPreview({ port = 0, commerce, commercePage } = {}) {
+export async function startAccountPreview({ port = 0, commerce, commercePage, define = {}, hotReload = true, cacheDir, accountPreview = true } = {}) {
   const users = new Map(), tokens = new Map(), rows = new Map(), profiles = new Map()
   const controls = { expired: false, writes: 0, rows, users, profiles }
   const api = httpServer(async (request, response) => {
@@ -51,7 +51,7 @@ export async function startAccountPreview({ port = 0, commerce, commercePage } =
   })
   await new Promise(resolve => api.listen(0, '127.0.0.1', resolve))
   const apiOrigin = `http://127.0.0.1:${api.address().port}`
-  const server = await createServer({ plugins: commercePage ? [{ name: 'loopback-commerce-page', configureServer(vite) { vite.middlewares.use(commercePage) } }] : [], define: { ...(commerce ? { 'import.meta.env.VITE_SUPPORT_CHECKOUT_MODE': JSON.stringify('test'), 'import.meta.env.VITE_COMMERCE_SIMULATION': JSON.stringify('loopback') } : {}), 'import.meta.env.VITE_ACCOUNT_PREVIEW': 'true', 'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(apiOrigin), 'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify('sb_publishable_zp09_loopback_fixture') }, server: { host: '127.0.0.1', port, strictPort: !!port } })
+  const server = await createServer({ cacheDir, plugins: commercePage ? [{ name: 'loopback-commerce-page', configureServer(vite) { vite.middlewares.use(commercePage) } }] : [], define: { ...define, ...(commerce ? { 'import.meta.env.VITE_SUPPORT_CHECKOUT_MODE': JSON.stringify('test'), 'import.meta.env.VITE_COMMERCE_SIMULATION': JSON.stringify('loopback') } : {}), 'import.meta.env.VITE_ACCOUNT_PREVIEW': JSON.stringify(accountPreview), 'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(apiOrigin), 'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify('sb_publishable_zp09_loopback_fixture') }, server: { host: '127.0.0.1', port, strictPort: !!port, hmr: hotReload, watch: { ignored: ['**/output/**', '**/planning/zenplay-2/evidence/**'] } } })
   await server.listen()
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`
   return { origin, controls, server, api, async close() { await server.close(); api.closeAllConnections(); await new Promise(resolve => api.close(resolve)) } }

@@ -12,6 +12,9 @@ import {
 } from '../lib/localProfile'
 import { GameDialog } from './GameDialog'
 import { AccountPanel } from './AccountPanel'
+import { ProfileAppearance } from './ProfileAppearance'
+import { starPilot } from '../stars/useProfileStars'
+import './profile-page.css'
 
 type Props = { games: readonly GameDefinition[]; onOpenSupport: () => void }
 
@@ -35,7 +38,10 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
   }, [games])
 
   const focusWhenReady = (target: 'create' | 'summary') => {
-    window.requestAnimationFrame(() => (target === 'create' ? createButtonRef.current : summaryRef.current)?.focus())
+    window.requestAnimationFrame(() => {
+      const element = starPilot && target === 'summary' ? document.querySelector<HTMLElement>('.zp-profile-hero') : target === 'create' ? createButtonRef.current : summaryRef.current
+      element?.focus()
+    })
   }
 
   const startEditing = () => {
@@ -44,12 +50,13 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
     setError('')
     setStatus('')
     setEditing(true)
+    window.requestAnimationFrame(() => document.getElementById('profile-display-name')?.focus())
   }
 
   const cancelEditing = () => {
     setError('')
     setEditing(false)
-    if (!profile) focusWhenReady('create')
+    focusWhenReady(profile ? 'summary' : 'create')
   }
 
   const saveProfile = (event: FormEvent<HTMLFormElement>) => {
@@ -91,9 +98,12 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
   const favouriteGame = games.find((game) => game.id === profile?.favouriteGameId)
 
   return (
-    <section className="mx-auto max-w-2xl space-y-5 p-4 md:p-6" aria-labelledby="profile-title">
-      <h1 id="profile-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Profile</h1>
-      <div className="flex items-center gap-4"><span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[var(--zp-border)] bg-[var(--zp-panel)] font-serif text-3xl">{profile?.displayName.slice(0, 1).toUpperCase() ?? '♧'}</span><div><p className="text-xl font-semibold">{profile?.displayName ?? 'Your games room'}</p><p>Private · Free · Ad-free</p></div></div>
+    <section className={`zp-profile-page mx-auto max-w-2xl space-y-5 p-4 md:p-6${starPilot ? ' zp-profile-page--stars' : ''}`} aria-labelledby="profile-title">
+      {starPilot ? <header className="zp-profile-page-heading"><p>Your quiet corner</p><h1 id="profile-title" data-screen-heading tabIndex={-1}>Profile</h1><span>Familiar games. A little more you.</span></header> : <h1 id="profile-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Profile</h1>}
+      <div className="zp-profile-layout">
+      <div className="zp-profile-primary"><ProfileAppearance name={profile?.displayName} favouriteGame={favouriteGame?.name} completions={gameCompletions ? Object.values(gameCompletions).reduce((sum, count) => sum + count, 0) : null} onEditProfile={startEditing} /></div>
+      <aside className="zp-profile-tools" aria-label="Private profile and account settings">
+      {starPilot && !editing ? <div className="zp-profile-account-card"><AccountPanel localProfile={profile} games={games} /></div> : null}
 
       {status ? <p role="status" aria-live="polite">{status}</p> : null}
       {error ? <p id="profile-error" role="alert" className="rounded-lg border border-amber-700 p-3">{error}</p> : null}
@@ -105,8 +115,8 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
       ) : null}
 
       {profile && !editing ? (
-        <div ref={summaryRef} tabIndex={-1} className="space-y-4 rounded-xl border border-zinc-400/70 p-4">
-          <h2 className="text-xl font-semibold">{profile.displayName}</h2>
+        <div ref={summaryRef} tabIndex={-1} className="zp-profile-local-card space-y-4 rounded-xl border border-zinc-400/70 p-4">
+          <h2 className="text-xl font-semibold">{starPilot ? 'Your local details' : profile.displayName}</h2>
           <details><summary className="cursor-pointer py-3 font-semibold">Local profile details</summary><dl className="space-y-2">
             <div><dt className="font-semibold">Favourite game</dt><dd>{profile.favouriteGameId ? favouriteGame?.name ?? 'A game that is no longer available' : 'Not set'}</dd></div>
             <div><dt className="font-semibold">Profile visibility</dt><dd>Private on this device</dd></div>
@@ -138,7 +148,7 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
         </details>
       ) : null}
 
-      {!editing ? <AccountPanel localProfile={profile} games={games} /> : null}
+      {!starPilot && !editing ? <AccountPanel localProfile={profile} games={games} /> : null}
 
       {!editing ? <details className="space-y-3 border-t border-[var(--zp-border)] pt-4">
         <summary className="cursor-pointer py-3 font-semibold">Optional support</summary>
@@ -187,6 +197,8 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
         </form>
       ) : null}
 
+      </aside>
+      </div>
       {confirmDelete ? <GameDialog
         alert
         title="Remove local profile?"

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-12T05:41:59.958Z",
+  "offerId": "profile_meadow_2_gbp",
+  "productId": "profile-meadow",
+  "stripeProductId": "prod_VnJ1baijNY3jpL",
+  "stripePriceId": "price_1Ulj476tBu6ZlnOPc4cqPZOV",
+  "amountMinor": 200,
+  "testOnly": true,
+  "liveCheckoutEnabled": false,
+  "newMigration": true,
+  "publicFrontendDeployed": false,
+  "paidServicesAdded": false,
+  "functionsUpdated": [
+    "create-support-checkout",
+    "read-commerce",
+    "stripe-support-webhook"
+  ]
+}

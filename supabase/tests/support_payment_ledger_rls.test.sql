@@ -95,6 +95,6 @@ reset role;
 delete from auth.users where id = '20000000-0000-4000-8000-000000000001';
 select is((select count(*)::integer from public.support_payments), 1, 'Auth deletion does not cascade-delete payment facts');
 select is((select count(*)::integer from public.support_payment_events), 5, 'Auth deletion does not cascade-delete financial events');
-select is((select count(*)::integer from public.private_profiles), 0, 'payment migration leaves private profile relation available');
+select ok(to_regclass('public.private_profiles') is not null, 'payment migration leaves private profile relation available');
 select * from finish();
 rollback;

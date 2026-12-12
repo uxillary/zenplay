@@ -1,0 +1,12 @@
+{
+  "task": "ZenPlay encrypted local backup",
+  "state": "Ready",
+  "lastTaskResult": 0,
+  "lastRunLocal": "2026-12-12T02:25:05",
+  "nextRunLocal": "2026-12-12T03:45:00",
+  "timeZone": "GMT Standard Time",
+  "logonType": "Interactive",
+  "runLevel": "Limited",
+  "startWhenAvailable": true,
+  "windowsPasswordStored": false
+}

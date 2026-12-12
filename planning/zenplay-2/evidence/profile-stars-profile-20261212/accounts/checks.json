@@ -1,0 +1,17 @@
+{
+  "infrastructure": "LOOPBACK SIMULATION: real Edge and Supabase SDK; no hosted database/RLS verification",
+  "checks": [
+    "Real guest game/save and existing SDK OTP flow connect without losing the hand",
+    "Two isolated Edge browser profiles share the exact save through the Supabase transport protocol fixture",
+    "Duplicate completion from two real clients credits genuine statistics and progression once",
+    "A versioned Daily save and completion transfer independently without replacing the ordinary game",
+    "Concurrent same-session saves require a visible choice and preserve both archived alternatives",
+    "Offline local writes survive and reconnect uploads without clearing local saves",
+    "Expired auth keeps local progress and offers manual retry",
+    "A changed workspace epoch rejects reads and writes from a stale client module",
+    "Account switching offers a separate workspace and never uploads the previous player’s game",
+    "Switching back restores the private local workspace; deletion removes simulated remote data and preserves local games"
+  ],
+  "exceptions": [],
+  "writes": 7
+}

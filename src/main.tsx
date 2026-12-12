@@ -1,5 +1,6 @@
 import './styles/audio.css'
 import './styles/editorial.css'
+import './privacy/privacy.css'
 import './styles/accounts.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
@@ -29,7 +30,17 @@ const application = (
   </StrictMode>
 )
 
-if (import.meta.env.DEV && window.location.pathname === '/dev/audio/') {
+if (import.meta.env.DEV && window.location.pathname === '/dev/english-garden-purchase/') {
+  document.title = 'English Garden · local purchase test'
+  const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement('meta'))
+  robots.setAttribute('name', 'robots'); robots.setAttribute('content', 'noindex,nofollow')
+  void import('./collections/DevelopmentGardenPurchase').then(({ DevelopmentGardenPurchase }) => createRoot(root).render(<StrictMode><DevelopmentGardenPurchase /></StrictMode>))
+} else if (import.meta.env.DEV && window.location.pathname === '/dev/english-garden/') {
+  document.title = 'English Garden · collection preview'
+  const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement('meta'))
+  robots.setAttribute('name', 'robots'); robots.setAttribute('content', 'noindex,nofollow')
+  void import('./collections/DevelopmentGarden').then(({ DevelopmentGarden }) => createRoot(root).render(<StrictMode><DevelopmentGarden /></StrictMode>))
+} else if (import.meta.env.DEV && window.location.pathname === '/dev/audio/') {
   document.title = 'Sound audition · development only'
   void import('./audio/DevelopmentAudio').then(({ DevelopmentAudio }) => createRoot(root).render(<StrictMode><DevelopmentAudio /></StrictMode>))
 } else if (import.meta.env.DEV && window.location.pathname === '/dev/rewards/') {

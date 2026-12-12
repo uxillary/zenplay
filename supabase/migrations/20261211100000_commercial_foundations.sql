@@ -34,7 +34,7 @@ returns table ("productId" text, "paymentId" uuid)
 language sql stable security definer set search_path = '' as $$
   select distinct on (o.product_id) o.product_id, p.id
   from public.support_payments p join public.commerce_offers o on o.id = p.offer_id
-  where p.account_id = p_account_id and p.status = 'paid' and p.paid_at is not null
+  where p.account_id = p_account_id and p.provider_livemode = false and p.status = 'paid' and p.paid_at is not null
     and o.kind = 'cosmetic' and o.qualified
   order by o.product_id, p.created_at, p.id;
 $$;
@@ -59,6 +59,7 @@ begin
   if p_payment_id is null then raise exception 'payment association required'; end if;
   select * into payment from public.support_payments where id = p_payment_id for update;
   if not found or payment.account_id is distinct from p_account_id then raise exception 'payment/account association mismatch' using errcode = '23514'; end if;
+  if payment.provider_livemode is distinct from false then raise exception 'test-mode payment required'; end if;
   if p_currency is distinct from payment.currency or p_amount_minor is null or p_amount_minor < 0 or p_amount_minor > payment.amount_minor then raise exception 'payment facts mismatch'; end if;
   if p_event_type in ('payment_succeeded','payment_initiated') and p_amount_minor <> payment.amount_minor then raise exception 'payment amount mismatch'; end if;
   if payment.payment_intent_id is not null and p_payment_intent_id is distinct from payment.payment_intent_id then raise exception 'payment intent mismatch'; end if;

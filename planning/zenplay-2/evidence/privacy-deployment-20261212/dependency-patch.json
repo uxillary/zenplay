@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-12T03:25:45.008Z",
+  "package": "ws",
+  "previous": "8.22.0",
+  "current": "8.23.2",
+  "changedBrowserArtifacts": [],
+  "comparedArtifacts": 387,
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "redeploymentNeeded": false,
+  "advisory": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
+}

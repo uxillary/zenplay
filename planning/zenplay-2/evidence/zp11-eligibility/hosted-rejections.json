@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-12T01:01:07.755Z",
+  "checks": [
+    {
+      "name": "missing",
+      "status": 400
+    },
+    {
+      "name": "under18",
+      "status": 400
+    },
+    {
+      "name": "foreign",
+      "status": 400
+    },
+    {
+      "name": "notAuthorised",
+      "status": 400
+    }
+  ],
+  "ledgerRowsBefore": 6,
+  "ledgerRowsAfter": 6,
+  "liveCheckoutEnabled": false
+}

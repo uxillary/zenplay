@@ -1,0 +1,15 @@
+{
+  "dryRun": {
+    "blocked_provider_review": 0,
+    "candidates": 0,
+    "dry_run": true,
+    "purge": 0,
+    "unlink": 0
+  },
+  "earliestTestReview": "2027-01-11T00:16:30.897126+00:00",
+  "existingEventsPreserved": true,
+  "existingPaymentsPreserved": true,
+  "livePaymentRows": 0,
+  "registeredTestAccounts": 2,
+  "schemaRolledBack": true
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "projectRef": "lwdgvjyodnzmfcdrpsbl",
+  "authorization": "Owner explicitly approved the two named payment migrations on the existing production project, overriding the earlier restriction for these files only.",
+  "appliedMigrations": ["20261004090000_create_support_payment_ledger.sql", "20261211100000_commercial_foundations.sql"],
+  "continuityMigrationApplied": false,
+  "method": "Existing pgTAP fixtures executed in rollback-only hosted PostgreSQL subtransactions through the Supabase SQL Management API. Docker-based pg_prove was unavailable.",
+  "suites": [
+    {"name":"support_payment_ledger_rls","assertions":19,"passed":19,"failed":0,"fixturesRolledBack":true,"profilesPreserved":true,"accountsPreserved":true},
+    {"name":"commercial_foundations","assertions":18,"passed":18,"failed":0,"fixturesRolledBack":true,"profilesPreserved":true,"accountsPreserved":true}
+  ],
+  "stripe": {
+    "accountId": "acct_1UbiSV6tBu6ZlnOP",
+    "liveProduct": {"id":"prod_zenplay_support","active":false,"defaultPrice":null},
+    "testProduct": {"id":"prod_zenplay_support_test","livemode":false},
+    "testPrices": [
+      {"id":"price_1UlchG6tBu6ZlnOPEieoIS6t","amountMinor":200,"currency":"gbp","type":"one_time","livemode":false},
+      {"id":"price_1Ulchp6tBu6ZlnOPFoB26B3s","amountMinor":500,"currency":"gbp","type":"one_time","livemode":false},
+      {"id":"price_1Ulcht6tBu6ZlnOPHgZHycxB","amountMinor":1000,"currency":"gbp","type":"one_time","livemode":false}
+    ]
+  },
+  "liveChargesCreated": false,
+  "publicCheckoutEnabled": false
+}

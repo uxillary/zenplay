@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-12T01:13:24.812Z",
+  "applicationAndFunctionTests": 324,
+  "focusedFinalCheckoutCaptureTests": 14,
+  "lintPassed": true,
+  "buildPassed": true,
+  "commerceBrowserChecks": 9,
+  "permanentSolitaireDesignChecks": 8,
+  "screenshotFolder": "commerce/",
+  "screenshotsInspected": [
+    "support-desktop.png",
+    "support-confirmed-phone.png"
+  ],
+  "hostedVerification": "hosted-verification-final.json",
+  "liveCheckoutEnabled": false,
+  "publicFrontendDeployed": false,
+  "backupServicesActivated": false
+}

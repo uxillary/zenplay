@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-12T02:25:51.503Z",
+  "portableRecoveryKeyWorks": true,
+  "portableAuthenticityVerificationWorks": true,
+  "wrongKeyRejected": true,
+  "tamperedCiphertextRejected": true,
+  "damagedCopyRejected": true,
+  "forgedManifestRejected": true,
+  "wrongExternalVolumeRejected": true,
+  "outsideCleanupTargetRejected": true,
+  "secretPrinted": false
+}

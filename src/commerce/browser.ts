@@ -1,8 +1,10 @@
 import { getBrowserSupabaseClient } from '../lib/supabaseAccountService'
 import type { PurchasedEntitlement, SupportChoice } from './catalogue'
+import type { PaymentEligibility } from '../../supabase/functions/_shared/paymentEligibility'
+import type { PaymentOfferId } from '../../supabase/functions/_shared/supportOffers'
 
-export type PaymentSummary = { id: string; amount_minor: number; currency: string; status: string; created_at: string; checkout_session_id: string | null }
-export type CommerceSnapshot = { payments: PaymentSummary[]; entitlements: PurchasedEntitlement[] }
+export type PaymentSummary = { id: string; offer_id?: string; amount_minor: number; currency: string; status: string; created_at: string; checkout_session_id: string | null }
+export type CommerceSnapshot = { payments: PaymentSummary[]; entitlements: PurchasedEntitlement[]; starCount?: number }
 export const checkoutDestination = (value: unknown): string => {
   if (typeof value !== 'string') throw Error('Checkout is unavailable. Please try again later.')
   const url = new URL(value)
@@ -17,8 +19,8 @@ const invoke = async (name: string, body: object) => {
   return data
 }
 export const readCommerce = async (): Promise<CommerceSnapshot> => invoke('read-commerce', {})
-export const startSupportCheckout = async (offerId: SupportChoice) => {
-  const data = await invoke('create-support-checkout', { offerId })
+export const startCosmeticCheckout = async (offerId: PaymentOfferId, eligibility: PaymentEligibility, purchaseConsent?: { version: string; immediateDelivery: boolean }) => {
+  const data = await invoke('create-support-checkout', { offerId, eligibility, ...(purchaseConsent ? { purchaseConsent } : {}) })
   const destination = checkoutDestination(data?.checkoutUrl)
   // Only the explicit development loopback harness substitutes a local demo page.
   // Production builds eliminate this branch; it cannot grant payment/ownership state.
@@ -27,3 +29,4 @@ export const startSupportCheckout = async (offerId: SupportChoice) => {
   }
   return destination
 }
+export const startSupportCheckout = (offerId: SupportChoice, eligibility: PaymentEligibility) => startCosmeticCheckout(offerId, eligibility)

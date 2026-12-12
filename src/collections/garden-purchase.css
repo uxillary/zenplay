@@ -1,0 +1,22 @@
+.garden-purchase { color:var(--zp-brand-ink,#243e33); background:var(--zp-brand-paper,#f6f3eb); min-height:100vh; }
+.garden-purchase-header { padding:16px 24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; border-bottom:1px solid #aab59c; }
+.garden-purchase-header a { min-height:44px; display:flex; align-items:center; text-decoration:underline; }
+.garden-purchase-header p { align-self:center; font-size:.85rem; }
+.garden-purchase-offer { max-width:1100px; margin:auto; padding:32px 24px; display:grid; grid-template-columns:minmax(160px,.7fr) minmax(0,1.6fr); gap:40px; align-items:start; }
+.garden-purchase-art { display:flex; align-items:center; gap:40px; flex-direction:column; background:#e7e9de; border-radius:12px; padding:36px 20px; }
+.garden-purchase-art>img { width:min(100%,180px); border:5px solid #f8f2e1; border-radius:12px; box-shadow:0 12px 20px #233e3333; }
+.garden-purchase-offer h1 { font:clamp(2rem,5vw,3.5rem)/1.1 Georgia,serif; margin:10px 0 20px; }
+.garden-purchase-offer p { margin:12px 0; }
+.garden-purchase-offer summary { min-height:44px; cursor:pointer; padding:10px 0; text-decoration:underline; }
+.garden-purchase-payer { margin:16px 0; padding:12px; border:1px solid #aab59c; border-radius:8px; }
+.garden-purchase-payer label { display:flex; align-items:flex-start; gap:12px; margin:12px 0; min-height:44px; }
+.garden-purchase input { width:22px; height:22px; flex:0 0 22px; margin-top:3px; }
+.garden-purchase-actions { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
+.garden-purchase .zen-game-button { white-space:normal; max-width:100%; }
+.garden-purchase-account,.garden-purchase-display { max-width:1100px; margin:auto; padding:12px 24px; }
+.garden-purchase-display label { display:flex; gap:12px; align-items:center; min-height:44px; }
+.garden-purchase-display p { margin:12px 0; }
+.garden-live-preview[data-equipped='true'] main.zen-app-frame--solitaire { --zen-environment:#264e3d; --zen-environment-deep:#204234; }
+.garden-live-preview[data-equipped='true'] .zen-card-back { background-image:var(--garden-purchased-back); background-size:100% 100%; }
+.garden-live-preview[data-equipped='true'] .zen-solitaire-table { --zen-felt:#264e3d; --zen-felt-border:#204234; background-image:repeating-linear-gradient(35deg,#ffffff03 0 1px,transparent 1px 4px),radial-gradient(ellipse at 40% 10%,#42624c,#264e3d 75%); background-size:auto; }
+@media(max-width:650px) { .garden-purchase-offer { grid-template-columns:minmax(0,1fr); padding:24px 16px; gap:24px; }.garden-purchase-art { flex-direction:row; justify-content:center; gap:24px; padding:24px 16px; }.garden-purchase-art>img { width:105px; }.garden-purchase-art .garden-avatar { width:94px; height:94px; font-size:2.5rem; }.garden-purchase-header,.garden-purchase-account,.garden-purchase-display { padding:12px 16px; } }

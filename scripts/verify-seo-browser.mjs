@@ -10,6 +10,7 @@ import { preview } from 'vite'
 import { gameCases, pageCases, utilityCases } from './seoCases.mjs'
 import { gameCatalogue } from '../src/app/gameCatalogue.ts'
 import { rootIdentity } from '../src/app/applicationIdentity.ts'
+import { closeBrowserConnection } from '../planning/zenplay-2/tools/browser.mjs'
 
 const screenshots = process.env.ZENPLAY_TEST_SCREENSHOTS === '1'
 
@@ -231,7 +232,7 @@ try {
     assert.equal(await evaluate(`JSON.parse(document.getElementById('zenplay-structured-data').textContent)['@graph'].find(x=>x['@type']==='VideoGame').name`), game.heading)
     const ax = await send('Accessibility.getFullAXTree')
     assert.deepEqual(ax.nodes.filter(node => !node.ignored && ['button','link'].includes(node.role?.value) && !node.name?.value).map(node=>node.nodeId), [], `${game.id}: unnamed control`)
-    assert.ok(ax.nodes.some(node=>!node.ignored && node.name?.value==='Help and rules' && node.properties?.some(property=>property.name==='expanded' && property.value.value===false)), `${game.id}: native Help expansion state missing`)
+    assert.ok(ax.nodes.some(node=>!node.ignored && node.name?.value==='Help & rules' && node.properties?.some(property=>property.name==='expanded' && property.value.value===false)), `${game.id}: native Help expansion state missing`)
     await click('a[href="#main-content"]')
     assert.equal(await evaluate('document.activeElement.id'), 'main-content')
     for (const width of [320, 390, 768, 1440]) {
@@ -331,8 +332,8 @@ try {
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
     await waitFor(`!document.querySelector('.zen-game-help').open`)
-    await evaluate(`document.querySelector('button[aria-label="Accessibility preferences"]').focus()`)
-    await click('button[aria-label="Accessibility preferences"]')
+    await evaluate(`document.querySelector('button[aria-label="Display and accessibility preferences"]').focus()`)
+    await click('button[aria-label="Display and accessibility preferences"]')
     await waitFor(`!!document.querySelector('[role="dialog"]')`)
     assert.equal(await evaluate(`document.querySelectorAll('h1').length`), 1)
     await evaluate(`[...document.querySelectorAll('label')].find(x=>x.textContent==='Simple Mode').querySelector('input').click()`)
@@ -348,7 +349,7 @@ try {
     await waitFor(`!document.querySelector('[role="dialog"]')`)
     assert.equal(await evaluate(`document.querySelector(${JSON.stringify(boardSelector)}) === window.__workspaceBoard`), true, `${game.id}: preferences remounted board`)
     // React removes the dialog before its passive cleanup restores focus.
-    await waitFor(`document.activeElement === document.querySelector('button[aria-label="Accessibility preferences"]')`, `${game.id}: preferences focus restored`)
+    await waitFor(`document.activeElement === document.querySelector('button[aria-label="Display and accessibility preferences"]')`, `${game.id}: preferences focus restored`)
     await pause(40)
     await click('.zen-game-shell__header a[href="/"]')
     await homeReady()
@@ -478,8 +479,8 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })
     assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth`), `landscape/zoom overflow at ${width}`)
     assert.ok(await evaluate(`[...document.querySelectorAll('.zen-game-shell__header > .zen-game-button, .zen-game-help > summary')].every(x=>{const r=x.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=44})`), `header controls at ${width}`)
-    await evaluate(`document.querySelector('button[aria-label="Accessibility preferences"]').focus()`)
-    await click('button[aria-label="Accessibility preferences"]')
+    await evaluate(`document.querySelector('button[aria-label="Display and accessibility preferences"]').focus()`)
+    await click('button[aria-label="Display and accessibility preferences"]')
     await waitFor(`!!document.querySelector('[role=dialog]')`)
     assert.ok(await evaluate(`(()=>{const d=document.querySelector('[role=dialog]');const close=[...d.querySelectorAll('button')].find(x=>x.textContent==='Return to game');close.scrollIntoView();return close.getBoundingClientRect().bottom<=innerHeight})()`), `zoomed dialog close at ${width}`)
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
@@ -587,7 +588,7 @@ try {
   await navigate('/');await homeReady();await send('Page.reload');await homeReady()
   await navigate('/games/solitaire/');await gameReady()
   assert.equal((await readSave()).sessionId,fixture.sessionId)
-  console.log('PASS offline Home, eight games, eight utilities, reloads and every known query/alias after Home-only setup')
+  console.log(`PASS offline Home, eight games, ${utilityCases.length} utilities, reloads and every known query/alias after Home-only setup`)
   await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
 
   assert.equal(await evaluate(`fetch('/__m20-private.json').then(r=>r.json()).then(data=>data.privateFixture)`),true)
@@ -630,8 +631,7 @@ try {
   }
   throw error
 } finally {
-  socket?.close()
-  browser.kill()
+  await closeBrowserConnection(socket, browser)
   await new Promise((done) => server.httpServer.close(done))
   // Leave the uniquely named disposable profile in the OS temporary directory.
   // It contains fixture-only local data and is never reused by this runner.

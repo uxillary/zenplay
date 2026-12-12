@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-11T23:57:54.782Z",
+  "pagesProject": "zenplay",
+  "productionDeploymentId": "60a02c3d-15e2-4abc-8613-c29e96a10795",
+  "commit": "7ba88b755256d42027a698c549396a7f0cbeea9f",
+  "analyticsInjectionDisabled": true,
+  "publicBeaconAbsent": true,
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "cloudflareBeacon": false,
+      "beaconConfiguration": false,
+      "cache": "DYNAMIC"
+    },
+    {
+      "path": "/profile/",
+      "status": 200,
+      "cloudflareBeacon": false,
+      "beaconConfiguration": false,
+      "cache": "DYNAMIC"
+    },
+    {
+      "path": "/support/",
+      "status": 200,
+      "cloudflareBeacon": false,
+      "beaconConfiguration": false,
+      "cache": "DYNAMIC"
+    }
+  ],
+  "publicCheckoutModeUnset": true,
+  "liveCheckoutEnabled": false,
+  "policiesPublished": false,
+  "localUncommittedWorkPublished": false,
+  "browserCheck": {
+    "publicSupportShows": "Preview · payments are not available",
+    "checkoutButtonDisabled": true,
+    "cloudflareAnalyticsScriptTags": 0
+  }
+}

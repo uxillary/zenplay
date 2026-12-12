@@ -1,0 +1,399 @@
+{
+  "at": "2026-12-12T04:10:41.536Z",
+  "pages": 15,
+  "ruleFindings": 4,
+  "violations": [
+    {
+      "path": "/games/sudoku/",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "button[aria-label=\"Enter 1\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 1\" aria-description=\"3 remaining by count\"><span>1</span><small aria-hidden=\"true\">3</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "button[aria-label=\"Enter 2\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 2\" aria-description=\"2 remaining by count\"><span>2</span><small aria-hidden=\"true\">2</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "button[aria-label=\"Enter 3\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 3\" aria-description=\"4 remaining by count\"><span>3</span><small aria-hidden=\"true\">4</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "button[aria-label=\"Enter 4\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 4\" aria-description=\"3 remaining by count\"><span>4</span><small aria-hidden=\"true\">3</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "button[aria-label=\"Enter 5\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 5\" aria-description=\"4 remaining by count\"><span>5</span><small aria-hidden=\"true\">4</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "button[aria-label=\"Enter 6\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 6\" aria-description=\"3 remaining by count\"><span>6</span><small aria-hidden=\"true\">3</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "button[aria-label=\"Enter 7\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 7\" aria-description=\"3 remaining by count\"><span>7</span><small aria-hidden=\"true\">3</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "button[aria-label=\"Enter 8\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 8\" aria-description=\"2 remaining by count\"><span>8</span><small aria-hidden=\"true\">2</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "button[aria-label=\"Enter 9\"]"
+          ],
+          "html": "<button type=\"button\" class=\"zen-game-button sudoku-number-button \" aria-label=\"Enter 9\" aria-description=\"3 remaining by count\"><span>9</span><small aria-hidden=\"true\">3</small></button>",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ]
+    },
+    {
+      "path": "/games/mahjong/",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "#mahjong-tile-2"
+          ],
+          "html": "<button id=\"mahjong-tile-2\" type=\"button\" tabindex=\"-1\" data-face=\"characters-8\" data-tile-id=\"tile-2\" class=\"mahjong-tile mahjong...\" aria-label=\"Eight Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 81.25%; top: 3...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-3"
+          ],
+          "html": "<button id=\"mahjong-tile-3\" type=\"button\" tabindex=\"-1\" data-face=\"characters-5\" data-tile-id=\"tile-3\" class=\"mahjong-tile mahjong...\" aria-label=\"Five Characters, blo...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 65.625%; top: ...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-6"
+          ],
+          "html": "<button id=\"mahjong-tile-6\" type=\"button\" tabindex=\"-1\" data-face=\"characters-2\" data-tile-id=\"tile-6\" class=\"mahjong-tile mahjong...\" aria-label=\"Two Characters, bloc...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 30.5729%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-11"
+          ],
+          "html": "<button id=\"mahjong-tile-11\" type=\"button\" tabindex=\"-1\" data-face=\"characters-6\" data-tile-id=\"tile-11\" class=\"mahjong-tile mahjong...\" aria-label=\"Six Characters, bloc...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 36.9792%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-14"
+          ],
+          "html": "<button id=\"mahjong-tile-14\" type=\"button\" tabindex=\"-1\" data-face=\"characters-9\" data-tile-id=\"tile-14\" class=\"mahjong-tile mahjong...\" aria-label=\"Nine Characters, fre...\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 25.3646%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-15"
+          ],
+          "html": "<button id=\"mahjong-tile-15\" type=\"button\" tabindex=\"-1\" data-face=\"characters-6\" data-tile-id=\"tile-15\" class=\"mahjong-tile mahjong...\" aria-label=\"Six Characters, bloc...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 68.2292%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-21"
+          ],
+          "html": "<button id=\"mahjong-tile-21\" type=\"button\" tabindex=\"-1\" data-face=\"characters-4\" data-tile-id=\"tile-21\" class=\"mahjong-tile mahjong...\" aria-label=\"Four Characters, fre...\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 21.3542%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-24"
+          ],
+          "html": "<button id=\"mahjong-tile-24\" type=\"button\" tabindex=\"-1\" data-face=\"characters-6\" data-tile-id=\"tile-24\" class=\"mahjong-tile mahjong...\" aria-label=\"Six Characters, free\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 16.1458%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-33"
+          ],
+          "html": "<button id=\"mahjong-tile-33\" type=\"button\" tabindex=\"-1\" data-face=\"characters-1\" data-tile-id=\"tile-33\" class=\"mahjong-tile mahjong...\" aria-label=\"One Character, free\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 16.1458%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-40"
+          ],
+          "html": "<button id=\"mahjong-tile-40\" type=\"button\" tabindex=\"-1\" data-face=\"characters-8\" data-tile-id=\"tile-40\" class=\"mahjong-tile mahjong...\" aria-label=\"Eight Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 50%; top: 39.1...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-45"
+          ],
+          "html": "<button id=\"mahjong-tile-45\" type=\"button\" tabindex=\"-1\" data-face=\"characters-7\" data-tile-id=\"tile-45\" class=\"mahjong-tile mahjong...\" aria-label=\"Seven Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 40.9896%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-51"
+          ],
+          "html": "<button id=\"mahjong-tile-51\" type=\"button\" tabindex=\"-1\" data-face=\"characters-1\" data-tile-id=\"tile-51\" class=\"mahjong-tile mahjong...\" aria-label=\"One Character, free\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 72.2396%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-54"
+          ],
+          "html": "<button id=\"mahjong-tile-54\" type=\"button\" tabindex=\"-1\" data-face=\"characters-3\" data-tile-id=\"tile-54\" class=\"mahjong-tile mahjong...\" aria-label=\"Three Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 42.1875%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-57"
+          ],
+          "html": "<button id=\"mahjong-tile-57\" type=\"button\" tabindex=\"-1\" data-face=\"characters-5\" data-tile-id=\"tile-57\" class=\"mahjong-tile mahjong...\" aria-label=\"Five Characters, blo...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 26.5625%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-61"
+          ],
+          "html": "<button id=\"mahjong-tile-61\" type=\"button\" tabindex=\"-1\" data-face=\"characters-3\" data-tile-id=\"tile-61\" class=\"mahjong-tile mahjong...\" aria-label=\"Three Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 86.4583%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-63"
+          ],
+          "html": "<button id=\"mahjong-tile-63\" type=\"button\" tabindex=\"-1\" data-face=\"characters-5\" data-tile-id=\"tile-63\" class=\"mahjong-tile mahjong...\" aria-label=\"Five Characters, blo...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 34.375%; top: ...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-71"
+          ],
+          "html": "<button id=\"mahjong-tile-71\" type=\"button\" tabindex=\"-1\" data-face=\"characters-7\" data-tile-id=\"tile-71\" class=\"mahjong-tile mahjong...\" aria-label=\"Seven Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 47.3958%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-76"
+          ],
+          "html": "<button id=\"mahjong-tile-76\" type=\"button\" tabindex=\"-1\" data-face=\"characters-4\" data-tile-id=\"tile-76\" class=\"mahjong-tile mahjong...\" aria-label=\"Four Characters, fre...\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 35.7812%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-78"
+          ],
+          "html": "<button id=\"mahjong-tile-78\" type=\"button\" tabindex=\"-1\" data-face=\"characters-9\" data-tile-id=\"tile-78\" class=\"mahjong-tile mahjong...\" aria-label=\"Nine Characters, fre...\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 26.5625%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-82"
+          ],
+          "html": "<button id=\"mahjong-tile-82\" type=\"button\" tabindex=\"-1\" data-face=\"characters-7\" data-tile-id=\"tile-82\" class=\"mahjong-tile mahjong...\" aria-label=\"Seven Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 56.6146%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-83"
+          ],
+          "html": "<button id=\"mahjong-tile-83\" type=\"button\" tabindex=\"-1\" data-face=\"characters-2\" data-tile-id=\"tile-83\" class=\"mahjong-tile mahjong...\" aria-label=\"Two Characters, bloc...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 21.3542%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-85"
+          ],
+          "html": "<button id=\"mahjong-tile-85\" type=\"button\" tabindex=\"-1\" data-face=\"characters-3\" data-tile-id=\"tile-85\" class=\"mahjong-tile mahjong...\" aria-label=\"Three Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 8.33333%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-91"
+          ],
+          "html": "<button id=\"mahjong-tile-91\" type=\"button\" tabindex=\"-1\" data-face=\"characters-9\" data-tile-id=\"tile-91\" class=\"mahjong-tile mahjong...\" aria-label=\"Nine Characters, blo...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 68.2292%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-93"
+          ],
+          "html": "<button id=\"mahjong-tile-93\" type=\"button\" tabindex=\"-1\" data-face=\"characters-8\" data-tile-id=\"tile-93\" class=\"mahjong-tile mahjong...\" aria-label=\"Eight Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 52.6042%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-94"
+          ],
+          "html": "<button id=\"mahjong-tile-94\" type=\"button\" tabindex=\"-1\" data-face=\"characters-1\" data-tile-id=\"tile-94\" class=\"mahjong-tile mahjong...\" aria-label=\"One Character, block...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 26.5625%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-97"
+          ],
+          "html": "<button id=\"mahjong-tile-97\" type=\"button\" tabindex=\"-1\" data-face=\"characters-3\" data-tile-id=\"tile-97\" class=\"mahjong-tile mahjong...\" aria-label=\"Three Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 57.8125%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-104"
+          ],
+          "html": "<button id=\"mahjong-tile-104\" type=\"button\" tabindex=\"-1\" data-face=\"characters-5\" data-tile-id=\"tile-104\" class=\"mahjong-tile mahjong...\" aria-label=\"Five Characters, fre...\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 73.4375%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-110"
+          ],
+          "html": "<button id=\"mahjong-tile-110\" type=\"button\" tabindex=\"-1\" data-face=\"characters-2\" data-tile-id=\"tile-110\" class=\"mahjong-tile mahjong...\" aria-label=\"Two Characters, bloc...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 26.5625%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-115"
+          ],
+          "html": "<button id=\"mahjong-tile-115\" type=\"button\" tabindex=\"-1\" data-face=\"characters-4\" data-tile-id=\"tile-115\" class=\"mahjong-tile mahjong...\" aria-label=\"Four Characters, blo...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 67.0312%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-116"
+          ],
+          "html": "<button id=\"mahjong-tile-116\" type=\"button\" tabindex=\"-1\" data-face=\"characters-4\" data-tile-id=\"tile-116\" class=\"mahjong-tile mahjong...\" aria-label=\"Four Characters, blo...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 68.2292%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-120"
+          ],
+          "html": "<button id=\"mahjong-tile-120\" type=\"button\" tabindex=\"-1\" data-face=\"characters-6\" data-tile-id=\"tile-120\" class=\"mahjong-tile mahjong...\" aria-label=\"Six Characters, bloc...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 36.9792%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-125"
+          ],
+          "html": "<button id=\"mahjong-tile-125\" type=\"button\" tabindex=\"-1\" data-face=\"characters-8\" data-tile-id=\"tile-125\" class=\"mahjong-tile mahjong...\" aria-label=\"Eight Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 18.75%; top: 3...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-127"
+          ],
+          "html": "<button id=\"mahjong-tile-127\" type=\"button\" tabindex=\"-1\" data-face=\"characters-9\" data-tile-id=\"tile-127\" class=\"mahjong-tile mahjong...\" aria-label=\"Nine Characters, fre...\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 68.2292%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-135"
+          ],
+          "html": "<button id=\"mahjong-tile-135\" type=\"button\" tabindex=\"-1\" data-face=\"characters-7\" data-tile-id=\"tile-135\" class=\"mahjong-tile mahjong...\" aria-label=\"Seven Characters, bl...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 56.6146%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-139"
+          ],
+          "html": "<button id=\"mahjong-tile-139\" type=\"button\" tabindex=\"-1\" data-face=\"characters-1\" data-tile-id=\"tile-139\" class=\"mahjong-tile mahjong...\" aria-label=\"One Character, block...\" aria-pressed=\"false\" aria-disabled=\"true\" style=\"left: 18.75%; top: 5...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "#mahjong-tile-141"
+          ],
+          "html": "<button id=\"mahjong-tile-141\" type=\"button\" tabindex=\"-1\" data-face=\"characters-2\" data-tile-id=\"tile-141\" class=\"mahjong-tile mahjong...\" aria-label=\"Two Characters, free\" aria-pressed=\"false\" aria-disabled=\"false\" style=\"left: 73.4375%; top:...\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ]
+    },
+    {
+      "path": "/discover/",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".zp-feature-art"
+          ],
+          "html": "<a class=\"zp-feature-art\" href=\"/discover/sudoku-first-move/\" aria-label=\"One square. Three checks. Find your first Sudoku move\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ]
+    },
+    {
+      "path": "/collections/",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "li[data-reward-object=\"twilight-felt\"] > .zp-reward-inspect"
+          ],
+          "html": "<button type=\"button\" class=\"zp-reward-inspect\" aria-label=\"Preview Twilight cloth. To collect\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "li[data-reward-object=\"wine-velvet\"] > .zp-reward-inspect"
+          ],
+          "html": "<button type=\"button\" class=\"zp-reward-inspect\" aria-label=\"Preview Claret velvet. To collect\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "li[data-reward-object=\"bamboo-table\"] > .zp-reward-inspect"
+          ],
+          "html": "<button type=\"button\" class=\"zp-reward-inspect\" aria-label=\"Preview Bamboo study. To collect\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "li[data-reward-object=\"porcelain-table\"] > .zp-reward-inspect"
+          ],
+          "html": "<button type=\"button\" class=\"zp-reward-inspect\" aria-label=\"Preview Porcelain room. To collect\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "li[data-reward-object=\"botanical-paper\"] > .zp-reward-inspect"
+          ],
+          "html": "<button type=\"button\" class=\"zp-reward-inspect\" aria-label=\"Preview Botanical paper. To collect\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": [
+            "li[data-reward-object=\"blueprint-paper\"] > .zp-reward-inspect"
+          ],
+          "html": "<button type=\"button\" class=\"zp-reward-inspect\" aria-label=\"Preview The Architect. To collect\">",
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ]
+    }
+  ]
+}

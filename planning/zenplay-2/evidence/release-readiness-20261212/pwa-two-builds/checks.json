@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-12T02:48:09.481Z",
+  "infrastructure": "Two actual local Vite builds on a single loopback origin; isolated desktop Edge, not physical installed PWA or hosted CDN",
+  "entries": {
+    "a": "/assets/index-QSv1hezG.js",
+    "b": "/assets/index--0jQwrlW.js"
+  },
+  "checks": [
+    "Different hashed entry and HTML precache revisions install; active hand stays on A without reload",
+    "Later keeps build A active while build B waits",
+    "Explicit update loads the new hashed app entry and retains the exact saved hand/local storage",
+    "Updated B Home and Solitaire reopen offline with the retained hand and no runtime exceptions"
+  ],
+  "passed": true,
+  "deployment": false,
+  "screenshots": 0
+}

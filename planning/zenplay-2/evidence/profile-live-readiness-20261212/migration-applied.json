@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-12T05:35:56.507Z",
+  "migration": "20261212110000_profile_checkout_reservation.sql",
+  "applied": true,
+  "before": {
+    "reservationInstalled": false,
+    "newOfferRows": 0,
+    "livePayments": 0,
+    "unfinishedProfilePayments": 0
+  },
+  "after": {
+    "reservationInstalled": true,
+    "newOfferRows": 1,
+    "livePayments": 0,
+    "unfinishedProfilePayments": 0
+  },
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "mode": "Explicitly approved single migration"
+}

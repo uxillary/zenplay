@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-12T04:38:52.797Z",
+  "results": [
+    {
+      "profile": "zenplay-zp01-nygRDy",
+      "result": "unavailable"
+    },
+    {
+      "profile": "zenplay-zp01-jXDKB0",
+      "result": "unavailable"
+    }
+  ],
+  "method": "Browser.close on exact orphaned test-profile debug endpoints; no profile files deleted"
+}

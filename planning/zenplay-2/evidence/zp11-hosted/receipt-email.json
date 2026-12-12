@@ -1,0 +1,41 @@
+{
+  "checkedOn": "2026-12-11",
+  "stripeAccountId": "acct_1UbiSV6tBu6ZlnOP",
+  "livemode": false,
+  "paymentId": "e406ed76-464e-4502-9f16-9fd816ae1dce",
+  "paymentIntentId": "pi_3UldDN6tBu6ZlnOP0jnWQHIE",
+  "chargeId": "ch_3UldDN6tBu6ZlnOP0kJL4Qo1",
+  "amountMinor": 200,
+  "currency": "GBP",
+  "receiptNumber": "1075-8675",
+  "recipient": "Owner-provided Proton inbox; address omitted from repository evidence",
+  "manualSend": {
+    "authorisedByOwner": true,
+    "dashboardReceiptHistory": "Payment receipt sent, 11 Dec 23:33",
+    "sendRecorded": true,
+    "inboxConfirmed": true,
+    "inboxStatus": "Owner confirmed: Received — receipt opens correctly"
+  },
+  "hostedReceipt": {
+    "openedSuccessfully": true,
+    "title": "TEST - Your Uxillary receipt #1075-8675",
+    "item": "ZenPlay support test × 1",
+    "amountCorrect": true,
+    "paymentMethod": "Stripe test Visa ending 4242",
+    "displayedBusiness": "Uxillary",
+    "displayedWebsite": "adamj.link",
+    "displayedSupportEmail": "support@adamj.link",
+    "supportTelephonePresent": true,
+    "zenplaySellerApproved": true
+  },
+  "automaticEmails": {
+    "testPaymentsAutomaticallyEmailed": false,
+    "settingsState": "Customer emails settings are hidden in test mode because they affect the live integration",
+    "liveSettingsChanged": false,
+    "source": "https://docs.stripe.com/receipts"
+  },
+  "liveCheckoutEnabled": false,
+  "newChargeCreated": false,
+  "sellerSupportConfigurationChanged": false,
+  "sellerSupportEvidence": "seller-support.json"
+}

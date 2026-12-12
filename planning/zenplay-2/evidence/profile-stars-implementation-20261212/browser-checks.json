@@ -1,0 +1,13 @@
+{
+  "mode": "Local loopback, real SDK/checkout/read/signed-webhook handlers; no remote provider",
+  "checks": [
+    "Forged return, local count and appearance previews never grant a profile badge",
+    "£2 checkout grants exactly one star; cancellation resumes the same order and duplicate success is idempotent",
+    "Already-owned stars remain repeatable; concurrent second-purchase requests share one checkout",
+    "Signed fixture events evolve to Nova at 10; 32px badge hides/restores without losing ownership",
+    "Refund removes exactly its one star and reduces the badge stage; late success cannot restore it",
+    "Offline/sign-out clears badge; reconnect and fresh sign-in restore only the authenticated account; local canary preserved",
+    "320/390/768/1440 reflow, dark text colour and reduced motion passed; no uncaught browser exceptions"
+  ],
+  "screenshots": 2
+}

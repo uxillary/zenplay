@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-12T02:47:58.143Z",
+  "checks": [
+    "Public build exposes local progress/export and no deferred cloud-save controls",
+    "Guest/local profile can export progress without account tokens or commercial credentials",
+    "Public checkout remains disabled",
+    "No continuity API requests or runtime exceptions during free-profile/support/game navigation"
+  ],
+  "screenshots": 3,
+  "cloudSaveSyncReleased": false,
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false
+}

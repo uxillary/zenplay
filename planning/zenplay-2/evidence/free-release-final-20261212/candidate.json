@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-12T04:09:18.958Z",
+  "stage": "C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\node_modules\\.tmp\\zenplay-privacy-deployment-20261212",
+  "baseCommit": "7ba88b755256d42027a698c549396a7f0cbeea9f",
+  "sourceSha256": {
+    "src/components/GameShell.tsx": "16bc7f8bf210a3475a28af3364629f9dc54e1d54c86feb9e239c437a79543504",
+    "src/components/AudioControls.tsx": "cbf4c703cd89ccdf30387c6be224b9f728a4c4f7b99c07b94aed1f3758ab1e25",
+    "src/components/DailyPlay.tsx": "b287253792fffbb4df4f80b2d46284401dee2e04d73337ec903170082054a306",
+    "src/components/DailyTable.tsx": "2d82bc369ddf2ba86b1fab6643c508740fac3bc416b443c86f11e3b6043587a5",
+    "src/styles/daily.css": "a86c8a05df96fa1738121bc12d9173f8d6bb1d6550ba6d82ca12910de052198e",
+    "src/app/App.tsx": "b75f4ccfd070b0ff23c417992f665ee50a1dc5fa2191b841c75a35dfa04e941e",
+    "src/editorial/Editorial.tsx": "f3e1b48ac6aa8f186c318ed99cb495c9e2c1f801cde937d1ad57094761723519",
+    "src/seo/render.test.ts": "5e05f617cc0379f9cb05b35de6566357f43c8280b9564836cfc0877907dc75c5",
+    "scripts/verify-atmospheres.mjs": "e20a7e3b4a9c8179cc545088648db9367c16bbebe7d6a12a2d179cfb5ceacd6c",
+    "scripts/verify-audio.mjs": "f83ac7e4152e0832219e98571d5c68a02322581f0ebdbb5769d26faddb88b48c",
+    "scripts/verify-daily-accessibility.mjs": "b6a23918be70f1dfd7a993b7870522ba87907f3ec3d16d3b033be89a861fa71d",
+    "scripts/verify-gameplay.mjs": "3bcbaf6943d2ce0066492b038e931264826b4eb3b4b31bbe0b12ac722dce634c",
+    "scripts/verify-puzzles.mjs": "46fb06026fa82b631046cb23242f67038471fe1fbccb668e338252cbb4e3b14b",
+    "scripts/verify-remaining-games.mjs": "ef126a2297f99957d8deca56176c875b467c92ccafd4a22b8a20d0f423c54395",
+    "scripts/verify-rewards.mjs": "91ac7fae245104f20fb2d8b784be010b1f3bf01467ea97b3db53b17bd60a4c00",
+    "scripts/verify-seo-browser.mjs": "75508f9c26ff1bfd511b316dc9b6db211975b0367a95b2544d30a0abb471fd77",
+    "scripts/verify-free-accessibility.mjs": "791f6a8bc1ba13800d9eb1f1fc71e33d0eee6f2d597198a5b938cf009bbc6a91",
+    "planning/zenplay-2/tools/browser.mjs": "8dceda3b692241258694bdf82bcd299c2c9d6dfb91ad4e80c78325ab78f517da"
+  },
+  "parentSourceManifests": [
+    "../privacy-deployment-20261212/candidate.json",
+    "../indexing-release-20261212/candidate.json"
+  ],
+  "rollbackDeployment": "57cf180e-e6fb-4d7a-bd6e-177a748059f4",
+  "liveCheckoutEnabled": false,
+  "indexingEnabled": true,
+  "cloudSaveSyncReleased": false,
+  "paidServicesAdded": false,
+  "productionMigrationsApplied": false
+}

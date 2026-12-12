@@ -1,0 +1,13 @@
+{
+  "mode": "Loopback real handlers; separate hosted Stripe verification recorded independently",
+  "checks": [
+    "Forged checkout return and local equip preference cannot unlock frame",
+    "UK/adult declarations required; cancellation grants nothing",
+    "Signed webhook grants ownership; equip survives reload without changing local game canary",
+    "Unequip preserves ownership; offline hides frame and reconnect verifies it again",
+    "Different account isolated; same account restores in independent browser and equips per device",
+    "Signed refund removes equipping permission in both browsers, despite stored selection",
+    "Responsive layout fits; sign-out removes verified ownership"
+  ],
+  "screenshots": 3
+}

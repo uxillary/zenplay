@@ -44,6 +44,7 @@ main:has(.zp-daily) { background: var(--zp-brand-paper); padding: 0; overflow: v
 .zp-daily-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); border-block: 1px solid var(--zp-brand-rule); }
 .zp-daily-days button { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 78px; padding: 12px 4px; font-size: .875rem; }
 .zp-daily-days button small { font-size: .625rem; line-height: 1.4; }.zp-daily-days button[aria-current] { background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); }
+.zp-daily-days button[aria-current] .zp-calendar-weekday { color: inherit; }
 .zp-daily-days button:disabled { opacity: .5; }.zp-daily-days button:not(:disabled) { cursor: pointer; }
 .zp-daily-archive form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 22px; font-size: .8125rem; }
 .zp-daily-archive input,.zp-daily-archive form button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--zp-brand-rule); background: var(--zp-brand-panel); border-radius: 4px; }

@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# Generated source recovery copy; included by the encrypted backup's source walk.
+/scripts/backup/recovery/deployed-free-release.json
 /supabase/.temp/
 *.local
 .env

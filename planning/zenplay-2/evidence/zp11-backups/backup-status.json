@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-12T02:25:17.905Z",
+  "status": "complete",
+  "backup": "zenplay-20261212T022515021Z-49292986",
+  "primary": "C:\\Users\\trigg\\AppData\\Local\\ZenPlayBackup\\Backups",
+  "secondary": "E:\\ZenPlayBackups",
+  "external": {
+    "status": "verified",
+    "copies": 4
+  },
+  "encrypted": true,
+  "project": "lwdgvjyodnzmfcdrpsbl",
+  "liveCheckoutEnabled": false,
+  "paidServices": false
+}
