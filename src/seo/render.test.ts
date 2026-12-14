@@ -74,7 +74,21 @@ test('the client boundary produces exactly the same first-render markup as the s
 test('all eight game pages put real teaching and related links inside a closed native disclosure', () => {
   for (const { path, navigation } of pageRoutes.filter(route => route.navigation.screen === 'game')) {
     const html = renderDocument(template, path)
-    const help = html.match(/<details\b[^>]*>([\s\S]*?)<\/details>/)
+    // Install help can contain its own disclosure; match the entire outer panel.
+    const opening = /<details\b[^>]*>/.exec(html)
+    let help: [string, string] | null = null
+    if (opening) {
+      const tags = /<\/?details\b[^>]*>/g
+      tags.lastIndex = opening.index + opening[0].length
+      let depth = 1
+      for (let tag = tags.exec(html); tag; tag = tags.exec(html)) {
+        depth += tag[0].startsWith('</') ? -1 : 1
+        if (depth === 0) {
+          help = [html.slice(opening.index, tags.lastIndex), html.slice(opening.index + opening[0].length, tag.index)]
+          break
+        }
+      }
+    }
     assert.ok(help, path)
     assert.doesNotMatch(help[0].slice(0, help[0].indexOf('>')), /\bopen\b/)
     assert.match(help[1], /<summary[^>]*aria-label="Help &amp; rules"/)

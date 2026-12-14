@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-14T19:16:24.764Z",
+  "deploymentId": "f2f0262d-331e-4bde-9c31-ef8a77c9e698",
+  "checkoutAvailable": true,
+  "profileHttpStatus": 200,
+  "qualifiedOffers": [
+    {
+      "id": "profile_star_2_gbp",
+      "amount_minor": 200,
+      "currency": "GBP"
+    }
+  ],
+  "checkoutRequests": 0,
+  "purchasesMadeByAssistant": 0
+}

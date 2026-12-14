@@ -15,7 +15,7 @@ const server=await preview({preview:{host:'127.0.0.1',port:0}})
 const origin=`http://127.0.0.1:${server.httpServer.address().port}`
 const browser=await openBrowser()
 const {navigate,evaluate,waitFor,click,clickText,viewport,send}=browser
-const output=new URL('../planning/zenplay-2/evidence/zp07c/',import.meta.url)
+const output=new URL(process.env.ZENPLAY_COLLECTION_EVIDENCE || '../planning/zenplay-2/evidence/zp07c/',import.meta.url)
 await mkdir(output,{recursive:true})
 const checks=[],layouts=[],captures=[]
 await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.__RealDate=Date;window.Date=class extends window.__RealDate{constructor(...args){super(...(args.length?args:['2026-12-14T12:00:00Z']))}static now(){return new window.__RealDate('2026-12-14T12:00:00Z').getTime()}}`})
@@ -92,7 +92,7 @@ try {
   for(const width of [320,390,768,1440])await layout(width)
   for(const scale of [1.25,2,4])await layout(320,scale)
   await evaluate(`document.documentElement.style.setProperty('--zen-ui-scale','1')`)
-  await clickText('Display',true);await waitFor(`location.pathname==='/settings/'`);await clickText('Dark',true)
+  await click('.zp-site-menu>summary',true);await click('.zp-site-menu a[href="/settings/"]',true);await waitFor(`location.pathname==='/settings/'`);await clickText('Dark',true)
   await navigate(`${origin}/achievements/`);await ready();await viewport(390,844)
   await click('[data-achievement="personal-best-first"]',true);await waitFor(`!!document.querySelector('dialog:modal')`)
   await capture('cabinet-phone-detail.png')

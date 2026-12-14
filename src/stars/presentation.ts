@@ -32,5 +32,5 @@ export const lightMarks = (count: number) => {
   // Main forms remain the landmarks; each intervening star adds one visible mark.
   return { filled: current && next ? count - current.minimum : 0, slots: current && next ? next.minimum - current.minimum - 1 : 0, next }
 }
-export const chapterComplete = (count: number, chapter: number) => validStarCount(count) && chapter >= 0 && chapter < 4 && count >= starStages[chapter * 5 + 4].minimum
+export const chapterComplete = (count: number, chapter: number) => validStarCount(count) && Number.isInteger(chapter) && chapter >= 0 && chapter < 4 && count >= starStages[chapter * 5 + 4].minimum
 export const chapterDescriptions = ['Warm beginnings and garden colours.', 'Rich gems and quiet moonlight.', 'Colour, twilight and northern light.', 'Your own little corner of the cosmos.']

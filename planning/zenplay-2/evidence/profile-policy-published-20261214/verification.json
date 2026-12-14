@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-14T17:16:20.902Z",
+  "deploymentId": "dc0cebe9-c2da-4dba-bcfe-261b3c577413",
+  "candidateSha256": "62de69558bf6be8fb630e291a871783f77ca94987101c567dfdf1053c1cca3ab",
+  "publicOrigin": "https://playadfree.games",
+  "pagesMatchReviewedArtifacts": true,
+  "browserScenarioGroups": 6,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "checkoutRequests": 0,
+  "reviewCheckoutLocked": true,
+  "liveCheckoutEnabled": false,
+  "livePaymentRows": 0,
+  "financialCountsBefore": {
+    "payments": 18,
+    "events": 47,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  },
+  "financialCountsAfter": {
+    "payments": 18,
+    "events": 47,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  },
+  "actualPublicTermsDownloadMatched": true,
+  "actualPublicOfflineReopen": true,
+  "existingUserUpdatePromptVerifiedViaCua": true,
+  "newPhoneWidthCaptures": 2,
+  "accepted392UnitAndEightSolitaireChecksReused": true,
+  "postBackup": "zenplay-20261214T171446634Z-f11f49f5",
+  "externalBackupCopies": 7,
+  "backupQuery51TableRegressionPassed": true,
+  "noBackendDeployment": true,
+  "noMigration": true,
+  "noNewProviderPurchase": true,
+  "noGitPush": true,
+  "physicalPhoneAcceptance": "pending owner"
+}

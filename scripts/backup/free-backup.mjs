@@ -68,10 +68,10 @@ const sourceEnv=config=>{
   return env
 }
 const quote=name=>'"'+name.replaceAll('"','""')+'"'
-export const fingerprintsSql=tables=>`select jsonb_build_object(${tables.map(t=>{
+export const fingerprintsSql=tables=>tables.length===0?"select '{}'::jsonb;":`select jsonb_object_agg(name,facts) from (${tables.map(t=>{
   const name=`${t.schema}.${t.name}`
-  return `'${name}',(select jsonb_build_object('rows',count(*),'digest',md5(coalesce(string_agg(row_to_json(x)::text,'' order by row_to_json(x)::text collate "C"),''))) from ${quote(t.schema)}.${quote(t.name)} x)`
-}).join(',')});`
+  return `select '${name.replaceAll("'","''")}'::text as name,(select jsonb_build_object('rows',count(*),'digest',md5(coalesce(string_agg(row_to_json(x)::text,'' order by row_to_json(x)::text collate "C"),''))) from ${quote(t.schema)}.${quote(t.name)} x) as facts`
+}).join(' union all ')}) snapshot_facts;`
 const getSnapshot=async(config,env)=>{
   const child=spawn(tool(config,'psql'),['-X','-qAt','-v','ON_ERROR_STOP=1'],{cwd:repo,windowsHide:true,env,stdio:['pipe','pipe','pipe']})
   child.stderr.resume()
@@ -173,7 +173,9 @@ export async function backup(){
     const files={}
     for(const dir of ['src','supabase','scripts'])await copyTree(join(repo,dir),files)
     for(const name of ['package.json','package-lock.json','vite.config.ts','planning/zenplay-2/payment-verification-target.json','planning/zenplay-2/ZP11-BACKUP-RECOVERY.md','planning/zenplay-2/ZP11-RETENTION.md','planning/zenplay-2/ZP11-PAYMENT-ELIGIBILITY.md'])files[name]=(await readFile(join(repo,name))).toString('base64')
-    const metadata={project,createdAt:new Date().toISOString(),tables,fingerprints,provider,liveCheckoutEnabled:false,scope:'Logical application/Auth/Storage metadata and migration history; provider services/settings/secrets are not a running Supabase platform'}
+    const liveCheckoutEnabled=JSON.parse(sql(config,env,transaction('select to_json(checkout_enabled) from public.commerce_live_control where singleton;')))
+    if(typeof liveCheckoutEnabled!=='boolean')throw Error('Cannot record checkout state in the backup snapshot')
+    const metadata={project,createdAt:new Date().toISOString(),tables,fingerprints,provider,liveCheckoutEnabled,scope:'Logical application/Auth/Storage metadata and migration history; provider services/settings/secrets are not a running Supabase platform'}
     await encrypt(config,JSON.stringify(metadata),join(stage,'metadata.json.age'))
     await encrypt(config,JSON.stringify({files,secretRecovery:'Reissue provider API/webhook keys and configure server-only test secrets. Local CLI credentials and dotenv files are excluded.'}),join(stage,'configuration.json.age'))
     const manifest={format:'zenplay-age-v1',project,createdAt:metadata.createdAt,recipient:config.recipient,files:{}}
@@ -184,7 +186,7 @@ export async function backup(){
     const name=`zenplay-${metadata.createdAt.replaceAll(/[-:.]/g,'')}-${randomUUID().slice(0,8)}`
     const destination=join(config.primary,name);await rename(stage,destination)
     const external=await mirror(config);await rotate(config.primary)
-    const report={at:new Date().toISOString(),status:external.status==='verified'?'complete':'local-complete-external-pending',backup:name,primary:config.primary,secondary:config.secondary,external,encrypted:true,project,liveCheckoutEnabled:false,paidServices:false}
+    const report={at:new Date().toISOString(),status:external.status==='verified'?'complete':'local-complete-external-pending',backup:name,primary:config.primary,secondary:config.secondary,external,encrypted:true,project,liveCheckoutEnabled,paidServices:false}
     await writeFile(join(root,'last-backup.json'),JSON.stringify(report,null,2)+'\n')
     await writeFile(join(root,'last-run.json'),JSON.stringify(report,null,2)+'\n')
     await rm(join(root,'last-backup-error.json'),{force:true})

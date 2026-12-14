@@ -1,5 +1,12 @@
 # Profile star collection experience
 
+**Hosted follow-up complete, 14 December:** owner separately approved the exact
+v2 migration, six frozen payment functions and one £10 Stripe TEST purchase/refunds.
+[Hosted results and remaining release gates](STAR-COLLECTION-HOSTED-20261214.md).
+Five → four → zero ownership, confirmation Save, account isolation, signed replay
+and historical preservation passed. Test purchases are closed again; real payments
+and public UI publication remain OFF. The local delivery below is historical.
+
 Owner requested all the collection improvements on 14 December. This is local
 implementation and review evidence, not a live launch or a hosted acceptance claim.
 

@@ -1,8 +1,10 @@
+/// <reference types="vite/client" />
 const privacyUpdated = '14 December 2026'
 
 const sections = [
   ['local-play', 'Your games and device'],
   ['accounts', 'Optional accounts'],
+  ['collection-showcases', 'Public collection showcases'],
   ['support', 'Contacting us'],
   ['providers', 'Providers and transfers'],
   ['retention', 'How long we keep information'],
@@ -10,10 +12,7 @@ const sections = [
 ] as const
 
 export const PrivacyPage = () => <article className="zp-privacy" aria-labelledby="privacy-title">
-  <header className="zp-privacy-header">
-    <a href="/" className="zp-brand" aria-label="ZenPlay home"><span aria-hidden="true">♠</span> ZenPlay</a>
-    <a href="/">Back to Games <span aria-hidden="true">↗</span></a>
-  </header>
+
   <div className="zp-privacy-intro">
     <p className="zp-eyebrow">Your information · Your choices</p>
     <h1 id="privacy-title" data-screen-heading tabIndex={-1}>Privacy notice</h1>
@@ -51,6 +50,12 @@ export const PrivacyPage = () => <article className="zp-privacy" aria-labelledby
       <p>If online accounts are offered and you choose one, Supabase processes your email address, account identifier, sign-in/security information and related timestamps to send sign-in codes and maintain your account. Browser storage keeps the session until you sign out or it expires. Never share a sign-in code or session token.</p>
       <p>Connecting a private profile sends its display name, favourite game and profile timestamps to your account. It is not a public player directory. You can use a nickname; do not enter someone else’s private information. Signing in alone does not connect progress. Choose Connect this progress to synchronise supported ordinary and Daily saves, Daily completions, achievements, progression, earned cosmetics, favourites, supported appearance/audio choices and genuine play statistics. Conflicting saves require your choice and both alternatives are retained. Earned ownership records are not proof of purchase; commercial entitlements are separate. Shared devices use separate account workspaces. Signing out stops sync and leaves local play available.</p>
       <p>We use this information to provide the optional account/profile service you request, on the basis of performing that service contract or taking steps at your request. We use proportionate security information for our legitimate interests in protecting accounts and preventing misuse. Declining an account does not stop free play.</p>
+    </section>
+    <section id="collection-showcases" aria-labelledby="privacy-showcase-title">
+      <h2 id="privacy-showcase-title">Optional public collection showcases</h2>
+      {import.meta.env.VITE_PUBLIC_SHOWCASES_ENABLED !== 'true' ? <p>Public sharing is not enabled in this build. A local visitor preview does not publish your collection.</p> : null}
+      <p>A showcase is separate from your private account. Publishing requires you to choose a public display name, select what to share and explicitly confirm. Anyone with its link can view that name and the selected, currently verified star appearance and purchased collections. Email addresses, account identifiers, order details, spending, saved games and private settings are excluded. Search indexing is disabled, and there is no public player directory.</p>
+      <p>You can make your showcase private in Profile. This stops future public lookups; it cannot remove copies someone already kept. Account deletion removes the active showcase. The service retains your showcase settings, account link and versioned publication confirmation while the account exists, including when the showcase is private.</p>
     </section>
     <section id="support" aria-labelledby="privacy-support-title">
       <h2 id="privacy-support-title">Contacting us</h2>
@@ -109,5 +114,5 @@ export const PrivacyPage = () => <article className="zp-privacy" aria-labelledby
       <p>We will update this page when our practices change and revise the date above. Material changes, including any future cloud saves or live purchases, will be explained before the changed feature is offered.</p>
     </section>
   </div>
-  <footer className="zp-privacy-footer"><a href="/">Back to the games room →</a><a href="mailto:support@adamj.link">Contact us</a></footer>
+  <footer className="zp-privacy-footer"><a href="/">Back to Games →</a><a href="mailto:support@adamj.link">Contact us</a></footer>
 </article>

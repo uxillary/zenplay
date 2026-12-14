@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-14T18:40:27.723Z",
+  "inventory": {
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": true,
+      "contract_delivery_ready": true
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": true,
+      "live_terms_version": "profile-stars-live-gbp2-20261214-v2"
+    },
+    "offers": [
+      {
+        "id": "collection_english_garden_gbp",
+        "amount_minor": 400,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "collection_pilot_gbp",
+        "amount_minor": 299,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "profile_meadow_2_gbp",
+        "amount_minor": 200,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "profile_meadow_gbp",
+        "amount_minor": 199,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "profile_star_2_gbp",
+        "amount_minor": 200,
+        "currency": "GBP",
+        "live_qualified": true,
+        "live_terms_version": "profile-stars-live-gbp2-20261214-v2"
+      },
+      {
+        "id": "support_10_gbp",
+        "amount_minor": 1000,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "support_2_gbp",
+        "amount_minor": 200,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "support_5_gbp",
+        "amount_minor": 500,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      }
+    ],
+    "payments": 18,
+    "events": 47,
+    "confirmations": 4,
+    "livePayments": 0
+  },
+  "disabledCheckoutStatus": 503,
+  "globalCheckoutOpened": false,
+  "planSha256": "3383043ea7d68878c0e4dbab33c96b9f58820a12674c15b3e7bb21249aaf4d91"
+}

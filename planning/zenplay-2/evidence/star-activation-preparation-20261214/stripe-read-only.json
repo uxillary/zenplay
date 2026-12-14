@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-14T18:06:00.752Z",
+  "product": {
+    "id": "prod_zenplay_profile_stars",
+    "object": "product",
+    "active": false,
+    "attributes": [],
+    "created": 1797224683,
+    "default_price": null,
+    "description": "One decorative profile star for the signed-in ZenPlay account. GBP 2 per star, one-time purchase. Cosmetic only; no gameplay benefits. Live checkout remains disabled.",
+    "images": [],
+    "livemode": true,
+    "marketing_features": [],
+    "metadata": {
+      "application": "zenplay",
+      "release_status": "staged_checkout_disabled",
+      "zenplay_product": "profile-stars"
+    },
+    "name": "ZenPlay profile star",
+    "package_dimensions": null,
+    "shippable": false,
+    "statement_descriptor": null,
+    "tax_code": null,
+    "tax_details": null,
+    "type": "service",
+    "unit_label": "star",
+    "updated": 1797224683,
+    "url": null
+  },
+  "price": {
+    "id": "price_1UmRRd6tBu6ZlnOPymrp3acX",
+    "object": "price",
+    "active": false,
+    "billing_scheme": "per_unit",
+    "created": 1797224705,
+    "currency": "gbp",
+    "custom_unit_amount": null,
+    "livemode": true,
+    "lookup_key": "zenplay_profile_star_gbp_200_v1",
+    "metadata": {
+      "application": "zenplay",
+      "release_status": "staged_checkout_disabled",
+      "zenplay_offer_id": "profile_star_2_gbp"
+    },
+    "nickname": "One profile star — GBP 2 — staged disabled",
+    "product": "prod_zenplay_profile_stars",
+    "recurring": null,
+    "tax_behavior": "unspecified",
+    "tiers_mode": null,
+    "transform_quantity": null,
+    "type": "one_time",
+    "unit_amount": 200,
+    "unit_amount_decimal": "200"
+  },
+  "webhook": {
+    "id": "we_1UljXx6tBu6ZlnOPP9Hv57zV",
+    "object": "webhook_endpoint",
+    "api_version": "2026-11-18.endive",
+    "application": null,
+    "created": 1797055961,
+    "description": "ZenPlay live infrastructure — staged disabled; checkout remains OFF",
+    "enabled_events": [
+      "checkout.session.completed",
+      "checkout.session.async_payment_succeeded",
+      "checkout.session.async_payment_failed",
+      "checkout.session.expired",
+      "payment_intent.amount_capturable_updated",
+      "payment_intent.canceled",
+      "payment_intent.succeeded",
+      "payment_intent.payment_failed",
+      "charge.refunded",
+      "charge.dispute.created",
+      "charge.dispute.closed"
+    ],
+    "livemode": true,
+    "metadata": {},
+    "status": "disabled",
+    "url": "https://lwdgvjyodnzmfcdrpsbl.supabase.co/functions/v1/stripe-profile-live-webhook"
+  },
+  "providerWrites": 0
+}

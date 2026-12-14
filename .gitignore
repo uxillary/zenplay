@@ -12,7 +12,7 @@ dist
 dist-ssr
 # Generated source recovery copy; included by the encrypted backup's source walk.
 /scripts/backup/recovery/deployed-free-release.json
-/supabase/.temp/
+**/supabase/.temp/
 *.local
 .env
 .env.*

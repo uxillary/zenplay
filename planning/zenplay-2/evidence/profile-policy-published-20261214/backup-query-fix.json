@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-14T17:14:49.102Z",
+  "problem": "PostgreSQL jsonb_build_object accepts at most 100 arguments; the old query failed beyond 50 tables",
+  "fix": "Aggregate per-table name/facts rows with jsonb_object_agg; row counts and digest format unchanged",
+  "validation": {
+    "loopbackOnly": true,
+    "syntheticTables": 51,
+    "legacyTwoTableJsonByteMatch": true,
+    "emptyInventoryPassed": true,
+    "productionDatabaseWritten": false
+  },
+  "scopedLintPassed": true,
+  "publicArtifactsChanged": false
+}

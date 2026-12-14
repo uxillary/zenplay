@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-14T17:06:51.807Z",
+  "candidateSha256": "62de69558bf6be8fb630e291a871783f77ca94987101c567dfdf1053c1cca3ab",
+  "currentDeployment": "70859f5b-363a-4ac2-8fd3-0855d6f29e10",
+  "sourceFiles": 99,
+  "artifactFiles": 408,
+  "before": {
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    },
+    "livePayments": 0,
+    "liveQualified": 0,
+    "payments": 18,
+    "events": 47
+  },
+  "accountSyncPreserved": true,
+  "analyticsOff": true,
+  "liveCheckoutOff": true,
+  "readOnly": true
+}

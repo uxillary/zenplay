@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-14T18:12:59.734Z",
+  "checks": [
+    "Final opening transaction rejects unstaged readiness and leaves checkout closed",
+    "Unrelated live-qualified offers block the star-only activation plan",
+    "Accepted policies/contract/star qualification can be staged while the database still refuses new live reservations",
+    "Exact final transaction opens only the approved star offer; five synthetic units reserve GBP 10 with v2 terms",
+    "Emergency stop closes reservations, preserves the synthetic financial row and prevents accidental repeat initial activation"
+  ],
+  "candidateSha256": "d4d80eb373a0d6e23f4a187076244e9c8a5dd0a73e8e970a29b2735b953559d7",
+  "stageSqlSha256": "af4a132cedc11e7cec18c28a6f2d6cab8105c12f0b503e015c589a1402836f51",
+  "openSqlSha256": "f1e8f548581fd9432f8af7c6c3ac51752e43148a59f7c8095edcf92a71c49c3a",
+  "closeSqlSha256": "e54c0f32215bfc8038f1abfcbfb49a3f5444aaf5ac4572c618ea2643e43c5b94",
+  "loopbackOnly": true,
+  "productionWritten": false,
+  "providerCalls": 0,
+  "temporaryClusterStoppedAndRemoved": true
+}

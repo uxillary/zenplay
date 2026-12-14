@@ -1,0 +1,72 @@
+{
+  "scope": "Optional profile stars only; GBP 2 each, quantity 1–25, UK adult payers",
+  "supabaseProject": "lwdgvjyodnzmfcdrpsbl",
+  "stripeAccount": "acct_1UbiSV6tBu6ZlnOP",
+  "product": "prod_zenplay_profile_stars",
+  "price": "price_1UmRRd6tBu6ZlnOPymrp3acX",
+  "webhook": "we_1UljXx6tBu6ZlnOPP9Hv57zV",
+  "candidateSha256": "d4d80eb373a0d6e23f4a187076244e9c8a5dd0a73e8e970a29b2735b953559d7",
+  "previousDeployment": "7fea5103-8068-43e5-aa1b-0425d7832326",
+  "termsVersion": "profile-stars-live-gbp2-20261214-v2",
+  "termsSha256": "d27b362e2b8810c8de5918e6c8c9b51ed9891ccd7af70bd83ec3824a9cc5353d",
+  "stageSqlSha256": "af4a132cedc11e7cec18c28a6f2d6cab8105c12f0b503e015c589a1402836f51",
+  "openSqlSha256": "f1e8f548581fd9432f8af7c6c3ac51752e43148a59f7c8095edcf92a71c49c3a",
+  "allActionsRequireFutureApproval": true,
+  "actionsExecuted": 0,
+  "providerRequestsAfterApproval": [
+    {
+      "operation": "PostWebhookEndpointsWebhookEndpoint",
+      "parameters": {
+        "id": "we_1UljXx6tBu6ZlnOPP9Hv57zV",
+        "disabled": false
+      },
+      "preserveUrlApiVersionAndEvents": true
+    },
+    {
+      "operation": "PostProductsId",
+      "parameters": {
+        "id": "prod_zenplay_profile_stars",
+        "active": true,
+        "description": "Decorative profile stars for the signed-in ZenPlay account. GBP 2 per star, one-time purchase. Cosmetic only; no gameplay benefits."
+      }
+    },
+    {
+      "operation": "PostPricesPrice",
+      "parameters": {
+        "id": "price_1UmRRd6tBu6ZlnOPymrp3acX",
+        "active": true
+      },
+      "preserveUnitAmountCurrencyTypeAndTaxSettings": true
+    }
+  ],
+  "orderedSteps": [
+    "Refresh exact baseline/provider/control checks and existing encrypted PC/E backup",
+    "Recheck stored restricted key server-side with the existing temporary read-only probe and remove it",
+    "Enable and verify only the dedicated live webhook configuration",
+    "Activate only the named product and GBP 200 one-time Price",
+    "Stage ZENPLAY_STAR_LIVE_ENABLED=true and stage-ready.sql while global checkout stays closed",
+    "Publish only the frozen activation artifacts; persist VITE_PROFILE_REVIEW_ONLY=false and preserve sync/showcases/indexing/analytics",
+    "Arm ZENPLAY_LIVE_CHECKOUT_ENABLED=true with database checkout still false; recheck readiness",
+    "Execute open-checkout.sql last after explicit activation approval",
+    "Observe first genuine order delivery; stop new checkout on uncertainty and preserve financial webhooks"
+  ],
+  "backupDestination": {
+    "primary": "C:/Users/trigg/AppData/Local/ZenPlayBackup/Backups",
+    "secondary": "E:/ZenPlayBackups",
+    "scope": "Existing encrypted account/progress/financial database and source/configuration recovery; no new destination"
+  },
+  "firstRealPaymentVerification": "Pending first separately authorised genuine purchase; no live payment or refund executed by this preparation",
+  "emergencyStop": "close-new-checkout.sql; retain financial webhook and all order/contract records",
+  "noNewMigrationsOrPaidServices": true,
+  "unchangedCommercialChoices": {
+    "unitMinor": 200,
+    "currency": "GBP",
+    "quantityMin": 1,
+    "quantityMax": 25,
+    "territory": "UK resident adult authorised payers",
+    "subscription": false,
+    "cancellationWaived": false,
+    "fullRefundDays": 14
+  },
+  "planSha256": "3383043ea7d68878c0e4dbab33c96b9f58820a12674c15b3e7bb21249aaf4d91"
+}

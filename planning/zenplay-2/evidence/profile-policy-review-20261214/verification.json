@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-14T17:00:51.118Z",
+  "candidateSha256": "62de69558bf6be8fb630e291a871783f77ca94987101c567dfdf1053c1cca3ab",
+  "unitTests": 392,
+  "finalTypecheckBuildSeoPassed": true,
+  "scopedLintPassed": true,
+  "browserScenarioGroups": 6,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "actualTermsDownloadMatched": true,
+  "offlineSolitaireReopenPassed": true,
+  "permanentSolitaireChecks": 8,
+  "checkoutRequests": 0,
+  "hostedBefore": {
+    "payments": 18,
+    "events": 47,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  },
+  "hostedAfter": {
+    "payments": 18,
+    "events": 47,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  },
+  "physicalPhoneTest": false,
+  "publicDeployment": false,
+  "lanHttpCheckedFromPc": true,
+  "reviewCheckoutLocked": true,
+  "seededAccountsInPreview": false
+}

@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-14T18:04:05.805Z",
+  "unitTests": 404,
+  "unit": "passed",
+  "typecheck": "passed",
+  "scopedLint": "passed",
+  "productionBuild": "passed",
+  "buildOutput": "node_modules/.tmp/star-workspace-production-20261214",
+  "browserScenarioGroups": 34,
+  "reviewScreenshots": 3,
+  "permanentSolitaireChecks": 8,
+  "financialHandlersChanged": false,
+  "remoteOperationsPerformed": false,
+  "physicalDeviceSessions": 0,
+  "realPlayerStudySessions": 0
+}

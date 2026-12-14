@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-14T18:38:23.466Z",
+  "id": "prod_zenplay_profile_stars",
+  "object": "product",
+  "active": true,
+  "attributes": [],
+  "created": 1797224683,
+  "default_price": null,
+  "description": "Decorative profile stars for the signed-in ZenPlay account. GBP 2 per star, one-time purchase. Cosmetic only; no gameplay benefits.",
+  "images": [],
+  "livemode": true,
+  "marketing_features": [],
+  "metadata": {
+    "application": "zenplay",
+    "release_status": "staged_checkout_disabled",
+    "zenplay_product": "profile-stars"
+  },
+  "name": "ZenPlay profile star",
+  "package_dimensions": null,
+  "shippable": false,
+  "statement_descriptor": null,
+  "tax_code": null,
+  "tax_details": null,
+  "type": "service",
+  "unit_label": "star",
+  "updated": 1797273503,
+  "url": null
+}

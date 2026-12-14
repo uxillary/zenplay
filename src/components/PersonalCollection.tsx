@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { CollectionNavigation } from './CollectionNavigation'
 import { gameCatalogue } from '../app/gameCatalogue'
-import { shouldHandleLinkClick, type AppNavigation } from '../app/navigation'
+import { type AppNavigation } from '../app/navigation'
 import { achievementCategory, achievementEvidence, achievementProgress, achievements, isAchievementEarned, type Achievement, type AchievementCategory } from '../progression/catalogue'
 import { collectionSummary, gameName, journalDate } from '../progression/journal'
 import { usePersonalProgress } from '../progression/usePersonalProgress'
@@ -25,9 +26,8 @@ export const PersonalCollection = ({ view, onNavigate, onReady }: Props) => {
   const detailRecord = detail ? data.record?.achievements[detail.id] : undefined
   const firstEarned = achievements.find(achievement => isAchievementEarned(data.record?.achievements[achievement.id])) ?? achievements[0]
   useEffect(() => { onReady?.() }, [onReady, view])
-  const navigate = (screen: 'home' | 'achievements' | 'journal' | 'collections' | 'settings') => onNavigate({ screen, gameId: null })
   return <div className={`zp-personal zp-personal--${view}`}>
-    <nav className="zp-personal-nav" aria-label="Your collection"><a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigate('home') } }}>← Games room</a><span>ZENPLAY <span aria-hidden="true">✦</span> PERSONAL COLLECTION</span><div><a href="/achievements/" aria-current={view === 'achievements' ? 'page' : undefined} onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigate('achievements') } }}>Cabinet</a><a href="/journal/" aria-current={view === 'journal' ? 'page' : undefined} onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigate('journal') } }}>Journal</a><a href="/collections/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigate('collections') } }}>Collections</a><a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigate('settings') } }}>Display</a></div></nav>
+    <CollectionNavigation current={view} onNavigate={onNavigate} />
     <header className="zp-personal-heading"><div><h1 data-screen-heading tabIndex={-1}>{view === 'achievements' ? 'Your cabinet' : 'Your journal'}<span aria-hidden="true">.</span></h1><p className="zp-personal-count" role="status" aria-live="polite">{data.status === 'loading' ? 'Opening your collection…' : data.status === 'unavailable' ? 'Your records can’t be opened.' : view === 'achievements' ? `${summary.earned} of ${summary.total} emblems collected` : `${summary.completedGames} recorded finishes · ${summary.completedTables} ${summary.completedTables === 1 ? 'Daily Table' : 'Daily Tables'}`}</p></div><div className="zp-personal-cover"><AchievementEmblem reference={firstEarned.artworkRef!} earned={summary.earned > 0} /></div></header>
     {data.status === 'unavailable' ? <p className="zp-personal-notice" role="status">Your saved records are kept. You can still browse and play.</p> : null}
     {view === 'achievements' ? <><div className="zp-cabinet-tools" role="group" aria-label="Achievement collection filter">{[['all', 'All emblems'], ['earned', 'Collected'], ['discover', 'To discover']].map(([value, label]) => <button type="button" key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}<span>{data.status === 'available' ? value === 'all' ? summary.total : value === 'earned' ? summary.earned : summary.total - summary.earned : '—'}</span></button>)}</div>

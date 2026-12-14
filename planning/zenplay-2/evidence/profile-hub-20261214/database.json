@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "Migration creates no public profiles; existing private profiles stay exact; anonymous and signed-in clients have no table/RPC access",
+    "Service publication stores explicit consent and independent pseudonym; opaque links remain stable and account-specific",
+    "Unpublishing affects only the owner; republishing cannot clear administrative suspension",
+    "Account deletion cascades to its showcase while preserving other accounts"
+  ],
+  "migrationSha256": "095bd9750c16af86d30de928ef21fe576114b8675e0d80c1cc1ef32ebddcb5ab",
+  "localOnly": true,
+  "productionWritten": false,
+  "temporaryClusterRemoved": true
+}

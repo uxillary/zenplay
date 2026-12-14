@@ -9,6 +9,7 @@ export type AppNavigation = {
   dailyDate?: string
   dailyGame?: string
   dailyVersion?: string
+  showcaseId?: string
 }
 
 const NAVIGATION_KEY = 'zenplayNavigation'
@@ -48,6 +49,7 @@ export const parseAppPath = (pathname: string): AppNavigation | null => {
 }
 
 export const appPathForNavigation = (navigation: AppNavigation): string => {
+  if (navigation.screen === 'profile' && navigation.showcaseId !== undefined) return `/profile/?${new URLSearchParams({ showcase: navigation.showcaseId })}`
   if (navigation.screen === 'daily') {
     const query = new URLSearchParams()
     if (navigation.dailyDate !== undefined) query.set('date', navigation.dailyDate)
@@ -97,6 +99,10 @@ export const createAppHistoryState = (historyState: unknown, navigation: AppNavi
 export const resolveAppNavigation = (pathname: string, historyState: unknown, knownGameIds: ReadonlySet<string>, search = ''): AppNavigation => {
   const route = parseAppPath(pathname)
   if (!route) return notFoundNavigation
+  if (route.screen === 'profile') {
+    const query = new URLSearchParams(search)
+    return query.has('showcase') ? { ...route, showcaseId: query.get('showcase')!.slice(0, 80) } : route
+  }
   if (route.screen === 'daily') {
     const query = new URLSearchParams(search)
     return { ...route, ...(query.has('date') ? { dailyDate: query.get('date')! } : {}), ...(query.has('game') ? { dailyGame: query.get('game')! } : {}), ...(query.has('v') ? { dailyVersion: query.get('v')! } : {}) }

@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-14T18:41:03.070Z",
+  "deploymentId": "f2f0262d-331e-4bde-9c31-ef8a77c9e698",
+  "deploymentUrl": "https://f2f0262d.zenplay.pages.dev",
+  "previousDeployment": "7fea5103-8068-43e5-aa1b-0425d7832326",
+  "candidateSha256": "d4d80eb373a0d6e23f4a187076244e9c8a5dd0a73e8e970a29b2735b953559d7",
+  "planSha256": "3383043ea7d68878c0e4dbab33c96b9f58820a12674c15b3e7bb21249aaf4d91",
+  "baseCommit": "f29dc045d8147109c106379c913aa8544410c78b",
+  "reviewCheckoutLocked": false,
+  "globalCheckoutOpened": false,
+  "accountSyncPreserved": true,
+  "publicShowcasesPreserved": true,
+  "analyticsDisabled": true,
+  "noRealPurchase": true
+}

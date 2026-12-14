@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-14T18:38:13.819Z",
+  "id": "we_1UljXx6tBu6ZlnOPP9Hv57zV",
+  "object": "webhook_endpoint",
+  "api_version": "2026-11-18.endive",
+  "application": null,
+  "created": 1797055961,
+  "description": "ZenPlay live infrastructure — staged disabled; checkout remains OFF",
+  "enabled_events": [
+    "checkout.session.completed",
+    "checkout.session.async_payment_succeeded",
+    "checkout.session.async_payment_failed",
+    "checkout.session.expired",
+    "payment_intent.amount_capturable_updated",
+    "payment_intent.canceled",
+    "payment_intent.succeeded",
+    "payment_intent.payment_failed",
+    "charge.refunded",
+    "charge.dispute.created",
+    "charge.dispute.closed"
+  ],
+  "livemode": true,
+  "metadata": {},
+  "status": "enabled",
+  "url": "https://lwdgvjyodnzmfcdrpsbl.supabase.co/functions/v1/stripe-profile-live-webhook"
+}

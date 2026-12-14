@@ -126,6 +126,7 @@ export const gameContent = {
 } satisfies Record<GameId, { heading: string; title: string; description: string; introduction: string; rules: { heading: string; text: string }[]; related: GameId[] }>
 
 export const metadataForNavigation = (navigation: AppNavigation): PageMetadata => {
+  if (navigation.screen === 'profile' && navigation.showcaseId !== undefined) return { title: 'Player collection — ZenPlay', description: 'An optional player-selected collection showcase. Private account and purchase records are never included.', canonical: null, noindex: true }
   if (navigation.screen === 'home') return publicPages.home
   if (navigation.screen === 'discover') return { title: 'The Games Library: Rules, Ideas & Strategy — ZenPlay', description: 'Learn eight classic games with illustrated rules, worked examples and practical strategies. Find your next game and make play more comfortable.', canonical: `${canonicalOrigin}/discover/`, noindex: false }
   if (navigation.screen === 'guide' && navigation.gameId && navigation.gameId in gameContent) {

@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-14T18:38:10.125Z",
+  "id": "acct_1UbiSV6tBu6ZlnOP",
+  "charges_enabled": true,
+  "payouts_enabled": true,
+  "details_submitted": true,
+  "capabilities": {
+    "acss_debit_payments": "active",
+    "afterpay_clearpay_payments": "active",
+    "amazon_pay_payments": "active",
+    "bancontact_payments": "active",
+    "blik_payments": "active",
+    "card_payments": "active",
+    "cartes_bancaires_payments": "pending",
+    "eps_payments": "active",
+    "kakao_pay_payments": "active",
+    "klarna_payments": "active",
+    "link_payments": "active",
+    "mb_way_payments": "active",
+    "naver_pay_payments": "active",
+    "payco_payments": "active",
+    "pix_payments": "active",
+    "revolut_pay_payments": "active",
+    "samsung_pay_payments": "active",
+    "satispay_payments": "active",
+    "scalapay_payments": "inactive",
+    "transfers": "active"
+  },
+  "requirements": {
+    "disabled_reason": null,
+    "currently_due": [],
+    "past_due": [],
+    "pending_verification": []
+  }
+}

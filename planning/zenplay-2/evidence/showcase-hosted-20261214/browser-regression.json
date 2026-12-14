@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-14T17:23:03.525Z",
+  "candidateSha256": "3482b8381efe5cb0c143e77e9b8ea920b66dcba5d370c74a4f985a90bc7ee8ab",
+  "passed": true,
+  "command": "node scripts/verify-seo-browser.mjs (isolated stage)",
+  "browser": "Edge 159.0.4402.55",
+  "games": 8,
+  "staticShells": 31,
+  "offline": true,
+  "explicitUpdateReload": true,
+  "noActiveGameReload": true,
+  "retainedLocalData": true,
+  "runtimeErrors": [],
+  "consoleWarnings": [],
+  "screenshots": 0
+}

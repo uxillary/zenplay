@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-14T17:07:07.647Z",
+  "candidateSha256": "62de69558bf6be8fb630e291a871783f77ca94987101c567dfdf1053c1cca3ab",
+  "deploymentId": "dc0cebe9-c2da-4dba-bcfe-261b3c577413",
+  "deploymentUrl": "https://dc0cebe9.zenplay.pages.dev",
+  "previousDeployment": "70859f5b-363a-4ac2-8fd3-0855d6f29e10",
+  "origin": "https://playadfree.games",
+  "baseCommit": "f29dc045d8147109c106379c913aa8544410c78b",
+  "sourceFiles": 99,
+  "artifactFiles": 408,
+  "before": {
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    },
+    "livePayments": 0,
+    "liveQualified": 0,
+    "payments": 18,
+    "events": 47
+  },
+  "after": {
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    },
+    "livePayments": 0,
+    "liveQualified": 0,
+    "payments": 18,
+    "events": 47
+  },
+  "reviewCheckoutLocked": true,
+  "liveCheckoutEnabled": false,
+  "accountSyncPreserved": true,
+  "analyticsDisabled": true,
+  "publicSharingEnabled": false,
+  "gitPushed": false,
+  "backendChanged": false
+}

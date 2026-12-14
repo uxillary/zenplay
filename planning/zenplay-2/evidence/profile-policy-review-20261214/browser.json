@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-14T16:58:23.930Z",
+  "candidateSha256": "62de69558bf6be8fb630e291a871783f77ca94987101c567dfdf1053c1cca3ab",
+  "checks": [
+    "Private Profile, all 20 previews and honest GBP 200 final milestone; no public-showcase controls; reflow at four widths",
+    "Existing disposable account signs into the exact built artifact; live ownership stays zero, test orders absent, buy disabled and existing account sync available",
+    "Actual v2 policy phone render, GBP 2–50 summary, retained refund rights, disabled-sales notice and exact complete-terms download",
+    "Published account-sync privacy wording preserved",
+    "Built PWA service worker reopens Solitaire offline",
+    "No checkout request, unchanged hosted ledger and all live/test switches OFF"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "fits": true
+    },
+    {
+      "width": 390,
+      "fits": true
+    },
+    {
+      "width": 768,
+      "fits": true
+    },
+    {
+      "width": 1440,
+      "fits": true
+    }
+  ],
+  "checkoutRequests": 0,
+  "before": {
+    "payments": 18,
+    "events": 47,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  },
+  "after": {
+    "payments": 18,
+    "events": 47,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  },
+  "policyDownloadSha256": "d27b362e2b8810c8de5918e6c8c9b51ed9891ccd7af70bd83ec3824a9cc5353d",
+  "screenshots": 2,
+  "physicalPhoneTest": false
+}

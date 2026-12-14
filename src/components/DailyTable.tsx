@@ -18,7 +18,7 @@ const Table = ({ date, today, onNavigate }: { date: string; today: string; onNav
   const completed = definitions.filter(definition => data.record?.challenges[definition.id]).length
   const [message, setMessage] = useState('')
   return <div className="zp-daily">
-    <nav className="zp-daily-nav" aria-label="Daily Table navigation"><a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onNavigate({ screen: 'home', gameId: null }) } }}>← Games room</a><span>ZENPLAY <span aria-hidden="true">✦</span> DAILY EDITION</span><a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onNavigate({ screen: 'settings', gameId: null }) } }}>Display &amp; settings</a></nav>
+
     <header className="zp-daily-heading"><time className="zp-daily-date" dateTime={date} aria-label={formatDailyDate(date)}><span>{calendarPart(date, 'weekday')}</span><strong>{calendarPart(date, 'day')}</strong><small>{calendarPart(date, 'month')} {date.slice(0,4)}</small></time><div><p className="zp-eyebrow">{date === today ? 'Today’s edition' : 'From the archive'}</p><h1 data-screen-heading tabIndex={-1}>The Daily Table<span aria-hidden="true">.</span></h1>
       <div className="zp-daily-progress" role="status" aria-live="polite">{data.loading ? 'Opening your table…' : data.unavailable ? 'Progress unavailable' : <><div className="zp-daily-miniatures" aria-hidden="true">{definitions.map(definition => <span key={definition.id} className={data.record?.challenges[definition.id] ? 'is-complete' : ''}><GameStamp gameId={definition.gameId} />{data.record?.challenges[definition.id] ? <b>✓</b> : null}</span>)}</div><span>{completed} of 3 complete</span></>}</div></div>
     </header>
@@ -57,5 +57,5 @@ export const DailyTable = ({ navigation, onNavigate, onReady }: { navigation: Ap
   const definitions = availableDate(date, today) ? dailyDefinitions(date, navigation.dailyVersion ?? DAILY_VERSION) : []
   const challenge = definitions.find(definition => definition.gameId === navigation.dailyGame)
   if (!definitions.length || navigation.dailyGame !== undefined && (!navigation.dailyDate || !challenge)) return <section className="zp-daily zp-daily-unavailable"><h1 data-screen-heading tabIndex={-1}>This table isn’t available.</h1><p>Choose a date from {formatDailyDate(ARCHIVE_START, true)} through today. Your saved attempts are kept.</p><a href="/daily/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onNavigate(dailyNavigation()) } }}>Open today’s table</a></section>
-  return challenge ? <DailyPlay key={challenge.id} definition={challenge} onBack={() => onNavigate(dailyNavigation(date))} /> : <Table key={date} date={date} today={today} onNavigate={onNavigate} />
+  return challenge ? <DailyPlay key={challenge.id} definition={challenge} onNavigate={onNavigate} onBack={() => onNavigate(dailyNavigation(date))} /> : <Table key={date} date={date} today={today} onNavigate={onNavigate} />
 }

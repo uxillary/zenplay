@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "preview:profile-stars": "node --experimental-strip-types scripts/preview-profile-stars.mjs",
-    "test:profile-stars": "node --experimental-strip-types scripts/verify-profile-stars.mjs",
+    "test:profile-stars": "node --experimental-strip-types scripts/verify-star-milestones.mjs",
     "preview:commerce": "node --experimental-strip-types scripts/preview-commerce.mjs",
     "test:commerce": "node --experimental-strip-types scripts/verify-commerce.mjs",
     "verify:zp11": "node scripts/verify-zp11.mjs",
@@ -24,6 +24,7 @@
     "typecheck": "tsc --noEmit",
     "verify:seo": "node scripts/verify-seo-build.mjs",
     "test:seo-browser": "node scripts/verify-seo-browser.mjs",
+    "test:navigation": "node --experimental-strip-types scripts/verify-navigation.mjs",
     "test:gameplay": "node --experimental-strip-types scripts/verify-gameplay.mjs",
     "generate:game-icons": "node --experimental-strip-types scripts/generate-game-icons.mjs",
     "verify:game-identities": "node --experimental-strip-types scripts/verify-game-identities.mjs",

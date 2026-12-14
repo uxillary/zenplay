@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-14T17:24:39.475Z",
+  "origin": "https://playadfree.games",
+  "candidateSha256": "3482b8381efe5cb0c143e77e9b8ea920b66dcba5d370c74a4f985a90bc7ee8ab",
+  "checks": [
+    "Confirmed account starts private with categories and consent unchecked; keyboard consent and preview precede publication",
+    "Independent signed-out visitor sees the chosen name, no unowned extras or account/payment information; mobile layout fits and indexing stays disabled",
+    "Make private immediately withdraws the showcase from a fresh anonymous read"
+  ],
+  "before": {
+    "payments": 18,
+    "events": 47
+  },
+  "after": {
+    "payments": 18,
+    "events": 47
+  },
+  "checkoutRequests": 0,
+  "temporaryAccountRemoved": true
+}

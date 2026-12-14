@@ -1,4 +1,8 @@
-# Disabled live payments — operations and remaining launch work
+# Live profile-star payments — operations and launch history
+
+**Activated, 14 December at 18:45 UTC:** owner approved £2 profile stars only, with no real purchase. [Current release, controls, verification and emergency stop](STAR-LIVE-ACTIVATION-20261214.md). Star-only live checkout is open; product/Price and dedicated webhook enabled. Other live offers and star TEST checkout remain closed. Financial inventory is unchanged, with zero live payments. First genuine purchase/provider delivery remains unverified. The disabled/pending states below are historical snapshots superseded by this release.
+
+**Current follow-up, 14 December:** published Profile/policy phone review is now owner accepted. [Final activation checks and exact star-only plan](STAR-ACTIVATION-CHECKS-20261214.md) supersede the earlier pending customer-UI/phone items below. All payment switches remain off; Stripe product/Price inactive and webhook disabled. Activation approval, execution-time refresh checks and actual live-order evidence remain pending. Historical credential/test evidence is retained below without repeating purchases.
 
 14 December 2026. Credential setup is complete; live purchasing is not released. The subsequently approved [hosted star test and staged GBP 2 live Price setup](PROFILE-STARS-HOSTED-20261214.md) is now complete. Both star test switches were closed after verification; all live switches remain OFF and the live product/Price remain inactive. Use the existing Supabase Free project and Stripe account. This document does not authorise activation, new migrations, customer messages or spending.
 

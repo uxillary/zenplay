@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-14T16:38:24.066Z",
+  "approvedScopeComplete": true,
+  "singleMigrationApplied": true,
+  "frozenPaymentFunctionsDeployed": 6,
+  "testOrdersCreated": 1,
+  "testCapturedMinor": 1000,
+  "testRefundedMinor": 1000,
+  "ownershipSequence": [
+    5,
+    4,
+    0
+  ],
+  "actualHostedConfirmationDownloadVerified": true,
+  "accountAndModeIsolationPassed": true,
+  "signedReplaySafe": true,
+  "priorPaymentsPreserved": 17,
+  "priorEventsPreserved": 43,
+  "finalPayments": 18,
+  "finalEvents": 47,
+  "livePaymentRows": 0,
+  "liveCheckoutEnabled": false,
+  "starTestCheckoutEnabled": false,
+  "publicFrontendDeployed": false,
+  "newPaidServices": false,
+  "permanentSolitaireChecksPassed": 8,
+  "permanentSolitaireAttempts": 2,
+  "operatorLintPassed": true,
+  "acceptedLocalPreparationEvidenceReused": true,
+  "postChangeEncryptedBackup": "zenplay-20261214T163412466Z-d1e0a86c",
+  "externalBackupVerified": true
+}

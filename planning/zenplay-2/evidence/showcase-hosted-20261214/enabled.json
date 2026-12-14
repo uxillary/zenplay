@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T17:13:00.765Z",
+  "enabled": true,
+  "livePayments": 0,
+  "checkoutControls": {
+    "checkout_enabled": false,
+    "policies_ready": false,
+    "contract_delivery_ready": false
+  }
+}

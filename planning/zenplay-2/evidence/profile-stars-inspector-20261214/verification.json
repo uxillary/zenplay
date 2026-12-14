@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-14T17:50:53.829Z",
+  "unitTests": 402,
+  "unit": "passed",
+  "typecheck": "passed",
+  "scopedLint": "passed",
+  "productionBuild": "passed",
+  "buildOutput": "node_modules/.tmp/star-inspector-production-20261214",
+  "browserScenarioGroups": 31,
+  "reviewScreenshots": 3,
+  "permanentSolitaireChecks": 8,
+  "financialHandlersChanged": false,
+  "remoteOperationsPerformed": false,
+  "physicalDeviceSessions": 0,
+  "realPlayerStudySessions": 0
+}

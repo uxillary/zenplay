@@ -4,7 +4,9 @@ import {spawn,spawnSync} from 'node:child_process'
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises'
 import {resolve,join,sep} from 'node:path'
 import {createServer} from 'node:net'
-const output='planning/zenplay-2/evidence/profile-stars-collection-20261214/'
+import {createHash} from 'node:crypto'
+import {collectionRolloutSQL} from './star-collection-rollout-sql.mjs'
+const output=process.env.ZENPLAY_STAR_DB_EVIDENCE || 'planning/zenplay-2/evidence/profile-stars-collection-20261214/'
 await mkdir(output,{recursive:true})
 const work=resolve('node_modules/.tmp/star-collection-'+crypto.randomUUID())
 const {pgBin}=JSON.parse(await readFile('C:/Users/trigg/AppData/Local/ZenPlayBackup/settings.json','utf8'))
@@ -29,7 +31,15 @@ try {
  const old=JSON.parse(query(`select public.reserve_profile_star_checkout('${owner}',false,'profile-stars-test-gbp2-20261214-v1');`)).payment.id
  associate(old);event(old,'evt_old')
  const frozenOld=query(`select confirmation_sha256 from public.profile_star_purchase_confirmations where payment_id='${old}';`)
- query(await readFile('supabase/migrations/20261214110000_profile_star_collection.sql','utf8'))
+ query('update public.profile_star_control set test_checkout_enabled=false;')
+ query('create schema supabase_migrations;create table supabase_migrations.schema_migrations(version text primary key,name text,statements text[]);')
+ const migration=await readFile('supabase/migrations/20261214110000_profile_star_collection.sql','utf8')
+ assert.throws(()=>query(collectionRolloutSQL(migration+`\nupdate public.support_payments set created_at=created_at+interval '1 second' where id='${old}';`,{registerMigration:true})),/Historical financial\/account\/catalogue facts changed/)
+ assert.equal(query("select to_regprocedure('public.reserve_profile_star_collection_checkout(uuid,boolean,text,integer)') is null;"),'t')
+ assert.equal(query('select count(*) from supabase_migrations.schema_migrations;'),'0')
+ query(collectionRolloutSQL(migration,{registerMigration:true}))
+ assert.equal(query("select name from supabase_migrations.schema_migrations where version='20261214110000';"),'profile_star_collection')
+ checks.push('Exact rollout transaction rejects a changed historical payment and rolls back all DDL/registration; correct migration registers once')
  const reserve=(qty=5,live=false,id=owner)=>`select public.reserve_profile_star_collection_checkout('${id}',${live},'profile-stars-${live?'live':'test'}-gbp2-20261214-v2',${qty});`
  assert.equal(JSON.parse(query(reserve())).state,'unavailable');assert.equal(count(),1)
  assert.equal(query(`select confirmation_sha256 from public.profile_star_purchase_confirmations where payment_id='${old}';`),frozenOld)
@@ -73,5 +83,6 @@ try {
  if(!work.startsWith(resolve('node_modules/.tmp')+sep))throw Error('Unsafe cleanup target')
  await rm(work,{recursive:true,force:true,maxRetries:10,retryDelay:100})
 }
-const report={at:new Date().toISOString(),checks,localSyntheticDatabaseOnly:true,productionWritten:false,realProviderCalls:0,temporaryClusterStoppedAndRemoved:true}
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
+const report={at:new Date().toISOString(),migrationSha256:hash(await readFile('supabase/migrations/20261214110000_profile_star_collection.sql')),rolloutGuardSha256:hash(await readFile('scripts/star-collection-rollout-sql.mjs')),checks,localSyntheticDatabaseOnly:true,productionWritten:false,realProviderCalls:0,temporaryClusterStoppedAndRemoved:true}
 await writeFile(output+'database.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report))

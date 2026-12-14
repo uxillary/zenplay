@@ -1,0 +1,131 @@
+/* Utility pages share the games room's palette; all gameplay geometry stays scoped out. */
+.zp-utility-page { max-width: 1120px; margin: 0 auto; color: var(--zp-brand-ink); overflow-wrap: anywhere; }
+main.zen-app-frame:has(.zp-utility-page) { background: var(--zp-brand-paper); }
+.zen-app-panel:has(>.zp-utility-page) { background: transparent; box-shadow: none; border: 0; padding: 8px 12px 32px; }
+.zp-utility-page .zp-room-icon,.zp-settings .zp-room-icon,.zp-install-help .zp-room-icon { width: 22px; height: 22px; flex: 0 0 22px; vertical-align: middle; }
+.zp-utility-page a { color: inherit; }
+.zp-utility-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding-block: 8px 20px; }
+.zp-utility-brand { font: 2rem var(--zp-font-display); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.zp-utility-brand>span { color: var(--zp-brand-gold); }
+.zp-utility-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; text-decoration: none; }
+.zp-utility-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.zp-utility-nav { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 0 20px; border-bottom: 1px solid var(--zp-brand-rule); }
+.zp-utility-nav a { display: flex; align-items: center; gap: 10px; padding: 10px 18px; min-height: 48px; min-width: 44px; border: 1px solid transparent; border-radius: 9px; font-size: .9rem; text-decoration: none; }
+.zp-utility-nav a[aria-current=page] { background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); border-color: var(--zp-brand-accent); font-weight: 600; }
+.zp-utility-nav a:hover:not([aria-current]) { background: var(--zp-brand-panel); border-color: var(--zp-brand-rule); }
+.zp-utility-page :is(h1,h2,h3,h4,p) { margin: 0; }
+.zp-utility-page :is(a,button,summary,input):focus-visible,.zp-settings :is(a,button,summary,input):focus-visible { outline: 3px solid var(--zp-brand-focus); outline-offset: 4px; }
+.zp-utility-page--profile>.zp-profile-page { margin-top: 26px; }
+.zen-settings-panel.zp-settings { padding: 0; border: 0; background: transparent; color: var(--zp-brand-ink); box-shadow: none; overflow-wrap: anywhere; }
+.zp-settings-heading,.zp-install-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 30px; }
+.zp-settings-heading>div:first-child,.zp-install-heading>div:first-child { min-width: 0; }
+.zp-settings-heading h1,.zp-install-heading h1 { font: clamp(2.25rem,4vw,3.25rem)/1.1 var(--zp-font-display); letter-spacing: -.035em; margin-block: 8px 12px; }
+.zp-settings-heading p:last-child,.zp-install-heading p:last-child { font-size: 1rem; color: var(--zp-brand-muted); }
+.zp-settings-heading-art { display: flex; align-items: center; justify-content: center; gap: 22px; flex: 0 0 170px; height: 110px; border: 1px solid var(--zp-brand-rule); border-radius: 16px; background: var(--zp-brand-panel); }
+.zp-settings-heading-art>span { font: 48px var(--zp-font-display); }
+.zp-settings-heading-art .zp-room-icon { width: 36px; height: 36px; flex-basis: 36px; color: var(--zp-brand-gold); }
+.zp-settings-layout { display: grid; grid-template-columns: 180px minmax(0,1fr); align-items: start; gap: 30px; }
+.zp-settings-topics { position: sticky; top: 20px; display: grid; gap: 4px; }
+.zp-settings-topics a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border-radius: 8px; text-decoration: none; font-size: .9rem; }
+.zp-settings-topics a:hover { background: var(--zp-brand-panel); }
+.zp-settings-topics .zp-room-icon { color: var(--zp-brand-gold); }
+.zp-settings-content { display: grid; gap: 20px; min-width: 0; }
+.zp-settings-card { min-width: 0; padding: 26px; border: 1px solid var(--zp-brand-rule); border-radius: 14px; background: var(--zp-brand-panel); scroll-margin-top: 20px; }
+.zp-settings-card h2 { display: flex; align-items: center; gap: 12px; font: 1.55rem/1.2 var(--zp-font-display); margin: 0 0 12px; }
+.zp-settings-card h2>.zp-room-icon { color: var(--zp-brand-accent); }
+.zp-settings-description { color: var(--zp-brand-muted); font-size: .95rem; line-height: 1.65; }
+.zp-settings-card>.zp-settings-description { margin-block: 4px 16px; }
+.zp-settings-description a { text-decoration: underline; text-underline-offset: 3px; }
+.zp-setting-choice-group { min-width: 0; border: 0; padding: 0; margin-block: 22px 0; }
+.zp-setting-choice-group legend { padding: 0; font-size: .95rem; font-weight: 600; margin-bottom: 10px; }
+.zp-setting-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: 10px; }
+.zp-settings .zen-choice-button { display: grid; grid-template-columns: minmax(0,1fr) 20px; gap: 8px; min-width: 0; min-height: 50px; padding: 12px; border: 2px solid var(--zp-brand-rule); border-radius: 10px; background: var(--zp-brand-paper); color: var(--zp-brand-ink); font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; box-shadow: none; }
+.zp-settings .zen-choice-button:hover { border-color: var(--zp-brand-accent); }
+.zp-settings .zen-choice-button.is-selected { background: color-mix(in srgb,var(--zp-brand-accent) 7%,var(--zp-brand-panel)); border-color: var(--zp-brand-accent); font-weight: 600; }
+.zp-choice-check { display: grid; align-items: center; width: 20px; }
+.zp-choice-check>.zp-room-icon { width: 18px; height: 18px; }
+.zp-choice-preview { display: grid; place-items: center; grid-column: 1/-1; height: 52px; color: var(--zp-brand-ink); }
+.zp-choice-preview--text::before { content: 'Aa'; font: 24px var(--zp-font-display); }
+.zp-choice-preview--text.zp-choice-preview--large::before { font-size: 31px; }
+.zp-choice-preview--text.zp-choice-preview--extra-large::before { font-size: 38px; }
+.zp-choice-preview--pieces>span { display: grid; place-items: center; width: 28px; height: 36px; border: 1px solid var(--zp-brand-gold); border-radius: 4px; background: var(--zp-brand-panel); font: 23px var(--zp-font-display); }
+.zp-choice-preview--pieces>span::before { content: '7'; }
+.zp-choice-preview--pieces.zp-choice-preview--large>span { width: 36px; height: 46px; font-size: 29px; }
+.zp-choice-preview--theme>span { width: 76px; height: 44px; border: 1px solid #a19986; border-radius: 6px; background: linear-gradient(90deg,#f4efe4 30%,#fffaf0 30%); box-shadow: inset 0 8px #d7cbb1; }
+.zp-choice-preview--theme.zp-choice-preview--dark>span { background: linear-gradient(90deg,#192b27 30%,#253a32 30%); box-shadow: inset 0 8px #7a907a; }
+.zp-choice-preview--theme.zp-choice-preview--system>span { background: linear-gradient(90deg,#fffaf0 50%,#253a32 50%); box-shadow: inset 0 8px #a3ae96; }
+.zp-settings .zen-toggle-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding: 14px; min-height: 54px; border: 1px solid var(--zp-brand-rule); border-radius: 9px; background: transparent; color: var(--zp-brand-ink); font-size: .95rem; overflow-wrap: anywhere; }
+.zp-settings .zen-toggle-row>span:first-child { flex: 1 1 10rem; min-width: 0; }
+.zp-settings .zen-toggle-row .zp-toggle-state { color: var(--zp-brand-muted); font-size: .8rem; }
+.zp-toggle-state::before { content: attr(data-state); }
+.zp-settings-callout { padding: 12px; border: 1px solid var(--zp-brand-accent); border-radius: 8px; }
+.zp-settings .zen-toggle-row input { width: 24px; height: 24px; accent-color: var(--zp-brand-accent); }
+.zp-settings .zen-audio-controls { border: 0; padding: 0; }
+.zp-settings .zen-audio-controls .zen-game-button { color: var(--zp-brand-ink); border-color: var(--zp-brand-rule); background: var(--zp-brand-paper); box-shadow: none; border-radius: 8px; }
+.zp-settings .zen-audio-controls .zen-game-button:disabled { color: var(--zp-brand-muted); opacity: .7; }
+.zp-settings .zen-audio-volume { margin-block: 18px 10px; font-size: .95rem; }
+.zp-settings .zen-audio-volume input { accent-color: var(--zp-brand-accent); }
+.zp-settings-card--simple { border-inline-start: 4px solid var(--zp-brand-accent); }
+.zp-settings .zp-reward-choices { border: 0; margin: 0; padding: 0; }
+.zp-settings .zp-reward-choices>summary { font-size: 1.1rem; min-height: 44px; padding-block: 8px; }
+.zp-settings-text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.zp-data-actions { margin-top: 8px; }
+.zp-data-action { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding-block: 18px; border-top: 1px solid var(--zp-brand-rule); }
+.zp-data-action>div { min-width: 0; flex: 1 1 12rem; }
+.zp-data-action strong { font-size: .95rem; font-weight: 600; }
+.zp-data-action p { color: var(--zp-brand-muted); font-size: .875rem; line-height: 1.5; margin-top: 4px; }
+.zp-data-action .zen-game-button { font-size: .875rem; box-shadow: none; border: 1px solid var(--zp-brand-rule); color: var(--zp-danger); border-radius: 8px; background: transparent; min-width: 0; max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+.zp-settings--embedded .zp-settings-layout { display: block; }
+.zp-settings--embedded .zp-settings-card { padding: 18px 12px; border-radius: 10px; }
+.zp-settings--embedded .zp-settings-content { gap: 14px; }
+.zp-settings--embedded .zp-choice-preview { height: 36px; }
+.zp-install-art { position: relative; display: grid; place-items: center; flex: 0 0 140px; height: 150px; color: var(--zp-brand-accent); }
+.zp-install-art>.zp-room-icon { width: 90px; height: 140px; stroke-width: .9; }
+.zp-install-art>span { position: absolute; font: 36px Georgia,serif; color: var(--zp-brand-gold); }
+.zp-install-help { display: grid; gap: 22px; min-width: 0; color: var(--zp-brand-ink); overflow-wrap: anywhere; }
+.zp-install-help>h2,.zp-install-help>h3 { font: 1.5rem/1.3 var(--zp-font-display); }
+.zp-install-devices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 18px; }
+.zp-install-devices>section { padding: 24px; border: 1px solid var(--zp-brand-rule); border-radius: 14px; background: var(--zp-brand-panel); min-width: 0; }
+.zp-device-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--zp-brand-paper); color: var(--zp-brand-accent); margin-bottom: 18px; }
+.zp-install-help :is(.zp-install-devices,.zp-install-details,.zp-install-notice) :is(h3,h4) { font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+.zp-install-devices ol { list-style: decimal; padding-left: 20px; margin-block: 14px 0; font-size: .95rem; line-height: 1.65; }
+.zp-install-devices li+li { margin-top: 10px; }
+.zp-install-help p { font-size: .95rem; line-height: 1.65; }
+.zp-install-details summary { min-height: 44px; cursor: pointer; padding-block: 12px; font-size: .95rem; font-weight: 600; }
+.zp-install-details p { color: var(--zp-brand-muted); }
+.zp-install-notice { display: flex; align-items: start; gap: 16px; padding: 22px; border-radius: 12px; border: 1px solid var(--zp-brand-rule); background: var(--zp-brand-panel); }
+.zp-install-notice>.zp-room-icon { margin-top: 3px; color: var(--zp-brand-accent); }
+.zp-install-notice>div { min-width: 0; }
+.zp-install-notice p { margin-top: 8px; color: var(--zp-brand-muted); }
+.zp-install-notice--saves { border-inline-start: 4px solid var(--zp-brand-gold); }
+@media (max-width: 900px) {
+  .zp-settings-layout { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .zp-settings-topics { position: static; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: 6px; }
+  .zp-settings-topics a { background: var(--zp-brand-panel); border: 1px solid var(--zp-brand-rule); font-size: .875rem; }
+}
+@media (max-width: 600px) {
+  .zen-app-panel:has(>.zp-utility-page) { padding: 0 0 24px; }
+  .zp-utility-top { padding-bottom: 14px; }
+  .zp-utility-brand { font-size: 1.65rem; }
+  .zp-utility-nav { gap: 6px; }
+  .zp-utility-nav a { flex: 1 1 7rem; padding: 10px; gap: 8px; font-size: .875rem; }
+  .zp-settings-heading,.zp-install-heading { padding-block: 24px; }
+  .zp-settings-heading-art { display: none; }
+  .zp-install-art { display: none; }
+  .zp-settings-card { padding: 20px 14px; }
+  .zp-settings-topics { grid-template-columns: repeat(auto-fit,minmax(min(100%,7.5rem),1fr)); }
+  .zp-settings-topics a { padding: 8px 10px; }
+  .zp-setting-choices { grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr)); }
+  .zp-data-action .zen-game-button { width: 100%; }
+  .zp-install-devices>section { padding: 20px; }
+  .zp-install-notice { padding: 18px 14px; gap: 12px; }
+}
+.high-contrast :is(.zp-settings-card,.zp-utility-nav a,.zp-settings .zen-choice-button,.zp-settings .zen-toggle-row,.zp-install-devices>section,.zp-install-notice) { border: 2px solid currentColor; background: var(--zp-brand-panel); color: var(--zp-brand-ink); box-shadow: none; }
+.high-contrast .zp-utility-nav a[aria-current=page] { text-decoration: underline; outline: 2px solid currentColor; outline-offset: -5px; }
+.high-contrast .zp-settings .zen-choice-button.is-selected { outline: 2px solid currentColor; outline-offset: -5px; text-decoration: underline; }
+.high-contrast .zp-data-action .zen-game-button { color: var(--zp-brand-ink); }
+.simple-mode .zp-settings-heading-art,.simple-mode .zp-install-art { display: none; }
+@media (forced-colors: active) {
+  .zp-utility-nav a[aria-current=page],.zp-settings .zen-choice-button.is-selected { border: 2px solid Highlight; outline: 2px solid Highlight; outline-offset: -5px; }
+  .zp-choice-preview { display: none; }
+}

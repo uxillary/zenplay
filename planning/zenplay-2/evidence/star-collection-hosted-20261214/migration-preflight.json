@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-14T16:24:58.573Z",
+  "before": {
+    "installed": false,
+    "registered": false,
+    "payments": 17,
+    "events": 43,
+    "confirmations": 3,
+    "livePayments": 0,
+    "unfinishedStars": 0,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false,
+      "test_terms_version": "profile-stars-test-gbp2-20261214-v1",
+      "live_terms_version": "profile-stars-live-gbp2-20261214-v1"
+    },
+    "qualified": 0
+  },
+  "snapshotSha256": "62c6926103e4582819ce33f62d0dfc77e1cd5130a887fce03e06b44f434239e9"
+}

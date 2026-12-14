@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-14T15:26:05.209Z",
+  "checks": [
+    "390px policy has seller, price, full contract, delivery, refund/support, disabled-sales disclosure and no overflow",
+    "Successful simulated payment shows complete confirmation automatically with one star; real download matches frozen text byte for byte",
+    "Refund removes ownership while retaining exact original confirmation and current refunded status; older-reference lookup works",
+    "Sign-out clears the full copy; a different account cannot display or retrieve it"
+  ],
+  "screenshots": 2,
+  "providerCalls": 0,
+  "localFixtureOnly": true
+}

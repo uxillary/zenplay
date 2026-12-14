@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-14T16:25:16.503Z",
+  "snapshotSha256": "62c6926103e4582819ce33f62d0dfc77e1cd5130a887fce03e06b44f434239e9",
+  "functions": [
+    "create-support-checkout",
+    "read-commerce",
+    "stripe-support-webhook",
+    "create-profile-checkout",
+    "read-profile-commerce",
+    "stripe-profile-live-webhook"
+  ],
+  "completed": true,
+  "liveCheckoutEnabled": false,
+  "serverSecretsChanged": false
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-14T15:11:56.967Z",
+  "unitTests": 384,
+  "unit": "passed",
+  "productionBuild": "passed",
+  "scopedLint": "passed",
+  "browserScenarioGroups": 16,
+  "screenshots": 3,
+  "permanentSolitaireChecks": 8,
+  "financialHandlersChanged": false,
+  "remoteOperationsPerformed": false,
+  "physicalDeviceSessions": 0,
+  "realPlayerStudySessions": 0
+}

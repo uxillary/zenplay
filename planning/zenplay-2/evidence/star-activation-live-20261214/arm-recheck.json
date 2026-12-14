@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-14T18:44:28.465Z",
+  "databaseCheckoutEnabled": false,
+  "checks": [
+    {
+      "status": 503,
+      "body": {
+        "error": "Live checkout is disabled."
+      }
+    },
+    {
+      "status": 503,
+      "body": {
+        "error": "Live checkout is disabled."
+      }
+    }
+  ],
+  "checkoutSessionsCreated": 0
+}

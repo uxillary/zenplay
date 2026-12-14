@@ -9,7 +9,7 @@ import { testStarPurchaseTerms, starTestTermsVersion } from '../supabase/functio
 import { createHash } from 'node:crypto'
 import { gardenReceiptPayload, signGardenReceipt } from '../supabase/functions/_shared/gardenReceipt.ts'
 import { createGardenOwnershipHandler } from '../supabase/functions/read-garden-ownership/handler.ts'
-export async function startCommercePreview({ port = 0, garden = false, stars = false, hotReload = true, cacheDir, reviewBuild = false } = {}) {
+export async function startCommercePreview({ port = 0, garden = false, stars = false, hotReload = true, cacheDir, reviewBuild = false, checkoutDelayMs = 0 } = {}) {
   const payments = new Map(), events = new Map(), calls = [], sessions = new Map()
   const receiptKeys = garden ? await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']) : null
   const receiptPrivate = receiptKeys ? await crypto.subtle.exportKey('jwk',receiptKeys.privateKey) : null
@@ -93,6 +93,7 @@ export async function startCommercePreview({ port = 0, garden = false, stars = f
       })
       if (!handler) return false
       const response = await handler(new Request('http://localhost/fixture', {method:'POST',body:JSON.stringify(input)}))
+      if(path === '/functions/v1/create-support-checkout' && checkoutDelayMs > 0) await new Promise(resolve => setTimeout(resolve, checkoutDelayMs))
       send(response.status,await response.json());return true
     },
     async commercePage(request,response,next) {

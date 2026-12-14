@@ -4,7 +4,7 @@ import {mkdir,writeFile,readFile,readdir} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {startCommercePreview} from './commerce-preview-server.mjs'
 import {openBrowser,pause} from '../planning/zenplay-2/tools/browser.mjs'
-const output=resolve('planning/zenplay-2/evidence/star-confirmation-20261214')
+const output=resolve(process.env.ZENPLAY_CONFIRMATION_EVIDENCE || 'planning/zenplay-2/evidence/star-confirmation-20261214')
 const downloads=resolve('node_modules/.cache/star-confirmation-downloads-'+crypto.randomUUID())
 await mkdir(output,{recursive:true});await mkdir(downloads,{recursive:true})
 const fixture=await startCommercePreview({stars:true,hotReload:false,cacheDir:'node_modules/.vite-star-confirmation'})
@@ -20,7 +20,7 @@ try{
  await browser.navigate(fixture.origin+'/profile-stars/terms/')
  await browser.waitFor(`!!document.querySelector('#star-policy-title')`)
  const policy=await browser.evaluate('document.body.textContent')
- for(const text of ['£2 total','14 calendar days','support@adamj.link','Adam Johnston','Live checkout is disabled','five working days','Celestial 100'])assert(policy.includes(text),text)
+ for(const text of ['1–25','£2 each','£2–£50 total','profile-stars-live-gbp2-20261214-v2','14 calendar days','support@adamj.link','Adam Johnston','Live checkout is disabled','five working days','Celestial 100'])assert(policy.includes(text),text)
  assert.equal(await browser.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true)
  await browser.screenshot(resolve(output,'policy-phone.png'));checks.push('390px policy has seller, price, full contract, delivery, refund/support, disabled-sales disclosure and no overflow')
  await browser.navigate(fixture.origin+'/profile/');await login('confirmation@example.test')

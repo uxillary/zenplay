@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-14T16:24:59.729Z",
+  "migration": "20261214110000_profile_star_collection.sql",
+  "sha256": "5dcfdd385c1db48ba29a43b1c2145e6653fa81630caadc845150b6ba84d6db5e",
+  "snapshotSha256": "62c6926103e4582819ce33f62d0dfc77e1cd5130a887fce03e06b44f434239e9",
+  "applied": true,
+  "before": {
+    "installed": false,
+    "registered": false,
+    "payments": 17,
+    "events": 43,
+    "confirmations": 3,
+    "livePayments": 0,
+    "unfinishedStars": 0,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false,
+      "test_terms_version": "profile-stars-test-gbp2-20261214-v1",
+      "live_terms_version": "profile-stars-live-gbp2-20261214-v1"
+    },
+    "qualified": 0
+  },
+  "after": {
+    "installed": true,
+    "registered": true,
+    "payments": 17,
+    "events": 43,
+    "confirmations": 3,
+    "livePayments": 0,
+    "unfinishedStars": 0,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false,
+      "test_terms_version": "profile-stars-test-gbp2-20261214-v2",
+      "live_terms_version": "profile-stars-live-gbp2-20261214-v2"
+    },
+    "qualified": 0
+  },
+  "historicalFactsPreservedInTransaction": true
+}

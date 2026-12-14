@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T16:57:59.972Z",
+  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /£200/. Input:\n\n'Meet your starCelestialA whole little sky, made yours.Form 20 of 20Your collection starts hereBack to my collection'\n",
+  "page": {
+    "url": "http://127.0.0.1:5173/profile/",
+    "title": "Profile — ZenPlay",
+    "text": "\n    Skip to contentBack to GamesYour quiet cornerProfileFamiliar games. A little more you.♧Your games roomMake yourself at homePrivate · Free · Ad-free0 games completedAdd your nameMake it yoursYour signature star.A small jewel. A little more you.Appearance previewMeet your starCelestialA whole little sky, made yours.Form 20 of 20Your collection starts hereBack to my collectionYour look nowYYour games roomClassic greenWith CelestialYYour games roomAppearance preview · Classic greenPreview only. Sign in online to check your collection and remaining cost. Arrange your cornerComplete a tray to unlock its display setting. Included with your stars, with no separate charge. You can preview every setting.Classic greenIn useHoney oak5 stars to unlockMidnight velvet15 stars to unlockNorthern glass35 stars to unlockCelestial inlay100 stars to unlockUse Classic greenFavourite up to three unlocked forms to arrange on your shelf.Choose a favourite unlocked form above to begin your shelf.Choose a free earned emblem for your profile →The full constellation20 gemstone forms to discoverShow fewerAll chaptersFirst lightJewel boxNorthern skiesDeep cosmosShow formsAll formsUnlocked formsMy favourites20 forms shown · Sign in online to check unlocked formsFirst light0 / 5 formsWarm beginnings and gar"
+  },
+  "exceptions": []
+}

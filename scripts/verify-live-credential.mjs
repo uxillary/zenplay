@@ -7,7 +7,7 @@ import {supabase,target,privateDirectory,projectKeys} from './hosted-payment-too
 
 assert.equal(process.argv.length,2)
 assert.equal(target.supabaseProjectRef,'lwdgvjyodnzmfcdrpsbl')
-const output='planning/zenplay-2/evidence/live-credential-20261214'
+const output=process.env.ZENPLAY_ACTIVATION_EVIDENCE??'planning/zenplay-2/evidence/live-credential-20261214'
 const slug='verify-live-key-'+crypto.randomUUID().slice(0,8)
 const root=resolve(privateDirectory,slug)
 assert(relative(resolve(privateDirectory),root).startsWith('verify-live-key-'))

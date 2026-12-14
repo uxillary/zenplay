@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-14T16:32:00.589Z",
+  "exactBytesMatch": true,
+  "sha256": "662a2630de7cab3db60cf74927e6f7805050df3dacbc897d83484c6072c2973b",
+  "quantity": 5,
+  "totalMinor": 1000,
+  "confirmationKind": "at_payment"
+}

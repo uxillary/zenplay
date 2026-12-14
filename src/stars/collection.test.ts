@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { goalStar, parseStarPreferences, purchaseReveal, starChapters, starPreferenceKey, starProgress, wornStar } from './collection.ts'
+import { defaultStarPreferences, goalStar, parseStarPreferences, purchaseReveal, starChapters, starPreferenceKey, starProgress, wornStar } from './collection.ts'
 import { validStarAmount, verifiedStarCount } from '../../supabase/functions/_shared/profileStars.ts'
 import { legacyLiveStarPurchaseTerms, liveStarPurchaseTerms } from '../../supabase/functions/_shared/profileStarTerms.ts'
 
@@ -15,8 +15,8 @@ test('appearance preferences cannot grant locked forms and refunds fall back to 
   assert.equal(goalStar(100, 'polaris'), null)
   assert.notEqual(starPreferenceKey('a','live'), starPreferenceKey('a','test'))
   assert.notEqual(starPreferenceKey('a','live'), starPreferenceKey('b','live'))
-  assert.deepEqual(parseStarPreferences('{"worn":"forged","goal":"polaris","accent":false}'), { worn: null, goal: 'polaris', accent: false })
-  assert.deepEqual(parseStarPreferences('null'), { worn: null, goal: null, accent: true })
+  assert.deepEqual(parseStarPreferences('{"worn":"forged","goal":"polaris","accent":false}'), { ...defaultStarPreferences, worn: null, goal: 'polaris', accent: false })
+  assert.deepEqual(parseStarPreferences('null'), defaultStarPreferences)
   assert.equal(starChapters.length, 4)
   assert.deepEqual(starProgress(76, goalStar(76, null)!), { gained: 76, total: 100 })
 })

@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-14T18:25:29.324Z",
+  "status": "prepared-awaiting-owner-activation-approval",
+  "ownerPhoneReview": {
+    "accepted": true,
+    "statement": "all looks good on my phone",
+    "date": "2026-12-14",
+    "deviceModel": null,
+    "browser": null
+  },
+  "productionDeployment": "7fea5103-8068-43e5-aa1b-0425d7832326",
+  "candidateSha256": "d4d80eb373a0d6e23f4a187076244e9c8a5dd0a73e8e970a29b2735b953559d7",
+  "planSha256": "3383043ea7d68878c0e4dbab33c96b9f58820a12674c15b3e7bb21249aaf4d91",
+  "checks": {
+    "typecheck": true,
+    "ssrBuild": true,
+    "productionBuild": true,
+    "seo": true,
+    "unitTests": 400,
+    "localDatabaseGroups": 5,
+    "browserGroups": 2,
+    "solitaireDesignChecks": 8,
+    "acceptedCssUnchanged": true,
+    "acceptedContractUnchanged": true,
+    "frozenArtifactsVerified": true,
+    "planAndSqlHashesVerified": true
+  },
+  "livePayments": 0,
+  "hostedWrites": 0,
+  "providerWrites": 0,
+  "checkoutSessionsCreated": 0,
+  "publicDeployments": 0,
+  "activationActionsExecuted": 0,
+  "livePaymentsOff": true,
+  "pending": [
+    "Explicit owner approval for the frozen activation scope",
+    "Fresh baseline, encrypted PC/E backup, restricted-key and provider checks at execution",
+    "First separately authorised genuine purchase and signed delivery evidence"
+  ],
+  "evidence": [
+    "preflight.json",
+    "stripe-read-only.json",
+    "candidate.json",
+    "database.json",
+    "browser.json",
+    "solitaire/results.json",
+    "activation-plan/actions.json"
+  ]
+}

@@ -5,8 +5,16 @@ import { resetProgression } from '../progression/service'
 import { challengeDatabase } from '../persistence/database'
 import { waitForChallengeWrites } from '../persistence/pendingWrites'
 import { GameDialog } from './GameDialog'
+import { RoomIcon } from './RoomIcon'
 
 type Action = 'saves' | 'statistics' | 'preferences' | 'progression' | 'challenges'
+const actionLabels: Record<Action, { label: string; note: string }> = {
+  saves: { label: 'Free-play saves', note: 'Unfinished ordinary games on this device.' },
+  statistics: { label: 'Game statistics', note: 'Game totals and personal bests.' },
+  preferences: { label: 'Your preferences', note: 'Display, sound and equipped accessories.' },
+  progression: { label: 'Progression & collections', note: 'Earned achievements, accessories and history.' },
+  challenges: { label: 'Daily Table saves', note: 'Unfinished Daily Table attempts.' },
+}
 
 type Props = {
   onSavedGamesCleared: () => void
@@ -76,14 +84,16 @@ export const LocalDataPanel = ({ onSavedGamesCleared, onPreferencesReset }: Prop
   }
 
   return (
-    <section aria-labelledby="local-data-title" className="space-y-3 border-t border-zinc-400/70 pt-4">
-      <h2 id="local-data-title" className="text-xl font-semibold">Your data</h2>
-      <p className="text-base leading-relaxed">Manage saved games, statistics, progression and preferences stored on this device. Achievements count new play from this version, with no daily obligations. Offline app files are not affected.</p>
-      <div className="flex flex-wrap gap-3">
+    <section aria-labelledby="local-data-title" className="zp-local-data">
+      <h2 id="local-data-title"><RoomIcon name="data" />Your data</h2>
+      <p className="zp-settings-description">Manage what is stored on this device. Each action asks you to confirm. Offline app files stay available.</p>
+      <div className="zp-data-actions">
         {(Object.keys(actionContent) as Action[]).map((key) => (
+          <div className="zp-data-action" key={key}><div><strong>{actionLabels[key].label}</strong><p>{actionLabels[key].note}</p></div>
           <button key={key} type="button" onClick={() => { setMessage(null); setAction(key) }} className="zen-game-button">
             {actionContent[key].confirm}
           </button>
+          </div>
         ))}
       </div>
       {message && !action ? <p role={message.failed ? 'alert' : 'status'} aria-live={message.failed ? 'assertive' : 'polite'} className="text-base">{message.text}</p> : null}

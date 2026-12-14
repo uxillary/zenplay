@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-14T16:54:13.047Z",
+  "unitTests": 392,
+  "unit": "passed",
+  "typecheck": "passed",
+  "productionBuild": "passed",
+  "buildOutput": "node_modules/.tmp/star-lookbook-production-20261214",
+  "scopedLint": "passed",
+  "browserScenarioGroups": 25,
+  "reviewScreenshots": 3,
+  "permanentSolitaireChecks": 8,
+  "financialHandlersChanged": false,
+  "remoteOperationsPerformed": false,
+  "physicalDeviceSessions": 0,
+  "realPlayerStudySessions": 0
+}

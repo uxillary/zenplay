@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T17:08:43.369Z",
+  "error": "Error: Not ready: !!navigator.serviceWorker.controller",
+  "page": {
+    "url": "https://playadfree.games/games/solitaire/",
+    "title": "Free Solitaire, No Adverts — ZenPlay",
+    "text": "\n    Skip to contentGamesSolitaire?Help & rulesHow to play SolitairePlay Klondike Solitaire with a standard 52-card deck. No adverts and no account required.GoalMove all 52 cards to the four foundations, building each suit from Ace to King.TableauBuild columns down in alternating red and black. Move a face-up card or a correctly ordered face-up stack. Only a King may start an empty column.FoundationsBuild each foundation up by suit, starting with an Ace. Any Ace may start any empty foundation.Stock and wasteChoose Draw 1 or Draw 3 in Game Options. Select the stock to draw cards. When it is empty, select it again to turn the waste back over.ControlsTap a face-up card or stack, then its destination. You can also drag it. With a keyboard, use Tab to reach a card or pile and Enter or Space to select it and a destination. Select it again to cancel. Double-tap a suitable card to send it to a foundation. Use Undo to take back a move or stock action.Continue playingYour game is saved on this device automatically when browser storage is available. Return to the library and choose Continue Solitaire to resume. Play offline once ZenPlay is ready for offline use.TipsLook for moves that uncover face-down cards. Empty suit symbols show suits still needed; any Ace may start any empty foundation"
+  },
+  "exceptions": []
+}

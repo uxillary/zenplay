@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-14T17:25:11.626Z",
+  "deploymentId": "7fea5103-8068-43e5-aa1b-0425d7832326",
+  "candidateSha256": "3482b8381efe5cb0c143e77e9b8ea920b66dcba5d370c74a4f985a90bc7ee8ab",
+  "checks": [
+    "Public pages and service worker match approved artifacts; sync privacy, private noindex and analytics-off preserved",
+    "Public indexing retains 21 sitemap URLs; private policies and Pages alias stay noindex"
+  ],
+  "pages": [
+    {
+      "path": "/profile/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "excluding existing inert CDN discovery metadata"
+    },
+    {
+      "path": "/profile-stars/terms/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "exact bytes"
+    },
+    {
+      "path": "/support/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "excluding existing inert CDN discovery metadata"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "excluding existing inert CDN discovery metadata"
+    },
+    {
+      "path": "/sw.js",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "exact bytes"
+    },
+    {
+      "path": "/privacy/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "exact bytes"
+    }
+  ],
+  "liveCheckoutEnabled": false,
+  "reviewCheckoutLocked": true
+}

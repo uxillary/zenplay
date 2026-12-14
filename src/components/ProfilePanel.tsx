@@ -16,10 +16,15 @@ import { ProfileAppearance } from './ProfileAppearance'
 import { ProfileKeepsakes } from '../stars/ProfileKeepsakes'
 import { starPilot } from '../stars/useProfileStars'
 import './profile-page.css'
+import { CollectionHub } from '../profile/CollectionHub'
+import { ShowcaseControls } from '../profile/ShowcaseControls'
+import { useProfileInventory } from '../profile/useProfileInventory'
+import '../profile/profile-hub.css'
 
 type Props = { games: readonly GameDefinition[]; onOpenSupport: () => void }
 
 export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
+  const inventory = useProfileInventory()
   const [profile, setProfile] = useState<LocalProfile | null>(() => loadLocalProfile())
   const [gameCompletions, setGameCompletions] = useState<Record<string, number> | null>(null)
   const [editing, setEditing] = useState(false)
@@ -40,7 +45,7 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
 
   const focusWhenReady = (target: 'create' | 'summary') => {
     window.requestAnimationFrame(() => {
-      const element = starPilot && target === 'summary' ? document.querySelector<HTMLElement>('.zp-profile-hero') : target === 'create' ? createButtonRef.current : summaryRef.current
+      const element = target === 'summary' ? document.querySelector<HTMLElement>('.zp-hub-identity') : target === 'create' ? createButtonRef.current : summaryRef.current
       element?.focus()
     })
   }
@@ -99,12 +104,13 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
   const favouriteGame = games.find((game) => game.id === profile?.favouriteGameId)
 
   return (
-    <section className={`zp-profile-page mx-auto max-w-2xl space-y-5 p-4 md:p-6${starPilot ? ' zp-profile-page--stars' : ''}`} aria-labelledby="profile-title">
-      {starPilot ? <header className="zp-profile-page-heading"><p>Your quiet corner</p><h1 id="profile-title" data-screen-heading tabIndex={-1}>Profile</h1><span>Familiar games. A little more you.</span></header> : <h1 id="profile-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Profile</h1>}
+    <section className="zp-profile-page zp-profile-page--stars zp-profile-page--hub" aria-labelledby="profile-title">
+      <header className="zp-profile-page-heading"><div><p>Your quiet corner</p><h1 id="profile-title" data-screen-heading tabIndex={-1}>Profile</h1><span>A home for everything you collect.</span></div><a href="#profile-showcase">Preview your showcase →</a></header>
+      {import.meta.env.DEV && import.meta.env.VITE_PROFILE_HUB_PREVIEW === 'true' && ['127.0.0.1', 'localhost'].includes(location.hostname) ? <p className="zp-hub-demo-label">Local collection demo · simulated purchases · no real money. Public links work only while this local demo runs.</p> : null}
       <div className="zp-profile-layout">
-      <div className="zp-profile-primary"><ProfileAppearance name={profile?.displayName} favouriteGame={favouriteGame?.name} completions={gameCompletions ? Object.values(gameCompletions).reduce((sum, count) => sum + count, 0) : null} onEditProfile={startEditing} />{starPilot ? <ProfileKeepsakes /> : null}</div>
-      <aside className="zp-profile-tools" aria-label="Private profile and account settings">
-      {starPilot && !editing ? <div className="zp-profile-account-card"><AccountPanel localProfile={profile} games={games} /></div> : null}
+      <div className="zp-profile-primary"><CollectionHub name={profile?.displayName} onEdit={startEditing} inventory={inventory} /><ShowcaseControls name={profile?.displayName} inventory={inventory} /><div id="profile-star-studio"><ProfileAppearance hideIdentity name={profile?.displayName} favouriteGame={favouriteGame?.name} completions={gameCompletions ? Object.values(gameCompletions).reduce((sum, count) => sum + count, 0) : null} onEditProfile={startEditing} /></div><ProfileKeepsakes /></div>
+      <aside id="profile-private" tabIndex={-1} className="zp-profile-tools" aria-label="Private profile and account settings">
+      {!editing ? <div className="zp-profile-account-card"><AccountPanel localProfile={profile} games={games} /></div> : null}
 
       {status ? <p role="status" aria-live="polite">{status}</p> : null}
       {error ? <p id="profile-error" role="alert" className="rounded-lg border border-amber-700 p-3">{error}</p> : null}
@@ -149,7 +155,6 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
         </details>
       ) : null}
 
-      {!starPilot && !editing ? <AccountPanel localProfile={profile} games={games} /> : null}
 
       {!editing ? <details className="space-y-3 border-t border-[var(--zp-border)] pt-4">
         <summary className="cursor-pointer py-3 font-semibold">Optional support</summary>

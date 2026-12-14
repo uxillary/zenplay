@@ -1,0 +1,22 @@
+[
+  {
+    "path": "supabase/functions/profile-showcase/index.ts",
+    "sha256": "145994a9fc9e7995370e10385291a33dc2dcc4280d1c21e111101eedcd017375"
+  },
+  {
+    "path": "supabase/functions/profile-showcase/handler.ts",
+    "sha256": "a9d6cae74c87c139ab2e6c107190eb3bbf595d61acf4cbfd6b1a67a90982ff82"
+  },
+  {
+    "path": "src/profile/collection.ts",
+    "sha256": "5e00dda2eeda6353ff42217fe05be3afbf70051d3b58e35443a21a4d8c6cf418"
+  },
+  {
+    "path": "src/stars/model.ts",
+    "sha256": "4e4ffcc2c08020340adbfb91fe7e50eeaa8267fd9c1abd1de0a3e162dab6b371"
+  },
+  {
+    "path": "supabase/migrations/20261214160000_public_collection_showcases.sql",
+    "sha256": "095bd9750c16af86d30de928ef21fe576114b8675e0d80c1cc1ef32ebddcb5ab"
+  }
+]

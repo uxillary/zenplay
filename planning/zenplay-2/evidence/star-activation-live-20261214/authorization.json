@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-14",
+  "ownerInstruction": "looks good, i approve activating live payments for the £2 profile stars only. run the final checks and open checkout, but don't make a real purchase yet",
+  "approvedPlanSha256": "3383043ea7d68878c0e4dbab33c96b9f58820a12674c15b3e7bb21249aaf4d91",
+  "scope": "GBP 2 one-time profile stars only, quantity 1–25",
+  "realPurchaseAuthorised": false,
+  "realRefundAuthorised": false
+}

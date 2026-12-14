@@ -1,0 +1,65 @@
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react'
+import { shouldHandleLinkClick, type AppNavigation, type AppScreen } from '../app/navigation'
+import { RoomIcon } from './RoomIcon'
+
+const primary = [
+  { screen: 'home', href: '/', label: 'Games', icon: 'cards' },
+  { screen: 'daily', href: '/daily/', label: 'Daily Table', icon: 'calendar' },
+  { screen: 'discover', href: '/discover/', label: 'Discover', icon: 'book' },
+] as const
+
+const groups = [
+  { label: 'Your ZenPlay', links: [
+    { screen: 'profile', href: '/profile/', label: 'Profile', icon: 'profile' },
+    { screen: 'collections', href: '/collections/', label: 'Collections', icon: 'cards' },
+    { screen: 'achievements', href: '/achievements/', label: 'Achievements', icon: 'star' },
+    { screen: 'journal', href: '/journal/', label: 'Journal', icon: 'book' },
+  ] },
+  { label: 'Settings & help', links: [
+    { screen: 'settings', href: '/settings/', label: 'Settings', icon: 'settings' },
+    { screen: 'install', href: '/install/', label: 'Install & offline', icon: 'download' },
+    { screen: 'privacy', href: '/privacy/', label: 'Privacy notice', icon: 'shield' },
+    { screen: 'star-policy', href: '/profile-stars/terms/', label: 'Payment policy', icon: 'info' },
+    { screen: 'support', href: '/support/', label: 'Support ZenPlay', icon: 'leaf' },
+  ] },
+] as const
+
+type NavigationProps = { current: AppNavigation; onNavigate?: (navigation: AppNavigation) => void }
+const handleNavigation = (screen: AppScreen, onNavigate?: NavigationProps['onNavigate']) => (event: MouseEvent<HTMLAnchorElement>) => {
+  if (onNavigate && shouldHandleLinkClick(event)) { event.preventDefault(); onNavigate({ screen, gameId: null }) }
+}
+
+// Shared by the site menu and game Help, so destinations and labels cannot drift.
+export const SiteMenuLinks = ({ current, onNavigate, includePlay = false }: NavigationProps & { includePlay?: boolean }) => <nav className="zp-site-menu-links" aria-label="Explore ZenPlay">
+  {(includePlay ? [{ label: 'Play & discover', links: primary }, ...groups] : groups).map(group => <section key={group.label}>
+    <h2>{group.label}</h2>
+    {group.links.map(link => <a key={link.screen} href={link.href} aria-current={current.screen === link.screen ? 'page' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span>{current.screen === link.screen ? <RoomIcon name="check" /> : null}</a>)}
+  </section>)}
+</nav>
+
+export const UtilityNavigation = ({ current, onNavigate, profileEntry }: NavigationProps & { profileEntry?: ReactNode }) => {
+  const menu = useRef<HTMLDetailsElement>(null)
+  const close = (focus = false) => {
+    if (!menu.current?.open) return
+    menu.current.open = false
+    if (focus) menu.current.querySelector('summary')?.focus()
+  }
+  useEffect(() => {
+    const outside = (event: PointerEvent) => { if (event.target instanceof Node && !menu.current?.contains(event.target)) close() }
+    document.addEventListener('pointerdown', outside)
+    return () => document.removeEventListener('pointerdown', outside)
+  }, [])
+  const activePrimary = ['guide', 'article'].includes(current.screen) ? 'discover' : current.screen
+  return <header className="zp-site-header">
+    <a className="zp-site-brand" href="/" aria-label="ZenPlay home" onClick={handleNavigation('home', onNavigate)}><span aria-hidden="true">♠</span>ZenPlay</a>
+    {profileEntry ? <div className="zp-site-profile">{profileEntry}</div> : null}
+    <details className="zp-site-menu" ref={menu} onKeyDown={event => { if (event.key === 'Escape' && menu.current?.open) { event.preventDefault(); event.stopPropagation(); close(true) } }}>
+      <summary><RoomIcon name="menu" /><span>Menu</span></summary>
+      <div className="zp-site-menu-panel" onClick={event => { const anchor = (event.target as Element).closest('a'); if (anchor && shouldHandleLinkClick(event)) close() }}>
+        <div className="zp-site-menu-title"><span>Find your way</span><button type="button" onClick={() => close(true)} aria-label="Close menu"><RoomIcon name="close" /></button></div>
+        <SiteMenuLinks current={current} onNavigate={onNavigate} />
+      </div>
+    </details>
+    <nav className="zp-site-primary" aria-label="Main navigation">{primary.map(link => <a key={link.screen} href={link.href} aria-label={link.screen === 'home' && current.screen !== 'home' ? 'Back to Games' : undefined} aria-current={activePrimary === link.screen ? activePrimary === current.screen ? 'page' : 'location' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span></a>)}</nav>
+  </header>
+}

@@ -37,3 +37,58 @@ Record consented anonymous notes, completion/help needed, and the player's own
 words. Do not record payment details or email addresses. Fix price or ownership
 misunderstandings before launch. Five sessions expose usability problems; they
 cannot establish conversion rates or prove a psychological mechanism.
+
+For the personal-display additions, include these short probes in the same session:
+
+- At 76 stars, preview adding one star. Can the player identify the extra light
+  mark and the exact £2 price? Do they understand that the named form stays Polaris?
+- Preview a locked display setting. Ask whether it is owned, and what completing
+  its tray includes. Apply an unlocked setting and find it on their profile.
+- Favourite a form, enable the optional shelf and find it on Home. Ask whether
+  they would enjoy seeing that shelf on a later visit.
+- Choose a genuinely earned emblem. Check whether they understand that buying
+  stars cannot award it, and that it can appear without a paid badge.
+- After the purchase ending, let the player choose what to do next without a
+  suggestion. Ask what they like about the finished profile after the reveal ends.
+
+For the profile-studio follow-up, ask the player to identify the precise benefit
+of 76→77 versus 99→101 stars, including which stars only increase the count. Check
+that the coloured miniatures and light counts make that difference understandable.
+Have them reorder two favourite jewels, return Home and open one from the shelf.
+Ask whether opening a shelf preview changed what they actually own or wear.
+
+For the lookbook, have the player save and name two looks, switch between them,
+then find a form using a chapter and the Unlocked/Favourites filters. Include a
+free no-star look and check that its download contains no jewel. After a test
+refund, ask why a remembered look cannot currently be worn. Confirm they
+understand that saved appearances are device-local choices rather than proof
+of purchase, and that their earned emblem stays independent.
+
+For inline inspection, ask the player to browse two forms without returning to
+the top comparison, favourite an unlocked form and pin a locked goal. Have them
+state the remaining GBP cost before leaving the preview. Then wear another look
+and find Undo without help. Check whether they expect Undo to change their star
+total, and whether the explanation after a test refund is clear.
+
+For the visual studio, let the player find a jewel, change its display and return
+to a saved look using the three views. Ask which chapter rewards are already
+owned and which are previews, including the exact GBP cost of a locked one.
+Observe whether fewer drawers help them find these controls without prompting.
+
+For gem portraits, let the player inspect and wear a favourite. Observe whether
+they notice the in-place confirmation, understand which look is now worn and find
+Undo without help. Ask whether the lighting feels special or distracting, and
+repeat with reduced motion. Keep feedback about delight separate from willingness
+to purchase.
+
+For transformation milestones, ask the player to identify the current collection
+form, next form and exact remaining GBP cost from the journey. Contrast a new
+form with an intermediate light mark. After a simulated multi-form unlock, ask
+which forms and display became available, then let them choose whether to wear
+the new form. Observe the open reveal disappearing after a test refund.
+
+For the profile shelf, have the player choose and reorder three favourites, wear
+one directly from the header and save the PNG card. Ask whether it feels like
+their collection, what information the card contains and whether saving made
+anything public. Confirm they can distinguish local saving from explicit public
+showcase publishing, and that hiding the badge removes the decorative shelf.

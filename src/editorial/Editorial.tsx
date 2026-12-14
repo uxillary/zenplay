@@ -9,10 +9,9 @@ import { strategies } from './strategies'
 
 const Heading = ({ children }: { children: ReactNode }) => <h1 data-screen-heading tabIndex={-1}>{children}</h1>
 const LibraryFrame = ({ title, children }: { title?: string; children: ReactNode }) => <div className="zp-editorial">
-  <header className="zp-library-header"><a href="/" className="zp-brand"><span aria-hidden="true">♠</span> ZenPlay</a><nav aria-label="Library navigation"><a href="/">Play games</a><a href="/discover/">Discover</a><a href="/settings/">Display settings</a></nav></header>
-  <nav className="zp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{title ? <><a href="/discover/">Discover</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></> : <span aria-current="page">Discover</span>}</nav>
+  {title ? <nav className="zp-crumbs" aria-label="Breadcrumb"><a href="/discover/">Discover</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav> : null}
   {children}
-  <footer className="zp-editorial-footer"><a href="/">Back to the games room →</a><a href="/privacy/">Privacy notice</a><LanguageSelector /></footer>
+  <footer className="zp-editorial-footer"><a href="/">Back to Games →</a><a href="/privacy/">Privacy notice</a><LanguageSelector /></footer>
 </div>
 
 export const DiscoveryPage = () => <LibraryFrame>

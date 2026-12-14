@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-14T18:12:55.033Z",
+  "candidateSha256": "d4d80eb373a0d6e23f4a187076244e9c8a5dd0a73e8e970a29b2735b953559d7",
+  "checks": [
+    "Future candidate retains the accepted collection hub, sharing controls and all 20 previews; guest receives no owned star",
+    "Only the availability notice changes; full accepted v2 contract is identical and policy reflows at four widths"
+  ],
+  "checkoutRequests": 0,
+  "screenshots": 1,
+  "publiclyDeployed": false,
+  "accountsUsed": 0,
+  "physicalPhoneTest": false
+}

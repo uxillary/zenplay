@@ -15,10 +15,11 @@ import { PrivacyPage } from '../privacy/PrivacyPage'
 import { ProfileStarPolicyPage } from '../stars/ProfileStarPolicyPage'
 import { RoomScene } from '../components/RoomScene'
 import { RoomIcon } from '../components/RoomIcon'
+import { UtilityNavigation, SiteMenuLinks } from '../components/UtilityNavigation'
 
 const homeGameOrder: readonly GameId[] = ['solitaire', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
 
-export const AppFrame = ({ solitaire = false, workspace = false, solitaireTableTheme = 'classic-green', children, rewardAppearance }: { solitaire?: boolean; workspace?: boolean; solitaireTableTheme?: string; children: ReactNode; rewardAppearance?: { attributes: Record<string, string>; style: CSSProperties } }) => <>
+export const AppFrame = ({ navigation, onNavigate, profileEntry, solitaire = false, workspace = false, solitaireTableTheme = 'classic-green', children, rewardAppearance }: { navigation?: AppNavigation; onNavigate?: (navigation: AppNavigation) => void; profileEntry?: ReactNode; solitaire?: boolean; workspace?: boolean; solitaireTableTheme?: string; children: ReactNode; rewardAppearance?: { attributes: Record<string, string>; style: CSSProperties } }) => <>
   <a href="#main-content" onClick={(event) => {
     if (!shouldHandleLinkClick(event)) return
     event.preventDefault()
@@ -29,13 +30,13 @@ export const AppFrame = ({ solitaire = false, workspace = false, solitaireTableT
   }} className="sr-only focus:not-sr-only focus:absolute focus:z-50 zen-game-button">Skip to content</a>
   <main id="main-content" tabIndex={-1} data-table-theme={solitaire?solitaireTableTheme:undefined} {...rewardAppearance?.attributes} style={rewardAppearance?.style} className={`zen-app-frame min-h-[100dvh] overflow-x-hidden p-3 md:p-6 ${workspace ? 'zen-app-frame--workspace' : ''} ${solitaire ? 'zen-app-frame--solitaire' : ''}`}>
     <div className={`zen-app-panel mx-auto min-h-[calc(100dvh-1.5rem)] max-w-7xl p-4 md:min-h-[calc(100dvh-3rem)] md:p-8 ${workspace ? 'zen-app-panel--workspace' : ''} ${solitaire ? 'zen-app-panel--solitaire' : ''}`}>
+      {navigation && !workspace ? <UtilityNavigation key={JSON.stringify(navigation)} current={navigation} onNavigate={onNavigate} profileEntry={profileEntry} /> : null}
       {children}
     </div>
   </main>
 </>
 
-export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry, personalEntry, profileEntry }: {
-  actions?: ReactNode
+export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry, personalEntry }: {
   continueAvailability?: Record<string, boolean>
   onSelect?: (game: GameSummary, event: MouseEvent<HTMLElement>) => void
   room?: GamesRoom
@@ -45,7 +46,6 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
   roomMessage?: string
   dailyEntry?: ReactNode
   personalEntry?: ReactNode
-  profileEntry?: ReactNode
 }) => {
   const available = gameCatalogue.filter(game => game.status === 'available').sort((a, b) => homeGameOrder.indexOf(a.id) - homeGameOrder.indexOf(b.id))
   const recent = (room?.recent ?? []).map(id => available.find(game => game.id === id)!).filter(Boolean)
@@ -56,12 +56,6 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
   const favourites = (room?.favourites ?? []).map(id => available.find(game => game.id === id)!).filter(Boolean)
   const launch = (game: GameSummary) => onSelect ? (event: MouseEvent<HTMLElement>) => onSelect(game, event) : undefined
   return <div className="zen-home" data-brand-theme="classic">
-    <header className="zp-home-header">
-      <a href="/" className="zp-brand" aria-label="ZenPlay home"><span aria-hidden="true">♠</span>ZenPlay</a>
-      <nav className="zp-room-nav" aria-label="Games room"><a href="#games">All games</a><a href="/discover/">Discover</a><a href="#journey">Your records</a></nav>
-      {profileEntry}
-      {actions ?? <nav aria-label="ZenPlay options" className="zp-home-options">{utilityRoutes.filter(route => ['profile','settings','install'].includes(route.screen)).map(route => <a key={route.path} href={route.path}><RoomIcon name={route.screen === 'profile' ? 'profile' : route.screen === 'settings' ? 'settings' : 'download'} />{route.heading}</a>)}</nav>}
-    </header>
     <div className="zp-home-content">
       <section className="zp-room-welcome" aria-labelledby="home-title">
         <div className="zp-room-intro"><p className="zp-eyebrow"><RoomIcon name="leaf" />{recent.length || resumable.length || favourites.length ? 'Make yourself at home' : 'A good place to play'}</p>
@@ -113,10 +107,11 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
 
 export const GameLoading = () => <p className="my-3 text-lg" role="status" aria-live="polite">{english.loadingGame}</p>
 
-export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, installationHelp, backLabel, backHref, daily, children = <GameLoading /> }: {
+export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onNavigate, onPreferences, installationHelp, backLabel, backHref, daily, children = <GameLoading /> }: {
   gameId: GameId
   onBack?: () => void
   onGameNavigate?: (id: GameId) => void
+  onNavigate?: (navigation: AppNavigation) => void
   onPreferences?: () => void
   installationHelp?: ReactNode
   children?: ReactNode
@@ -140,6 +135,7 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, 
           if (shouldHandleLinkClick(event)) { event.preventDefault(); onGameNavigate(id) }
         } : undefined}>{gameContent[id].heading}</a>)}
       </nav>
+      <SiteMenuLinks current={{ screen: daily ? 'daily' : 'game', gameId }} onNavigate={onNavigate} includePlay />
     </>}>
     <section className="zen-game-stage" aria-label={`${content.heading} game`}>{children}</section>
   </GameShell>
@@ -148,7 +144,6 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onPreferences, 
 export const UtilityShell = ({ screen }: { screen: string }) => {
   const route = utilityRoutes.find(entry => entry.screen === screen)!
   return <section className="mx-auto max-w-2xl space-y-4">
-    <a href="/" className="zen-game-button zen-game-button--back">Back to Games</a>
     <h1 data-screen-heading tabIndex={-1} className="text-2xl font-semibold">{route.heading}</h1>
     <p>{route.description}</p>
     <p role="status" aria-live="polite">Loading {route.heading}…</p>
@@ -164,7 +159,7 @@ export const NotFoundPage = () => <section className="space-y-4">
 // The renderer never imports the browser application, providers or game engines.
 export const PublicShell = ({ navigation }: { navigation: AppNavigation }) => {
   const game = gameCatalogue.find(entry => navigation.screen === 'game' && entry.id === navigation.gameId)
-  return <AppFrame workspace={Boolean(game)} solitaire={game?.id === 'solitaire'}>
+  return <AppFrame navigation={navigation} workspace={Boolean(game)} solitaire={game?.id === 'solitaire'}>
     {navigation.screen === 'privacy' ? <PrivacyPage /> : navigation.screen === 'star-policy' ? <ProfileStarPolicyPage /> : ['discover', 'guide', 'article'].includes(navigation.screen) ? <EditorialPage navigation={navigation} /> : navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />
       : utilityRoutes.some(route => route.screen === navigation.screen) ? <UtilityShell screen={navigation.screen} /> : <NotFoundPage />}
   </AppFrame>

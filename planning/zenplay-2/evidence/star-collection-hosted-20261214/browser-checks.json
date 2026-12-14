@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-14T16:37:11.202Z",
+  "browser": "In-app browser, CUA; real loopback Profile and Stripe Sandbox",
+  "checks": [
+    "Resumed exact five-star GBP 10 order from actual Profile UI",
+    "Actual Stripe Sandbox card form submitted with documented GB synthetic card",
+    "Five confirmed stars and Emerald reveal; actual at-payment confirmation",
+    "Actual downloaded Save compared byte for byte with frozen hosted confirmation",
+    "Fresh tab without return URL restores five stars and confirmation without reveal",
+    "After GBP 2 refund, actual Restore shows four and Aquamarine",
+    "After remaining GBP 8 refund, actual Restore shows zero and refunded status; owned badge removed"
+  ],
+  "captures": {
+    "paid-profile.jpg": "8287f2ff6675437ebf2e5890c680aeb36755df7dcf56f92749cbacd7719f4d9d",
+    "refunded-profile.jpg": "5d54b9df87e43bb03a3ff5841040f2034c67eccaa9f30073292c54e68faf62d6"
+  },
+  "physicalPhoneTest": false,
+  "publicFrontendDeployed": false,
+  "seededPreviewClosed": true,
+  "temporaryTabsClosed": true
+}

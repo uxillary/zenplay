@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-14T18:36:25.224Z",
+  "project": "lwdgvjyodnzmfcdrpsbl",
+  "deploymentId": "7fea5103-8068-43e5-aa1b-0425d7832326",
+  "recoveryPath": "scripts/backup/recovery/deployed-public-showcases-20261214.json",
+  "baseCommit": "f29dc045d8147109c106379c913aa8544410c78b",
+  "browserFlags": {
+    "stars": "live",
+    "reviewOnly": "true",
+    "sync": "true",
+    "showcases": "true"
+  },
+  "analyticsDisabled": true,
+  "global": {
+    "checkout_enabled": false,
+    "policies_ready": false,
+    "contract_delivery_ready": false
+  },
+  "starControls": {
+    "testCheckoutEnabled": false,
+    "liveCheckoutEnabled": false,
+    "termsVersion": "profile-stars-live-gbp2-20261214-v2",
+    "termsSha256": "d27b362e2b8810c8de5918e6c8c9b51ed9891ccd7af70bd83ec3824a9cc5353d"
+  },
+  "starOffer": {
+    "id": "profile_star_2_gbp",
+    "product_id": "profile-stars",
+    "amount_minor": 200,
+    "currency": "GBP",
+    "kind": "cosmetic",
+    "qualified": true,
+    "live_qualified": false,
+    "live_terms_version": "profile-stars-live-gbp2-20261214-v2"
+  },
+  "otherLiveQualifiedOffers": 0,
+  "environmentOff": {
+    "global": true,
+    "stars": true,
+    "testStars": true
+  },
+  "secretPresence": {
+    "STRIPE_LIVE_SECRET_KEY": true,
+    "STRIPE_LIVE_WEBHOOK_SIGNING_SECRET": true,
+    "STRIPE_LIVE_PRICE_PROFILE_STAR_2_GBP": true,
+    "STRIPE_LIVE_CHECKOUT_SUCCESS_URL": true,
+    "STRIPE_LIVE_CHECKOUT_CANCEL_URL": true
+  },
+  "serverMappingDigestMatches": {
+    "price": true,
+    "success": true,
+    "cancel": true
+  },
+  "functions": [
+    {
+      "slug": "stripe-profile-live-webhook",
+      "status": "ACTIVE",
+      "version": 17,
+      "updatedAt": 1797265516486,
+      "verifyJwt": false
+    },
+    {
+      "slug": "read-profile-commerce",
+      "status": "ACTIVE",
+      "version": 19,
+      "updatedAt": 1797265513794,
+      "verifyJwt": true
+    },
+    {
+      "slug": "create-profile-checkout",
+      "status": "ACTIVE",
+      "version": 17,
+      "updatedAt": 1797265510189,
+      "verifyJwt": true
+    }
+  ],
+  "livePayments": 0,
+  "payments": 18,
+  "events": 47,
+  "confirmations": 4,
+  "unfinishedStars": 0,
+  "disabledCheckoutStatus": 503,
+  "invalidWebhookStatus": 400,
+  "credentialEvidence": {
+    "at": "2026-12-14T04:51:15.490Z",
+    "restrictedLiveKeyVerified": true,
+    "temporaryProbeRemoved": true,
+    "reusedAcceptedEvidence": true,
+    "noNewProbeDeployed": true
+  },
+  "backup": {
+    "at": "2026-12-14T17:14:48.890Z",
+    "status": "complete",
+    "externalVerified": true,
+    "backup": "zenplay-20261214T171446634Z-f11f49f5",
+    "refreshRequiredAtActivation": true
+  },
+  "providerWrites": 0,
+  "hostedMutations": 0,
+  "checkoutSessionsCreated": 0
+}

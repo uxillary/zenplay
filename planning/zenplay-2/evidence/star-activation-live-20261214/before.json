@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-14T18:40:21.464Z",
+  "inventory": {
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false,
+      "live_terms_version": "profile-stars-live-gbp2-20261214-v2"
+    },
+    "offers": [
+      {
+        "id": "collection_english_garden_gbp",
+        "amount_minor": 400,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "collection_pilot_gbp",
+        "amount_minor": 299,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "profile_meadow_2_gbp",
+        "amount_minor": 200,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "profile_meadow_gbp",
+        "amount_minor": 199,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "profile_star_2_gbp",
+        "amount_minor": 200,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": "profile-stars-live-gbp2-20261214-v2"
+      },
+      {
+        "id": "support_10_gbp",
+        "amount_minor": 1000,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "support_2_gbp",
+        "amount_minor": 200,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      },
+      {
+        "id": "support_5_gbp",
+        "amount_minor": 500,
+        "currency": "GBP",
+        "live_qualified": false,
+        "live_terms_version": null
+      }
+    ],
+    "payments": 18,
+    "events": 47,
+    "confirmations": 4,
+    "livePayments": 0
+  },
+  "fingerprints": {
+    "public.support_payments": {
+      "rows": 18,
+      "digest": "bedbb03ce842b68585e8f00d8b5b2d62"
+    },
+    "public.support_payment_events": {
+      "rows": 47,
+      "digest": "ac9c1cb46c1f16ad82681ce822cd4892"
+    },
+    "public.profile_star_purchase_confirmations": {
+      "rows": 4,
+      "digest": "da46fb00804ea17cac2ba2bdb1104599"
+    }
+  }
+}

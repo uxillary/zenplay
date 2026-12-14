@@ -2,14 +2,15 @@ import { useSyncExternalStore } from 'react'
 import { audio } from '../audio/service'
 import { GameIcon } from './GameIcon'
 import { AtmosphereChoices } from './AtmosphereChoices'
+import { RoomIcon } from './RoomIcon'
 
-export const AudioControls = () => {
+export const AudioControls = ({ illustrated = false }: { illustrated?: boolean }) => {
   const state = useSyncExternalStore(audio.subscribe, audio.getSnapshot, audio.getSnapshot)
   const on = state.enabled && !state.muted
   const preview = async () => { if (await audio.activate()) { audio.preview('card-move'); void audio.startAmbient() } }
   return <section className="zen-audio-controls space-y-3 border-t border-zinc-400/70 pt-4" aria-label="Sound">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 className="text-xl font-semibold">Sound</h2>
+      <h2 className="text-xl font-semibold">{illustrated ? <RoomIcon name="sound" /> : null}Sound</h2>
       <button type="button" className="zen-game-button" aria-label={on ? 'Sound on: Mute sound' : 'Sound off: Enable sound'} aria-pressed={on} onClick={() => {
         audio.update(on ? { muted: true } : { enabled: true, muted: false }); if (!on) void preview()
       }}><GameIcon name={on ? 'sound' : 'muted'} /><span>Sound {on ? 'on' : 'off'}</span></button>

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-14T16:56:00.438Z",
+  "pid": 30032,
+  "origin": "http://localhost:5173",
+  "lan": [
+    "http://172.20.240.1:5173",
+    "http://192.168.1.196:5173",
+    "http://172.23.160.1:5173"
+  ],
+  "candidateSha256": "62de69558bf6be8fb630e291a871783f77ca94987101c567dfdf1053c1cca3ab",
+  "readOnlyReview": true,
+  "secretKeysOrSeededAccounts": false,
+  "publiclyDeployed": false
+}

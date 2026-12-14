@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-14T17:12:58.904Z",
+  "before": {
+    "installed": true,
+    "registered": true,
+    "payments": 18,
+    "events": 47,
+    "livePayments": 0,
+    "controls": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "starControls": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  }
+}

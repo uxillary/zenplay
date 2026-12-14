@@ -18,6 +18,8 @@ import './styles/remaining-games.css'
 import './styles/rewards.css'
 import './styles/visual-first.css'
 import './styles/home-refresh.css'
+import './styles/settings-refresh.css'
+import './styles/navigation.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 

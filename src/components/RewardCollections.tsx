@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { shouldHandleLinkClick, type AppNavigation } from '../app/navigation'
+import { type AppNavigation } from '../app/navigation'
+import { CollectionNavigation } from './CollectionNavigation'
 import { gameCatalogue } from '../app/gameCatalogue'
 import { journalDate } from '../progression/journal'
 import { useRewards } from '../rewards/context'
@@ -17,7 +18,6 @@ export const RewardCollections = ({ onNavigate, onReady, onDefaults }: Props) =>
   const equipped = rewardSlots.flatMap(slot => equippedReward(data.record, slot) ?? [])
   const recent = [...owned].sort((a, b) => Date.parse(data.record!.entitlements[b.id].unlockedAt) - Date.parse(data.record!.entitlements[a.id].unlockedAt)).slice(0, 3)
   useEffect(() => { onReady?.() }, [onReady])
-  const link = (screen: 'home' | 'achievements' | 'journal' | 'collections') => (event: React.MouseEvent<HTMLAnchorElement>) => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onNavigate({ screen, gameId: null }) } }
   const item = (reward: Reward) => {
     const entitlement = data.record?.entitlements[reward.id], isEquipped = equipped.some(item => item.id === reward.id)
     const progress = rewardProgress(data.record, reward)
@@ -32,7 +32,7 @@ export const RewardCollections = ({ onNavigate, onReady, onDefaults }: Props) =>
   const progress = detail ? rewardProgress(data.record, detail) : null
   const playTarget = detail ? rewardPlayTarget(detail, data.record) : null
   return <div className="zp-personal zp-rewards">
-    <nav className="zp-personal-nav" aria-label="Your personal games room"><a href="/" onClick={link('home')}>← Games room</a><span>ZENPLAY <span aria-hidden="true">✦</span> PERSONAL COLLECTIONS</span><div><a href="/achievements/" onClick={link('achievements')}>Cabinet</a><a href="/journal/" onClick={link('journal')}>Journal</a><a href="/collections/" aria-current="page" onClick={link('collections')}>Collections</a></div></nav>
+    <CollectionNavigation current="collections" onNavigate={onNavigate} />
     <header className="zp-personal-heading zp-rewards-heading"><div><h1 data-screen-heading tabIndex={-1}>Your collections<span aria-hidden="true">.</span></h1><p className="zp-personal-count" role="status">{data.status === 'available' ? `${owned.length} of ${rewards.length} collected · ${equipped.length} in use` : data.status === 'loading' ? 'Opening your collections…' : 'Your collection can’t be opened.'}</p></div><RewardPreview reward={equipped[0] ?? rewards[0]} /></header>
     {data.status === 'unavailable' ? <p role="status" className="zp-personal-notice">Your saved records are kept. Equipping is unavailable.</p> : null}
     {data.message ? <p role="status" className="zp-reward-message">{data.message}</p> : null}

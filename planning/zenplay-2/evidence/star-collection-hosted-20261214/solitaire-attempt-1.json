@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-14T16:37:31.9351953Z",
+  "attempt": 1,
+  "exitCode": 1,
+  "error": "CDP timeout Runtime.evaluate",
+  "checksCompleted": 0,
+  "paymentQualificationPassed": true
+}

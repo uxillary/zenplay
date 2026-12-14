@@ -1,5 +1,6 @@
 import { HomeStar } from '../stars/HomeStar'
 import { RoomIcon } from '../components/RoomIcon'
+import { PublicShowcasePage } from '../profile/PublicShowcase'
 import { audio, installAudioLifecycle } from '../audio/service'
 import { EditorialPage } from '../editorial/Editorial'
 import { PrivacyPage } from '../privacy/PrivacyPage'
@@ -100,6 +101,17 @@ const Application = () => {
   const [saveRecoveryWarning, setSaveRecoveryWarning] = useState(false)
   const [showGamePreferences, setShowGamePreferences] = useState(false)
   const updateServiceWorker = useRef<((reloadPage?: boolean) => Promise<void>) | null>(null)
+  const acceptUpdate = async () => {
+    const registration = await navigator.serviceWorker.getRegistration()
+    const worker = registration?.waiting
+    if (!worker) { await updateServiceWorker.current?.(true); return }
+    // clientsClaim stays off: reload only after the user accepts and the waiting
+    // worker has activated, even when Workbox emits no controlling event.
+    const activated = () => { if (worker.state === 'activated') { worker.removeEventListener('statechange', activated); window.location.reload() } }
+    worker.addEventListener('statechange', activated)
+    if (worker.state === 'activated') activated()
+    else worker.postMessage({ type: 'SKIP_WAITING' })
+  }
   const { settings, effectiveSettings, setSetting, resetSettings } = useAccessibility()
   const rewardData = useRewards()
   const restoreAppearanceDefaults = () => {
@@ -182,7 +194,7 @@ const Application = () => {
     const restoreNavigation = (state: unknown) => {
       const next = resolveAppNavigation(window.location.pathname, state, knownGameIds, window.location.search)
       const url = next.screen === 'not-found' ? window.location.href
-        : `${appPathForNavigation(next)}${next.screen === 'daily' ? '' : window.location.search}${window.location.hash}`
+        : `${appPathForNavigation(next)}${next.screen === 'daily' || next.showcaseId !== undefined ? '' : window.location.search}${window.location.hash}`
       window.history.replaceState(createAppHistoryState(state, next), '', url)
       return next
     }
@@ -254,11 +266,11 @@ const Application = () => {
   }, [])
 
   return (
-    <AppFrame workspace={playing} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme} rewardAppearance={rewardAppearance(rewardData.record, !effectiveSettings.highContrast)}>
+    <AppFrame navigation={navigation} onNavigate={navigate} profileEntry={screen === 'home' ? <HomeStar onOpen={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }} /> : undefined} workspace={playing} solitaire={screen === 'game' && gameId === 'solitaire'} solitaireTableTheme={effectiveSettings.solitaireTableTheme} rewardAppearance={rewardAppearance(rewardData.record, !effectiveSettings.highContrast)}>
         <AchievementFeedback onCabinet={() => navigateTo('achievements')} onCollections={() => navigateTo('collections')} />
         {updateReady && !playing ? <div className="zen-pwa-notice" role="region" aria-label="ZenPlay update">
           <span role="status" aria-live="polite">A ZenPlay update is ready.</span>
-          <button type="button" onClick={() => void updateServiceWorker.current?.(true)} className="zen-game-button zen-game-button--small">Update now</button>
+          <button type="button" onClick={() => void acceptUpdate()} className="zen-game-button zen-game-button--small">Update now</button>
           <button type="button" onClick={() => setUpdateReady(false)} className="zen-game-button zen-game-button--small">Later</button>
         </div> : offlineReady && !playing ? <div className="zen-pwa-notice" role="region" aria-label="Offline availability">
           <span role="status" aria-live="polite">ZenPlay is ready to play offline.</span>
@@ -269,21 +281,17 @@ const Application = () => {
         </p> : null}
         {screen === 'not-found' ? <NotFoundPage /> : null}
         {screen === 'discover' || screen === 'guide' || screen === 'article' ? <EditorialPage navigation={navigation} /> : null}
-        {screen === 'home' ? <HomePage profileEntry={<HomeStar onOpen={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }} />} continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />} personalEntry={<PersonalEntry onOpen={navigateTo} />}
+        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />} personalEntry={<PersonalEntry onOpen={navigateTo} />}
           onFavourite={id => changeRoom(current => toggleFavourite(current, id))}
           onClearRecent={() => changeRoom(current => ({ ...current, recent: [] }))} onSelect={(game, event) => {
           if (!shouldHandleLinkClick(event)) return
           event.preventDefault()
           setSaveWarning(false)
           navigateTo('game', game.id)
-        }} actions={<nav aria-label="ZenPlay options" className="zp-home-options">
-                <a href="/profile/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }}><RoomIcon name="profile" />Profile</a>
-                <a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('settings') } }}><RoomIcon name="settings" />Settings</a>
-                {installation.experience !== 'installed' ? <a href="/install/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('install') } }}><RoomIcon name="download" />Install ZenPlay</a> : null}
-              </nav>} /> : null}
+        }} /> : null}
 
         {screen === 'game' && selectedGame ? (
-          <PublicGamePage key={selectedGame.id} gameId={selectedGame.id} onBack={returnHome} onGameNavigate={id => navigateTo('game', id)} onPreferences={() => setShowGamePreferences(true)} installationHelp={<InstallHelp identity={identity} installation={installation} />}>
+          <PublicGamePage key={selectedGame.id} gameId={selectedGame.id} onBack={returnHome} onNavigate={navigate} onGameNavigate={id => navigateTo('game', id)} onPreferences={() => setShowGamePreferences(true)} installationHelp={<InstallHelp identity={identity} installation={installation} />}>
             {saveWarning ? <p role="alert" className="my-3 rounded-lg border border-amber-700 p-3 text-base">Your progress could not be saved on this device. Keep this page open to avoid losing it. <button type="button" className="underline" onClick={() => setSaveWarning(false)}>Dismiss</button></p> : null}
             <GameScreenErrorBoundary key={selectedGame.id}>
               <Suspense fallback={<p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>}>
@@ -309,10 +317,8 @@ const Application = () => {
         {screen === 'collections' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening your accessories…</p>}><RewardCollections onNavigate={navigate} onReady={focusRoute} onDefaults={restoreAppearanceDefaults} /></Suspense></GameScreenErrorBoundary> : null}
 
         {screen === 'settings' ? (
-          <section className="mx-auto max-w-2xl space-y-4">
-            <a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); returnHome() } }} className="zen-game-button zen-game-button--back">Back to Games</a>
-            <SettingsPanel settings={settings} onChange={setSetting} />
-            <LocalDataPanel
+          <section className="zp-utility-page">
+            <SettingsPanel settings={settings} onChange={setSetting} dataControls={<LocalDataPanel
               onSavedGamesCleared={() => {
                 setContinueAvailability((current) => ({
                   ...current,
@@ -321,14 +327,13 @@ const Application = () => {
                 setSaveRecoveryWarning(false)
               }}
               onPreferencesReset={async () => { if (!await rewardData.clear()) return false; restoreAppearanceDefaults(); audio.update(defaultAudio); return resetSettings() }}
-            />
-            <p className="text-sm"><a href="/privacy/" className="underline">Privacy notice</a></p>
+            />} />
           </section>
         ) : null}
 
-        {screen === 'profile' ? (
-          <section className="mx-auto max-w-2xl space-y-4">
-            <a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); returnHome() } }} className="zen-game-button zen-game-button--back">Back to Games</a>
+        {screen === 'profile' && navigation.showcaseId !== undefined ? <PublicShowcasePage slug={navigation.showcaseId} /> : null}
+        {screen === 'profile' && navigation.showcaseId === undefined ? (
+          <section className="zp-utility-page zp-utility-page--profile">
             <ProfilePanel games={availableGames} onOpenSupport={() => navigateTo('support')} />
           </section>
         ) : null}
@@ -341,10 +346,9 @@ const Application = () => {
         {screen === 'star-policy' ? <ProfileStarPolicyPage /> : null}
 
         {screen === 'install' ? (
-          <section className="mx-auto max-w-2xl space-y-4 text-lg" aria-labelledby="install-title">
-            <a href="/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); returnHome() } }} className="zen-game-button zen-game-button--back">Back to Games</a>
-            <h1 id="install-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Install ZenPlay</h1>
-            <InstallHelp identity={identity} installation={installation} />
+          <section className="zp-utility-page zp-install-page" aria-labelledby="install-title">
+            <header className="zp-install-heading"><div><p className="zp-eyebrow">A familiar place, one tap away</p><h1 id="install-title" data-screen-heading tabIndex={-1}>Install ZenPlay</h1><p>Your favourite games. A place on your home screen.</p></div><div className="zp-install-art" aria-hidden="true"><RoomIcon name="phone" /><span>♠</span></div></header>
+            <InstallHelp identity={identity} installation={installation} standalone />
           </section>
         ) : null}
     </AppFrame>

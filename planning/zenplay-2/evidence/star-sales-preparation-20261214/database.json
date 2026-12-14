@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-14T15:26:36.200Z",
+  "migrationSha256": "5dcfdd385c1db48ba29a43b1c2145e6653fa81630caadc845150b6ba84d6db5e",
+  "rolloutGuardSha256": "d8ce709f67ff60fe0e7d58ab46f38319d2edf3dc294fc7aff04045be2013ab86",
+  "checks": [
+    "Exact rollout transaction rejects a changed historical payment and rolls back all DDL/registration; correct migration registers once",
+    "Additive migration keeps sales OFF, old ownership and frozen confirmations intact, new reservation service-only",
+    "Eight concurrent requests share one five-star order; different quantity needs review; success adds five and freezes the correct confirmation",
+    "Cumulative fractional refunds remove rounded units; stale/duplicate facts cannot restore them; won dispute restores unrefunded units only",
+    "Refund-before-success freezes confirmation and grants only two unrefunded stars",
+    "Quantity limits, other fixed-price offers, immutable contracts, account and mode isolation enforced in PostgreSQL",
+    "Synthetic 25-star live order and refund remain isolated; closing checkout preserves financial event processing"
+  ],
+  "localSyntheticDatabaseOnly": true,
+  "productionWritten": false,
+  "realProviderCalls": 0,
+  "temporaryClusterStoppedAndRemoved": true
+}

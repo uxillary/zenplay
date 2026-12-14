@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-14T16:33:41.507Z",
+  "action": "finish",
+  "paymentId": "c5b2ca0f-003f-4528-a72c-b05acb65ae01",
+  "sessionId": "cs_test_a0Ug0cWjObrhrjf4l3bp6kDeUqgRlrXVVDNrv72hr9gHWz8a5gR1SECSbM",
+  "checks": [
+    "Concurrent transient HTTP 502 retried against the same reservation",
+    "Three concurrent requests resume one five-star GBP 10 TEST session; different quantity requires review; exact frozen v2 contract",
+    "Fresh hosted TEST ownership confirms 5 stars",
+    "TEST cumulative refund GBP 2 verified with idempotent provider action",
+    "Fresh hosted TEST ownership confirms 4 stars",
+    "TEST cumulative refund GBP 10 verified with idempotent provider action",
+    "Fresh hosted TEST ownership confirms 0 stars",
+    "Original real-provider signed success event resent after full refund",
+    "Fresh hosted TEST ownership confirms 0 stars",
+    "Fresh hosted TEST ownership confirms 0 stars",
+    "Every historical row preserved; one new fully refunded TEST order retained; new TEST sales closed; live checkout HTTP 503 and ownership empty"
+  ],
+  "starCount": 0,
+  "starCheckoutAvailable": false,
+  "globalOff": true,
+  "liveOff": true,
+  "testEnabled": false,
+  "livePaymentRows": 0,
+  "payments": 18,
+  "newOrders": 1,
+  "realMoneyMoved": false,
+  "publicFrontendDeployed": false,
+  "paidServicesAdded": false
+}

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-14T17:15:29.268Z",
+  "checks": [
+    "Confirmed authenticated opt-in publishes an independent name; anonymous visitor gets only allowlisted display fields and no test ownership",
+    "Other account cannot read owner settings, target an owner for withdrawal, or access showcase table directly; untrusted origins denied",
+    "Make private stops anonymous reads; republishing keeps the link; account deletion cascades to the public showcase"
+  ],
+  "before": {
+    "support_payments": 18,
+    "support_payment_events": 47,
+    "private_profiles": 1,
+    "player_continuity": 0
+  },
+  "after": {
+    "support_payments": 18,
+    "support_payment_events": 47,
+    "private_profiles": 1,
+    "player_continuity": 0
+  },
+  "temporaryAccountsRemoved": true,
+  "temporaryShowcasesRemoved": true,
+  "realPurchases": 0
+}

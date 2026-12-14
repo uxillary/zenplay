@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-14T17:10:32.546Z",
+  "sha256": "095bd9750c16af86d30de928ef21fe576114b8675e0d80c1cc1ef32ebddcb5ab",
+  "before": {
+    "installed": false,
+    "registered": false,
+    "payments": 18,
+    "events": 47,
+    "livePayments": 0,
+    "controls": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "starControls": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  },
+  "after": {
+    "installed": true,
+    "registered": true,
+    "payments": 18,
+    "events": 47,
+    "livePayments": 0,
+    "controls": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "starControls": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    }
+  },
+  "existingRowsPreserved": true,
+  "backupReused": true
+}

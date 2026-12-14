@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-14T16:31:37.351Z",
+  "action": "check",
+  "paymentId": "c5b2ca0f-003f-4528-a72c-b05acb65ae01",
+  "sessionId": "cs_test_a0Ug0cWjObrhrjf4l3bp6kDeUqgRlrXVVDNrv72hr9gHWz8a5gR1SECSbM",
+  "checks": [
+    "Concurrent transient HTTP 502 retried against the same reservation",
+    "Three concurrent requests resume one five-star GBP 10 TEST session; different quantity requires review; exact frozen v2 contract",
+    "Fresh hosted TEST ownership confirms 5 stars"
+  ],
+  "starCount": 5,
+  "starCheckoutAvailable": true,
+  "globalOff": true,
+  "liveOff": true,
+  "testEnabled": true,
+  "livePaymentRows": 0,
+  "payments": 18,
+  "newOrders": 1,
+  "realMoneyMoved": false,
+  "publicFrontendDeployed": false,
+  "paidServicesAdded": false
+}
