@@ -62,3 +62,6 @@ The production SSR/prerender/PWA build passed with client output isolated at
 regression passed all four scenario groups and six layouts with captures disabled,
 including independent visitor preview, explicit publication consent and refund/
 offline behaviour. These were local simulations, with no hosted publication.
+All eight permanent Solitaire design checks passed with extra captures disabled.
+The [verification record](evidence/profile-stars-shelf-20261214/verification.json)
+and logs distinguish automated local results from real player/device acceptance.

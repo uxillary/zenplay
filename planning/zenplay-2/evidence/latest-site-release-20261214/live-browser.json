@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-14T19:38:39.794Z",
+  "candidateSha256": "659fd3d64e60368c4e2448b683da3b204e523d8612f65a7b5cafd4d4e3baa0d7",
+  "checks": [
+    "Shared navigation, mobile layout, configured account form, flat profile studio and opt-in showcases render; full live contract is unchanged",
+    "Existing disposable account reads live availability; quantity and unchecked consent gate checkout; Buy never clicked and checkout endpoints blocked"
+  ],
+  "checkoutRequests": 0,
+  "passed": true,
+  "screenshots": 1
+}

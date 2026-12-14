@@ -28,7 +28,7 @@ export const utilityRoutes = [
   { screen: 'support', path: '/support/', heading: 'Support ZenPlay', description: 'Optional one-time support preview. Every game and accessibility option stays free. Live payments remain unavailable.' },
   { screen: 'install', path: '/install/', heading: 'Install ZenPlay', description: 'Find installation guidance for ZenPlay and play offline after its offline copy is ready.' },
   { screen: 'privacy', path: '/privacy/', heading: 'Privacy notice', description: 'How ZenPlay handles local game data, optional accounts and support enquiries, and how to exercise your privacy rights.' },
-  { screen: 'star-policy', path: '/profile-stars/terms/', heading: 'Profile-star payment policy', description: 'The £2 profile-star purchase terms, refunds, support, payment privacy and full confirmation. Live checkout remains disabled.' },
+  { screen: 'star-policy', path: '/profile-stars/terms/', heading: 'Profile-star payment policy', description: 'The £2 profile-star purchase terms, refunds, support, payment privacy and full confirmation. Purchase availability is shown in Profile.' },
 ] as const
 
 export const pageRoutes: readonly { path: string; navigation: AppNavigation }[] = [

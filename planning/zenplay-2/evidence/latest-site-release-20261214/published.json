@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-14T19:38:00.079Z",
+  "deploymentId": "dff53489-1888-45ce-8837-ace65a9da7d8",
+  "deploymentUrl": "https://dff53489.zenplay.pages.dev",
+  "previousDeployment": "f2f0262d-331e-4bde-9c31-ef8a77c9e698",
+  "baseCommit": "9bf4b46e910f15d726231fe66b58cd2cb1d9d746",
+  "candidateSha256": "659fd3d64e60368c4e2448b683da3b204e523d8612f65a7b5cafd4d4e3baa0d7",
+  "productionConfigurationPreserved": true
+}

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-14T19:30:42.605Z",
+  "unitTests": 409,
+  "unit": "passed",
+  "typecheck": "passed",
+  "scopedLint": "passed",
+  "productionBuild": "passed",
+  "buildOutput": "node_modules/.tmp/star-shelf-production-20261214",
+  "browserScenarioGroups": 43,
+  "profileHubScenarios": 4,
+  "profileHubLayouts": 6,
+  "reviewScreenshots": 2,
+  "shelfCardExports": 1,
+  "shelfCardPixels": [
+    800,
+    600
+  ],
+  "permanentSolitaireChecks": 8,
+  "financialHandlersChanged": false,
+  "remoteOperationsPerformed": false,
+  "physicalDeviceSessions": 0,
+  "realPlayerStudySessions": 0
+}

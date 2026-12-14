@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-14T19:38:33.153Z",
+  "deploymentId": "dff53489-1888-45ce-8837-ace65a9da7d8",
+  "pages": [
+    {
+      "path": "/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/settings/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/profile/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/achievements/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/profile-stars/terms/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/privacy/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/support/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/sw.js",
+      "matchesCandidate": true,
+      "status": 200
+    }
+  ],
+  "analyticsOff": true,
+  "sitemapUrls": 21
+}
