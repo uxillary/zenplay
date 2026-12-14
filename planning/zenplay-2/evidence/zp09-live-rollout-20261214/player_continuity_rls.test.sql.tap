@@ -1,0 +1,12 @@
+1..9
+{"sub":"90000000-0000-4000-8000-000000000001","role":"authenticated"}
+ok 1 - A creates own document
+ok 2 - stale create rejected
+ok 3 - matching revision updates
+ok 4 - stale update rejected
+{"sub":"90000000-0000-4000-8000-000000000002","role":"authenticated"}
+ok 5 - B cannot read A
+ok 6 - B cannot update A
+ok 7 - B cannot CAS A revision
+ok 8 - account deletion cascades private sync
+ok 9 - guests cannot invoke sync

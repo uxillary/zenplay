@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-14T07:34:29.934Z",
+  "checks": [
+    "Additive migration keeps sales OFF, old ownership and frozen confirmations intact, new reservation service-only",
+    "Eight concurrent requests share one five-star order; different quantity needs review; success adds five and freezes the correct confirmation",
+    "Cumulative fractional refunds remove rounded units; stale/duplicate facts cannot restore them; won dispute restores unrefunded units only",
+    "Refund-before-success freezes confirmation and grants only two unrefunded stars",
+    "Quantity limits, other fixed-price offers, immutable contracts, account and mode isolation enforced in PostgreSQL",
+    "Synthetic 25-star live order and refund remain isolated; closing checkout preserves financial event processing"
+  ],
+  "localSyntheticDatabaseOnly": true,
+  "productionWritten": false,
+  "realProviderCalls": 0,
+  "temporaryClusterStoppedAndRemoved": true
+}

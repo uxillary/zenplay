@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-14T06:32:07.666Z",
+  "migration": "20261214100000_profile_star_confirmations.sql",
+  "migrationSha256": "182bd69c682be5835d933a3e4b26d2fc2d094ffa060ea3c435dd05811cbb23b6",
+  "checks": [
+    "Migration preserves existing financial facts and accepted contracts; old copies are honestly labelled historical",
+    "A verified payment atomically freezes the full confirmation before the star count can increase",
+    "Duplicate events, refunds and attempted edits cannot replace the original confirmation",
+    "A confirmation failure rolls back the financial projection and grants no star; the same signed event can safely retry",
+    "Confirmation access is service-only and scoped to authenticated account plus provider mode, including old-order lookup",
+    "Synthetic live/test copies remain separate; disabling checkout preserves existing confirmation access",
+    "Account unlinking removes access without retaining buyer identity in the copy; approved payment deletion cascades to its confirmation"
+  ],
+  "productionWritten": false,
+  "localSyntheticDatabaseOnly": true,
+  "realProviderCalls": 0,
+  "temporaryClusterRemoved": true
+}

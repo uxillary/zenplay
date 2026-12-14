@@ -1,6 +1,14 @@
 # ZenPlay Large-Print Sudoku - first concept
 
-**KDP draft:** [the unpublished paperback draft](KDP-DRAFT-01.md) now has its description and discovery details saved. The author and ISBN remain blank while the owner checks the proposed pen name, A J Charles.
+**Listing:** the researched description and all seven keyword candidates are saved in the unpublished KDP draft. KDP confirmed the save, and the values persisted after reopening the page on 14 December 2026. [Saved-state evidence](../../planning/zenplay-2/evidence/book-listing-research-20261214/remote-state.json). The keywords are research-based experiments, not measured sales winners.
+
+**Pricing:** [worldwide territories and prices](KDP-PRICING-20261214.md) are saved in KDP: GBP 8.99 as the UK base, with converted prices across all 13 other marketplaces. The book remains unpublished.
+
+**Current cover:** [version 03](COVER-REVISION-03.md) is uploaded, visually checked and approved in Amazon Print Previewer. KDP confirmed the unpublished draft save and displays GBP 2.72 printing cost for 156 pages. A physical proof remains pending.
+
+**14 December:** [A J Charles is confirmed and saved](AUTHOR-CONFIRMED-20261214.md); the [current manuscript and cover](../../output/pdf/zenplay-sudoku-book-02/review.html) now use that name, and the title page states Independently published. The requested *Get Optimized* author change is blocked by KDP's locked published-author field; a support-request draft is prepared.
+
+**KDP draft:** both author-confirmed version 02 PDFs [uploaded successfully](KDP-UPLOAD-20261214.md). Free ISBN **9798152296204** is assigned with imprint **Independently published**. Print Previewer is blocked pending the owner's manual AI-disclosure completion. Nothing is published.
 
 **Latest:** [the complete 156-page manuscript and matching cover](MANUSCRIPT-01.md) are now built for review. The three-puzzle concept and KDP sample below remain historical evidence.
 

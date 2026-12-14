@@ -1,0 +1,43 @@
+{
+  "reviewDate": "2026-12-14",
+  "stripeAccount": "acct_1UbiSV6tBu6ZlnOP",
+  "accountName": "Uxillary",
+  "livemode": true,
+  "dashboardKeyName": "zenplay-live-payments",
+  "keyType": "restricted",
+  "permissionsReviewedInDashboard": {
+    "Charges and Refunds": "Read",
+    "Checkout Sessions": "Write",
+    "Payment Intents": "Write",
+    "Prices": "Read"
+  },
+  "otherPermissions": 0,
+  "permissionChangesMade": false,
+  "writePermissionsExercised": false,
+  "webhook": {
+    "id": "we_1UljXx6tBu6ZlnOPP9Hv57zV",
+    "status": "disabled",
+    "apiVersion": "2026-11-18.endive",
+    "url": "https://lwdgvjyodnzmfcdrpsbl.supabase.co/functions/v1/stripe-profile-live-webhook",
+    "enabledEvents": [
+      "checkout.session.completed",
+      "checkout.session.async_payment_succeeded",
+      "checkout.session.async_payment_failed",
+      "checkout.session.expired",
+      "payment_intent.amount_capturable_updated",
+      "payment_intent.canceled",
+      "payment_intent.succeeded",
+      "payment_intent.payment_failed",
+      "charge.refunded",
+      "charge.dispute.created",
+      "charge.dispute.closed"
+    ]
+  },
+  "secretValuesRecorded": false,
+  "liveCheckoutEnabled": false,
+  "realStripeSessionsCreated": 0,
+  "paidServicesAdded": false,
+  "productionMigrationsApplied": 0,
+  "existingFunctionsRedeployed": false,
+  "publicFrontendDeployed": false
+}

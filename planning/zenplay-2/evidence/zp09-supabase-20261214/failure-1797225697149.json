@@ -1,0 +1,8 @@
+{
+  "stage": "account switching",
+  "name": "AssertionError",
+  "message": "PostgREST must reject the genuinely expired user token",
+  "actual": 200,
+  "expected": 401,
+  "completedChecks": 9
+}

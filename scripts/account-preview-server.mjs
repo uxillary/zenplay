@@ -1,8 +1,10 @@
 // Loopback-only Supabase protocol fixture. Volatile data; NEVER a real account service.
 // Exercises the existing Supabase SDK/transport without remote credentials.
 import { createServer as httpServer } from 'node:http'
-import { createServer } from 'vite'
-export async function startAccountPreview({ port = 0, commerce, commercePage, define = {}, hotReload = true, cacheDir, accountPreview = true } = {}) {
+import { createServer, build, preview } from 'vite'
+import { mkdir, rm } from 'node:fs/promises'
+import { resolve, sep } from 'node:path'
+export async function startAccountPreview({ port = 0, commerce, commercePage, define = {}, hotReload = true, cacheDir, accountPreview = true, reviewBuild = false } = {}) {
   const users = new Map(), tokens = new Map(), rows = new Map(), profiles = new Map()
   const controls = { expired: false, writes: 0, rows, users, profiles }
   const api = httpServer(async (request, response) => {
@@ -51,8 +53,22 @@ export async function startAccountPreview({ port = 0, commerce, commercePage, de
   })
   await new Promise(resolve => api.listen(0, '127.0.0.1', resolve))
   const apiOrigin = `http://127.0.0.1:${api.address().port}`
-  const server = await createServer({ cacheDir, plugins: commercePage ? [{ name: 'loopback-commerce-page', configureServer(vite) { vite.middlewares.use(commercePage) } }] : [], define: { ...define, ...(commerce ? { 'import.meta.env.VITE_SUPPORT_CHECKOUT_MODE': JSON.stringify('test'), 'import.meta.env.VITE_COMMERCE_SIMULATION': JSON.stringify('loopback') } : {}), 'import.meta.env.VITE_ACCOUNT_PREVIEW': JSON.stringify(accountPreview), 'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(apiOrigin), 'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify('sb_publishable_zp09_loopback_fixture') }, server: { host: '127.0.0.1', port, strictPort: !!port, hmr: hotReload, watch: { ignored: ['**/output/**', '**/planning/zenplay-2/evidence/**'] } } })
-  await server.listen()
+  const plugins = commercePage ? [{ name: 'loopback-commerce-page', enforce: 'pre', configureServer(vite) { vite.middlewares.use(commercePage) }, configurePreviewServer(vite) { vite.middlewares.use(commercePage) } }] : []
+  const defines = { ...define, ...(commerce ? { 'import.meta.env.VITE_SUPPORT_CHECKOUT_MODE': JSON.stringify('test'), 'import.meta.env.VITE_COMMERCE_SIMULATION': JSON.stringify('loopback') } : {}), 'import.meta.env.VITE_ACCOUNT_PREVIEW': JSON.stringify(accountPreview), 'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(apiOrigin), 'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify('sb_publishable_zp09_loopback_fixture') }
+  const reviewDirectory = reviewBuild ? resolve('node_modules/.tmp/garden-review-' + crypto.randomUUID()) : null
+  let server
+  if (reviewBuild) {
+    await mkdir(reviewDirectory, {recursive:true})
+    await build({mode:'garden-review',cacheDir,define:defines,build:{outDir:reviewDirectory,emptyOutDir:true}})
+    server = await preview({mode:'garden-review',plugins,build:{outDir:reviewDirectory},preview:{host:'127.0.0.1',port,strictPort:!!port}})
+  } else {
+    server = await createServer({ cacheDir, plugins, define: defines, server: { host: '127.0.0.1', port, strictPort: !!port, hmr: hotReload, watch: { ignored: ['**/output/**', '**/planning/zenplay-2/evidence/**'] } } })
+    await server.listen()
+  }
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`
-  return { origin, controls, server, api, async close() { await server.close(); api.closeAllConnections(); await new Promise(resolve => api.close(resolve)) } }
+  return { origin, controls, server, api, async close() {
+    if (reviewBuild) { server.httpServer.closeAllConnections(); await new Promise(resolve => server.httpServer.close(resolve)) } else await server.close()
+    api.closeAllConnections(); await new Promise(resolve => api.close(resolve))
+    if (reviewDirectory) { if(!reviewDirectory.startsWith(resolve('node_modules/.tmp')+sep))throw Error('Invalid review cleanup path'); await rm(reviewDirectory,{recursive:true,force:true,maxRetries:10,retryDelay:100}) }
+  } }
 }

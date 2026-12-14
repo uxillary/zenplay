@@ -283,7 +283,7 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
   return (
     <section className="space-y-3 border-t border-[var(--zp-border)] pt-4" aria-labelledby="account-title">
       <h2 id="account-title" className="text-xl font-semibold">Your account</h2>
-      {import.meta.env.DEV && import.meta.env.VITE_ACCOUNT_PREVIEW ? <p className="text-sm font-semibold">Local preview · simulated accounts</p> : null}
+      {import.meta.env.DEV && import.meta.env.VITE_ACCOUNT_PREVIEW ? <p className="text-sm font-semibold">{import.meta.env.VITE_ACCOUNT_PREVIEW_LABEL || 'Local preview · simulated accounts'}</p> : null}
       <p className="text-sm">{cloudSyncEnabled ? 'Optional, private progress across devices. Play freely offline.' : 'Accounts are optional. Your playing progress stays on this device.'}</p>
       <p className="text-sm"><a href="/privacy/" className="underline">Privacy notice</a> · How accounts and local progress use your information.</p>
       <ContinuityPanel />

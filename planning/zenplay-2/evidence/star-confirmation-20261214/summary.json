@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-14T06:55:44.013Z",
+  "migrationApplied": true,
+  "existingPayments": 17,
+  "existingEvents": 43,
+  "historicalTestConfirmations": 3,
+  "livePayments": 0,
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "publicDeployment": "98d1dd5c-124b-47f7-be44-ba1b37f453d2",
+  "publishedPolicy": "https://playadfree.games/profile-stars/terms/",
+  "publishedPrivacy": "https://playadfree.games/privacy/",
+  "localSqlScenarioGroups": 7,
+  "applicationTests": 375,
+  "localBrowserScenarios": 4,
+  "permanentSolitaireDesignChecks": 8,
+  "encryptedPcAndExternalBackupsVerified": true,
+  "customerProfilePurchaseUiPublished": false,
+  "remaining": [
+    "Owner phone and purchase presentation acceptance",
+    "Separately approved customer Profile UI release",
+    "Explicit live activation approval"
+  ]
+}

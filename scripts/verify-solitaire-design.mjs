@@ -9,17 +9,38 @@ const before = process.argv.includes('--before')
 const phase = before ? 'before' : 'after'
 const output = new URL(process.env.ZENPLAY_DESIGN_EVIDENCE || `../planning/zenplay-2/evidence/solitaire-recovery/${phase}/`, import.meta.url)
 await mkdir(output, { recursive: true })
-const server = await createServer({ cacheDir: process.env.ZENPLAY_DESIGN_CACHE_DIR, server: { host: '127.0.0.1', port: 0 } })
+// A development reload can replace the document between pointer coordinates or
+// while a modal is being resized. Acceptance fixtures must stay on one build.
+const server = await createServer({ cacheDir: process.env.ZENPLAY_DESIGN_CACHE_DIR,
+  optimizeDeps: { entries: ['index.html'] },
+  server: { host: '127.0.0.1', port: 0, hmr: false, watch: null },
+})
 await server.listen()
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { evaluate, navigate, viewport, send, waitFor, clickText } = browser
 const results = []
-const shot = name => process.env.ZENPLAY_DESIGN_CAPTURES === '0' ? Promise.resolve() : browser.screenshot(new URL(`${name}.png`, output))
+const captures = []
+const shot = async (name, full = false) => {
+  const requested = process.env.ZENPLAY_DESIGN_CAPTURES
+  if (requested === '0' || (requested && requested !== 'all' && !requested.split(',').includes(name))) return
+  await browser.screenshot(new URL(`${name}.png`, output), full)
+  captures.push(name)
+}
+let lastInteraction
 const open = async () => {
   await navigate(`${origin}/games/solitaire/`)
   await waitFor(`!!document.querySelector('.zen-solitaire-table')`)
-  await pause(180)
+  // The card entrance animation scales the real hitboxes. Wait for its actual
+  // completion rather than measuring/dragging at an arbitrary timer boundary.
+  await evaluate(`(async()=>{
+    await document.fonts.ready
+    await new Promise(done=>requestAnimationFrame(done))
+    const animations=document.querySelector('.zen-solitaire-table').getAnimations({subtree:true})
+      .filter(animation=>animation.effect?.getComputedTiming().endTime!==Infinity)
+    await Promise.allSettled(animations.map(animation=>animation.finished))
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
+  })()`)
   await evaluate('window.scrollTo(0,0)')
 }
 const saved = () => evaluate(`import('/src/persistence/database.ts').then(x=>x.localDatabase.getSave('solitaire'))`)
@@ -89,6 +110,8 @@ const drag = async (name, touch = true, cancel = false, style = {}) => {
   await fixture('long', style)
   const source='[data-solitaire-drop="tableau:0"] .zen-card-draggable'
   const a=await point(source),b=await point('[data-solitaire-drop="tableau:1"]')
+  lastInteraction=await evaluate(`(() => { const hit=document.elementFromPoint(${a.x},${a.y});return {source:${JSON.stringify(a)},destination:${JSON.stringify(b)},sourceHit:hit?.closest('.zen-card-draggable')?.getAttribute('aria-label'),hitTag:hit?.tagName,hitClass:hit?.className,scrollY,timeOrigin:performance.timeOrigin} })()`)
+  assert.ok(await evaluate(`document.querySelector(${JSON.stringify(source)}).contains(document.elementFromPoint(${a.x},${a.y}))`),'Drag start must hit the exposed card, not an overlay or moving layout')
   const event=(type,p)=>touch?send('Input.dispatchTouchEvent',{type,touchPoints:p?[{...p,id:1}]:[]}):send('Input.dispatchMouseEvent',{type,...p,button:'left',buttons:type==='mouseReleased'?0:1,clickCount:1})
   await event(touch?'touchStart':'mousePressed',a)
   for(let i=1;i<=8;i++){await event(touch?'touchMove':'mouseMoved',{x:a.x+(b.x-a.x)*i/8,y:a.y+(b.y-a.y)*i/8});await pause(20)}
@@ -144,7 +167,7 @@ try {
     await shot(`long-${width}`)
     if(!before)await assertComposition()
     if(!before && width===390) {
-      if (process.env.ZENPLAY_DESIGN_CAPTURES !== '0') await browser.screenshot(new URL('long-full-390.png',output),true)
+      await shot('long-full-390',true)
       await evaluate(`document.querySelector('[data-solitaire-drop="tableau:0"] .absolute:last-of-type')?.scrollIntoView({block:'end'})`)
       await evaluate(`window.scrollTo(0,document.documentElement.scrollHeight)`)
       await shot('long-bottom-390')
@@ -176,9 +199,11 @@ try {
     await fixture('long',{solitaireCardFaces:'traditional',solitaireCollection:'heritage',solitaireTableTheme:'burgundy',solitaireCardStyle:'large-print'})
     const game=await saved()
     await clickText('Appearance')
+    await waitFor(`!!document.querySelector('dialog:modal')`)
     await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Use recommended Simplified faces').scrollIntoView({block:'center',behavior:'instant'})`)
     await shot('recommended-appearance-390')
     await viewport(320,850)
+    await waitFor(`!!document.querySelector('dialog:modal')`)
     await shot('recommended-appearance-320')
     assert.ok(await evaluate(`document.querySelector('dialog:modal').scrollWidth<=document.querySelector('dialog:modal').clientWidth+2`))
     await viewport(390,850)
@@ -192,10 +217,12 @@ try {
     await drag('mouse-drag-1280',false,false,{solitaireCardFaces:'simplified'})
     results.push({nativeDragUndoCancel:'PASS',previewAppearance:'PASS',recommendedPreferenceOnly:'PASS'})
   }
-  await writeFile(new URL('results.json',output),JSON.stringify({browser:browser.version,phase,results},null,2)+'\n')
+  await writeFile(new URL('results.json',output),JSON.stringify({browser:browser.version,phase,results,captures},null,2)+'\n')
   console.log(`PASS Solitaire design ${phase}: ${results.length} checks. Evidence: ${output.pathname}`)
 } catch(error) {
+  const diagnostics={lastInteraction,documents:browser.events.filter(e=>e.method==='Network.requestWillBeSent'&&e.params.type==='Document').map(e=>({url:e.params.request.url,initiator:e.params.initiator.type,stack:e.params.initiator.stack?.callFrames?.slice(0,3)})),reloads:browser.events.filter(e=>e.method==='Network.webSocketFrameReceived'&&/full-reload|reload/i.test(e.params.response.payloadData)).map(e=>e.params.response.payloadData)}
+  await writeFile(new URL('failure.json',output),JSON.stringify(diagnostics,null,2)+'\n')
   console.error('Design failure context',await evaluate(`({url:location.href,buttons:[...document.querySelectorAll('button')].map(x=>x.textContent.trim()),body:document.body.textContent.slice(-1000)})`))
   await shot('failure')
   throw error
-} finally { browser.close();await server.close() }
+} finally { await browser.close();await server.close() }

@@ -9,14 +9,14 @@ const production = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 // Vite preview sets NODE_ENV=production globally; the second server must remain
 // a real development server so its DEV-only entry can be exercised in this process.
 process.env.NODE_ENV = 'development'
-const development = await createServer({ server: { host: '127.0.0.1', port: 0 } })
+const development = await createServer({ optimizeDeps: { entries: ['index.html'] }, server: { host: '127.0.0.1', port: 0, hmr: false, watch: null } })
 await development.listen()
 const productionOrigin = `http://127.0.0.1:${production.httpServer.address().port}`
 const devOrigin = `http://127.0.0.1:${development.httpServer.address().port}`
 const origin = process.env.ZENPLAY_SOLITAIRE_USE_DEV === '1' ? devOrigin : productionOrigin
 const browser = await openBrowser()
 const { evaluate, navigate, viewport, click, clickText, send, waitFor } = browser
-const output = new URL('../planning/zenplay-2/evidence/zp04b/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_SOLITAIRE_EVIDENCE || '../planning/zenplay-2/evidence/zp04b/', import.meta.url)
 await mkdir(output, { recursive: true })
 const checks = [], captures = []
 const capture = async name => { if (process.env.ZENPLAY_TEST_CAPTURES === '1' || process.env.ZENPLAY_TEST_CAPTURES?.split(',').includes(name)) { assert.ok(captures.length < 4); await browser.screenshot(new URL(`${name}.png`, output)); captures.push(name) } }
@@ -240,7 +240,7 @@ try {
   console.error(JSON.stringify(browser.events.filter(e=>e.method==='Runtime.exceptionThrown'),null,2))
   throw error
 } finally {
-  browser.close()
+  await browser.close()
   await development.close()
   await new Promise(resolve=>production.httpServer.close(resolve))
 }

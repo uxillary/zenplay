@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-14T05:20:39.230Z",
+  "name": "read-garden-ownership",
+  "status": "ACTIVE",
+  "version": 3,
+  "verifyJwt": true,
+  "sourceHashes": {
+    "supabase/functions/read-garden-ownership/index.ts": "5b93ac19b48fc101047478dbc26268fd05ddc66797745245a6e380b28b44511e",
+    "supabase/functions/read-garden-ownership/handler.ts": "1cfdeeba27188bcfd355e9914cada1d8478c734d02fdfe2022c9dc2d3858b928",
+    "supabase/functions/_shared/gardenReceipt.ts": "0bd2ccffd563f22e0cbcb0eb294c2f2226dc34fd58c1147393cb06e4b17d880c",
+    "supabase/functions/_shared/gardenReceiptSigner.ts": "e1abb53653dee8ee2cc41f859bc18de6647495ae25c5f49b7dd0675525aec048",
+    "supabase/functions/_shared/testAccounts.ts": "e1b875d10543ea455a947b170dc7f7e210c97917370526dad5dbe0730a64024b"
+  },
+  "signingKeyId": "garden-test-20261214-v1",
+  "newMigrations": false,
+  "publicFrontendDeployed": false
+}

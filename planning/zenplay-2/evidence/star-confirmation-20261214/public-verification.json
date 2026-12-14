@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-14T06:53:15.566Z",
+  "deploymentId": "98d1dd5c-124b-47f7-be44-ba1b37f453d2",
+  "previousDeployment": "26f1322a-25c2-4ef1-b490-04a3c9b14d97",
+  "checks": [
+    "Policy/privacy match approved artifact hashes exactly; home/support match excluding existing inert CDN discovery metadata; indexing, 21-URL sitemap, private-route noindex, readable contact and analytics-off preserved",
+    "Actual public 390px browser: policy deep link hydrates, no overflow, exact complete terms download, privacy-to-policy navigation; no uncaught errors"
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "excluding existing inert CDN discovery metadata",
+      "analyticsBeacon": false
+    },
+    {
+      "path": "/profile-stars/terms/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "exact bytes",
+      "analyticsBeacon": false
+    },
+    {
+      "path": "/privacy/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "exact bytes",
+      "analyticsBeacon": false
+    },
+    {
+      "path": "/support/",
+      "status": 200,
+      "matchesCandidate": true,
+      "comparison": "excluding existing inert CDN discovery metadata",
+      "analyticsBeacon": false
+    }
+  ],
+  "publicIndexingPreserved": true,
+  "analyticsDisabled": true,
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false,
+  "screenshots": 1
+}

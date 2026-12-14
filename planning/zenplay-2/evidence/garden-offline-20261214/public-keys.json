@@ -1,0 +1,12 @@
+{
+  "garden-test-20261214-v1": {
+    "key_ops": [
+      "verify"
+    ],
+    "ext": true,
+    "kty": "EC",
+    "x": "gAHHKs8SThtUq80H_xu0LmPZ3n3RkQScklhB8xdZBz4",
+    "y": "GM-Pfi4x6FNocz8eZEcNEQrYpWSUMHWgGdPmabcF_jU",
+    "crv": "P-256"
+  }
+}

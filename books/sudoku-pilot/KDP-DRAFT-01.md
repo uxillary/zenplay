@@ -1,4 +1,8 @@
-# KDP draft preparation - author pending
+# KDP draft preparation - author confirmed
+
+**14 December author decision:** the owner confirmed **A J Charles** on both ZenPlay listing and cover, and **Independently published** as publisher. KDP saved the author as first A / middle J / last Charles, and the Bookshelf displays **by A J Charles**. This closes the name-choice question below. The publisher will be registered through the free KDP ISBN route; no ISBN has yet been assigned. The owner also requested the name change on *Get Optimized*; its published paperback author is locked. The [prepared support request](GET-OPTIMIZED-AUTHOR-REQUEST.md) records the exact editions and has not been sent.
+
+**14 December clarification:** the owner confirmed that their previous book's listing author was **Adam Charles Johnston**, publisher **Independently published**, while the cover used **A J Charles**. This supersedes the earlier uncertainty about the previous book's details. It does not yet settle which public author name to use consistently for the new ZenPlay book. [KDP's cover-image guidance](https://kdp.amazon.com/en_US/help/topic/G201097560#cover) says the author name on the cover should match the metadata. The new draft author field and ISBN remain unassigned until that choice is made.
 
 12 December 2026. The owner's request to continue advanced the completed local manuscript to an unpublished KDP paperback draft. The owner then proposed **A J Charles**, while asking to double-check the name used on their last book. The public author field remains blank and no ISBN has been assigned while that check is pending.
 

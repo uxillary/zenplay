@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { openBrowser } from '../../planning/zenplay-2/tools/browser.mjs'
-const out = new URL('../../output/pdf/zenplay-sudoku-book-01/', import.meta.url)
-const evidence = new URL('../../planning/zenplay-2/evidence/book-interior-20261212/', import.meta.url)
+const authorEdition = process.argv.includes('--confirmed-author')
+const out = new URL(`../../output/pdf/zenplay-sudoku-book-${authorEdition ? '02' : '01'}/`, import.meta.url)
+const evidence = new URL(`../../planning/zenplay-2/evidence/${authorEdition ? 'book-author-20261214' : 'book-interior-20261212'}/`, import.meta.url)
 await mkdir(evidence, { recursive: true })
 const printed = JSON.parse(await readFile(new URL('printed-content-validation.json', out)))
 for (const [name, hash] of [['zenplay-sudoku-interior-156p-REVIEW.pdf', printed.interior_sha256], ['zenplay-sudoku-cover-DRAFT-156p.pdf', printed.cover_sha256]]) {

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-14T05:29:48.574Z",
+  "passed": true,
+  "infrastructure": "Real native Supabase 3.6.0 in disposable WSL Ubuntu; real PostgreSQL/Auth/PostgREST/Edge Functions/mail capture; two isolated Edge clients, not physical devices",
+  "checks": [
+    "Real Supabase migrations and all 19 pgTAP profile/RLS/revision/cascade assertions",
+    "Two isolated Edge clients sign in with real emailed OTPs and restore the guest save through GoTrue/PostgREST",
+    "Concurrent real database CAS calls have one winner; the stale client retries without losing the other change",
+    "The same completion from independent real auth sessions counts once",
+    "Daily saves/completions sync independently of ordinary saves on the real database",
+    "Divergent saves require an explicit browser choice and both originals are retained in Supabase",
+    "Offline changes reconnect successfully; real refresh works and invalid authentication is rejected",
+    "Real anonymous and second-account REST requests cannot read, update or forge ownership of another player’s rows",
+    "Real account switching keeps the old player’s local game in a separate workspace",
+    "Real token expiry is rejected by the API; browser refresh/retry preserves local progress",
+    "The actual deletion function removes its verified account and cascades sync data; other accounts and local saves survive"
+  ],
+  "databaseAssertions": 19,
+  "localStackDestroyed": true,
+  "productionWrites": 0,
+  "externalEmails": 0,
+  "hostedProjectCreated": false
+}

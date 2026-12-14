@@ -13,6 +13,7 @@ import {
 import { GameDialog } from './GameDialog'
 import { AccountPanel } from './AccountPanel'
 import { ProfileAppearance } from './ProfileAppearance'
+import { ProfileKeepsakes } from '../stars/ProfileKeepsakes'
 import { starPilot } from '../stars/useProfileStars'
 import './profile-page.css'
 
@@ -101,7 +102,7 @@ export const ProfilePanel = ({ games, onOpenSupport }: Props) => {
     <section className={`zp-profile-page mx-auto max-w-2xl space-y-5 p-4 md:p-6${starPilot ? ' zp-profile-page--stars' : ''}`} aria-labelledby="profile-title">
       {starPilot ? <header className="zp-profile-page-heading"><p>Your quiet corner</p><h1 id="profile-title" data-screen-heading tabIndex={-1}>Profile</h1><span>Familiar games. A little more you.</span></header> : <h1 id="profile-title" data-screen-heading tabIndex={-1} className="text-2xl font-semibold">Profile</h1>}
       <div className="zp-profile-layout">
-      <div className="zp-profile-primary"><ProfileAppearance name={profile?.displayName} favouriteGame={favouriteGame?.name} completions={gameCompletions ? Object.values(gameCompletions).reduce((sum, count) => sum + count, 0) : null} onEditProfile={startEditing} /></div>
+      <div className="zp-profile-primary"><ProfileAppearance name={profile?.displayName} favouriteGame={favouriteGame?.name} completions={gameCompletions ? Object.values(gameCompletions).reduce((sum, count) => sum + count, 0) : null} onEditProfile={startEditing} />{starPilot ? <ProfileKeepsakes /> : null}</div>
       <aside className="zp-profile-tools" aria-label="Private profile and account settings">
       {starPilot && !editing ? <div className="zp-profile-account-card"><AccountPanel localProfile={profile} games={games} /></div> : null}
 

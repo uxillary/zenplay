@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-14T06:49:15.757Z",
+  "stage": "C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\node_modules\\.tmp\\star-policy-release-38f498b2-a74c-47c3-89bf-a6b54f5bb2f3",
+  "previousDeployment": "26f1322a-25c2-4ef1-b490-04a3c9b14d97",
+  "baseCommit": "9dbc97df9520e5871308c2dafec8131859833194",
+  "previousArtifactSha256": {
+    "index.html": "ce454ac4cc0017788abf6333f39752ae0672221b92949bb89f23ff56eac9cc80",
+    "privacy/index.html": "980e14c3673b8b024e8ce5206f98e1ff3de10ec88cb2abc1ea52369161632179",
+    "sw.js": "b958f292f106538c242157e0a80a609409ce349366ee103f09eed95e6204dbe7"
+  },
+  "sourceSha256": {
+    "src/privacy/PrivacyPage.tsx": "3960b8449030d82f8fe10d4dac800ceeab453c9997115549095137cfb1b9942a",
+    "src/stars/ProfileStarPolicyPage.tsx": "57406ce1ce8e280745df8340c8d2e0e02fcf8fbb304674cb5b406d6e6ac29d1f",
+    "src/stars/orderDocuments.ts": "b2d6b3f96cb44593356b0940b27fe0805b5efe801c0747b0bc784f06eb1394a6",
+    "src/stars/orderTypes.ts": "7676729f57dcc4c0059dc6615eb5c31d22c9042f403cbeabbd606587800884d0",
+    "supabase/functions/_shared/profileStarTerms.ts": "fec1438328ceed4aa1bf7ab58b92066d3f7383b5d4ac419ae4ebd1edf8bb9b1f",
+    "src/app/App.tsx": "e6b24dd4d4ce7ad23f9ac51777f8c4f2d8216128cc0e6c9aceae1905a7befe49",
+    "src/seo/PublicShell.tsx": "a94ec93bde4955cd1ddb97bc14f08e31db12818a28dec8e1dbef96061c1b624a",
+    "src/app/navigation.ts": "d48e19e3c010471ded57f1902ccaaaa1091beb5c8299126bb0f12dfd9d2e3851",
+    "scripts/seoCases.mjs": "150d6b38622a62779c903ce5702802050b0d42fa7fdbc0ff5149aa70705b3e5a",
+    "scripts/verify-seo-build.mjs": "e716e8b6af8319658d9b4a4a57c2c8e83895c5772f8f6028d1208685f3d4eb78",
+    "src/seo/discovery.ts": "bbeb85d489454311a726965b12de4896573d2ffcdd6d14e7f90740db68e6c7f5",
+    "src/seo/discovery.test.ts": "f7a5517503dedc92d884c4a70f97a21083c53ea01b7a06088b6ec5ecbaa0ee0b"
+  },
+  "publicCheckoutModeUnset": true,
+  "liveCheckoutEnabled": false,
+  "cloudSyncReleased": false,
+  "analyticsDisabled": true,
+  "publicIndexingPreserved": true,
+  "onlyPrivacyAndPolicy": true,
+  "deployed": false,
+  "paidServicesAdded": false
+}

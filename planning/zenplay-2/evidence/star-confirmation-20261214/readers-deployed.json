@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-14T06:49:33.045Z",
+  "snapshotSha256": "4052ae0b0f867419ec555f4a1ca995f7707472af78fbf3ff26bd0b6425086eae",
+  "functions": [
+    "read-commerce",
+    "read-profile-commerce"
+  ],
+  "liveCheckoutEnabled": false,
+  "serverSecretsChanged": false,
+  "paidServicesAdded": false
+}

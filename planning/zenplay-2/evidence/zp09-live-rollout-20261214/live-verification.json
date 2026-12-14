@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-14T07:38:19.954Z",
+  "passed": true,
+  "checks": [
+    "Hosted CAS has one concurrent winner; duplicate event stored once; anonymous/invalid sessions and second-account reads, updates and forged ownership denied",
+    "Actual public release preserves a guest game and restores it through hosted Supabase in a second independent browser",
+    "A desktop game move returns to the phone-sized client on the public origin",
+    "Offline gameplay remains local and reconnects to the second live client without losing moves",
+    "Concurrent divergent saves wait for an explicit choice and both originals remain archived in hosted data",
+    "Public privacy scope and secure-origin PWA worker agree with the live account-sync release",
+    "Actual public-origin account deletion removes only its authenticated user and sync row, preserving local play and the other account"
+  ],
+  "publicOrigin": "https://playadfree.games",
+  "twoIndependentBrowserSessions": true,
+  "physicalDevices": false,
+  "externalEmails": 0,
+  "exceptionCount": 0
+}

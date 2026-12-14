@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-14T05:22:26.544Z",
+  "checks": [
+    "Authenticated hosted reader rejects anonymous/selected-account requests and verifies TEST signatures",
+    "One actual GBP 4 TEST capture yields account-bound 30-day proof; hand/settings/earned data preserved",
+    "Independent browser restores from the hosted account after all site data is cleared, without repurchasing",
+    "Hosted signed ownership and the exact hand survive offline page reopening through the actual production worker; Hint works",
+    "Full actual TEST refund revokes on reconnect; old positive proof cannot override the retained signed-negative watermark on offline restart",
+    "Genuine signed payment-success replay does not regrant a refunded purchase; sign-out clears the offline cache",
+    "Historical financial fields and 24 prior events preserved; one old timestamp difference predates this deployment; exactly one new fully refunded Garden payment; live controls stay off"
+  ],
+  "testOnly": true,
+  "paymentId": "9b2226de-36c7-4695-a1c1-986d30a3092c",
+  "paymentStatus": "refunded",
+  "amountMinor": 400,
+  "actualHostedReader": true,
+  "actualProviderCaptureAndRefund": true,
+  "actualProductionWorker": true,
+  "offlinePageRestart": true,
+  "browserProcessRestart": false,
+  "receiptLifetimeDays": 30,
+  "independentBrowserRestoration": true,
+  "retainedWatermarkReplayRejected": true,
+  "priorFinancialRowsVerified": 13,
+  "priorEventsPreserved": 24,
+  "preexistingTimestampDifferences": [
+    {
+      "paymentId": "a01952e9-71ac-4fb7-8678-b416e6261b22",
+      "baselineUpdatedAt": "2026-12-11T23:20:33.393672+00:00",
+      "currentUpdatedAt": "2026-12-12T23:18:14.598504+00:00",
+      "predatesThisDeployment": true
+    }
+  ],
+  "livePayments": 0,
+  "publicFrontendDeployed": false,
+  "newMigrations": false,
+  "paidServicesAdded": false,
+  "browser": null
+}

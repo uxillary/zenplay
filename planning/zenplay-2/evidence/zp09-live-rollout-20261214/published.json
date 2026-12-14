@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-14T07:31:43.875Z",
+  "deploymentId": "6adda07f-c36b-4cbb-a12c-d4313f54a56f",
+  "previousDeployment": "98d1dd5c-124b-47f7-be44-ba1b37f453d2",
+  "origin": "https://playadfree.games",
+  "sourceFiles": 18,
+  "artifacts": 408,
+  "liveCheckoutEnabled": false,
+  "analyticsDisabled": true,
+  "gitPushed": false
+}

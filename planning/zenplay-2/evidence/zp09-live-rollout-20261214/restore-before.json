@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-14T07:26:12.964Z",
+  "passed": true,
+  "backup": "zenplay-20261214T072516350Z-0dfd8400",
+  "restoredFrom": "external-HDD",
+  "encryptedBundleVerified": true,
+  "snapshotTablesVerified": 49,
+  "allTableCountsAndContentMatch": true,
+  "authUsers": 4,
+  "profiles": 1,
+  "payments": 17,
+  "events": 43,
+  "access": {
+    "eventsRls": true,
+    "ledgerRls": true,
+    "browserLedgerRead": false,
+    "browserRetentionExecute": false
+  },
+  "recoverySourceFiles": 489,
+  "loopbackOnly": true,
+  "productionWritten": false,
+  "paidServices": false,
+  "liveCheckoutEnabled": false,
+  "limitations": [
+    "Database/schema/data restore check; hosted Supabase Auth service, managed extensions and provider settings need platform reconfiguration during actual disaster recovery.",
+    "Save the portable recovery key separately; Windows DPAPI alone cannot recover on another PC."
+  ],
+  "temporaryDatabaseStopped": true,
+  "temporaryPlaintextRemoved": true
+}

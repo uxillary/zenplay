@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-14T05:30:49.436Z",
+  "unitTests": {
+    "passed": 370,
+    "failed": 0
+  },
+  "localDatabaseScenarios": 8,
+  "build": "passed",
+  "operatorLint": "passed",
+  "hostedStarLifecycle": "passed",
+  "testPaymentsVerified": 3,
+  "providerLedgerDiscrepancies": 0,
+  "priorPaymentsPreserved": 13,
+  "priorEventsPreserved": 29,
+  "livePaymentRows": 0,
+  "liveCheckoutStatus": 503,
+  "liveControlsOff": true,
+  "starTestCheckoutClosed": true,
+  "liveProductActive": false,
+  "livePriceActive": false,
+  "livePriceId": "price_1UmRRd6tBu6ZlnOPymrp3acX",
+  "liveWebhookStatus": "disabled",
+  "browser": {
+    "twoStarsShowRoseQuartz": true,
+    "disputeWinRestoredOne": true,
+    "completeFrozenTestOrderDownloaded": true,
+    "finalCount": 0,
+    "finalPurchasesUnavailable": true,
+    "screenshot": "two-stars-profile.jpg"
+  },
+  "solitaireDesign": {
+    "status": "not-passed",
+    "attempts": 2,
+    "failures": [
+      "drag-layer readiness timeout",
+      "empty page during appearance-dialog viewport check"
+    ],
+    "gameCodeChanged": false
+  },
+  "hostedDisabledChecks": 5,
+  "backup": "zenplay-20261214T052754531Z-d7f420e9",
+  "externalCopiesVerified": 7,
+  "paidServicesAdded": false,
+  "publicFrontendDeployed": false
+}

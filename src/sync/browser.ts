@@ -10,7 +10,7 @@ import { cloudSyncEnabledForRuntime } from './availability.ts'
 
 // One auth client and coordinator for the application, independent of Profile mounting.
 export const accountService = createBrowserAccountService()
-export const cloudSyncEnabled = cloudSyncEnabledForRuntime(import.meta.env.DEV, import.meta.env.VITE_ACCOUNT_PREVIEW)
+export const cloudSyncEnabled = cloudSyncEnabledForRuntime(import.meta.env.DEV, import.meta.env.VITE_ACCOUNT_PREVIEW, import.meta.env.VITE_ACCOUNT_SYNC_ENABLED)
 const client = getBrowserSupabaseClient()
 const unavailable: SyncTransport = { async read() { throw Error('Accounts unavailable') }, async compareAndSet() { throw Error('Accounts unavailable') } }
 const port = {

@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-14T06:50:47.655Z",
+  "deploymentUrl": "https://98d1dd5c.zenplay.pages.dev",
+  "deploymentPrefix": "98d1dd5c",
+  "previousDeployment": "26f1322a-25c2-4ef1-b490-04a3c9b14d97",
+  "baseCommit": "9dbc97df9520e5871308c2dafec8131859833194",
+  "artifactFiles": 408,
+  "onlyPrivacyAndPolicy": true,
+  "liveCheckoutEnabled": false,
+  "paidServicesAdded": false
+}

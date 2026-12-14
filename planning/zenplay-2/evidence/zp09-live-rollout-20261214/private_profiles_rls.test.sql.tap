@@ -1,0 +1,15 @@
+1..10
+{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}
+ok 1 - user A creates a profile owned by their auth ID
+ok 2 - user A can read their own profile
+ok 3 - user A can update their own profile
+ok 4 - user A sees their updated profile
+ok 5 - user A cannot assign a profile to another account
+ok 6 - remote profile deletion is unavailable until the lifecycle flow exists
+{"sub":"10000000-0000-4000-8000-000000000002","role":"authenticated"}
+ok 7 - user B cannot read user A profile
+{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}
+ok 8 - user B cannot update user A profile
+{"role":"anon"}
+ok 9 - anonymous role cannot read private profiles
+ok 10 - deleting the auth user cascades to the private profile

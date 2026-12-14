@@ -12,6 +12,9 @@ import { EditorialPage } from '../editorial/Editorial'
 import { guidePath } from '../editorial/catalogue'
 import { english } from '../i18n/languages'
 import { PrivacyPage } from '../privacy/PrivacyPage'
+import { ProfileStarPolicyPage } from '../stars/ProfileStarPolicyPage'
+import { RoomScene } from '../components/RoomScene'
+import { RoomIcon } from '../components/RoomIcon'
 
 const homeGameOrder: readonly GameId[] = ['solitaire', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
 
@@ -31,7 +34,7 @@ export const AppFrame = ({ solitaire = false, workspace = false, solitaireTableT
   </main>
 </>
 
-export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry, personalEntry }: {
+export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry, personalEntry, profileEntry }: {
   actions?: ReactNode
   continueAvailability?: Record<string, boolean>
   onSelect?: (game: GameSummary, event: MouseEvent<HTMLElement>) => void
@@ -42,6 +45,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
   roomMessage?: string
   dailyEntry?: ReactNode
   personalEntry?: ReactNode
+  profileEntry?: ReactNode
 }) => {
   const available = gameCatalogue.filter(game => game.status === 'available').sort((a, b) => homeGameOrder.indexOf(a.id) - homeGameOrder.indexOf(b.id))
   const recent = (room?.recent ?? []).map(id => available.find(game => game.id === id)!).filter(Boolean)
@@ -55,14 +59,19 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
     <header className="zp-home-header">
       <a href="/" className="zp-brand" aria-label="ZenPlay home"><span aria-hidden="true">♠</span>ZenPlay</a>
       <nav className="zp-room-nav" aria-label="Games room"><a href="#games">All games</a><a href="/discover/">Discover</a><a href="#journey">Your records</a></nav>
-      {actions ?? <nav aria-label="ZenPlay options" className="zp-home-options">{utilityRoutes.filter(route => ['profile','settings','install'].includes(route.screen)).map(route => <a key={route.path} href={route.path}>{route.heading}</a>)}</nav>}
+      {profileEntry}
+      {actions ?? <nav aria-label="ZenPlay options" className="zp-home-options">{utilityRoutes.filter(route => ['profile','settings','install'].includes(route.screen)).map(route => <a key={route.path} href={route.path}><RoomIcon name={route.screen === 'profile' ? 'profile' : route.screen === 'settings' ? 'settings' : 'download'} />{route.heading}</a>)}</nav>}
     </header>
     <div className="zp-home-content">
       <section className="zp-room-welcome" aria-labelledby="home-title">
-        <div><p className="zp-eyebrow">{recent.length || resumable.length || favourites.length ? 'Make yourself at home' : 'A good place to play'}</p>
+        <div className="zp-room-intro"><p className="zp-eyebrow"><RoomIcon name="leaf" />{recent.length || resumable.length || favourites.length ? 'Make yourself at home' : 'A good place to play'}</p>
           <h1 id="home-title" data-screen-heading tabIndex={-1}>Your games room.</h1>
-          <p>Eight games. A little time for yourself.</p></div>
-        <a className="zp-browse-link" href="#games">Find a game <span aria-hidden="true">↓</span></a>
+          <p>Familiar favourites. A quieter moment.<br />Eight free games, at your own pace.</p>
+          <div className="zp-hero-actions"><a className="zp-primary-link" href="#games"><RoomIcon name="play" />Find your game</a><a className="zp-hero-secondary" href="/discover/">Learn to play<RoomIcon name="arrow" /></a></div>
+          <ul className="zp-room-promises" aria-label="The ZenPlay experience"><li><RoomIcon name="shield" />No adverts</li><li><RoomIcon name="offline" />Offline ready*</li><li><RoomIcon name="leaf" />No rush</li></ul>
+          <small className="zp-offline-note">*Once saved for offline use. <a href="/install/">How it works</a></small>
+        </div>
+        <RoomScene />
       </section>
       {roomMessage ? <p className="zp-room-note" role="status">{roomMessage}</p> : null}
       {resumable.length ? <section className="zp-resume" aria-labelledby="continue-heading">
@@ -71,10 +80,10 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
           <img src={game.identity.icons.apple} alt="" width="48" height="48" /><span>Continue {game.name}</span><span aria-hidden="true">→</span>
         </a>)}</div>
       </section> : null}
-      <div className="zp-personal-shelf">
+      <div className={`zp-personal-shelf${!favourites.length && !recent.length ? ' zp-personal-shelf--empty' : ''}`}>
         <section aria-labelledby="favourites-heading"><h2 id="favourites-heading">Your favourites</h2>
           {favourites.length ? <div className="zp-shelf-links">{favourites.map(game => <a key={game.id} href={game.target} onClick={launch(game)}><span aria-hidden="true">★</span> {game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
-            : <p><span aria-hidden="true">☆</span> Star a game to keep it here.</p>}
+            : <p><RoomIcon name="star" /> Star a game to keep it here.</p>}
         </section>
         {recent.length ? <section aria-labelledby="recent-heading"><div className="zp-shelf-title"><h2 id="recent-heading">Recently played</h2>{onClearRecent ? <button type="button" onClick={onClearRecent}>Clear list</button> : null}</div>
           {recent.length ? <div className="zp-shelf-links">{recent.slice(0, 3).map(game => <a key={game.id} href={game.target} onClick={launch(game)}>{game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
@@ -83,7 +92,7 @@ export const HomePage = ({ actions, continueAvailability = {}, onSelect, room, s
       </div>
       {dailyEntry ?? <aside className="zp-daily-entry"><div><h2>The Daily Table</h2><p>Three puzzles to enjoy at your own pace.</p></div><a href="/daily/">Take a seat →</a></aside>}
       <section id="games" className="zp-library" aria-labelledby="games-heading" tabIndex={-1}>
-        <div className="zp-section-title"><div><h2 id="games-heading">All games</h2></div></div>
+        <div className="zp-section-title"><div><p className="zp-eyebrow">Find your next favourite</p><h2 id="games-heading">All games</h2></div><span>Pick one. Make yourself at home.</span></div>
         <div className="zen-game-library">
     {available.map((game) => <GameCard key={game.id} game={game}
       href={game.target}
@@ -156,7 +165,7 @@ export const NotFoundPage = () => <section className="space-y-4">
 export const PublicShell = ({ navigation }: { navigation: AppNavigation }) => {
   const game = gameCatalogue.find(entry => navigation.screen === 'game' && entry.id === navigation.gameId)
   return <AppFrame workspace={Boolean(game)} solitaire={game?.id === 'solitaire'}>
-    {navigation.screen === 'privacy' ? <PrivacyPage /> : ['discover', 'guide', 'article'].includes(navigation.screen) ? <EditorialPage navigation={navigation} /> : navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />
+    {navigation.screen === 'privacy' ? <PrivacyPage /> : navigation.screen === 'star-policy' ? <ProfileStarPolicyPage /> : ['discover', 'guide', 'article'].includes(navigation.screen) ? <EditorialPage navigation={navigation} /> : navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />
       : utilityRoutes.some(route => route.screen === navigation.screen) ? <UtilityShell screen={navigation.screen} /> : <NotFoundPage />}
   </AppFrame>
 }

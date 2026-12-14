@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-14T05:05:41.753Z",
+  "migrationSha256": "541aa08c21e23ac53d868e1d125184ba9e4396cecaf36b8720e663a928deb61f",
+  "checks": [
+    "Migration preserves disabled checkout; browser roles cannot reserve, count or read contracts directly",
+    "Eight independent requests reserve exactly one unfinished payment and one frozen order contract",
+    "One paid order adds one star; repeated orders add stars; duplicate events do not; fixed entitlements exclude quantities",
+    "Partial refund removes only its star; replay cannot undo it; dispute win restores only the eligible payment",
+    "Account reads are isolated; per-order terms are immutable; contract hashes reject mismatched edits",
+    "Live qualification is separately gated; live/test reservations and ownership are isolated; wrong-mode events are rejected",
+    "Disabling checkout preserves ownership reads and refund processing; contracts never cross accounts or modes",
+    "Verified total uses the full ledger, not a fifty-row payment history; all order contracts remain readable"
+  ],
+  "localSyntheticDatabaseOnly": true,
+  "productionWritten": false,
+  "realProviderCalls": 0,
+  "temporaryClusterStoppedAndRemoved": true
+}

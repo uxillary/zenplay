@@ -1,0 +1,9 @@
+{
+  "command": "npm run test:solitaire-design",
+  "captures_enabled": false,
+  "exit_code": 1,
+  "result": "Browser connection timed out on Runtime.evaluate before reporting design checks",
+  "game_source_or_shared_css_changed": false,
+  "fresh_solitaire_design_pass_claimed": false,
+  "cover_specific_pdf_template_and_browser_checks": "passed"
+}

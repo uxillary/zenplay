@@ -1,7 +1,8 @@
+import { profileStarOffer, validStarAmount } from '../_shared/profileStars.ts'
 import { verifyStripeSignature } from './signature.ts'
 import { isPaymentOfferId, paymentOffers } from '../_shared/supportOffers.ts'
 
-type PaymentRecord = { id: string; account_id: string | null; offer_id: string; amount_minor: number; currency: string; payment_intent_id?: string | null; account_unlinked_at?: string | null }
+type PaymentRecord = { id: string; account_id: string | null; offer_id: string; amount_minor: number; currency: string; payment_intent_id?: string | null; account_unlinked_at?: string | null; star_quantity?: number }
 type NormalizedEvent = 'payment_initiated' | 'payment_succeeded' | 'payment_failed' | 'payment_cancelled'
   | 'refund_partial' | 'refund_full' | 'dispute_opened' | 'dispute_won' | 'dispute_lost'
 type JsonObject = Record<string, unknown>
@@ -100,7 +101,7 @@ export const createStripeSupportWebhookHandler = (deps: WebhookDependencies) => 
     const knownIntentWithoutAccount = metadata.zenplay_account_id === undefined
       && payment.payment_intent_id != null && payment.payment_intent_id === paymentIntentId
     if (metadata.zenplay_payment_id !== payment.id || (!unlinked && !knownIntentWithoutAccount && metadata.zenplay_account_id !== payment.account_id)
-      || metadata.zenplay_offer_id !== payment.offer_id || !isPaymentOfferId(payment.offer_id) || paymentOffers[payment.offer_id].amountMinor !== payment.amount_minor) {
+      || metadata.zenplay_offer_id !== payment.offer_id || !isPaymentOfferId(payment.offer_id) || (payment.offer_id === profileStarOffer.id ? !validStarAmount(payment.amount_minor, payment.star_quantity) : paymentOffers[payment.offer_id].amountMinor !== payment.amount_minor)) {
       return respond(400, { error: 'Payment metadata mismatch' })
     }
   }

@@ -1,0 +1,23 @@
+{
+  "checked_on": "2026-12-14",
+  "draft_id": "RWW1EZV4J4J",
+  "isbn": "9798152296204",
+  "owner_approved_cover_version_03": true,
+  "owner_authorised_upload_as_unpublished_draft": true,
+  "cover_file": "zenplay-sudoku-cover-v03-156p-REVIEW.pdf",
+  "cover_sha256": "4fb8ea265afcc91c6798902f530f9d391bb9486d12559a63bc2818f8451e3551",
+  "upload_success_message": "Cover \"zenplay-sudoku-cover-v03-156p-REVIEW.pdf\" uploaded successfully!",
+  "save_as_draft_clicked": true,
+  "save_confirmation": "Your changes have been saved as a draft.",
+  "processing_messages_remained_at_save": true,
+  "existing_interior_file": "zenplay-sudoku-interior-156p-REVIEW.pdf",
+  "interior_reuploaded": false,
+  "barcode_in_pdf": false,
+  "kdp_adds_barcode": true,
+  "ai_disclosure_left_for_owner": true,
+  "new_cover_previewer_checked": false,
+  "pricing_changed": false,
+  "proof_ordered": false,
+  "publication_submitted": false,
+  "published": false
+}

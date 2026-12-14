@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-14T05:27:24.494Z",
+  "orders": [
+    {
+      "paymentId": "13babae3-8c4b-4c26-baf9-d03c09e97e09",
+      "sessionId": "cs_test_a0ammm08UBKB9lQ9OOIC0zedopkRyMX4QVvqLBMZsdVS3vwn3EtMwze3wO",
+      "paymentIntentId": "pi_3UmRZz6tBu6ZlnOP1li7RKkG",
+      "amountMinor": 200,
+      "refundedMinor": 100,
+      "status": "partially_refunded",
+      "billingCountry": "GB",
+      "receiptGenerated": true,
+      "eventTypes": [
+        "payment_initiated",
+        "payment_succeeded",
+        "refund_partial"
+      ]
+    },
+    {
+      "paymentId": "caf338aa-957e-4168-9b86-5989a9c87a64",
+      "sessionId": "cs_test_a0DIyXDoQ7gzJSFmpa81kkVak8Mq7N2lg6ND4A4ecBAvq4nlewddMPZV0R",
+      "paymentIntentId": "pi_3UmRcM6tBu6ZlnOP1EQ8CQQE",
+      "amountMinor": 200,
+      "refundedMinor": 200,
+      "status": "refunded",
+      "billingCountry": "GB",
+      "receiptGenerated": true,
+      "eventTypes": [
+        "payment_initiated",
+        "payment_succeeded",
+        "refund_full"
+      ]
+    },
+    {
+      "paymentId": "e7dc7233-db6d-4c1a-b051-bec54484170a",
+      "sessionId": "cs_test_a0NoomPPE2mRkN1Tsfg82lY3sSDukHvm4frNUw0Bg0TlMAfzwUyEqNPIjO",
+      "paymentIntentId": "pi_3UmRfF6tBu6ZlnOP1o2pJJ2H",
+      "amountMinor": 200,
+      "refundedMinor": 200,
+      "status": "refunded",
+      "billingCountry": "GB",
+      "receiptGenerated": true,
+      "eventTypes": [
+        "payment_initiated",
+        "payment_succeeded",
+        "dispute_opened",
+        "dispute_won",
+        "refund_full"
+      ]
+    }
+  ],
+  "priorPaymentsPreserved": 13,
+  "priorEventsPreserved": 29,
+  "totalEventRows": 43,
+  "uniqueProviderEvents": true,
+  "starControls": {
+    "test_checkout_enabled": false,
+    "live_checkout_enabled": false
+  },
+  "livePaymentRows": 0,
+  "noUncapturedTestAuthorisations": true,
+  "discrepancies": 0,
+  "providerWrites": 0,
+  "paidServicesAdded": false
+}

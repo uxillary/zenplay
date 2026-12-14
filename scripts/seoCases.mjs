@@ -18,6 +18,7 @@ export const utilityCases = [
   { path: '/settings/', heading: 'Settings' }, { path: '/profile/', heading: 'Profile' },
   { path: '/support/', heading: 'Support ZenPlay', runtimeHeading: 'Keep a good thing going.' }, { path: '/install/', heading: 'Install ZenPlay' },
   { path: '/privacy/', heading: 'Privacy notice' },
+  { path: '/profile-stars/terms/', heading: 'Profile-star payment policy' },
 ]
 
 export const editorialCases = [

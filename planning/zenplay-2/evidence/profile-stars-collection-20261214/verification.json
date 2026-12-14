@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-14T07:55:45.007Z",
+  "unitTests": 380,
+  "focusedTests": 7,
+  "build": "passed",
+  "scopedLint": "passed",
+  "browserScenarioGroups": 13,
+  "databaseScenarioGroups": 6,
+  "permanentSolitaireChecks": 8,
+  "physicalDeviceSessions": false,
+  "voluntaryPlayerSessions": 0,
+  "hostedMigrationApplied": false,
+  "liveSalesActivated": false
+}

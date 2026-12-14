@@ -1,4 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useProfileKeepsake } from '../stars/useProfileKeepsake'
+import { AchievementEmblem } from './AchievementEmblem'
+import { emblemName } from '../progression/presentation'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { accountService } from '../sync/browser'
 import { readCommerce, startCosmeticCheckout, type CommerceSnapshot } from '../commerce/browser'
 import { profileFrameOffer } from '../commerce/catalogue'
@@ -6,6 +9,7 @@ import { profileAppearanceKey, verifiedProfileFrame } from '../commerce/profileA
 import { paymentEligibilityVersion } from '../../supabase/functions/_shared/paymentEligibility'
 import { profileTermsVersion, profilePurchaseTerms } from '../../supabase/functions/_shared/profileTerms'
 import './profile-appearance.css'
+import { starAccent } from '../stars/collection'
 import { StarBadge } from '../stars/StarBadge'
 import { ProfileStars } from '../stars/ProfileStars'
 import { starPilot, useProfileStars } from '../stars/useProfileStars'
@@ -14,6 +18,7 @@ import { starPilot, useProfileStars } from '../stars/useProfileStars'
 const testMode = import.meta.env.DEV && import.meta.env.VITE_SUPPORT_CHECKOUT_MODE === 'test'
 export const ProfileAppearance = ({ name, favouriteGame, completions = null, onEditProfile }: { name?: string; favouriteGame?: string; completions?: number | null; onEditProfile?: () => void }) => {
   const stars = useProfileStars()
+  const keepsake = useProfileKeepsake()
   const [account, setAccount] = useState<string | null>(null)
   const [verified, setVerified] = useState<{ account: string; snapshot: CommerceSnapshot } | null>(null)
   const [selection, setSelection] = useState<string | null>(null)
@@ -95,8 +100,8 @@ export const ProfileAppearance = ({ name, favouriteGame, completions = null, onE
     link.href=url;link.download=includeOrder&&order?`zenplay-order-${order.id}.txt`:`zenplay-meadow-terms-${profileTermsVersion}.txt`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
   return <>
-    <div tabIndex={starPilot ? -1 : undefined} className={`zp-profile-identity${starPilot ? ' zp-profile-hero' : ''}`}><span aria-hidden="true" data-profile-avatar className={`zp-profile-avatar${equipped ? ' zp-profile-avatar--meadow' : ''}`}>{name?.slice(0, 1).toUpperCase() ?? '♧'}</span><div className="zp-profile-hero-copy">{starPilot ? <p className="zp-profile-hero-eyebrow">Your games room</p> : null}<p className="text-xl font-semibold zp-star-name">{name ?? (starPilot ? 'Make yourself at home' : 'Your games room')}{starPilot && stars.visible ? <StarBadge count={stars.count} /> : null}</p><p>Private · Free · Ad-free</p>{equipped ? <p className="text-sm">Meadow frame equipped</p> : null}</div>{starPilot ? <div className="zp-profile-hero-records"><span><strong>{completions === null ? '—' : completions.toLocaleString()}</strong> games completed</span>{favouriteGame ? <span>{favouriteGame}</span> : null}<button className="zp-profile-edit" onClick={onEditProfile}>{name ? 'Edit profile' : 'Add your name'}</button></div> : null}</div>
-    {starPilot ? <ProfileStars stars={stars} name={name} /> : null}
+    <div data-profile-star-setting={starPilot && stars.worn ? stars.setting.id : undefined} style={starPilot && stars.preferences.accent && stars.worn ? { '--star-accent': starAccent(stars.worn) } as CSSProperties : undefined} tabIndex={starPilot ? -1 : undefined} className={`zp-profile-identity${starPilot ? ' zp-profile-hero' : ''}`}><span aria-hidden="true" data-profile-avatar className={`zp-profile-avatar${equipped ? ' zp-profile-avatar--meadow' : ''}`}>{name?.slice(0, 1).toUpperCase() ?? '♧'}</span><div className="zp-profile-hero-copy">{starPilot ? <p className="zp-profile-hero-eyebrow">Your games room</p> : null}<p className="text-xl font-semibold zp-star-name">{name ?? (starPilot ? 'Make yourself at home' : 'Your games room')}{starPilot && stars.visible ? <StarBadge count={stars.count} worn={stars.worn?.id} /> : null}{starPilot && keepsake.selected ? <span className="zp-profile-earned" aria-label={`Earned emblem: ${emblemName(keepsake.selected.id, keepsake.selected.title)}`}><AchievementEmblem reference={keepsake.selected.artworkRef ?? `achievement/${keepsake.selected.id}`} earned /></span> : null}</p><p>Private · Free · Ad-free</p>{equipped ? <p className="text-sm">Meadow frame equipped</p> : null}</div>{starPilot ? <div className="zp-profile-hero-records"><span><strong>{completions === null ? '—' : completions.toLocaleString()}</strong> games completed</span>{favouriteGame ? <span>{favouriteGame}</span> : null}<button className="zp-profile-edit" onClick={onEditProfile}>{name ? 'Edit profile' : 'Add your name'}</button></div> : null}</div>
+    {starPilot ? <ProfileStars stars={stars} name={name} keepsake={keepsake.selected} /> : null}
     {testMode && !starPilot ? <section className="zp-profile-customisation" aria-labelledby="profile-customisation-title">
       <div><p className="zp-eyebrow">Make yourself at home</p><h2 id="profile-customisation-title">A little more you.</h2><p>Optional profile customisation · test only</p></div>
       <div className="zp-profile-frame-offer"><span aria-hidden="true" className="zp-profile-avatar zp-profile-avatar--meadow zp-profile-frame-preview">{name?.slice(0, 1).toUpperCase() ?? '♧'}</span><div><h3>Meadow profile frame</h3><p>A leafy green border for your private profile. No game advantages, rewards or extra features.</p><p><strong>£2</strong> · one time · test price, no real money</p></div></div>

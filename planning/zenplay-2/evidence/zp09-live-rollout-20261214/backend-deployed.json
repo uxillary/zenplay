@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-14T07:30:29.441Z",
+  "rlsTests": [
+    "private_profiles_rls.test.sql",
+    "player_continuity_rls.test.sql"
+  ],
+  "databaseAssertions": 19,
+  "testsRolledBack": true,
+  "functions": [
+    "delete-account"
+  ],
+  "indexSourcePreserved": true,
+  "verifyJwtPreserved": true,
+  "handlerSha256": "f71a22d1b8acc4179c6d562babe885efe2b2b12a81e432aa44113cedccd75ba5",
+  "serverSecretsChanged": false
+}

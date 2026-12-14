@@ -4,7 +4,9 @@ import type { PaymentEligibility } from '../../supabase/functions/_shared/paymen
 import type { PaymentOfferId } from '../../supabase/functions/_shared/supportOffers'
 
 export type PaymentSummary = { id: string; offer_id?: string; amount_minor: number; currency: string; status: string; created_at: string; checkout_session_id: string | null }
-export type CommerceSnapshot = { payments: PaymentSummary[]; entitlements: PurchasedEntitlement[]; starCount?: number }
+import type {StarOrder} from '../stars/orderTypes'
+export type {StarOrder} from '../stars/orderTypes'
+export type CommerceSnapshot = { payments: PaymentSummary[]; entitlements: PurchasedEntitlement[]; gardenReceipt?: string; starCount?: number; mode?: 'test' | 'live'; starCheckoutAvailable?: boolean; starOrders?: StarOrder[] }
 export const checkoutDestination = (value: unknown): string => {
   if (typeof value !== 'string') throw Error('Checkout is unavailable. Please try again later.')
   const url = new URL(value)
@@ -19,12 +21,17 @@ const invoke = async (name: string, body: object) => {
   return data
 }
 export const readCommerce = async (): Promise<CommerceSnapshot> => invoke('read-commerce', {})
-export const startCosmeticCheckout = async (offerId: PaymentOfferId, eligibility: PaymentEligibility, purchaseConsent?: { version: string; immediateDelivery: boolean }) => {
-  const data = await invoke('create-support-checkout', { offerId, eligibility, ...(purchaseConsent ? { purchaseConsent } : {}) })
+export const readGardenOwnership = async (): Promise<CommerceSnapshot> => invoke('read-garden-ownership', {})
+export const readProfileStars = async (live: boolean): Promise<CommerceSnapshot> => invoke(live ? 'read-profile-commerce' : 'read-commerce', {})
+export const readProfileStarConfirmation = async (live: boolean,orderId: string): Promise<StarOrder> => (await invoke(live?'read-profile-commerce':'read-commerce',{orderId})).starOrder
+export const startLiveStarCheckout = async (offerId: PaymentOfferId, eligibility: PaymentEligibility, purchaseConsent: { version: string; immediateDelivery: boolean }, quantity?: number) =>
+  checkoutDestination((await invoke('create-profile-checkout', { offerId, eligibility, purchaseConsent, ...(quantity === undefined ? {} : { quantity }) }))?.checkoutUrl)
+export const startCosmeticCheckout = async (offerId: PaymentOfferId, eligibility: PaymentEligibility, purchaseConsent?: { version: string; immediateDelivery: boolean }, quantity?: number) => {
+  const data = await invoke('create-support-checkout', { offerId, eligibility, ...(purchaseConsent ? { purchaseConsent } : {}), ...(quantity === undefined ? {} : { quantity }) })
   const destination = checkoutDestination(data?.checkoutUrl)
-  // Only the explicit development loopback harness substitutes a local demo page.
-  // Production builds eliminate this branch; it cannot grant payment/ownership state.
-  if (import.meta.env.DEV && import.meta.env.VITE_COMMERCE_SIMULATION === 'loopback' && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
+  // Only the explicit private loopback harness substitutes a local demo page.
+  // Normal production builds eliminate this branch; it cannot grant ownership.
+  if ((import.meta.env.DEV || import.meta.env.MODE === 'garden-review') && import.meta.env.VITE_COMMERCE_SIMULATION === 'loopback' && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
     return `/__commerce-preview/checkout?session=${encodeURIComponent(new URL(destination).pathname.split('/').at(-1)!)}`
   }
   return destination

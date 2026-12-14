@@ -1,0 +1,5 @@
+{
+  "name": "Error",
+  "message": "{\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":127,\"scriptId\":\"204\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"204\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":133},{\"functionName\":\"\",\"scriptId\":\"204\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":201}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"Error\",\"description\":\"Error: No text control\\n    at <anonymous>:1:134\\n    at <anonymous>:1:202\",\"objectId\":\"4122741643632998971.3.2\"}}",
+  "completedChecks": 1
+}

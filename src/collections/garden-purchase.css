@@ -16,7 +16,64 @@
 .garden-purchase-account,.garden-purchase-display { max-width:1100px; margin:auto; padding:12px 24px; }
 .garden-purchase-display label { display:flex; gap:12px; align-items:center; min-height:44px; }
 .garden-purchase-display p { margin:12px 0; }
-.garden-live-preview[data-equipped='true'] main.zen-app-frame--solitaire { --zen-environment:#264e3d; --zen-environment-deep:#204234; }
-.garden-live-preview[data-equipped='true'] .zen-card-back { background-image:var(--garden-purchased-back); background-size:100% 100%; }
-.garden-live-preview[data-equipped='true'] .zen-solitaire-table { --zen-felt:#264e3d; --zen-felt-border:#204234; background-image:repeating-linear-gradient(35deg,#ffffff03 0 1px,transparent 1px 4px),radial-gradient(ellipse at 40% 10%,#42624c,#264e3d 75%); background-size:auto; }
+.garden-live-preview:is([data-equipped='true'],[data-preview='true']) main.zen-app-frame--solitaire { --zen-environment:#264e3d; --zen-environment-deep:#204234; }
+.garden-live-preview:is([data-equipped='true'],[data-preview='true']) .zen-card-back { background-image:var(--garden-purchased-back); background-size:100% 100%; }
+.garden-live-preview:is([data-equipped='true'],[data-preview='true']) .zen-solitaire-table { --zen-felt:#264e3d; --zen-felt-border:#204234; background-image:repeating-linear-gradient(35deg,#ffffff03 0 1px,transparent 1px 4px),radial-gradient(ellipse at 40% 10%,#42624c,#264e3d 75%); background-size:auto; }
 @media(max-width:650px) { .garden-purchase-offer { grid-template-columns:minmax(0,1fr); padding:24px 16px; gap:24px; }.garden-purchase-art { flex-direction:row; justify-content:center; gap:24px; padding:24px 16px; }.garden-purchase-art>img { width:105px; }.garden-purchase-art .garden-avatar { width:94px; height:94px; font-size:2.5rem; }.garden-purchase-header,.garden-purchase-account,.garden-purchase-display { padding:12px 16px; } }
+
+/* Single-collection customer flow. Engine/card rules remain untouched. */
+.garden-store { line-height:1.6; }
+.garden-store :where(h1,h2,p,figure) { margin:0; }
+.garden-store :where(h1,h2) { font-family:Georgia,'Times New Roman',serif; font-weight:400; line-height:1.12; }
+.garden-store :where(button,a,summary,input):focus-visible { outline:3px solid #9a621a; outline-offset:4px; }
+.garden-store-review { background:#e7ebdf; color:#40513c; font-size:.75rem; text-align:center; padding:8px 16px; }
+.garden-store-nav { display:flex; align-items:center; gap:28px; max-width:1200px; margin:auto; padding:20px 24px; border-bottom:1px solid var(--zp-brand-rule,#d2d8c7); flex-wrap:wrap; }
+.garden-store-nav a { color:inherit; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+.garden-store-nav>a:last-child { margin-left:auto; font-size:.875rem; }
+.garden-store-nav>span { color:var(--zp-brand-muted,#54644d); font-size:.875rem; }
+.garden-store-content { max-width:1200px; padding:44px 24px 0; margin:auto; }
+.garden-store-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; align-items:center; }
+.garden-store-art { position:relative; min-height:550px; border-radius:14px; display:flex; align-items:center; justify-content:center; flex-direction:column; padding:28px; background:radial-gradient(ellipse at 50% 25%,#f0f1df,#e1e7d7 80%); color:#435641; overflow:hidden; }
+.garden-store-art::before { content:''; position:absolute; width:400px; height:400px; border:1px solid #b9c6a980; border-radius:50%; top:80px; pointer-events:none; }
+.garden-store-art>img { position:relative; width:185px; border:5px solid #fff8e7; border-radius:12px; transform:rotate(-7deg); box-shadow:12px 16px 24px #203b3333; margin:28px 0 32px; }
+.garden-store-art-label { align-self:flex-start; text-transform:uppercase; font-size:.68rem; letter-spacing:.18em; }
+.garden-store-art-detail { display:flex; gap:36px; align-items:center; position:relative; }
+.garden-store-art-detail .garden-avatar { width:80px; height:80px; font-size:2.3rem; }
+.garden-store-material { width:125px; height:80px; border-radius:8px; transform:rotate(4deg); box-shadow:0 6px 10px #213b3326; background:repeating-linear-gradient(35deg,#ffffff05 0 1px,transparent 1px 4px),radial-gradient(ellipse at 40% 10%,#42624c,#264e3d 75%); }
+.garden-store-art-caption { margin-top:28px; font-size:.8rem; }
+.garden-store-offer>h1 { font-size:clamp(2.7rem,4.5vw,4.3rem); letter-spacing:-.04em; margin:10px 0 20px; }
+.garden-store-intro { font:1.3rem Georgia,serif; margin-bottom:12px!important; }
+.garden-store-offer>p:not(.garden-eyebrow) { color:var(--zp-brand-muted,#52624d); }
+.garden-store-price { display:flex; gap:16px; flex-wrap:wrap; align-items:baseline; margin:24px 0 16px; }
+.garden-store-price strong { font:2rem Georgia,serif; }
+.garden-store-price>span { font-size:.8rem; color:var(--zp-brand-muted,#52624d); }
+.garden-store-includes { list-style:none; margin:0 0 24px; padding:0; font-size:.9rem; }
+.garden-store-includes li { margin:6px 0; }
+.garden-store-includes li::before { content:'✓'; color:#556e40; margin-right:12px; }
+.garden-store .garden-store-primary { background:#244d3a; color:#fff7e2; border-color:#244d3a; border-radius:7px; min-height:52px; padding:12px 22px; box-shadow:0 3px 0 #142e2126; width:100%; font-weight:650; }
+.garden-store .garden-store-primary:disabled { background:#e2e7da; color:#4a6041; border:1px solid #acb9a0; box-shadow:none; opacity:1; }
+.garden-store-secondary { display:flex; flex-wrap:wrap; gap:8px 24px; margin:14px 0; }
+.garden-store-secondary button { min-height:44px; padding:8px 0; color:inherit; text-decoration:underline; text-underline-offset:4px; }
+.garden-store-secondary button:disabled { opacity:.5; }
+.garden-store-free { font-size:.8rem; padding:10px 0; }
+.garden-store [data-garden-message] { font-size:.85rem; min-height:1.5em; }
+.garden-store-offline { background:var(--zp-brand-panel,#ecf0e6); border:1px solid var(--zp-brand-rule,#c6d1bb); border-radius:6px; padding:12px; margin-top:12px!important; font-size:.8rem; }
+.garden-store-owned { border-top:1px solid var(--zp-brand-rule,#c6d1bb); padding-top:16px; position:relative; }
+.garden-store-owned>p { font-size:.875rem; font-weight:600; }
+.garden-store-owned>[data-garden-profile] { width:44px; height:44px; font-size:1.3rem; position:absolute; right:8px; top:8px; }
+.garden-store-info { display:grid; grid-template-columns:1fr 1fr; gap:64px; border-top:1px solid var(--zp-brand-rule,#c6d1bb); margin-top:48px; padding:32px 0; }
+.garden-store-info h2 { font-size:1.8rem; margin-bottom:12px; }
+.garden-store-info p { font-size:.9rem; color:var(--zp-brand-muted,#52624d); }
+.garden-store-info summary { min-height:44px; padding:10px 0; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+.garden-store-info pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:.85rem; line-height:1.65; padding:16px 0; }
+.garden-store-version { font-size:.7rem!important; margin:12px 0!important; overflow-wrap:anywhere; }
+.garden-store-account-heading { display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.garden-store-account-heading h2 { font-size:1.8rem; }
+.garden-store .garden-purchase-account { max-width:none; border-block:1px solid var(--zp-brand-rule,#c6d1bb); padding:20px 0; }
+.garden-store-table-heading { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:28px 0; flex-wrap:wrap; }
+.garden-store-table-heading h2 { font-size:2rem; margin:8px 0; }
+.garden-store-table-heading p { font-size:.85rem; }
+.garden-store-table-heading label { display:flex; gap:10px; min-height:44px; align-items:center; }
+.garden-store .garden-purchase-payer { font-size:.85rem; }
+@media(max-width:760px) { .garden-store-hero,.garden-store-info { grid-template-columns:minmax(0,1fr); gap:28px; }.garden-store-content { padding:24px 16px 0; }.garden-store-art { min-height:395px; padding:20px; }.garden-store-art>img { width:135px; margin:18px 0 28px; }.garden-store-art::before { width:300px; height:300px; top:45px; }.garden-store-art-detail .garden-avatar { width:62px; height:62px; font-size:1.8rem; }.garden-store-material { width:100px; height:64px; }.garden-store-art-caption { margin-top:18px; }.garden-store-nav { padding:12px 16px; gap:12px; }.garden-store-nav>span { display:none; }.garden-store-nav>a:last-child { font-size:.8rem; }.garden-store-offer>h1 { font-size:3rem; }.garden-store-info { margin-top:30px; padding:24px 0; } }
+@media(forced-colors:active) { .garden-live-preview .zen-card-back { background:Canvas!important; border:2px solid CanvasText; }.garden-live-preview .zen-solitaire-table { background:Canvas!important; }.garden-store .garden-store-primary { border:2px solid ButtonText; } }

@@ -3,12 +3,14 @@ from pathlib import Path
 from decimal import Decimal
 import hashlib
 import json
+import sys
 import pdfplumber
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'output/pdf/zenplay-sudoku-book-01'
-EVIDENCE = ROOT / 'planning/zenplay-2/evidence/book-interior-20261212'
+AUTHOR_EDITION = '--confirmed-author' in sys.argv
+OUT = ROOT / ('output/pdf/zenplay-sudoku-book-02' if AUTHOR_EDITION else 'output/pdf/zenplay-sudoku-book-01')
+EVIDENCE = ROOT / ('planning/zenplay-2/evidence/book-author-20261214' if AUTHOR_EDITION else 'planning/zenplay-2/evidence/book-interior-20261212')
 EVIDENCE.mkdir(parents=True, exist_ok=True)
 source = (ROOT / 'output/books/zenplay-sudoku-batch-01/puzzles.json').read_bytes()
 puzzles = json.loads(source)['puzzles']
@@ -41,6 +43,9 @@ def printed_grid(page, x, bottom, size, font_size):
 
 with pdfplumber.open(interior) as book:
     assert len(book.pages) == 156
+    if AUTHOR_EDITION:
+        assert 'A J Charles' in book.pages[0].extract_text()
+        assert 'Independently published' in book.pages[0].extract_text()
     for i, page in enumerate(book.pages):
         # Verify the physical page number, not a number mentioned in the body.
         footer = ''.join(ch['text'] for ch in page.chars if ch['top'] > 715 and ch['x0'] > 490)
@@ -73,6 +78,8 @@ expected_spine = Decimal(156)*Decimal('0.002252')
 assert Decimal(manifest['cover_spine_inches']) == expected_spine
 assert Decimal(manifest['cover_full_inches'][0]) == Decimal('17.25')+expected_spine
 with pdfplumber.open(cover) as cover_pdf:
+    if AUTHOR_EDITION:
+        assert 'A J Charles' in cover_pdf.pages[0].extract_text()
     barcode = manifest['barcode_reserved_points']
     for ch in cover_pdf.pages[0].chars:
         # Ensure printed text stays out of KDP's reserved barcode rectangle.
@@ -86,6 +93,7 @@ with pdfplumber.open(cover) as cover_pdf:
 
 report = {
     'interior_pages': 156,
+    'author': 'A J Charles' if AUTHOR_EDITION else None,
     'printed_puzzles_reconstructed': 100,
     'printed_solutions_reconstructed': 100,
     'puzzle_to_solution_references': 100,

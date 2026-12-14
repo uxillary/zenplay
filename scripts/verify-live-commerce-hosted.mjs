@@ -1,6 +1,6 @@
 // Read-only acceptance of deployed disabled infrastructure. Never creates a live session.
 import assert from 'node:assert/strict'
-import {writeFile} from 'node:fs/promises'
+import {writeFile,mkdir} from 'node:fs/promises'
 import {projectKeys,readState,testClient,adminClient} from './hosted-payment-tools.mjs'
 import {liveProfileTermsVersion} from '../supabase/functions/_shared/liveCommerce.ts'
 import {paymentEligibilityVersion} from '../supabase/functions/_shared/paymentEligibility.ts'
@@ -25,4 +25,6 @@ const after=await countLive();assert.equal(after,before)
 const html=await(await fetch('https://playadfree.games/support/')).text();assert(html.includes('Live payments remain unavailable'));assert(!/static\.cloudflareinsights\.com\/beacon|data-cf-beacon/.test(html))
 checks.push('Public support page remains checkout-disabled and analytics-free')
 const report={at:new Date().toISOString(),checks,livePaymentRowsBefore:before,livePaymentRowsAfter:after,realStripeSessionsCreated:0,paidServicesAdded:false,publicFrontendDeployed:false}
-await writeFile('planning/zenplay-2/evidence/live-mode-disabled-20261212/hosted.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report))
+const output=process.env.ZENPLAY_LIVE_CHECK_EVIDENCE||'planning/zenplay-2/evidence/live-mode-disabled-20261212'
+await mkdir(output,{recursive:true})
+await writeFile(output+'/hosted.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report))

@@ -17,6 +17,7 @@ import './styles/mahjong.css'
 import './styles/remaining-games.css'
 import './styles/rewards.css'
 import './styles/visual-first.css'
+import './styles/home-refresh.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 
@@ -30,11 +31,12 @@ const application = (
   </StrictMode>
 )
 
-if (import.meta.env.DEV && window.location.pathname === '/dev/english-garden-purchase/') {
+if ((import.meta.env.DEV || import.meta.env.MODE === 'garden-review') && window.location.pathname === '/dev/english-garden-purchase/') {
   document.title = 'English Garden · local purchase test'
   const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement('meta'))
   robots.setAttribute('name', 'robots'); robots.setAttribute('content', 'noindex,nofollow')
   void import('./collections/DevelopmentGardenPurchase').then(({ DevelopmentGardenPurchase }) => createRoot(root).render(<StrictMode><DevelopmentGardenPurchase /></StrictMode>))
+  if (import.meta.env.MODE === 'garden-review') void import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true }))
 } else if (import.meta.env.DEV && window.location.pathname === '/dev/english-garden/') {
   document.title = 'English Garden · collection preview'
   const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement('meta'))

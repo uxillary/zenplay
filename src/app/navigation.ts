@@ -1,7 +1,7 @@
 import { gameCatalogue } from './gameCatalogue.ts'
 import { articlePath, guidePath, supportingArticles } from '../editorial/catalogue.ts'
 
-export type AppScreen = 'home' | 'game' | 'discover' | 'guide' | 'article' | 'daily' | 'achievements' | 'journal' | 'collections' | 'settings' | 'profile' | 'support' | 'install' | 'privacy' | 'not-found'
+export type AppScreen = 'home' | 'game' | 'discover' | 'guide' | 'article' | 'daily' | 'achievements' | 'journal' | 'collections' | 'settings' | 'profile' | 'support' | 'install' | 'privacy' | 'star-policy' | 'not-found'
 
 export type AppNavigation = {
   screen: AppScreen
@@ -27,6 +27,7 @@ export const utilityRoutes = [
   { screen: 'support', path: '/support/', heading: 'Support ZenPlay', description: 'Optional one-time support preview. Every game and accessibility option stays free. Live payments remain unavailable.' },
   { screen: 'install', path: '/install/', heading: 'Install ZenPlay', description: 'Find installation guidance for ZenPlay and play offline after its offline copy is ready.' },
   { screen: 'privacy', path: '/privacy/', heading: 'Privacy notice', description: 'How ZenPlay handles local game data, optional accounts and support enquiries, and how to exercise your privacy rights.' },
+  { screen: 'star-policy', path: '/profile-stars/terms/', heading: 'Profile-star payment policy', description: 'The £2 profile-star purchase terms, refunds, support, payment privacy and full confirmation. Live checkout remains disabled.' },
 ] as const
 
 export const pageRoutes: readonly { path: string; navigation: AppNavigation }[] = [
@@ -74,6 +75,7 @@ export const readAppNavigation = (
     || navigation.screen === 'support'
     || navigation.screen === 'install'
     || navigation.screen === 'privacy'
+    || navigation.screen === 'star-policy'
     || navigation.screen === 'daily'
     || navigation.screen === 'achievements'
     || navigation.screen === 'journal'

@@ -1,0 +1,21 @@
+{
+  "draft_id": "RWW1EZV4J4J",
+  "isbn": "9798152296204",
+  "interior_file": "zenplay-sudoku-interior-156p-REVIEW.pdf",
+  "interior_sha256": "aa29efb3c08cf56cf3e13a463a2c703cc5bdb795a9d25e83e6e4b1a905efc263",
+  "cover_file": "zenplay-sudoku-cover-DRAFT-156p.pdf",
+  "cover_sha256": "f08fb7cee2f52ed9436a83d53c16aa15edafb1a16c8ac19817702791bc1e5823",
+  "manuscript_uploaded_successfully": true,
+  "cover_uploaded_successfully": true,
+  "processing_messages_cleared": true,
+  "preview_launch_attempted": true,
+  "preview_opened": false,
+  "preview_complete": false,
+  "owner_requested_manual_ai_disclosure": true,
+  "ai_disclosure_reopened_value": "No",
+  "ai_accuracy_confirmation_checked": false,
+  "blocking_message": "Ensure that your answers regarding AI-generated content are still accurate, and check the box to confirm.",
+  "temporary_viewport_reset": true,
+  "proof_ordered": false,
+  "published": false
+}

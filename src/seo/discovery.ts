@@ -18,7 +18,7 @@ export const robotsTxt = (indexing: boolean): string => indexing
 export const redirectsTxt = (): string => pageRoutes.filter(({ path }) => path !== '/').map(({ path }) => `${path.slice(0, -1)} ${path} 301`).join('\n') + '\n'
 
 // Keep the privacy contact readable without a CDN-injected email decoder, also offline.
-const privacyHeaders = '\n/privacy\n  Cache-Control: no-transform\n\n/privacy/*\n  Cache-Control: no-transform\n'
+const privacyHeaders = '\n/privacy\n  Cache-Control: no-transform\n\n/privacy/*\n  Cache-Control: no-transform\n\n/profile-stars/terms\n  Cache-Control: no-transform\n\n/profile-stars/terms/*\n  Cache-Control: no-transform\n'
 const pagesHostHeaders = '\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex, follow\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex, follow\n'
 export const headersTxt = (indexing: boolean): string => (indexing
   ? [...pageRoutes.filter(({ navigation }) => metadataForNavigation(navigation).noindex).flatMap(({ path }) => [path, `${path}*`]), '/dev/*', '/404.html']

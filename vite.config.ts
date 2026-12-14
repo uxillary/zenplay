@@ -5,8 +5,9 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { pageRoutes } from './src/app/navigation'
 import { gameCatalogue } from './src/app/gameCatalogue'
 import { seoPrerender } from './scripts/seoPrerender'
+import { gardenReviewPage } from './scripts/garden-review-page'
 
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig(({ isSsrBuild, mode }) => ({
   appType: 'mpa',
   build: isSsrBuild ? { copyPublicDir: false } : undefined,
   plugins: [
@@ -25,6 +26,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     react(),
     tailwindcss(),
     ...(isSsrBuild ? [] : [seoPrerender()]),
+    ...(mode === 'garden-review' && !isSsrBuild ? [gardenReviewPage()] : []),
     VitePWA({
       disable: isSsrBuild,
       registerType: 'prompt',

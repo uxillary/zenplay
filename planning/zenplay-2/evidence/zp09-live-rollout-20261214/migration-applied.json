@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-14T07:28:48.190Z",
+  "path": "supabase/migrations/20261211090000_player_continuity.sql",
+  "sha256": "f40d91f095fa447127bd0389364544a0f0f36636efb114440c732b234f3141a5",
+  "approvedByOwner": true,
+  "backup": "zenplay-20261214T072516350Z-0dfd8400",
+  "restoreVerified": true,
+  "before": {
+    "continuityInstalled": false,
+    "syncFunctionInstalled": false,
+    "migrationRecorded": false,
+    "privateProfiles": 1,
+    "users": 4,
+    "payments": 17,
+    "events": 43,
+    "livePayments": 0,
+    "liveControls": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "profileConstraint": "CHECK (((favourite_game_id IS NULL) OR (favourite_game_id = ANY (ARRAY['solitaire'::text, 'sudoku'::text, 'pairs'::text, 'word-search'::text, 'noughts-crosses'::text, 'fifteen'::text, 'mahjong'::text]))))"
+  },
+  "after": {
+    "continuityInstalled": true,
+    "syncFunctionInstalled": true,
+    "migrationRecorded": true,
+    "privateProfiles": 1,
+    "users": 4,
+    "payments": 17,
+    "events": 43,
+    "livePayments": 0,
+    "liveControls": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "profileConstraint": "CHECK (((favourite_game_id IS NULL) OR (favourite_game_id = ANY (ARRAY['solitaire'::text, 'sudoku'::text, 'pairs'::text, 'word-search'::text, 'noughts-crosses'::text, 'fifteen'::text, 'mahjong'::text, 'flags'::text]))))"
+  },
+  "existingRecordFingerprintsPreserved": true,
+  "onlyOneMigrationApplied": true
+}

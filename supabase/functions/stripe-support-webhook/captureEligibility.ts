@@ -1,7 +1,9 @@
 import { paymentEligibilityVersion } from '../_shared/paymentEligibility.ts'
+import { profileStarOffer, starTermsVersion } from '../_shared/profileStars.ts'
+import { liveStarTermsVersion } from '../_shared/profileStarTerms.ts'
 
 type Payment = { id: string; account_id: string | null; offer_id: string; amount_minor: number; currency: string }
-type Dependencies = { mode?: 'test' | 'live'; captureEnabled?: () => Promise<boolean>; secret: string | undefined; stripeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> }
+type Dependencies = { mode?: 'test' | 'live'; captureEnabled?: (payment: Payment) => Promise<boolean>; secret: string | undefined; stripeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> }
 type ProviderIntent = {
   id: string; livemode: boolean; status: string; capture_method: string; amount: number; amount_capturable: number; currency: string
   metadata: Record<string, string>; latest_charge: null | { id: string; livemode: boolean; payment_intent: string; payment_method_details?: { type?: string }; billing_details?: { address?: { country?: string | null } } }
@@ -24,7 +26,9 @@ export const settleEligibleSupportAuthorization = async (deps: Dependencies, pay
   if (intent.status !== 'requires_capture' || intent.amount_capturable !== payment.amount_minor) throw Error('Authorization requires reconciliation')
   const charge = intent.latest_charge
   if (!charge || typeof charge !== 'object' || charge.livemode !== live || charge.payment_intent !== intent.id) throw Error('Billing details unavailable')
-  const approved = (!live || await deps.captureEnabled?.() === true) && intent.metadata.zenplay_eligibility_policy === paymentEligibilityVersion
+  const starConsent = payment.offer_id !== profileStarOffer.id || (intent.metadata.zenplay_terms_version === (live ? liveStarTermsVersion : starTermsVersion) && intent.metadata.zenplay_immediate_delivery === 'true' && intent.metadata.zenplay_cancellation_waived === 'false')
+  const captureAllowed = deps.captureEnabled ? await deps.captureEnabled(payment) : !live
+  const approved = captureAllowed && starConsent && intent.metadata.zenplay_eligibility_policy === paymentEligibilityVersion
     && intent.metadata.zenplay_adult_payer === 'true' && intent.metadata.zenplay_residence_country === 'GB'
     && intent.metadata.zenplay_payment_authorised === 'true' && charge.billing_details?.address?.country === 'GB'
     && charge.payment_method_details?.type === 'card'

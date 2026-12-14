@@ -1,0 +1,23 @@
+{
+  "interior_pages": 156,
+  "author": "A J Charles",
+  "printed_puzzles_reconstructed": 100,
+  "printed_solutions_reconstructed": 100,
+  "puzzle_to_solution_references": 100,
+  "solution_to_puzzle_references": 100,
+  "sequential_folios": 156,
+  "contents_starts": {
+    "Easy": 5,
+    "Medium": 45,
+    "Challenging": 85,
+    "Solutions": 105
+  },
+  "cover_matches_manuscript_pages": 156,
+  "cover_grid_matches_puzzle": "001",
+  "cover_barcode_text_clear": true,
+  "spine_inches": "0.351312",
+  "interior_sha256": "aa29efb3c08cf56cf3e13a463a2c703cc5bdb795a9d25e83e6e4b1a905efc263",
+  "cover_sha256": "f08fb7cee2f52ed9436a83d53c16aa15edafb1a16c8ac19817702791bc1e5823",
+  "amazon_previewer_complete": false,
+  "physical_proof_complete": false
+}

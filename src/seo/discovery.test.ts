@@ -9,7 +9,8 @@ test('sitemap includes Home, eight games and twelve public editorial routes only
   assert.doesNotMatch(sitemapXml(), /collections|achievements|journal|daily|settings|profile|support|install|404|lastmod/)
   assert.match(robotsTxt(true), /Sitemap: https:\/\/playadfree.games\/sitemap.xml/)
   const redirects = redirectsTxt().trim().split('\n')
-  assert.equal(redirects.length, 29)
+  assert.equal(redirects.length, 30)
+  assert(redirects.includes('/profile-stars/terms /profile-stars/terms/ 301'))
   assert.match(headersTxt(true), /\/daily\/\n {2}X-Robots-Tag: noindex/)
   assert.ok(redirects.every(line => line.endsWith('/ 301') && !line.includes('*')))
 })
@@ -38,6 +39,7 @@ test('privacy contact HTML prevents CDN email rewriting on both production and p
     const headers = headersTxt(indexing)
     assert.match(headers, /\/privacy\n {2}Cache-Control: no-transform\n/)
     assert.match(headers, /\/privacy\/\*\n {2}Cache-Control: no-transform\n/)
+    assert.match(headers, /\/profile-stars\/terms\/\*\n {2}Cache-Control: no-transform\n/)
   }
 })
 

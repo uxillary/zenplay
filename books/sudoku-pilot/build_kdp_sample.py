@@ -24,9 +24,14 @@ from reportlab.graphics.barcode.qr import QrCodeWidget
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[1]
 FULL_BOOK = '--full-book' in sys.argv
-OUT = ROOT / ('output/pdf/zenplay-sudoku-book-01' if FULL_BOOK else 'output/pdf/zenplay-sudoku-kdp')
+AUTHOR_EDITION = '--confirmed-author' in sys.argv
+assert not AUTHOR_EDITION or FULL_BOOK
+OUT = ROOT / ('output/pdf/zenplay-sudoku-book-02' if AUTHOR_EDITION else 'output/pdf/zenplay-sudoku-book-01' if FULL_BOOK else 'output/pdf/zenplay-sudoku-kdp')
 OUT.mkdir(parents=True, exist_ok=True)
 SETTINGS = json.loads((BASE / 'kdp-settings.json').read_text())
+if AUTHOR_EDITION:
+    assert SETTINGS['author_display_name_confirmed'] and SETTINGS['publisher_name_confirmed']
+    AUTHOR = SETTINGS['author_display_name_draft']
 if FULL_BOOK:
     batch_dir = ROOT / 'output/books/zenplay-sudoku-batch-01'
     batch_bytes = (batch_dir / 'puzzles.json').read_bytes()
@@ -122,7 +127,12 @@ text(c, x, 697, 'ZenPlay', 30, 'Display')
 text(c, x, 577, 'Large-Print', 32, 'Display')
 text(c, x, 510, 'Sudoku', 64, 'Display')
 text(c, x, 454, 'A little time, just for you.', 24, 'Italic')
+if AUTHOR_EDITION:
+    text(c, x, 395, AUTHOR, 24, 'Display')
 lines(c, x, 278, ['100 puzzles. One on every page.' if FULL_BOOK else 'Room to think.', 'From easy starts to a little more challenge.' if FULL_BOOK else 'One puzzle on every page.', 'Complete solutions, comfortably sized.'], 18, 31)
+if AUTHOR_EDITION:
+    text(c, x, 174, 'First edition', 16)
+    text(c, x, 143, SETTINGS['publisher_name'], 16)
 finish()
 
 x = start('A quiet moment')
@@ -243,6 +253,8 @@ centre(c, W/2, 718, 'ZenPlay', 29, 'Display')
 centre(c, W/2, 659, 'L A R G E - P R I N T', 16, 'Bold')
 centre(c, W/2, 582, 'Sudoku', 79, 'Display')
 centre(c, W/2, 544, 'A little time, just for you.', 20, 'Italic')
+if AUTHOR_EDITION:
+    centre(c, W/2, 510, AUTHOR, 18, 'Display')
 c.saveState()
 c.translate(306, 337)
 c.rotate(-5)
@@ -339,6 +351,8 @@ if FULL_BOOK:
     manifest = {
         'stage': 'complete manuscript and matching cover for local review',
         'upload_ready': False,
+        'author': AUTHOR if AUTHOR_EDITION else None,
+        'publisher_selected': SETTINGS['publisher_name'] if AUTHOR_EDITION else None,
         'puzzle_batch_sha256': hashlib.sha256(batch_bytes).hexdigest(),
         'interior': preflight(interior, actual_pages, [W, H], True),
         'cover': preflight(cover, 1, [CW, CH]),
@@ -347,7 +361,7 @@ if FULL_BOOK:
         'cover_full_inches': [str(full_inches), '11.25'],
         'barcode_reserved_points': barcode,
         'page_map': {'opening': [1, 4], 'easy': [5, 44], 'medium': [45, 84], 'challenging': [85, 104], 'solutions': [105, 154], 'free_site': 155, 'notes': 156},
-        'remaining': ['Owner visual and difficulty feedback', 'Confirm author/rights-holder and ISBN choice; no invented identifiers are printed', 'Compare cover to the exact official KDP template and run Amazon Print Previewer', 'Verify live QR destination and inspect a physical proof before publication'],
+        'remaining': ['Owner visual and difficulty feedback', 'Assign the selected free KDP ISBN and complete rights/disclosure details' if AUTHOR_EDITION else 'Confirm author/rights-holder and ISBN choice; no invented identifiers are printed', 'Compare cover to the exact official KDP template and run Amazon Print Previewer', 'Verify live QR destination and inspect a physical proof before publication'],
     }
     (OUT / 'preflight.json').write_text(json.dumps(manifest, indent=2))
     renderer = shutil.which('pdftoppm')
@@ -380,6 +394,11 @@ if FULL_BOOK:
         review += f'<a href="{name}"><img loading="lazy" src="{name}" alt="Contact sheet {name.removeprefix("contact-").removesuffix(".png")}"></a>'
     review += '</details><p>This stage completes the local book layout. Author/rights-holder and ISBN details, final listing disclosures, Amazon Previewer, live QR checks and a physical proof remain before publication. No KDP account has been changed.</p></main><script>document.querySelector("select").addEventListener("change",e=>{const first=Number(e.target.value);[first,Math.min(first+1,156)].forEach((number,i)=>{const key=i?"next":"chosen";const image=document.querySelector("#"+key+"-page");image.src="page-"+String(number).padStart(3,"0")+".png";image.alt="Interior page "+number;document.querySelector("#"+key+"-label").textContent="Page "+number;});});</script></html>'
     (OUT / 'review.html').write_text(review, encoding='utf-8')
+    if AUTHOR_EDITION:
+        review = review.replace('<h1>A little time, just for you.</h1>', f'<h1>A little time, just for you.</h1><p>By {AUTHOR} / {SETTINGS["publisher_name"]}</p>')
+        review = review.replace('Author/rights-holder and ISBN details, final listing disclosures', 'ISBN assignment, rights and final listing disclosures')
+        review = review.replace('No KDP account has been changed.', 'The unpublished KDP draft now uses A J Charles. No files have been uploaded or published.')
+        (OUT / 'review.html').write_text(review, encoding='utf-8')
     print(json.dumps({'interior': interior.name, 'pages': actual_pages, 'cover': cover.name, 'spine_inches': str(spine_inches), 'cover_inches': [str(full_inches), '11.25'], 'contact_sheets': len(sheets)}, indent=2))
     sys.exit(0)
 

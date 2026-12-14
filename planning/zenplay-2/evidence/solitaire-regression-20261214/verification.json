@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-14T05:40:33.376Z",
+  "designChecksPassed": 8,
+  "heritageAcceptance": "passed",
+  "heritageChecks": 13,
+  "unitTestsPassed": 372,
+  "artworkTestsPassed": 6,
+  "build": "passed",
+  "seo": "passed",
+  "changedScriptLint": "passed",
+  "approvedSolitaireAndCardCssMatchHead": true,
+  "sourceHashes": {
+    "src/games/solitaire/ui/CardView.tsx": "294a44ecc3790fff7458a5d6574070a1977e2e521019dd402f86b5d711253bc0",
+    "src/games/solitaire/ui/SolitaireScreen.tsx": "6f15df69bec1d4cec0b08f43daa3b96e6234717674251a1d24813fe37c70c213",
+    "src/games/solitaire/ui/AppearancePanel.tsx": "3b3581202b0bd5166f3eaa7f3e3f99dc6a03b415349fe63fda58178f3fc85828",
+    "src/games/solitaire/ui/PileView.tsx": "bad33b642cbe2ed318e717358d21a112c41935faeed9da3bcf427c0d8f31b0bf",
+    "src/styles/solitaire.css": "678a371205b0ea5b09b056560c421c9051c6caa5785a19b62ed708ec8a55d0a7",
+    "src/styles/tailwind.css": "7a4e439dd73b300d96e9b7eddb6d4a3cdd3fdf6c75cbf18a272dfb37667388c7"
+  },
+  "finalCaptures": [
+    "fresh-default-390",
+    "courts-classic-classic-390",
+    "drag-390",
+    "recommended-appearance-320"
+  ],
+  "liveCheckoutEnabled": false,
+  "livePaymentRows": 0,
+  "publicDeployment": false,
+  "paidServicesAdded": false
+}

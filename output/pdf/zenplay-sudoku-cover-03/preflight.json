@@ -1,0 +1,39 @@
+{
+  "stage": "Cover version 03 - owner visual review; not uploaded",
+  "author": "A J Charles",
+  "publisher_selected": "Independently published",
+  "cover_based_on_pages": 156,
+  "cover_spine_inches": "0.351312",
+  "cover_full_inches": [
+    "17.601312",
+    "11.25"
+  ],
+  "barcode_reserved_points": {
+    "x": 459,
+    "y": 27,
+    "width": 144,
+    "height": 86.4
+  },
+  "cover": {
+    "pages": 1,
+    "page_points": [
+      1267.294464,
+      810
+    ],
+    "sha256": "4fb8ea265afcc91c6798902f530f9d391bb9486d12559a63bc2818f8451e3551",
+    "colour_operators": [
+      "K",
+      "k"
+    ],
+    "raster_images": 0,
+    "embedded_fonts": true
+  },
+  "preserved_version_02_sha256": {
+    "zenplay-sudoku-interior-156p-REVIEW.pdf": "aa29efb3c08cf56cf3e13a463a2c703cc5bdb795a9d25e83e6e4b1a905efc263",
+    "zenplay-sudoku-cover-DRAFT-156p.pdf": "f08fb7cee2f52ed9436a83d53c16aa15edafb1a16c8ac19817702791bc1e5823"
+  },
+  "printed_cover_grid_matches_puzzle_001": true,
+  "owner_visual_approval": false,
+  "uploaded": false,
+  "amazon_print_previewer_complete": false
+}

@@ -1,0 +1,33 @@
+{
+  "checked_on": "2026-12-14",
+  "draft_id": "RWW1EZV4J4J",
+  "isbn": "9798152296204",
+  "territories": "All territories (worldwide rights)",
+  "primary_marketplace": "Amazon.co.uk",
+  "base_price_gbp": 8.99,
+  "derived_marketplaces_updated": 13,
+  "pricing_method": "KDP conversion from primary GBP price",
+  "marketplaces": [
+    {"marketplace":"Amazon.co.uk","currency":"GBP","list_price":8.99,"including_estimated_tax":8.99,"royalty_rate":60,"royalty":2.67},
+    {"marketplace":"Amazon.ca","currency":"CAD","list_price":16.70,"including_estimated_tax":null,"royalty_rate":60,"royalty":5.48},
+    {"marketplace":"Amazon.co.jp","currency":"JPY","list_price":1874,"including_estimated_tax":2061,"royalty_rate":60,"royalty":450},
+    {"marketplace":"Amazon.com","currency":"USD","list_price":11.61,"including_estimated_tax":null,"royalty_rate":60,"royalty":3.31},
+    {"marketplace":"Amazon.com.au","currency":"AUD","list_price":17.80,"including_estimated_tax":19.58,"royalty_rate":60,"royalty":4.05},
+    {"marketplace":"Amazon.com.be","currency":"EUR","list_price":10.77,"including_estimated_tax":11.42,"royalty_rate":60,"royalty":3.22},
+    {"marketplace":"Amazon.de","currency":"EUR","list_price":10.77,"including_estimated_tax":11.52,"royalty_rate":60,"royalty":3.22},
+    {"marketplace":"Amazon.es","currency":"EUR","list_price":10.77,"including_estimated_tax":11.20,"royalty_rate":60,"royalty":3.22},
+    {"marketplace":"Amazon.fr","currency":"EUR","list_price":10.77,"including_estimated_tax":11.36,"royalty_rate":60,"royalty":3.22},
+    {"marketplace":"Amazon.ie","currency":"EUR","list_price":10.77,"including_estimated_tax":10.77,"royalty_rate":60,"royalty":3.22},
+    {"marketplace":"Amazon.it","currency":"EUR","list_price":10.77,"including_estimated_tax":11.20,"royalty_rate":60,"royalty":3.22},
+    {"marketplace":"Amazon.nl","currency":"EUR","list_price":10.77,"including_estimated_tax":11.74,"royalty_rate":60,"royalty":3.22},
+    {"marketplace":"Amazon.pl","currency":"PLN","list_price":48.10,"including_estimated_tax":50.51,"royalty_rate":60,"royalty":13.65},
+    {"marketplace":"Amazon.se","currency":"SEK","list_price":121.35,"including_estimated_tax":128.63,"royalty_rate":60,"royalty":36.52}
+  ],
+  "expanded_distribution": false,
+  "save_as_draft_clicked": true,
+  "save_confirmation": "Your changes have been saved as a draft.",
+  "publish_button_clicked": false,
+  "proof_purchased": false,
+  "publication_submitted": false,
+  "published": false
+}

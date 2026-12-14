@@ -5,9 +5,17 @@ import { createCommerceReadHandler } from '../supabase/functions/read-commerce/h
 import { paymentOffers as supportOffers, profileFrameOffer, gardenBundleOffer } from '../supabase/functions/_shared/supportOffers.ts'
 import { startAccountPreview } from './account-preview-server.mjs'
 import { profileStarOffer, verifiedStarCount } from '../supabase/functions/_shared/profileStars.ts'
-export async function startCommercePreview({ port = 0, garden = false, stars = false, hotReload = true, cacheDir } = {}) {
+import { testStarPurchaseTerms, starTestTermsVersion } from '../supabase/functions/_shared/profileStarTerms.ts'
+import { createHash } from 'node:crypto'
+import { gardenReceiptPayload, signGardenReceipt } from '../supabase/functions/_shared/gardenReceipt.ts'
+import { createGardenOwnershipHandler } from '../supabase/functions/read-garden-ownership/handler.ts'
+export async function startCommercePreview({ port = 0, garden = false, stars = false, hotReload = true, cacheDir, reviewBuild = false } = {}) {
   const payments = new Map(), events = new Map(), calls = [], sessions = new Map()
+  const receiptKeys = garden ? await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']) : null
+  const receiptPrivate = receiptKeys ? await crypto.subtle.exportKey('jwk',receiptKeys.privateKey) : null
+  const receiptPublic = receiptKeys ? await crypto.subtle.exportKey('jwk',receiptKeys.publicKey) : null
   const createPayment = async value => {const p={id:crypto.randomUUID(),account_id:value.accountId,offer_id:value.offerId,amount_minor:value.amountMinor,currency:'GBP',provider_livemode:false,status:'initiated',created_at:new Date().toISOString()};payments.set(p.id,p);return p}
+  const starOrder = p => ({id:p.id,amount_minor:p.amount_minor,currency:'GBP',created_at:p.created_at,status:p.status,terms_version:starTestTermsVersion,terms_text:testStarPurchaseTerms,terms_sha256:createHash('sha256').update(testStarPurchaseTerms).digest('hex'),...p.confirmation})
   const signingSecret = crypto.randomUUID() // ephemeral signing fixture, never a provider credential
   const webhook = createStripeSupportWebhookHandler({ secret: signingSecret,
     lookupPayment: async query => [...payments.values()].find(p => query.id ? p.id === query.id : p.payment_intent_id === query.paymentIntentId) ?? null,
@@ -21,6 +29,11 @@ export async function startCommercePreview({ port = 0, garden = false, stars = f
         const facts = [...events.values()].filter(e => e.paymentId === payment.id)
         const dispute = facts.filter(e => e.eventType.startsWith('dispute_')).at(-1)?.eventType
         payment.status = facts.some(e => e.eventType === 'refund_full') ? 'refunded' : facts.some(e => e.eventType === 'refund_partial') ? 'partially_refunded' : dispute === 'dispute_opened' ? 'disputed' : dispute === 'dispute_lost' ? 'dispute_lost' : facts.some(e => e.eventType === 'payment_succeeded') ? 'paid' : ({ payment_failed: 'failed', payment_cancelled: 'cancelled' })[event.eventType] ?? payment.status
+        payment.refunded_minor=Math.max(0,...facts.filter(e=>['refund_full','refund_partial'].includes(e.eventType)).map(e=>e.amountMinor??0))
+        if(payment.offer_id===profileStarOffer.id&&['paid','partially_refunded'].includes(payment.status)&&facts.some(e=>e.eventType==='payment_succeeded')&&!payment.confirmation){
+          const issued=new Date().toISOString(),text=`TEST ONLY — no real charge\nZenPlay — full profile-star purchase confirmation\nLocal browser simulation\nConfirmation reference: ${payment.id}\nIssued (UTC): ${issued}\nIssued for: the purchaser of this private ZenPlay order\nPayment reference: ${payment.payment_intent_id}\nProduct: one decorative profile star\nQuantity: ${payment.star_quantity??1} stars\nTotal paid: GBP ${(payment.amount_minor/100).toFixed(2)}\nImmediate delivery requested: yes. Cancellation rights waived: no.\nTerms version: ${starTestTermsVersion}\n\nCOMPLETE ACCEPTED PURCHASE CONTRACT\n${testStarPurchaseTerms}`
+          payment.confirmation={confirmation_text:text,confirmation_sha256:createHash('sha256').update(text).digest('hex'),confirmation_issued_at:issued,confirmation_kind:'at_payment'}
+        }
       }
     },
   })
@@ -37,23 +50,30 @@ export async function startCommercePreview({ port = 0, garden = false, stars = f
     if (session) { session.status = 'complete'; session.payment_status = kind === 'success' ? 'paid' : 'unpaid' }
     return deliver({id:`evt_${payment.id}_${kind}`,type,created:Math.floor(Date.now()/1000),livemode:false,data:{object:{id:payment.checkout_session_id,payment_intent:`pi_${payment.id}`,payment_status:kind === 'success' ? 'paid' : 'unpaid',amount_total:payment.amount_minor,currency:'gbp',metadata:{zenplay_payment_id:payment.id,zenplay_account_id:payment.account_id,zenplay_offer_id:payment.offer_id}}}})
   }
-  const fixture = await startAccountPreview({ port, hotReload, cacheDir, accountPreview: !stars,
-    define: stars ? { 'import.meta.env.VITE_PROFILE_STARS_PREVIEW': JSON.stringify('loopback') } : {},
+  const fixture = await startAccountPreview({ port, hotReload, cacheDir, reviewBuild, accountPreview: !stars,
+    define: { ...(stars ? { 'import.meta.env.VITE_PROFILE_STARS_PREVIEW': JSON.stringify('loopback') } : {}), ...(garden ? {'import.meta.env.VITE_GARDEN_RECEIPT_PUBLIC_KEYS': JSON.stringify(JSON.stringify({'local-garden-v1':receiptPublic}))} : {}) },
     async commerce({ path, input, user, send }) {
       let handler
+      if (garden && path === '/functions/v1/read-garden-ownership') handler = createGardenOwnershipHandler({authenticate:async()=>user.id,
+        readEntitlements:async id=>[...payments.values()].filter(p=>p.account_id===id&&p.offer_id===gardenBundleOffer.id&&p.status==='paid').map(p=>({productId:gardenBundleOffer.productId,paymentId:p.id})),
+        signReceipt:async(id,rows)=>signGardenReceipt(gardenReceiptPayload(id,rows,Date.now()),'local-garden-v1',receiptPrivate)})
       if (path === '/functions/v1/read-commerce') handler = createCommerceReadHandler({authenticate:async()=>user.id,
-        ...(stars ? { readStarCount:async id=>verifiedStarCount([...payments.values()],id) } : {}),
+        ...(stars ? { readStarCount:async id=>verifiedStarCount([...payments.values()],id), starCheckoutAvailable:async()=>true,
+          readStarOrders:async id=>[...payments.values()].filter(p=>p.account_id===id&&p.offer_id===profileStarOffer.id).reverse().map(starOrder),
+          readStarConfirmation:async(id,orderId)=>{const p=payments.get(orderId);return p?.account_id===id&&p.offer_id===profileStarOffer.id?starOrder(p):null} } : {}),
         readPayments:async id=>[...payments.values()].filter(p=>p.account_id===id).map(({id,offer_id,amount_minor,currency,status,created_at,checkout_session_id})=>({id,offer_id,amount_minor,currency,status,created_at,checkout_session_id})),readEntitlements:async id=>[...payments.values()].filter(p=>p.account_id===id&&[profileFrameOffer.id,...(garden ? [gardenBundleOffer.id] : [])].includes(p.offer_id)&&p.status==='paid').map(p=>({productId:p.offer_id===gardenBundleOffer.id?gardenBundleOffer.productId:profileFrameOffer.productId,paymentId:p.id}))})
       if (path === '/functions/v1/create-support-checkout') handler = createSupportCheckoutHandler({authenticate:async()=>user.id,
         allowLocalGardenPilot: garden,
         allowLocalStarPilot: stars,
-        reserveCosmeticPayment:async (id,offerId)=>{
+        reserveCosmeticPayment:async (id,offerId,quantity=1)=>{
           const offer = supportOffers[offerId]
           const rows=[...payments.values()].filter(p=>p.account_id===id&&p.offer_id===offerId)
           if(offerId!==profileStarOffer.id&&rows.some(p=>p.status==='paid'))return {state:'owned'}
-          if(rows.some(p=>['disputed','dispute_lost','partially_refunded'].includes(p.status)))return {state:'review'}
+          if(rows.some(p=>(offerId===profileStarOffer.id?['disputed','dispute_lost']:['disputed','dispute_lost','partially_refunded']).includes(p.status)))return {state:'review'}
           let payment=rows.find(p=>(offerId===profileStarOffer.id?['initiated']:['initiated','failed']).includes(p.status))
-          payment??=await createPayment({accountId:id,offerId,amountMinor:offer.amountMinor})
+          payment??=await createPayment({accountId:id,offerId,amountMinor:offer.amountMinor*quantity})
+          if (payment.amount_minor !== offer.amountMinor * quantity) return {state:'review'}
+          if (offerId===profileStarOffer.id) payment.star_quantity=quantity
           return {state:'available',payment}
         },
         createPayment,

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-14T05:46:15.721Z",
+  "passed": true,
+  "checks": [
+    "HTTPS access gate protects the app, API and test codes; admin and private-file routes stay unavailable",
+    "Private link opens on mobile and desktop layouts; genuine test codes sign both clients into the same isolated account",
+    "An actual desktop game move returns to the mobile client through the HTTPS proxy and real Supabase",
+    "HTTPS secure context and the preview service worker are active for phone/offline review",
+    "Deletion works from the actual HTTPS review origin and keeps local play; the smoke-test account is removed"
+  ],
+  "exceptions": [],
+  "productionChanges": false,
+  "reviewAccountReset": true
+}

@@ -1,0 +1,25 @@
+{
+  "zenplay": {
+    "draft_id": "RWW1EZV4J4J",
+    "author_saved": "A J Charles",
+    "name_fields": {"first": "A", "middle": "J", "last": "Charles"},
+    "confirmation": "Save Successful!; Bookshelf displays by A J Charles",
+    "publisher_selected": "Independently published",
+    "publisher_route": "Free KDP ISBN; not yet assigned",
+    "published": false
+  },
+  "get_optimized": {
+    "paperback_setup_id": "A52GXPNYJF0",
+    "author": "Adam Charles Johnston",
+    "author_fields_disabled": true,
+    "message": "Primary Author or Contributor can no longer be edited. To make changes, please publish a new edition of the book.",
+    "paperback_asin": "B0F9B2MN62",
+    "paperback_isbn": "9798284375655",
+    "publisher": "Independently published",
+    "kindle_asin": "B0F99XLW4J",
+    "hardcover_asin": "B0F9DVBRNG",
+    "changes_saved": false,
+    "support_request_sent": false,
+    "new_edition_created": false
+  }
+}

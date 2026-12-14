@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-14T05:11:28.112Z",
+  "action": "start",
+  "checks": [
+    "Three concurrent hosted requests share one test Checkout and frozen contract for order 1"
+  ],
+  "orders": [
+    {
+      "id": "13babae3-8c4b-4c26-baf9-d03c09e97e09",
+      "status": "initiated",
+      "termsVersion": "profile-stars-test-gbp2-20261214-v1",
+      "termsSha256": "79bf53f064f21f7dda63324829a619246d7602b5ffd73537e13804eeb41be9c9"
+    }
+  ],
+  "starCount": 0,
+  "starCheckoutAvailable": true,
+  "accountBIsolated": true,
+  "frozenContractsVerified": true,
+  "liveStarCount": 0,
+  "livePaymentRows": 0,
+  "liveCheckoutStatus": 503,
+  "paidServicesAdded": false,
+  "publicFrontendDeployed": false
+}

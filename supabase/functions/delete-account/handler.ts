@@ -44,7 +44,25 @@ export const createDeleteAccountHandler = (authenticate: AuthenticateRequest) =>
 
   // This operation has no request body. Reject supplied identity or other
   // parameters instead of giving them any meaning in the privileged path.
-  if (request.body !== null) return json({ error: 'Request body must be empty' }, 400, origin)
+  // Real Edge requests can expose an empty POST as a readable stream. Check
+  // bytes, rather than the presence of that stream, and reject the first byte.
+  if (request.body !== null) {
+    const reader = request.body.getReader()
+    try {
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        if (value.byteLength > 0) {
+          await reader.cancel()
+          return json({ error: 'Request body must be empty' }, 400, origin)
+        }
+      }
+    } catch {
+      return json({ error: 'Request body must be empty' }, 400, origin)
+    } finally {
+      reader.releaseLock()
+    }
+  }
 
   try {
     const caller = await authenticate(request)

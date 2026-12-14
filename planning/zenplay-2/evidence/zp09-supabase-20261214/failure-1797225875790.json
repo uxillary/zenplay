@@ -1,0 +1,6 @@
+{
+  "stage": "account deletion",
+  "name": "AssertionError",
+  "message": "Real deletion Edge Function must verify its caller",
+  "completedChecks": 10
+}

@@ -7,7 +7,7 @@ import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
-const output = new URL('../planning/zenplay-2/evidence/zp06/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_ROOM_EVIDENCE || '../planning/zenplay-2/evidence/zp06/', import.meta.url)
 await mkdir(output, { recursive: true })
 const browser = await openBrowser()
 const { evaluate, navigate, viewport, waitFor, send } = browser
@@ -47,7 +47,7 @@ try {
   assert.ok(await evaluate(`!!document.querySelector('a[href="/daily/"]') && !!document.querySelector('.zp-personal-entry')`))
   await viewport(1440, 1000)
   await evaluate(`document.querySelector('.zen-pwa-notice button')?.click()`)
-  if (!existsSync(new URL('first-visit-1440.png', output))) await browser.screenshot(new URL('first-visit-1440.png', output), true)
+  if (process.env.ZENPLAY_TEST_CAPTURES !== '0' && !existsSync(new URL('first-visit-1440.png', output))) await browser.screenshot(new URL('first-visit-1440.png', output), true)
   await key('Tab'); assert.equal(await evaluate(`document.activeElement.textContent`), 'Skip to content')
   await key('Enter'); assert.equal(await evaluate(`document.activeElement.id`), 'main-content')
   await evaluate(`document.querySelector('.zen-game-card--sudoku .zp-favourite').focus()`)
@@ -100,9 +100,9 @@ try {
   for (const scale of [1.25, 2, 4]) await layout(320, scale)
   await evaluate(`document.documentElement.style.removeProperty('--zen-ui-scale')`)
   await viewport(1440, 1000); await evaluate(`scrollTo(0,0)`)
-  await browser.screenshot(new URL('returning-1440.png', output), true)
+  if (process.env.ZENPLAY_TEST_CAPTURES !== '0') await browser.screenshot(new URL('returning-1440.png', output), true)
   await viewport(390, 844); await evaluate(`document.documentElement.classList.add('dark');scrollTo(0,0)`)
-  await browser.screenshot(new URL('returning-dark-390.png', output), true)
+  if (process.env.ZENPLAY_TEST_CAPTURES !== '0') await browser.screenshot(new URL('returning-dark-390.png', output), true)
   await evaluate(`document.documentElement.classList.remove('dark');document.documentElement.classList.add('high-contrast','reduced-motion','simple-mode')`)
   await layout(320)
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.zen-game-card')).transitionDuration`), '0s')
@@ -128,8 +128,8 @@ try {
   await evaluate(`Storage.prototype.setItem=window.__roomSetItem`)
   const errors = browser.events.filter(e => e.method === 'Runtime.exceptionThrown')
   assert.deepEqual(errors, [])
-  await writeFile(new URL('checks.json', output), JSON.stringify({ results, captures: 3, errors, checks: ['fresh and returning room', 'keyboard favourite/focus/reload', 'touch launch and recent ordering', 'two saved sessions and real completion', 'exact records and session-only honesty', 'both themes and 320–1440 reflow to 400%', 'high contrast, forced colours, reduced motion', 'offline favourites, clear recent and exact resume', 'blocked storage fallback'] }, null, 2))
-  console.log('PASS ZP06 games room: personal library, records, real completion, responsive/accessibility, offline and storage fallback. Three captures.')
+  await writeFile(new URL('checks.json', output), JSON.stringify({ results, captures: process.env.ZENPLAY_TEST_CAPTURES === '0' ? 0 : 3, errors, checks: ['fresh and returning room', 'keyboard favourite/focus/reload', 'touch launch and recent ordering', 'two saved sessions and real completion', 'exact records and session-only honesty', 'both themes and 320–1440 reflow to 400%', 'high contrast, forced colours, reduced motion', 'offline favourites, clear recent and exact resume', 'blocked storage fallback'] }, null, 2))
+  console.log(`PASS ZP06 games room: personal library, records, real completion, responsive/accessibility, offline and storage fallback. ${process.env.ZENPLAY_TEST_CAPTURES === '0' ? 'No captures requested.' : 'Three captures.'}`)
 } catch (error) {
   console.error('Browser state', await evaluate(`({url:location.href,body:document.body.textContent.slice(-1000)})`))
   throw error

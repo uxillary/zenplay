@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-14T07:33:19.055Z",
+  "message": "{\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":113,\"scriptId\":\"32\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"32\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":119},{\"functionName\":\"\",\"scriptId\":\"32\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":187}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"Error\",\"description\":\"Error: No text control\\n    at <anonymous>:1:120\\n    at <anonymous>:1:188\",\"objectId\":\"5821357510443135596.6.2\"}}",
+  "checks": [
+    "Hosted CAS has one concurrent winner; duplicate event stored once; anonymous/invalid sessions and second-account reads, updates and forged ownership denied",
+    "Actual public release preserves a guest game and restores it through hosted Supabase in a second independent browser",
+    "A desktop game move returns to the phone-sized client on the public origin"
+  ]
+}

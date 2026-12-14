@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-14T06:53:38.262Z",
+  "deploymentId": "98d1dd5c-124b-47f7-be44-ba1b37f453d2",
+  "baseGitCommit": "9dbc97df9520e5871308c2dafec8131859833194",
+  "path": "scripts/backup/recovery/deployed-policy-release-20261214.json",
+  "sha256": "0e4e5fe67204dc9ccd4ebf39407e69a58f1c74aa86bb20bb268e36f33a603a39",
+  "files": 12,
+  "credentialValuesIncluded": false,
+  "includedInExistingEncryptedBackup": true,
+  "historicalRecoverySnapshotPreserved": true
+}

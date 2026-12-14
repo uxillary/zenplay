@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-14T06:49:15.528Z",
+  "migration": "20261214100000_profile_star_confirmations.sql",
+  "sha256": "182bd69c682be5835d933a3e4b26d2fc2d094ffa060ea3c435dd05811cbb23b6",
+  "mode": "Explicitly approved single migration",
+  "applied": true,
+  "before": {
+    "installed": false,
+    "starPayments": 3,
+    "paidStarOrders": 3,
+    "payments": 17,
+    "events": 43,
+    "livePayments": 0,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    },
+    "liveQualified": false
+  },
+  "after": {
+    "installed": true,
+    "starPayments": 3,
+    "paidStarOrders": 3,
+    "payments": 17,
+    "events": 43,
+    "livePayments": 0,
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    },
+    "liveQualified": false
+  },
+  "paidServicesAdded": false,
+  "liveCheckoutEnabled": false
+}

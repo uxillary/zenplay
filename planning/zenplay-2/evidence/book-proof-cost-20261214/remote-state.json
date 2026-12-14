@@ -1,0 +1,22 @@
+{
+  "checked_on": "2026-12-14",
+  "draft_id": "RWW1EZV4J4J",
+  "isbn": "9798152296204",
+  "quantity": 1,
+  "marketplace": "Amazon.co.uk",
+  "proof_printing_subtotal_gbp": 2.72,
+  "shipping_gbp": null,
+  "tax_gbp": null,
+  "delivered_total_gbp": null,
+  "displayed_price_label": "Total Cost (excluding shipping and taxes)",
+  "submit_proof_request_clicked": true,
+  "confirm_proof_request_clicked": true,
+  "returned_to_content_without_error": true,
+  "checkout_link_email_found": false,
+  "amazon_uk_signed_in": false,
+  "authentication_handoff_required": true,
+  "purchase_placed": false,
+  "payment_made": false,
+  "publication_submitted": false,
+  "published": false
+}

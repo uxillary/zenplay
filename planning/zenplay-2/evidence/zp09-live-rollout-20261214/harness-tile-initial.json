@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-14T07:34:10.485Z",
+  "message": "Not ready: async()=>(await readSave(browser))?.state.moves===s.state.moves+1",
+  "checks": [
+    "Hosted CAS has one concurrent winner; duplicate event stored once; anonymous/invalid sessions and second-account reads, updates and forged ownership denied"
+  ]
+}

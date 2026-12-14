@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-14T04:55:37.420Z",
+  "action": "prepare-local",
+  "keyId": "garden-test-20261214-v1",
+  "localCandidatePrepared": true,
+  "hostedChangesApplied": false,
+  "function": "read-garden-ownership",
+  "newDatabaseMigrations": false,
+  "liveCheckoutEnabled": false,
+  "publicFrontendDeployed": false,
+  "privateKeyPrinted": false
+}

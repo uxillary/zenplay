@@ -3,14 +3,15 @@ import { isEligibleSupportPayer, paymentEligibilityVersion } from '../_shared/pa
 import { profileTermsVersion, validProfileConsent } from '../_shared/profileTerms.ts'
 import { profileStarOffer, starTermsVersion } from '../_shared/profileStars.ts'
 
-export type CheckoutPayment = { id: string; account_id: string; offer_id: string; amount_minor: number; currency: string; created_at?: string; checkout_session_id?: string | null }
+export type CheckoutPayment = { id: string; account_id: string; offer_id: string; amount_minor: number; currency: string; created_at?: string; checkout_session_id?: string | null; star_quantity?: number }
 export type ProfileReservation = { state: 'available'; payment: CheckoutPayment & { created_at: string } } | { state: 'owned' | 'review' | 'unavailable' }
 export type CheckoutDependencies = {
   authenticate(request: Request): Promise<string | null>
-  reserveCosmeticPayment?(accountId: string, offerId: string): Promise<ProfileReservation>
+  reserveCosmeticPayment?(accountId: string, offerId: string, quantity?: number): Promise<ProfileReservation>
   allowLocalGardenPilot?: boolean
   allowHostedGardenPilot?: boolean
   allowLocalStarPilot?: boolean
+  allowHostedStarPilot?: boolean
   createPayment(input: { accountId: string; offerId: string; amountMinor: number }): Promise<CheckoutPayment>
   updatePayment(id: string, patch: { checkout_session_id?: string }): Promise<void>
   secret(name: string): string | undefined
@@ -42,7 +43,7 @@ export const createSupportCheckoutHandler = (deps: CheckoutDependencies) => asyn
   try { body = await request.json() } catch { return json({ error: 'Invalid request' }, 400, origin) }
   if (!body || typeof body !== 'object' || Array.isArray(body)
     || !isPaymentOfferId((body as Record<string, unknown>).offerId)
-    || Object.keys(body).length !== ([profileFrameOffer.id, gardenBundleOffer.id, profileStarOffer.id].some(id => id === (body as Record<string, unknown>).offerId) ? 3 : 2)) {
+    || Object.keys(body).length - ((body as Record<string, unknown>).offerId === profileStarOffer.id && Object.hasOwn(body, 'quantity') ? 1 : 0) !== ([profileFrameOffer.id, gardenBundleOffer.id, profileStarOffer.id].some(id => id === (body as Record<string, unknown>).offerId) ? 3 : 2)) {
     return json({ error: 'Choose an available offer' }, 400, origin)
   }
   if (!isEligibleSupportPayer((body as Record<string, unknown>).eligibility)) {
@@ -51,7 +52,9 @@ export const createSupportCheckoutHandler = (deps: CheckoutDependencies) => asyn
   const offerId = (body as { offerId: keyof typeof paymentOffers }).offerId
   const garden = offerId === gardenBundleOffer.id
   const star = offerId === profileStarOffer.id
-  if (star && !deps.allowLocalStarPilot) return json({ error: 'Profile star purchases are not available.' }, 503, origin)
+  const quantity = star ? ((body as Record<string,unknown>).quantity === undefined ? 1 : (body as Record<string,unknown>).quantity) as number : 1
+  if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 25) return json({ error: 'Choose 1–25 whole stars.' }, 400, origin)
+  if (star && !deps.allowLocalStarPilot && !deps.allowHostedStarPilot) return json({ error: 'Profile star purchases are not available.' }, 503, origin)
   if (garden && !deps.allowLocalGardenPilot && !deps.allowHostedGardenPilot) return json({ error: 'This collection is not available.' }, 503, origin)
   if (offerId === legacyProfileFrameOffer.id) return json({ error: 'This earlier test offer is no longer available.' }, 400, origin)
   const offer = paymentOffers[offerId]
@@ -86,15 +89,15 @@ export const createSupportCheckoutHandler = (deps: CheckoutDependencies) => asyn
     }
     let payment: CheckoutPayment
     if (cosmetic) {
-      const reserved = await deps.reserveCosmeticPayment?.(accountId, offerId)
+      const reserved = await deps.reserveCosmeticPayment?.(accountId, offerId, quantity)
       if (!reserved || reserved.state !== 'available') return json({ error: reserved?.state === 'owned' ? 'This item is already in your account.' : reserved?.state === 'review' ? 'An earlier payment needs review. Contact support before paying again.' : 'This item is unavailable.' }, reserved && reserved.state !== 'unavailable' ? 409 : 503, origin)
       payment = reserved.payment
-      if (payment.account_id !== accountId || payment.offer_id !== offerId || payment.amount_minor !== offer.amountMinor || payment.currency !== 'GBP') throw Error('Invalid reservation')
+      if (payment.account_id !== accountId || payment.offer_id !== offerId || payment.amount_minor !== offer.amountMinor * quantity || payment.currency !== 'GBP' || (star && (payment.star_quantity ?? 1) !== quantity)) throw Error('Invalid reservation')
       if (payment.checkout_session_id) {
         const response = await deps.stripeFetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(payment.checkout_session_id)}`, { headers })
         if (!response.ok) throw Error('Checkout lookup unavailable')
         const prior = await response.json() as { id?: string; livemode?: boolean; status?: string; payment_status?: string; amount_total?: number; currency?: string; metadata?: Record<string,string>; url?: string }
-        if (prior.id !== payment.checkout_session_id || prior.livemode !== false || prior.amount_total !== offer.amountMinor || prior.currency !== offer.currency || prior.metadata?.zenplay_payment_id !== payment.id || prior.metadata?.zenplay_account_id !== accountId || prior.metadata?.zenplay_offer_id !== offerId) throw Error('Checkout association mismatch')
+        if (prior.id !== payment.checkout_session_id || prior.livemode !== false || prior.amount_total !== offer.amountMinor * quantity || prior.currency !== offer.currency || prior.metadata?.zenplay_payment_id !== payment.id || prior.metadata?.zenplay_account_id !== accountId || prior.metadata?.zenplay_offer_id !== offerId) throw Error('Checkout association mismatch')
         if (prior.status !== 'open' || prior.payment_status !== 'unpaid') return json({ error: 'The previous checkout is awaiting account confirmation. Check your account or contact support before paying again.' }, 409, origin)
         const url = new URL(prior.url ?? '')
         if (!prior.id.startsWith('cs_test_') || url.protocol !== 'https:' || url.hostname !== 'checkout.stripe.com' || url.username || url.password || url.port) throw Error('Invalid checkout')
@@ -112,7 +115,7 @@ export const createSupportCheckoutHandler = (deps: CheckoutDependencies) => asyn
       'payment_intent_data[capture_method]': 'manual',
       integration_identifier: `zenplay_support_${Array.from(payment.id.replaceAll('-', '').padEnd(8, 'a').slice(0, 8), c => String.fromCharCode(97 + c.charCodeAt(0) % 26)).join('')}`,
       'line_items[0][price]': priceId,
-      'line_items[0][quantity]': '1',
+      'line_items[0][quantity]': String(quantity),
       success_url: returnUrl(successUrl),
       cancel_url: returnUrl(cancelUrl),
       'metadata[zenplay_payment_id]': payment.id,

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-14T05:06:20.272Z",
+  "stripeAccount": "acct_1UbiSV6tBu6ZlnOP",
+  "productId": "prod_zenplay_profile_stars",
+  "priceId": "price_1UmRRd6tBu6ZlnOPymrp3acX",
+  "livemode": true,
+  "amountMinor": 200,
+  "currency": "gbp",
+  "type": "one_time",
+  "productActive": false,
+  "priceActive": false,
+  "serverPriceMappingStored": true,
+  "liveCheckoutEnabled": false,
+  "starLiveEnabled": false,
+  "testStarEnabled": false,
+  "liveQualified": false,
+  "realStripeSessionsCreated": 0,
+  "paidServicesAdded": false
+}

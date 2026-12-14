@@ -2,13 +2,17 @@
 from pathlib import Path
 import hashlib
 import json
+import sys
 import pdfplumber
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
-EVIDENCE = ROOT / 'planning/zenplay-2/evidence/book-kdp-draft-20261212'
-template = EVIDENCE / 'official-template/extracted/PAPERBACK_8.500x11.000_156_BW_WHITE_en_US.pdf'
-cover = ROOT / 'output/pdf/zenplay-sudoku-book-01/zenplay-sudoku-cover-DRAFT-156p.pdf'
+AUTHOR_EDITION = '--confirmed-author' in sys.argv
+RESEARCH_COVER = '--research-cover' in sys.argv
+EVIDENCE = ROOT / ('planning/zenplay-2/evidence/book-cover-20261214' if RESEARCH_COVER else 'planning/zenplay-2/evidence/book-author-20261214' if AUTHOR_EDITION else 'planning/zenplay-2/evidence/book-kdp-draft-20261212')
+EVIDENCE.mkdir(parents=True, exist_ok=True)
+template = ROOT / 'planning/zenplay-2/evidence/book-kdp-draft-20261212/official-template/extracted/PAPERBACK_8.500x11.000_156_BW_WHITE_en_US.pdf'
+cover = ROOT / ('output/pdf/zenplay-sudoku-cover-03/zenplay-sudoku-cover-v03-156p-REVIEW.pdf' if RESEARCH_COVER else 'output/pdf/zenplay-sudoku-book-02/zenplay-sudoku-cover-DRAFT-156p.pdf' if AUTHOR_EDITION else 'output/pdf/zenplay-sudoku-book-01/zenplay-sudoku-cover-DRAFT-156p.pdf')
 meta = json.loads((cover.parent / 'preflight.json').read_text())
 tp, cp = PdfReader(template).pages[0], PdfReader(cover).pages[0]
 template_size = [float(tp.mediabox.width), float(tp.mediabox.height)]

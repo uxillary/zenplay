@@ -1,6 +1,9 @@
+import { HomeStar } from '../stars/HomeStar'
+import { RoomIcon } from '../components/RoomIcon'
 import { audio, installAudioLifecycle } from '../audio/service'
 import { EditorialPage } from '../editorial/Editorial'
 import { PrivacyPage } from '../privacy/PrivacyPage'
+import { ProfileStarPolicyPage } from '../stars/ProfileStarPolicyPage'
 import { defaultAudio } from '../audio/preferences'
 import { continuity, observeAccounts, syncWhenSafe, refreshSyncedPreferences } from '../sync/browser'
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
@@ -266,7 +269,7 @@ const Application = () => {
         </p> : null}
         {screen === 'not-found' ? <NotFoundPage /> : null}
         {screen === 'discover' || screen === 'guide' || screen === 'article' ? <EditorialPage navigation={navigation} /> : null}
-        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />} personalEntry={<PersonalEntry onOpen={navigateTo} />}
+        {screen === 'home' ? <HomePage profileEntry={<HomeStar onOpen={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }} />} continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />} personalEntry={<PersonalEntry onOpen={navigateTo} />}
           onFavourite={id => changeRoom(current => toggleFavourite(current, id))}
           onClearRecent={() => changeRoom(current => ({ ...current, recent: [] }))} onSelect={(game, event) => {
           if (!shouldHandleLinkClick(event)) return
@@ -274,9 +277,9 @@ const Application = () => {
           setSaveWarning(false)
           navigateTo('game', game.id)
         }} actions={<nav aria-label="ZenPlay options" className="zp-home-options">
-                <a href="/profile/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }}>Profile</a>
-                <a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('settings') } }}>Settings</a>
-                {installation.experience !== 'installed' ? <a href="/install/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('install') } }}>Install ZenPlay</a> : null}
+                <a href="/profile/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('profile') } }}><RoomIcon name="profile" />Profile</a>
+                <a href="/settings/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('settings') } }}><RoomIcon name="settings" />Settings</a>
+                {installation.experience !== 'installed' ? <a href="/install/" onClick={event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); navigateTo('install') } }}><RoomIcon name="download" />Install ZenPlay</a> : null}
               </nav>} /> : null}
 
         {screen === 'game' && selectedGame ? (
@@ -335,6 +338,7 @@ const Application = () => {
         ) : null}
 
         {screen === 'privacy' ? <PrivacyPage /> : null}
+        {screen === 'star-policy' ? <ProfileStarPolicyPage /> : null}
 
         {screen === 'install' ? (
           <section className="mx-auto max-w-2xl space-y-4 text-lg" aria-labelledby="install-title">

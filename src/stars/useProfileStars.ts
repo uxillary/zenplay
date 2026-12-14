@@ -1,28 +1,50 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { accountService } from '../sync/browser'
-import { readCommerce, startCosmeticCheckout, type CommerceSnapshot } from '../commerce/browser'
+import { readProfileStars, startCosmeticCheckout, startLiveStarCheckout, type CommerceSnapshot } from '../commerce/browser'
 import { paymentEligibilityVersion } from '../../supabase/functions/_shared/paymentEligibility'
 import { profileStarOffer, starTermsVersion } from '../../supabase/functions/_shared/profileStars'
-import { starVisibilityKey, validStarCount } from './model'
+import { starVisibilityKey } from './model'
+import { resolveStarMode, verifiedStarSnapshot } from './runtime'
+import { liveStarTermsVersion } from '../../supabase/functions/_shared/profileStarTerms'
+import { defaultStarPreferences, goalStar, parseStarPreferences, purchaseReveal, starPreferenceKey, wornStar, type PurchaseReveal, type StarPreferences } from './collection'
+import { favouriteStars, ownedStarSetting } from './presentation'
 
-// Never enable hosted/public checkout through a client flag.
-export const starPilot = import.meta.env.DEV && import.meta.env.VITE_PROFILE_STARS_PREVIEW === 'loopback' && import.meta.env.VITE_COMMERCE_SIMULATION === 'loopback'
+// A build flag displays the collection; server/database controls alone permit sales.
+export const starCommerceMode = resolveStarMode(import.meta.env.DEV, import.meta.env.VITE_PROFILE_STARS_MODE, import.meta.env.VITE_COMMERCE_SIMULATION, import.meta.env.VITE_PROFILE_STARS_PREVIEW)
+export const starSimulation = starCommerceMode === 'simulation'
+export const starLive = starCommerceMode === 'live'
+export const starPilot = starCommerceMode !== 'off'
 export const useProfileStars = () => {
   const [account, setAccount] = useState<string | null>(null)
   const [verified, setVerified] = useState<{ account: string; snapshot: CommerceSnapshot } | null>(null)
   const [visible, setVisible] = useState(true), [online, setOnline] = useState(true), [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('Sign in below to start your star collection.')
+  const [preferences, setPreferences] = useState<StarPreferences>(defaultStarPreferences)
+  const [reveal, setReveal] = useState<PurchaseReveal | null>(null)
   const current = useRef<string | null>(null), generation = useRef(0)
   const restore = useCallback(async () => {
     const id = current.current, version = ++generation.current
     if (!id || !navigator.onLine) { setVerified(null); return }
     try {
-      const snapshot = await readCommerce()
+      const snapshot = await readProfileStars(starLive)
       if (version !== generation.current || current.current !== id || !navigator.onLine) return
-      if (!validStarCount(snapshot.starCount)) throw Error('Star verification unavailable')
+      if (!verifiedStarSnapshot(snapshot, starCommerceMode)) throw Error('Star verification unavailable')
       setVerified({ account: id, snapshot })
       const query = new URLSearchParams(location.search)
       const payment = snapshot.payments.find(item => item.checkout_session_id === query.get('session_id') && item.offer_id === profileStarOffer.id)
+      // Only this tab's initiated checkout can reveal. Restoration, old return links
+      // and duplicate signed events never produce another celebration.
+      try {
+        const key = starPreferenceKey(id, starCommerceMode) + '/purchase'
+        const pending = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+        if (query.get('stars_checkout') === 'success' && payment?.status === 'paid' && snapshot.starOrders?.some(order => order.id === payment.id && order.confirmation_text)
+          && pending?.session === payment.checkout_session_id && Date.now() - pending.at < 86400000 && Date.now() >= pending.at) {
+          const result = purchaseReveal(snapshot.starCount ?? 0, pending.before, pending.quantity, payment.id)
+          if (result && !localStorage.getItem(key + '/' + payment.id)) {
+            localStorage.setItem(key + '/' + payment.id, 'seen'); sessionStorage.removeItem(key); setReveal(result)
+          }
+        }
+      } catch { /* Storage failure never affects verified ownership. */ }
       setMessage(query.get('stars_checkout') === 'cancelled' ? 'Checkout closed. Your collection is unchanged.'
         : query.get('stars_checkout') === 'success' && payment?.status !== 'paid' ? 'No star confirmed for this checkout. Your total comes from verified payments.'
           : snapshot.starCount ? `${snapshot.starCount} ${snapshot.starCount === 1 ? 'star' : 'stars'} verified in your account.` : 'Your first star is waiting to take its place.')
@@ -37,16 +59,20 @@ export const useProfileStars = () => {
     const update = (id: string | null) => {
       if (!active) return
       if (id && current.current === id) { void restore(); return }
-      ++generation.current; current.current = id; setAccount(id); setVerified(null); setBusy(false)
+      ++generation.current; current.current = id; setAccount(id); setVerified(null); setBusy(false); setReveal(null)
       try { setVisible(!id || localStorage.getItem(starVisibilityKey(id)) !== 'hidden') } catch { setVisible(true) }
+      try { setPreferences(parseStarPreferences(id ? localStorage.getItem(starPreferenceKey(id, starCommerceMode)) : null)) } catch { setPreferences(defaultStarPreferences) }
       if (id) void restore()
       else setMessage('Sign in below to start your star collection.')
     }
     const unsubscribe = accountService.subscribeToAuthChanges(user => { notified = true; update(user?.id ?? null) })
     void accountService.getCurrentUser().then(user => { if (!notified) update(user?.id ?? null) }).catch(() => update(null))
-    const offline = () => { ++generation.current; setOnline(false); setVerified(null); setBusy(false); setMessage('Reconnect to verify your stars. Your free games are ready to play.') }
+    const offline = () => { ++generation.current; setOnline(false); setVerified(null); setBusy(false); setReveal(null); setMessage('Reconnect to verify your stars. Your free games are ready to play.') }
     const refresh = () => { setOnline(navigator.onLine); if (current.current && document.visibilityState === 'visible') void restore() }
-    const storage = (event: StorageEvent) => { if (current.current && event.key === starVisibilityKey(current.current)) setVisible(event.newValue !== 'hidden') }
+    const storage = (event: StorageEvent) => {
+      if (current.current && event.key === starVisibilityKey(current.current)) setVisible(event.newValue !== 'hidden')
+      if (current.current && event.key === starPreferenceKey(current.current, starCommerceMode)) setPreferences(parseStarPreferences(event.newValue))
+    }
     setOnline(navigator.onLine)
     window.addEventListener('offline', offline); window.addEventListener('online', refresh); window.addEventListener('focus', refresh)
     window.addEventListener('storage', storage); document.addEventListener('visibilitychange', refresh)
@@ -55,22 +81,38 @@ export const useProfileStars = () => {
   }, [restore])
   const snapshot = online && verified?.account === account ? verified?.snapshot : null
   const count = snapshot?.starCount ?? 0
+  const pendingOrder = snapshot?.payments.find(payment => payment.offer_id === profileStarOffer.id && ['initiated', 'failed'].includes(payment.status))
+  const pendingQuantity = pendingOrder && Number.isInteger(pendingOrder.amount_minor / 200) && pendingOrder.amount_minor >= 200 && pendingOrder.amount_minor <= 5000 ? pendingOrder.amount_minor / 200 : null
+  const savePreferences = (change: Partial<StarPreferences>) => {
+    if (!account) return
+    const value = { ...preferences, ...change, ...(change.favourites ? { favourites: favouriteStars(count, change.favourites).map(stage => stage.id) } : {}) }
+    if (change.worn && wornStar(count, change.worn)?.id !== change.worn) return
+    if (change.setting && ownedStarSetting(count, change.setting).id !== change.setting) return
+    try { localStorage.setItem(starPreferenceKey(account, starCommerceMode), JSON.stringify(value)); setPreferences(value); setMessage('Your collection style is saved on this device.') }
+    catch { setMessage('Your collection style could not be saved on this device.') }
+  }
   const toggle = () => {
     if (!account) return
     try { localStorage.setItem(starVisibilityKey(account), visible ? 'hidden' : 'visible'); setVisible(!visible) }
     catch { setMessage('Your badge preference could not be saved on this device.') }
   }
-  const checkout = async () => {
+  const checkout = async (quantity = 1) => {
     const id = current.current, version = generation.current
-    if (!starPilot || !id || !snapshot || busy || !navigator.onLine) return
-    setBusy(true); setMessage('Opening checkout for one £2 star…')
+    if (!starPilot || !id || !snapshot || snapshot.starCheckoutAvailable !== true || busy || !navigator.onLine) return
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 25) return
+    setBusy(true); setMessage(`Opening checkout for ${quantity} ${quantity === 1 ? 'star' : 'stars'} · £${quantity * 2}…`)
     try {
-      const url = await startCosmeticCheckout(profileStarOffer.id,
+      const url = await (starLive ? startLiveStarCheckout : startCosmeticCheckout)(profileStarOffer.id,
         { policyVersion: paymentEligibilityVersion, adultPayer: true, residenceCountry: 'GB', paymentAuthorised: true },
-        { version: starTermsVersion, immediateDelivery: true })
-      if (current.current === id && version === generation.current && navigator.onLine) location.assign(url)
+        { version: starLive ? liveStarTermsVersion : starTermsVersion, immediateDelivery: true }, quantity)
+      if (current.current === id && version === generation.current && navigator.onLine) {
+        try { sessionStorage.setItem(starPreferenceKey(id, starCommerceMode) + '/purchase', JSON.stringify({ session: decodeURIComponent(url).match(/cs_(?:test|live)_[A-Za-z0-9_-]+/)?.[0], before: count, quantity, at: Date.now() })) } catch { /* Reveal is optional. */ }
+        location.assign(url)
+      }
     } catch (error) { if (current.current === id && version === generation.current) setMessage((error as Error).message) }
     finally { if (current.current === id) setBusy(false) }
   }
-  return { account, count, visible, online, checked: !!snapshot, busy, message, restore, toggle, checkout }
+  return { account, count, visible, online, checked: !!snapshot, checkoutAvailable: snapshot?.starCheckoutAvailable === true, orders: snapshot?.starOrders ?? [], busy, message, restore, toggle, checkout,
+    preferences, savePreferences, worn: wornStar(count, preferences.worn), goal: goalStar(count, preferences.goal), reveal, dismissReveal: () => setReveal(null), pendingQuantity,
+    setting: ownedStarSetting(count, preferences.setting), favourites: favouriteStars(count, preferences.favourites) }
 }

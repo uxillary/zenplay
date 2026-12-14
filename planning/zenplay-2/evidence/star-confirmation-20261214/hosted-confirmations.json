@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-14T06:50:23.261Z",
+  "checks": [
+    "All three existing TEST star orders have complete hashed historical confirmations with original accepted terms, without pretending original-time delivery",
+    "Exact older-reference reads match the frozen copy; other account and live-mode readers return 404",
+    "Authenticated browser credentials cannot read the confirmation table directly",
+    "All checkout/policy/delivery controls remain OFF; zero live payments; payment/event totals unchanged"
+  ],
+  "confirmationCount": 3,
+  "before": {
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    },
+    "payments": 17,
+    "events": 43,
+    "livePayments": 0
+  },
+  "after": {
+    "global": {
+      "checkout_enabled": false,
+      "policies_ready": false,
+      "contract_delivery_ready": false
+    },
+    "stars": {
+      "test_checkout_enabled": false,
+      "live_checkout_enabled": false
+    },
+    "payments": 17,
+    "events": 43,
+    "livePayments": 0
+  },
+  "readOnly": true,
+  "providerCalls": 0,
+  "paidServicesAdded": false
+}

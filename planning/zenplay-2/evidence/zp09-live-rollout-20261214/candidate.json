@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T07:27:44.936Z",
+  "stage": "C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\.zp09-release-1a5e5073-976f-42d1-ab23-edb203c23967.local",
+  "previousDeployment": "98d1dd5c-124b-47f7-be44-ba1b37f453d2",
+  "baseCommit": "9dbc97df9520e5871308c2dafec8131859833194",
+  "sourceSha256": {
+    "src/privacy/PrivacyPage.tsx": "6de52fd35907cd1e17ddd120097cc7f0f4752d1c28107a82e1f87aa3f6c13e58",
+    "src/stars/ProfileStarPolicyPage.tsx": "57406ce1ce8e280745df8340c8d2e0e02fcf8fbb304674cb5b406d6e6ac29d1f",
+    "src/stars/orderDocuments.ts": "b2d6b3f96cb44593356b0940b27fe0805b5efe801c0747b0bc784f06eb1394a6",
+    "src/stars/orderTypes.ts": "7676729f57dcc4c0059dc6615eb5c31d22c9042f403cbeabbd606587800884d0",
+    "supabase/functions/_shared/profileStarTerms.ts": "fec1438328ceed4aa1bf7ab58b92066d3f7383b5d4ac419ae4ebd1edf8bb9b1f",
+    "src/app/App.tsx": "e6b24dd4d4ce7ad23f9ac51777f8c4f2d8216128cc0e6c9aceae1905a7befe49",
+    "src/seo/PublicShell.tsx": "a94ec93bde4955cd1ddb97bc14f08e31db12818a28dec8e1dbef96061c1b624a",
+    "src/app/navigation.ts": "d48e19e3c010471ded57f1902ccaaaa1091beb5c8299126bb0f12dfd9d2e3851",
+    "scripts/seoCases.mjs": "150d6b38622a62779c903ce5702802050b0d42fa7fdbc0ff5149aa70705b3e5a",
+    "scripts/verify-seo-build.mjs": "e716e8b6af8319658d9b4a4a57c2c8e83895c5772f8f6028d1208685f3d4eb78",
+    "src/seo/discovery.ts": "bbeb85d489454311a726965b12de4896573d2ffcdd6d14e7f90740db68e6c7f5",
+    "src/seo/discovery.test.ts": "f7a5517503dedc92d884c4a70f97a21083c53ea01b7a06088b6ec5ecbaa0ee0b",
+    "src/sync/availability.ts": "6e085fd47dc7e858cc711087f6e5f3cdc322cb4d917bdff92b9544b35a5b0a8a",
+    "src/sync/availability.test.ts": "c75538036f9826192a29c0e1c4861995d3040725888f98cd7a0faefd631154c4",
+    "src/sync/browser.ts": "316f7ec08d392319cc7f3174a409bdd58ae3b453b3f607bf76b95deb70f51415",
+    "supabase/functions/delete-account/handler.ts": "f71a22d1b8acc4179c6d562babe885efe2b2b12a81e432aa44113cedccd75ba5",
+    "supabase/functions/delete-account/handler.test.ts": "4a4b643745291d3b1c879c9a899256b56e011756501fc5397ac1eb140980f866",
+    "src/vite-env.d.ts": "f9fe6b28e3e56e986ac1e9e19fbd86499cd2a749744a9426189727797c3cfd63"
+  },
+  "releaseFlag": "VITE_ACCOUNT_SYNC_ENABLED=true",
+  "checks": [
+    "TypeScript",
+    "SSR and production build",
+    "SEO",
+    "Full candidate unit tests"
+  ],
+  "liveCheckoutEnabled": false,
+  "analyticsDisabled": true,
+  "deployed": false
+}
