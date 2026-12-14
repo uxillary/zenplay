@@ -52,7 +52,7 @@ export const UtilityNavigation = ({ current, onNavigate, profileEntry }: Navigat
   const activePrimary = ['guide', 'article'].includes(current.screen) ? 'discover' : current.screen
   return <header className="zp-site-header">
     <a className="zp-site-brand" href="/" aria-label="ZenPlay home" onClick={handleNavigation('home', onNavigate)}><span aria-hidden="true">♠</span>ZenPlay</a>
-    {profileEntry ? <div className="zp-site-profile">{profileEntry}</div> : null}
+    <nav className="zp-site-primary" aria-label="Main navigation">{primary.map(link => <a key={link.screen} href={link.href} aria-label={link.screen === 'home' && current.screen !== 'home' ? 'Back to Games' : undefined} aria-current={activePrimary === link.screen ? activePrimary === current.screen ? 'page' : 'location' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span></a>)}</nav>
     <details className="zp-site-menu" ref={menu} onKeyDown={event => { if (event.key === 'Escape' && menu.current?.open) { event.preventDefault(); event.stopPropagation(); close(true) } }}>
       <summary><RoomIcon name="menu" /><span>Menu</span></summary>
       <div className="zp-site-menu-panel" onClick={event => { const anchor = (event.target as Element).closest('a'); if (anchor && shouldHandleLinkClick(event)) close() }}>
@@ -60,6 +60,6 @@ export const UtilityNavigation = ({ current, onNavigate, profileEntry }: Navigat
         <SiteMenuLinks current={current} onNavigate={onNavigate} />
       </div>
     </details>
-    <nav className="zp-site-primary" aria-label="Main navigation">{primary.map(link => <a key={link.screen} href={link.href} aria-label={link.screen === 'home' && current.screen !== 'home' ? 'Back to Games' : undefined} aria-current={activePrimary === link.screen ? activePrimary === current.screen ? 'page' : 'location' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span></a>)}</nav>
+    {profileEntry ? <div className="zp-site-profile">{profileEntry}</div> : null}
   </header>
 }

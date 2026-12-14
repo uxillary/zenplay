@@ -72,7 +72,8 @@ try {
   // A two-slide saved fixture is completed through real touch input.
   const nearWin = { schemaVersion: 1, gameId: 'fifteen', sessionId: 'zp06-finish', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), state: { tiles: [1,2,3,4,5,6,7,8,9,10,11,12,13,null,14,15], moves: 0 } }
   await evaluate(`new Promise(done=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result,t=d.transaction('gameSaves','readwrite');t.objectStore('gameSaves').put(${JSON.stringify(nearWin)});t.oncomplete=()=>{d.close();done(true)}}})`)
-  await click('.zp-resume-game', true); await waitFor(`!!document.querySelector('.fifteen-board')`)
+  assert.equal(await evaluate(`document.querySelector('.zp-hero-actions .zp-primary-link').getAttribute('href')`), '/games/fifteen/')
+  await click('.zp-hero-actions .zp-primary-link', true); await waitFor(`!!document.querySelector('.fifteen-board')`)
   await click('.fifteen-tile[aria-label*="14"]', true)
   await click('.fifteen-tile[aria-label*="15"]', true)
   await waitFor(async () => (await dbGet('statistics', 'fifteen'))?.gamesCompleted === 1)

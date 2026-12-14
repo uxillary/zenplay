@@ -1,0 +1,38 @@
+{
+  "layouts": [
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "cards": 8,
+      "small": []
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "cards": 8,
+      "small": []
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "cards": 8,
+      "small": []
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "cards": 8,
+      "small": []
+    }
+  ],
+  "checks": [
+    "8 game links and 44px controls",
+    "responsive 320–1440",
+    "dark and high contrast",
+    "200% and 400% text",
+    "persistent favourite",
+    "launch and resume Sudoku from the hero",
+    "fresh and returning composition with shared menu",
+    "no runtime exceptions"
+  ]
+}

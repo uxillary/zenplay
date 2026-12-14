@@ -54,14 +54,16 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
     return rank(a.id) - rank(b.id)
   })
   const favourites = (room?.favourites ?? []).map(id => available.find(game => game.id === id)!).filter(Boolean)
+  const returning = Boolean(recent.length || resumable.length || favourites.length)
+  const nextGame = resumable[0]
   const launch = (game: GameSummary) => onSelect ? (event: MouseEvent<HTMLElement>) => onSelect(game, event) : undefined
-  return <div className="zen-home" data-brand-theme="classic">
+  return <div className={`zen-home${returning ? ' zen-home--returning' : ''}`} data-brand-theme="classic">
     <div className="zp-home-content">
       <section className="zp-room-welcome" aria-labelledby="home-title">
-        <div className="zp-room-intro"><p className="zp-eyebrow"><RoomIcon name="leaf" />{recent.length || resumable.length || favourites.length ? 'Make yourself at home' : 'A good place to play'}</p>
+        <div className="zp-room-intro"><p className="zp-eyebrow"><RoomIcon name="leaf" />{returning ? 'Welcome back' : 'A good place to play'}</p>
           <h1 id="home-title" data-screen-heading tabIndex={-1}>Your games room.</h1>
-          <p>Familiar favourites. A quieter moment.<br />Eight free games, at your own pace.</p>
-          <div className="zp-hero-actions"><a className="zp-primary-link" href="#games"><RoomIcon name="play" />Find your game</a><a className="zp-hero-secondary" href="/discover/">Learn to play<RoomIcon name="arrow" /></a></div>
+          <p>{nextGame ? 'Pick up where you left off. Take your time.' : <>Familiar favourites. A quieter moment.<br />Eight free games, at your own pace.</>}</p>
+          <div className="zp-hero-actions"><a className="zp-primary-link" href={nextGame?.target ?? '#games'} onClick={nextGame ? launch(nextGame) : undefined}><RoomIcon name="play" />{nextGame ? `Continue ${nextGame.name}` : 'Find your game'}</a><a className="zp-hero-secondary" href={nextGame ? '#games' : '/discover/'}>{nextGame ? 'All games' : 'Learn to play'}<RoomIcon name="arrow" /></a></div>
           <ul className="zp-room-promises" aria-label="The ZenPlay experience"><li><RoomIcon name="shield" />No adverts</li><li><RoomIcon name="offline" />Offline ready*</li><li><RoomIcon name="leaf" />No rush</li></ul>
           <small className="zp-offline-note">*Once saved for offline use. <a href="/install/">How it works</a></small>
         </div>
@@ -69,22 +71,24 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
       </section>
       {roomMessage ? <p className="zp-room-note" role="status">{roomMessage}</p> : null}
       {resumable.length ? <section className="zp-resume" aria-labelledby="continue-heading">
-        <div className="zp-section-title"><div><h2 id="continue-heading">Continue playing</h2></div></div>
+        <div className="zp-section-title"><div><p className="zp-eyebrow">Just as you left them</p><h2 id="continue-heading">Continue playing</h2></div></div>
         <div className="zp-resume-list">{resumable.map((game, index) => <a key={game.id} className={index === 0 ? 'zp-resume-game zp-primary-link' : 'zp-resume-game'} href={game.target} onClick={launch(game)}>
           <img src={game.identity.icons.apple} alt="" width="48" height="48" /><span>Continue {game.name}</span><span aria-hidden="true">→</span>
         </a>)}</div>
       </section> : null}
+      <div className="zp-home-activity">
+      {dailyEntry ?? <aside className="zp-daily-entry"><div><p className="zp-eyebrow">A little each day</p><h2>The Daily Table</h2><p>Three puzzles, at your own pace.</p></div><a className="zp-daily-entry__link" href="/daily/">Take a seat <RoomIcon name="arrow" /></a></aside>}
       <div className={`zp-personal-shelf${!favourites.length && !recent.length ? ' zp-personal-shelf--empty' : ''}`}>
         <section aria-labelledby="favourites-heading"><h2 id="favourites-heading">Your favourites</h2>
           {favourites.length ? <div className="zp-shelf-links">{favourites.map(game => <a key={game.id} href={game.target} onClick={launch(game)}><span aria-hidden="true">★</span> {game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
-            : <p><RoomIcon name="star" /> Star a game to keep it here.</p>}
+            : <><p><RoomIcon name="star" /> Star the games you love for a shortcut here.</p><a className="zp-shelf-start" href="#games">Choose a favourite <RoomIcon name="arrow" /></a></>}
         </section>
         {recent.length ? <section aria-labelledby="recent-heading"><div className="zp-shelf-title"><h2 id="recent-heading">Recently played</h2>{onClearRecent ? <button type="button" onClick={onClearRecent}>Clear list</button> : null}</div>
           {recent.length ? <div className="zp-shelf-links">{recent.slice(0, 3).map(game => <a key={game.id} href={game.target} onClick={launch(game)}>{game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
             : <p>Your recently opened games will appear here.</p>}
         </section> : null}
       </div>
-      {dailyEntry ?? <aside className="zp-daily-entry"><div><h2>The Daily Table</h2><p>Three puzzles to enjoy at your own pace.</p></div><a href="/daily/">Take a seat →</a></aside>}
+      </div>
       <section id="games" className="zp-library" aria-labelledby="games-heading" tabIndex={-1}>
         <div className="zp-section-title"><div><p className="zp-eyebrow">Find your next favourite</p><h2 id="games-heading">All games</h2></div><span>Pick one. Make yourself at home.</span></div>
         <div className="zen-game-library">

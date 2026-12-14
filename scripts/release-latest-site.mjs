@@ -10,10 +10,10 @@ import { productionProject, account } from './profile-policy-release-tools.mjs'
 import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 import { liveStarPurchaseTerms } from '../supabase/functions/_shared/profileStarTerms.ts'
 
-const output = 'planning/zenplay-2/evidence/latest-site-release-20261214'
+const output = process.env.ZENPLAY_RELEASE_EVIDENCE || 'planning/zenplay-2/evidence/latest-site-release-20261214'
 const root = resolve('.'), sha = x => createHash('sha256').update(x).digest('hex')
 const flags = { CF_PAGES: '1', CF_PAGES_BRANCH: 'main', ZENPLAY_PRODUCTION_BRANCH: 'main', VITE_ACCOUNT_SYNC_ENABLED: 'true', VITE_PROFILE_STARS_MODE: 'live', VITE_PROFILE_REVIEW_ONLY: 'false', VITE_PUBLIC_SHOWCASES_ENABLED: 'true' }
-const overrides = ['src/app/navigation.ts', 'src/stars/ProfileStarPolicyPage.tsx']
+const overrides = process.env.ZENPLAY_RELEASE_COMMITTED_ONLY === '1' ? [] : ['src/app/navigation.ts', 'src/stars/ProfileStarPolicyPage.tsx']
 const save = async (name, data) => writeFile(join(output, name + '.json'), JSON.stringify(data, null, 2) + '\n')
 const load = async name => JSON.parse(await readFile(join(output, name + '.json'), 'utf8'))
 const hashes = async directory => {
@@ -31,7 +31,7 @@ const command = process.argv[2]
 await mkdir(output, { recursive: true })
 if (command === 'prepare') {
   const p = await productionProject(); configuration(p)
-  const previous = JSON.parse(await readFile('scripts/backup/recovery/deployed-live-stars-20261214.json', 'utf8'))
+  const previous = JSON.parse(await readFile(process.env.ZENPLAY_RELEASE_BASELINE || 'scripts/backup/recovery/deployed-live-stars-20261214.json', 'utf8'))
   assert.equal(p.canonical_deployment.id, previous.deploymentId, 'Recheck a changed live baseline')
   const baseCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
   const stage = resolve('.latest-site-release-' + crypto.randomUUID() + '.local')
@@ -40,9 +40,10 @@ if (command === 'prepare') {
   execFileSync('tar', ['-xf', join(stage, 'source.tar'), '-C', stage], { windowsHide: true })
   const delta = {}
   for (const file of overrides) { await copyFile(file, join(stage, file)); const bytes = await readFile(file); delta[file] = { sha256: sha(bytes), base64: bytes.toString('base64') } }
-  const policy = await readFile(join(stage, 'src/stars/ProfileStarPolicyPage.tsx'), 'utf8'), oldPolicy = Buffer.from(previous.files['src/stars/ProfileStarPolicyPage.tsx'].base64, 'base64').toString('utf8')
+  const previousSource = file => previous.files[file] ? Buffer.from(previous.files[file].base64, 'base64').toString('utf8') : execFileSync('git', ['show', previous.baseGitCommit + ':' + file], { encoding: 'utf8' })
+  const policy = await readFile(join(stage, 'src/stars/ProfileStarPolicyPage.tsx'), 'utf8'), oldPolicy = previousSource('src/stars/ProfileStarPolicyPage.tsx')
   assert.equal(policy.match(/<aside[\s\S]*?<\/aside>/)[0], oldPolicy.match(/<aside[\s\S]*?<\/aside>/)[0], 'Preserve the live availability and purchase summary while updating navigation')
-  assert.equal((await readFile(join(stage, 'supabase/functions/_shared/profileStarTerms.ts'), 'utf8')).replaceAll('\r\n', '\n'), Buffer.from(previous.files['supabase/functions/_shared/profileStarTerms.ts'].base64, 'base64').toString('utf8').replaceAll('\r\n', '\n'), 'Accepted terms must remain identical')
+  assert.equal((await readFile(join(stage, 'supabase/functions/_shared/profileStarTerms.ts'), 'utf8')).replaceAll('\r\n', '\n'), previousSource('supabase/functions/_shared/profileStarTerms.ts').replaceAll('\r\n', '\n'), 'Accepted terms must remain identical')
   await symlink(join(root, 'node_modules'), join(stage, 'node_modules'), 'junction')
   const env = { ...process.env }
   for (const key of Object.keys(env)) if (key.startsWith('VITE_') || key.startsWith('ZENPLAY_')) delete env[key]
@@ -54,7 +55,10 @@ if (command === 'prepare') {
   await run('production-build', [join(root, 'node_modules/vite/bin/vite.js'), 'build'])
   await run('seo', ['scripts/verify-seo-build.mjs'])
   const sourceSha256 = await hashes(join(stage, 'src')), artifactsSha256 = await hashes(join(stage, 'dist'))
-  const c = { at: new Date().toISOString(), stage, baseCommit, previousDeployment: p.canonical_deployment.id, delta, sourceSha256, artifactsSha256, buildEnvironment: flags, configurationSha256: sha(JSON.stringify(p.deployment_configs)), buildPassed: true }
+  const sitemap = await readFile(join(stage, 'dist/sitemap.xml'), 'utf8')
+  const publicPaths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
+  const newPublicPaths = publicPaths.filter(path => !previous.artifactsSha256[path.slice(1) + 'index.html'])
+  const c = { at: new Date().toISOString(), stage, baseCommit, previousDeployment: p.canonical_deployment.id, delta, sourceSha256, artifactsSha256, publicPaths, newPublicPaths, buildEnvironment: flags, configurationSha256: sha(JSON.stringify(p.deployment_configs)), buildPassed: true }
   c.candidateSha256 = sha(JSON.stringify({ sourceSha256, artifactsSha256, flags }))
   await save('candidate', c)
   console.log(JSON.stringify({ prepared: true, baseCommit, candidateSha256: c.candidateSha256, previousDeployment: c.previousDeployment }))
@@ -66,11 +70,12 @@ if (command === 'prepare') {
   try {
     await browser.send('Network.setBlockedURLs', { urls: ['*create-profile-checkout*', '*create-support-checkout*'] })
     await browser.viewport(390, 1000, true)
-    for (const path of ['/', '/settings/', '/profile/', '/achievements/', '/profile-stars/terms/']) {
+    for (const path of ['/', '/settings/', '/profile/', '/achievements/', '/profile-stars/terms/', ...(c.newPublicPaths || [])]) {
       await browser.navigate(origin + path); await browser.waitFor("!!document.querySelector('[data-screen-heading]')")
       assert.equal(await browser.evaluate("document.querySelectorAll('.zp-site-header').length"), 1)
       assert.equal(await browser.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), true)
     }
+    await browser.navigate(origin + '/profile-stars/terms/'); await browser.waitFor("!!document.querySelector('#star-policy-contract pre')")
     assert.equal(await browser.evaluate("document.querySelector('#star-policy-contract pre').textContent"), liveStarPurchaseTerms)
     assert.equal(await browser.evaluate("document.body.textContent.includes('Live checkout is disabled')"), false)
     await browser.navigate(origin + '/profile/'); await browser.waitFor("!!document.querySelector('.zp-stars') && !!document.querySelector('#account-email')")
@@ -92,6 +97,7 @@ if (command === 'prepare') {
       assert.equal(await browser.evaluate("document.querySelector('#star-quantity').options.length"), 25)
       checks.push('Existing disposable account reads live availability; quantity and unchecked consent gate checkout; Buy never clicked and checkout endpoints blocked')
     }
+    if (c.newPublicPaths?.length) { await browser.navigate(origin + c.newPublicPaths[0]); await browser.waitFor("!!document.querySelector('.zp-play-next')") }
     await browser.screenshot(resolve(output, live ? 'live-profile-phone.png' : 'candidate-profile-phone.png'))
     const checkoutRequests = browser.events.filter(e => e.method === 'Network.requestWillBeSent' && /create-(?:profile|support)-checkout/.test(e.params.request.url)).length
     assert.equal(checkoutRequests, 0); assert.deepEqual(browser.events.filter(e => e.method === 'Runtime.exceptionThrown'), [])
@@ -113,22 +119,23 @@ if (command === 'prepare') {
   assert(current.canonical_deployment.id.startsWith(id)); assert.equal(current.canonical_deployment.latest_stage.status, 'success'); assert.equal(sha(JSON.stringify(current.deployment_configs)), c.configurationSha256)
   const report = { at: new Date().toISOString(), deploymentId: current.canonical_deployment.id, deploymentUrl, previousDeployment: c.previousDeployment, baseCommit: c.baseCommit, candidateSha256: c.candidateSha256, productionConfigurationPreserved: true }
   await save('published', report)
-  await writeFile('scripts/backup/recovery/deployed-latest-site-20261214.json', JSON.stringify({ format: 'zenplay-deployed-source-delta', version: 1, capturedAt: report.at, deploymentId: report.deploymentId, baseGitCommit: c.baseCommit, files: c.delta, artifactsSha256: c.artifactsSha256, buildEnvironment: flags, requiredPublicBrowserVariableNames: ['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY'], liveCheckoutEnabled: true, reviewCheckoutLocked: false }, null, 2) + '\n')
+  await writeFile(process.env.ZENPLAY_RELEASE_RECOVERY || 'scripts/backup/recovery/deployed-latest-site-20261214.json', JSON.stringify({ format: 'zenplay-deployed-source-delta', version: 1, capturedAt: report.at, deploymentId: report.deploymentId, baseGitCommit: c.baseCommit, files: c.delta, artifactsSha256: c.artifactsSha256, buildEnvironment: flags, requiredPublicBrowserVariableNames: ['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY'], liveCheckoutEnabled: true, reviewCheckoutLocked: false }, null, 2) + '\n')
   console.log(JSON.stringify(report))
 } else if (command === 'verify') {
   const c = await load('candidate'), published = await load('published'), p = await productionProject(); configuration(p)
   assert.equal(p.canonical_deployment.id, published.deploymentId)
   const pages = []
-  for (const path of ['/', '/settings/', '/profile/', '/achievements/', '/profile-stars/terms/', '/privacy/', '/support/', '/sw.js']) {
+  for (const path of ['/', '/settings/', '/profile/', '/achievements/', '/profile-stars/terms/', '/privacy/', '/support/', '/sw.js', ...(c.newPublicPaths || [])]) {
     const file = path === '/sw.js' ? 'sw.js' : path.slice(1) + 'index.html'
     const r = await fetch('https://playadfree.games' + path, { headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(20000) }); assert.equal(r.status, 200)
     const body = await r.text(), normalized = body.replace(/<meta name="agent:[^"]+" content="[^"]*">/g, '')
     assert.equal(sha(normalized), c.artifactsSha256[file], file)
     assert(!/static\.cloudflareinsights\.com\/beacon|data-cf-beacon/.test(body))
-    if (path === '/') assert.match(body, /name="robots" content="index,follow"/)
+    if (path === '/' || c.publicPaths?.includes(path)) assert.match(body, /name="robots" content="index,follow"/)
     else if (path !== '/sw.js') { assert.match(body, /name="robots" content="noindex,follow"/); assert.match(r.headers.get('x-robots-tag') ?? '', /noindex/) }
     pages.push({ path, matchesCandidate: true, status: 200 })
   }
-  const sitemap = await fetch('https://playadfree.games/sitemap.xml').then(r => r.text()); assert.equal((sitemap.match(/<loc>/g) ?? []).length, 21)
-  await save('public-artifacts', { at: new Date().toISOString(), deploymentId: published.deploymentId, pages, analyticsOff: true, sitemapUrls: 21 }); console.log(JSON.stringify({ verified: true, pages: pages.length, deploymentId: published.deploymentId }))
+  const sitemap = await fetch('https://playadfree.games/sitemap.xml').then(r => r.text()); assert.equal(sha(sitemap), c.artifactsSha256['sitemap.xml'])
+  const sitemapUrls = (sitemap.match(/<loc>/g) ?? []).length
+  await save('public-artifacts', { at: new Date().toISOString(), deploymentId: published.deploymentId, pages, analyticsOff: true, sitemapUrls }); console.log(JSON.stringify({ verified: true, pages: pages.length, sitemapUrls, deploymentId: published.deploymentId }))
 } else throw Error('Use prepare, browser, publish, verify or live-browser')
