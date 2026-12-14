@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "preview:profile-stars": "node --experimental-strip-types scripts/preview-profile-stars.mjs",
-    "test:profile-stars": "node --experimental-strip-types scripts/verify-star-milestones.mjs",
+    "test:profile-stars": "node --experimental-strip-types scripts/verify-star-shelf.mjs",
     "preview:commerce": "node --experimental-strip-types scripts/preview-commerce.mjs",
     "test:commerce": "node --experimental-strip-types scripts/verify-commerce.mjs",
     "verify:zp11": "node scripts/verify-zp11.mjs",
