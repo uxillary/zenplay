@@ -1,0 +1,7 @@
+{
+  "baseCommit": "47ea3451a225114019f96cc3ce305e7617d88dfc",
+  "unitTests": 409,
+  "unitPassed": true,
+  "solitaireGroups": 8,
+  "ongoingWorkingTreeExcluded": true
+}

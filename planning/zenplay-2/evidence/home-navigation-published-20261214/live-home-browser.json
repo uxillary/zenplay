@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-14T20:45:06.926Z",
+  "passed": true,
+  "checks": [
+    "Published homepage contains the finished activity area and eight games, with 320/390/1440 reflow",
+    "Phone menu opens, Escape closes it and returns focus",
+    "Real Discover navigation works; ongoing search articles and FreeCell are absent"
+  ],
+  "checkoutRequests": 0,
+  "screenshots": 1,
+  "harnessNote": "Corrected the Discover readiness selector from zp-library to its existing zp-discovery-hero; no application change"
+}
