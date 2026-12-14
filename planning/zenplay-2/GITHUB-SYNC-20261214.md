@@ -42,3 +42,12 @@ The observed live deployment before this push is
 `f2f0262d-331e-4bde-9c31-ef8a77c9e698`. This GitHub sync authorizes no additional
 frontend deployment, migration, provider configuration, purchase or payment test.
 Existing physical-device, player and broader release gates remain as documented.
+
+## Push verification
+
+Source commit `0bd48f2425c9cc37c2f945cb3058b79663d68ad2` was pushed to
+`origin/main` and independently read back from GitHub. Cloudflare recorded skipped
+deployment `6b157930-174a-4e32-bbbd-6252873c60a0` with reason `commit_message`;
+the canonical live deployment remained unchanged. The final local hub integration
+evidence completed during the push: opt-in sharing, withdrawal, refund/offline
+handling and responsive/enlarged-text layouts passed without hosted changes.

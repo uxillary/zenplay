@@ -1,0 +1,48 @@
+{
+  "checks": [
+    "Guest defaults are private; authenticated simulated inventory shows 11 unlocked forms and two owned collections; name editing and wearing a form retain focus and ownership",
+    "Explicit opt-in required; visitor preview contains no account/payment data; independent signed-out client opens chosen content at a noindex share URL",
+    "Refunded inventory disappears on the next visitor read; Make private invalidates the public view without deleting the account or collection",
+    "Going offline removes unverifiable purchased content from the hub without granting or deleting ownership"
+  ],
+  "layouts": [
+    {
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "clipped": []
+    },
+    {
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "clipped": []
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "clipped": []
+    },
+    {
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "clipped": []
+    },
+    {
+      "scale": 4,
+      "width": 320,
+      "scroll": 320,
+      "clipped": []
+    }
+  ],
+  "simulation": true,
+  "hosted": false
+}
