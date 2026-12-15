@@ -3,6 +3,17 @@ import assert from 'node:assert/strict'
 import {shelfCardDocument,type ShelfCardInput} from './shelfCard.ts'
 const input:ShelfCardInput={name:'Adam',count:15,worn:'amethyst',favourites:['opal','amber'],visible:true,setting:'velvet'}
 const art='data:image/webp;base64,AQID'
+test('the first verified form makes a complete signature card without choosing favourites',()=>{
+  const first=shelfCardDocument({...input,count:1,worn:'amber',favourites:[],setting:'classic'},{amber:art})
+  assert.match(first,/My signature card/);assert.match(first,/data-signature-card="true"/)
+  assert.match(first,/A little light, all your own/);assert.match(first,/1 \/ 20 FORMS/)
+  assert.equal((first.match(/<image /g)??[]).length,1)
+  assert.doesNotMatch(first,/MY FAVOURITES|£|Order|earned emblem/i)
+  const hidden=shelfCardDocument({...input,count:1,visible:false,favourites:[]},{})
+  assert.doesNotMatch(hidden,/data-signature-card|<image/)
+  const empty=shelfCardDocument({...input,count:0,favourites:[]},{})
+  assert.doesNotMatch(empty,/data-signature-card|<image/)
+})
 test('shelf card preserves ordered owned favourites and includes no account, price or ownership certificate',()=>{
   const svg=shelfCardDocument(input,{amethyst:art,opal:art,amber:art})
   assert.equal((svg.match(/<image /g)??[]).length,3)

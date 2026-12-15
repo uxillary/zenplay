@@ -6,15 +6,16 @@ import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 import { CLASSIC_TURTLE_LAYOUT, createMahjongState, getAvailableMahjongPairs, isMahjongTileFree, removeMahjongPair } from '../src/games/mahjong/model/engine.ts'
 import { defaultSettings, serializeSettings } from '../src/lib/settings.ts'
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const server = await preview({ build: { outDir: process.env.ZENPLAY_TEST_BUILD_DIR || 'dist' }, preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { navigate, evaluate, viewport, waitFor, click, clickText, send } = browser
-const output = new URL('../planning/zenplay-2/evidence/zp05a/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_MAHJONG_EVIDENCE || '../planning/zenplay-2/evidence/zp05a/', import.meta.url)
 await mkdir(output, { recursive: true })
 const checks = [], measurements = [], captures = []
 const capture = async name => {
-  if (process.env.ZENPLAY_TEST_CAPTURES !== '1') return
+  const requested = process.env.ZENPLAY_TEST_CAPTURES
+  if (!requested || requested === '0' || (requested !== '1' && !requested.split(',').includes(name))) return
   assert.ok(captures.length < 4)
   await browser.screenshot(new URL(`${name}.png`, output)); captures.push(name)
 }
@@ -82,7 +83,11 @@ try {
   for (const id of pair) {
     const point = await exposedPoint(id)
     await touch(point)
-    if (id === pair[0]) await waitFor(`document.getElementById('mahjong-${id}').getAttribute('aria-pressed')==='true'`)
+    if (id === pair[0]) {
+      await waitFor(`document.getElementById('mahjong-${id}').getAttribute('aria-pressed')==='true'`)
+      assert.equal(await evaluate(`document.querySelectorAll('.mahjong-feedback__tile').length`),1)
+      assert.ok(await evaluate(`!!document.querySelector('button[aria-label="Cancel selection"]')`))
+    }
   }
   await ready(142)
   assert.ok(await evaluate(`[...document.querySelectorAll('.mahjong-departing-tile')].every(e=>e.tagName==='SPAN'&&!e.contains(document.activeElement))`))
@@ -109,6 +114,17 @@ try {
   const occlusion = await evaluate(`(()=>{let checked=0;for(const e of document.querySelectorAll('.mahjong-tile:not(.mahjong-tile--layer-0)')){const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;const hit=document.elementFromPoint(x,y)?.closest('.mahjong-tile');if(hit && Number(hit.style.zIndex)<Number(e.style.zIndex))throw Error('Click through upper layer');checked++}return checked})()`)
   assert.ok(occlusion>0)
   await clickText('Hint'); assert.equal(await evaluate(`document.querySelectorAll('.mahjong-tile--hinted').length`),2)
+  assert.equal(await evaluate(`document.querySelectorAll('.mahjong-feedback__tile').length`),2)
+  await evaluate(`new Promise(resolve=>setTimeout(resolve,3200))`)
+  assert.equal(await evaluate(`document.querySelectorAll('.mahjong-tile--hinted').length`),2,'Requested hint stays visible while exploring')
+  await viewport(390,844)
+  await clickText('Enlarge')
+  await clickText('Hint')
+  await capture('phone-hint')
+  await click('button[aria-label="Dismiss hint"]',true)
+  assert.equal(await evaluate(`document.querySelectorAll('.mahjong-tile--hinted,.mahjong-feedback__tile').length`),0)
+  await clickText('Fit board')
+  await clickText('Hint')
   await waitFor(`document.activeElement.id.startsWith('mahjong-tile-')`)
   await clickText('Hint')
   await waitFor(`document.activeElement.id.startsWith('mahjong-tile-')`)
@@ -116,11 +132,15 @@ try {
   assert.match(await evaluate(`document.activeElement.id`),/^mahjong-tile-/)
   await key('Enter')
   await waitFor(`document.querySelectorAll('.mahjong-tile--selected').length===1`)
+  await key('Escape')
+  assert.equal(await evaluate(`document.querySelectorAll('.mahjong-tile--selected,.mahjong-feedback__tile').length`),0)
   checks.push('Unmatched/blocked feedback without move; upper-layer point occlusion; hint, spatial arrows and Enter selection')
+  checks.push('Live selected-tile preview; named two-tile hints persist beyond three seconds; touch dismissal and Escape clear previews without moving tiles')
 
   await clickText('Appearance')
   await waitFor(`!!document.querySelector('dialog:modal')`)
   assert.equal(await evaluate(`document.querySelector('.mahjong-tile').matches(':disabled')`),false)
+  assert.ok(await evaluate(`(()=>{const s=getComputedStyle(document.querySelector('.mahjong-appearance > button.zen-game-button'));const light=c=>{const [r,g,b]=c.match(/[0-9.]+/g).slice(0,3).map(v=>Number(v)/(c.startsWith('color(')?1:255)).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};const a=light(s.color),b=light(s.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5})()`),'Appearance action text has readable contrast')
   await clickText('Midnight cloth')
   await click('.mahjong-pack-choices button[aria-label="Clear ivory"]')
   await click('dialog input[type=checkbox]')

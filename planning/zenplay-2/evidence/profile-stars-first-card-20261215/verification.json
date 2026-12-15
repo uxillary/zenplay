@@ -1,0 +1,19 @@
+{
+  "milestone": "profile-stars-first-card",
+  "checkedAtUtc": "2026-12-15T03:22:40.6898468Z",
+  "targetedExportTests": 5,
+  "browserScenarioGroups": 49,
+  "solitaireChecks": 8,
+  "screenshots": 3,
+  "pngExports": 3,
+  "firstPurchase": "Verified simulated £2, one star, no favourite selection required",
+  "visualReview": "First-star PNG and phone capture reviewed",
+  "typecheck": "passed",
+  "scopedLint": "passed",
+  "ssrClientPwaBuild": "passed",
+  "buildOutput": "node_modules/.tmp/first-star-card-production-20261215",
+  "physicalDevices": 0,
+  "realPlayerSessions": 0,
+  "remoteOperations": [],
+  "deployed": false
+}

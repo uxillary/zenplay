@@ -1,0 +1,15 @@
+/* Teaching diagrams only: the live Sudoku board keeps its existing styling. */
+.zp-sudoku-help { --sudoku-help-conflict:var(--zp-danger); }
+.dark .zp-sudoku-help { --sudoku-help-conflict:#f0a097; }
+.zp-sudoku-help .zp-sudoku-help__cell rect { fill:var(--zp-panel); stroke:var(--zp-brand-rule); stroke-width:1; }
+.zp-sudoku-help .zp-sudoku-help__cell text { fill:var(--zp-brand-ink); font:15px var(--zp-font-body); }
+.zp-sudoku-help .zp-sudoku-help__cell.is-answer rect { fill:var(--zp-green-soft); stroke:var(--zp-brand-accent); stroke-width:2.5; }
+.zp-sudoku-help .zp-sudoku-help__cell.is-answer text { font-weight:700; }
+.zp-sudoku-help .zp-sudoku-help__cell.is-note rect { stroke:var(--zp-brand-accent); stroke-dasharray:3 2; }
+.zp-sudoku-help .zp-sudoku-help__cell.is-note text { font-size:13px; }
+.zp-sudoku-help .zp-sudoku-help__cell.is-conflict rect { stroke:var(--sudoku-help-conflict); stroke-width:2; }
+.zp-sudoku-help .zp-sudoku-help__cell.is-conflict text { fill:var(--sudoku-help-conflict); font-weight:700; }
+.zp-sudoku-help .zp-sudoku-help__cell.is-conflict path { fill:none; stroke:var(--sudoku-help-conflict); stroke-width:1.5; }
+.zp-sudoku-help .zp-sudoku-help__box-edge { fill:none; stroke:var(--zp-brand-ink); stroke-width:1.5; }
+.zp-sudoku-help .zp-sudoku-help__pencil { fill:none; stroke:var(--zp-brand-ink); stroke-width:1.5; stroke-linejoin:round; }
+@media(forced-colors:active) { .zp-sudoku-help,.dark .zp-sudoku-help { --sudoku-help-conflict:CanvasText; }.zp-sudoku-help .zp-sudoku-help__cell rect { fill:Canvas; stroke:CanvasText; }.zp-sudoku-help .zp-sudoku-help__cell text { fill:CanvasText; }.zp-sudoku-help .zp-sudoku-help__cell.is-answer rect { stroke:Highlight; }.zp-sudoku-help .zp-sudoku-help__cell.is-conflict path,.zp-sudoku-help .zp-sudoku-help__box-edge,.zp-sudoku-help .zp-sudoku-help__pencil { stroke:CanvasText; } }

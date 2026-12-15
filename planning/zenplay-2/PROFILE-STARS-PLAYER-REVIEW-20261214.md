@@ -104,3 +104,13 @@ whether it feels recognisably theirs and whether they can return to their shelf
 with Done or Escape. Confirm they understand that opening is private, Save image
 downloads the displayed card and sharing it remains their choice. Ask whether
 the card is legible on their own phone; browser viewport checks do not answer that.
+
+For the first-star card, ask them to find and open their card immediately after
+their first simulated purchase, before choosing favourites. Ask whether it feels
+complete and personal already. Then let them choose a favourite and observe
+whether the change to a jewel shelf makes sense without an explanation.
+
+For wearing-to-card, let the player wear a newly unlocked form and find their card
+from the finished look. Ask whether the card feels like the look they just chose.
+Repeat with Keep current look, and confirm that viewing/saving the card is understood
+as separate from publishing a public showcase.

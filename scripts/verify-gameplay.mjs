@@ -6,7 +6,7 @@ import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 import { createSudokuState } from '../src/games/sudoku/model/engine.ts'
 import { findSudokuPuzzle } from '../src/games/sudoku/model/puzzles.ts'
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const server = await preview({ build: { outDir: process.env.ZENPLAY_TEST_BUILD_DIR || 'dist' }, preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { evaluate, navigate, viewport, send, waitFor } = browser
@@ -52,6 +52,12 @@ try {
   await waitFor(`document.querySelectorAll('[role=gridcell]')[${editable}].textContent.trim()==='1'`)
   await saveReady('sudoku')
   await waitFor(`new Promise(done=>{const r=indexedDB.open('zenplay-local');r.onsuccess=()=>{const d=r.result;const q=d.transaction('gameSaves').objectStore('gameSaves').get('sudoku');q.onsuccess=()=>{d.close();done(q.result?.state.values[${editable}]===1)}}})`)
+  assert.match(await evaluate(`document.querySelector('.sudoku-feedback').textContent`),/already appears/)
+  assert.ok(await evaluate(`document.querySelector('[aria-label="Enter 1"]').classList.contains('sudoku-number-current')`))
+  await clickText('Mistakes: On',true)
+  assert.equal(await evaluate(`document.querySelectorAll('.sudoku-cell[aria-invalid="true"]').length`),0)
+  assert.doesNotMatch(await evaluate(`document.querySelector('.sudoku-feedback').textContent`),/already appears|does not match/)
+  await clickText('Mistakes: Off',true)
   await navigate(`${origin}/games/sudoku/`)
   await waitFor(`document.querySelectorAll('[role=gridcell]')[${editable}]?.textContent.trim()==='1'`)
   assert.equal((await readSave('sudoku')).sessionId, initial.sessionId)
@@ -61,6 +67,9 @@ try {
   await key('n','KeyN')
   await click('button[aria-label="Toggle note 2"]',true)
   await waitFor(`document.querySelectorAll('[role=gridcell]')[${editable}].getAttribute('aria-label').includes('notes 2')`)
+  assert.equal(await evaluate(`document.querySelector('[aria-label="Toggle note 2"]').getAttribute('aria-pressed')`),'true')
+  assert.ok(await evaluate(`document.querySelector('[aria-label="Toggle note 2"]').classList.contains('sudoku-number-current')`))
+  await capture('sudoku-notes')
   await click('button[aria-label="Erase"]',true)
   await waitFor(`!document.querySelectorAll('[role=gridcell]')[${editable}].getAttribute('aria-label').includes('notes')`)
   await clickText('Undo',true)
@@ -71,6 +80,7 @@ try {
   await key('z','KeyZ',{modifiers:2})
   await clickText('Hint',true)
   await waitFor(`!!document.querySelector('.sudoku-hinted-cell')`)
+  assert.equal(await evaluate(`document.querySelector('.sudoku-screen').dataset.entryMode`),'numbers')
   await clickText('Undo',true)
   console.log('PASS Sudoku touch entry, notes, erase, Undo, Hint, keyboard movement/shortcuts and same-session reload')
 
@@ -111,7 +121,8 @@ try {
 
   const beforeNew = await readSave('sudoku')
   await clickText('New Puzzle')
-  await clickText('Hard')
+  await click('button[aria-label="Hard"]')
+  await capture('sudoku-difficulty')
   assert.equal((await readSave('sudoku')).sessionId,beforeNew.sessionId)
   await key('Escape')
   assert.equal((await readSave('sudoku')).state.puzzleId,beforeNew.state.puzzleId)

@@ -1,0 +1,1153 @@
+{
+  "capturedAt": "2026-12-15T03:59:23.985Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.55",
+    "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.4"
+  },
+  "checks": [
+    "Noughts: both themes at 320–1280px and landscape; square board, ≥44px targets, enlarged text/marks, contrast and modal focus return",
+    "Noughts: arrow-key navigation, touch win and winning line, immediate rematch, draw, complete rounds against both computer difficulties",
+    "Player identity/active-turn cards, noncommitting focus preview, one last-move marker, final-board recap and clean rematch",
+    "Noughts: production service worker offline reopening and real move"
+  ],
+  "measurements": [
+    {
+      "game": "noughts-crosses",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 304,
+        "bottom": 629.578125
+      },
+      "attachedBottom": 700.171875,
+      "targets": [
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.75,
+          "h": 91.75,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.75,
+          "h": 91.75,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.75,
+          "h": 91.75,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 360,
+      "h": 800,
+      "scale": 1,
+      "page": 360,
+      "width": 360,
+      "board": {
+        "x": 8,
+        "right": 352,
+        "w": 344,
+        "h": 344,
+        "bottom": 624.765625
+      },
+      "attachedBottom": 695.359375,
+      "targets": [
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.078125,
+          "h": 105.078125,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.078125,
+          "h": 105.078125,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.078125,
+          "h": 105.078125,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 374,
+        "bottom": 654.765625
+      },
+      "attachedBottom": 725.359375,
+      "targets": [
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.078125,
+          "h": 115.078125,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.078125,
+          "h": 115.078125,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.078125,
+          "h": 115.078125,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 768,
+      "h": 1024,
+      "scale": 1,
+      "page": 753,
+      "width": 768,
+      "board": {
+        "x": 152.5,
+        "right": 600.5,
+        "w": 448,
+        "h": 448,
+        "bottom": 732.765625
+      },
+      "attachedBottom": 803.359375,
+      "targets": [
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 408.5,
+        "right": 856.5,
+        "w": 448,
+        "h": 448,
+        "bottom": 732.765625
+      },
+      "attachedBottom": 803.359375,
+      "targets": [
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 484.15625,
+        "right": 674.15625,
+        "w": 190,
+        "h": 190,
+        "bottom": 319
+      },
+      "attachedBottom": 380,
+      "targets": [
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 304,
+        "bottom": 629.578125
+      },
+      "attachedBottom": 700.171875,
+      "targets": [
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.75,
+          "h": 91.75,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.75,
+          "h": 91.75,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.734375,
+          "h": 91.734375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 91.75,
+          "h": 91.75,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 360,
+      "h": 800,
+      "scale": 1,
+      "page": 360,
+      "width": 360,
+      "board": {
+        "x": 8,
+        "right": 352,
+        "w": 344,
+        "h": 344,
+        "bottom": 624.765625
+      },
+      "attachedBottom": 695.359375,
+      "targets": [
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.078125,
+          "h": 105.078125,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.078125,
+          "h": 105.078125,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.078125,
+          "h": 105.078125,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 105.0625,
+          "h": 105.0625,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 374,
+        "bottom": 654.765625
+      },
+      "attachedBottom": 725.359375,
+      "targets": [
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.078125,
+          "h": 115.078125,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.078125,
+          "h": 115.078125,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.078125,
+          "h": 115.078125,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 115.0625,
+          "h": 115.0625,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 768,
+      "h": 1024,
+      "scale": 1,
+      "page": 753,
+      "width": 768,
+      "board": {
+        "x": 152.5,
+        "right": 600.5,
+        "w": 448,
+        "h": 448,
+        "bottom": 732.765625
+      },
+      "attachedBottom": 803.359375,
+      "targets": [
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 408.5,
+        "right": 856.5,
+        "w": 448,
+        "h": 448,
+        "bottom": 732.765625
+      },
+      "attachedBottom": 803.359375,
+      "targets": [
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 139.734375,
+          "h": 139.734375,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 484.15625,
+        "right": 674.15625,
+        "w": 190,
+        "h": 190,
+        "bottom": 319
+      },
+      "attachedBottom": 380,
+      "targets": [
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 53.734375,
+          "h": 53.734375,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 320,
+      "h": 1000,
+      "scale": 4,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 32,
+        "right": 288,
+        "w": 256,
+        "h": 256,
+        "bottom": 3401.5625
+      },
+      "attachedBottom": 4002.875,
+      "targets": [
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 54.265625,
+          "h": 54.265625,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "noughts-crosses",
+      "w": 320,
+      "h": 1000,
+      "scale": 4,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 10,
+        "right": 310,
+        "w": 300,
+        "h": 300,
+        "bottom": 3046.1875
+      },
+      "attachedBottom": 3580.3125,
+      "targets": [
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 1, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 1, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 1, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 2, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 2, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 2, column 3, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 3, column 1, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 3, column 2, empty",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 68.9375,
+          "h": 68.9375,
+          "label": "Row 3, column 3, empty",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

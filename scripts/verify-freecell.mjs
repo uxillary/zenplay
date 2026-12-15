@@ -7,7 +7,7 @@ import { RANKS, SUITS } from '../src/games/solitaire/model/types.ts'
 
 const output = new URL(process.env.ZENPLAY_FREECELL_EVIDENCE || '../planning/zenplay-2/evidence/freecell-20261214/', import.meta.url)
 await mkdir(output, { recursive: true })
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const server = await preview({ build: { outDir: process.env.ZENPLAY_TEST_BUILD_DIR || 'dist' }, preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { evaluate, navigate, viewport, waitFor, click, clickText, send } = browser

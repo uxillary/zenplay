@@ -1,0 +1,20 @@
+{
+  "mode": "Local loopback, real SDK/checkout/read/signed-webhook handlers; no remote provider",
+  "focus": "First five transformations",
+  "checks": [
+    "Three direct keyboard-accessible studio views show one workspace at a time, with no nested disclosure controls or unverified chapter rewards",
+    "Guest inspector shows total milestone cost, offers sign-in and never offers ownership actions",
+    "Guest collection CTA focuses sign-in; free name editing updates hero and try-on preview with focus return",
+    "A signed-in free profile can save a no-star look without a purchase or a claimed owned badge",
+    "All 20 original gem portraits use distinct existing accent colours; decorative settling plays once and never changes owned badge artwork",
+    "All 20 distinct artworks load and preview without granting ownership; every threshold shows its full £2-per-star cost",
+    "Forged return, local count and appearance previews never grant a profile badge",
+    "The first verified £2 purchase immediately offers a signature card with no chosen favourites or empty shelf; opens and saves on phone, returns focus, and creates no favourite preference",
+    "£2 checkout grants exactly one star; cancellation resumes the same order, duplicate success is idempotent, and focus refresh during a delayed checkout does not discard navigation",
+    "Already-owned stars remain repeatable; concurrent second-purchase requests share one checkout",
+    "Verified second and third purchases reveal Rose Quartz then Peridot with distinct greetings, larger portraits and receipt-bounded first-light ribbons; future slots show no unowned art, finite motion respects reduced motion and four viewport widths fit",
+    "Aquamarine and Emerald genuinely unlock at four and five verified stars; completing First light fills its ribbon and includes the existing Honey oak display reward"
+  ],
+  "screenshots": 2,
+  "shelfCardExports": 1
+}

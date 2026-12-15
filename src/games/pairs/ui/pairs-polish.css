@@ -1,0 +1,28 @@
+/* Pairs-only finish; retain accepted board dimensions and reveal timings. */
+.pairs-screen .pairs-collection { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:5px; min-height:24px; }
+.pairs-collection__slot { display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--zp-border); border-radius:50%; color:var(--zp-muted); background:transparent; font-size:14px; line-height:1; }
+.pairs-collection__slot.is-filled { background:var(--zp-brand-panel); border-color:var(--zp-brand-accent); color:var(--zp-brand-ink); }
+.pairs-collection__slot .pairs-face-icon { width:65%; height:65%; }
+.pairs-screen .pairs-card { --pairs-picture:#3d6382; }
+.pairs-screen .pairs-card[data-face='sun'],.pairs-screen .pairs-card[data-face='star'],.pairs-screen .pairs-card[data-face='key'],.pairs-screen .pairs-card[data-face='bell'] { --pairs-picture:#8a6019; }
+.pairs-screen .pairs-card[data-face='heart'],.pairs-screen .pairs-card[data-face='apple'] { --pairs-picture:#ae384b; }
+.pairs-screen .pairs-card[data-face='leaf'],.pairs-screen .pairs-card[data-face='tree'] { --pairs-picture:#346b45; }
+.pairs-screen .pairs-card[data-face='flower'],.pairs-screen .pairs-card[data-face='umbrella'] { --pairs-picture:#795389; }
+.pairs-screen .pairs-card .pairs-face-medallion { display:grid; place-items:center; flex:none; width:min(66%,5rem); aspect-ratio:1; border:1px solid color-mix(in srgb,var(--pairs-picture) 20%,transparent); border-radius:50%; background:color-mix(in srgb,var(--pairs-picture) 7%,#fffaf0); color:var(--pairs-picture); }
+.pairs-screen .pairs-face-medallion .pairs-face-icon { width:73%; height:73%; max-height:none; }
+.pairs-screen .pairs-grid--large .pairs-face-medallion { width:min(72%,6rem); }
+.pairs-screen .pairs-card--selected:not(.pairs-card--matched) { outline:2px solid #8a6019; outline-offset:-4px; }
+.pairs-screen .pairs-card--mismatch:not(.pairs-card--matched) { outline-style:dashed; }
+.pairs-screen .pairs-card .pairs-matched-label { position:absolute; top:3px; right:3px; display:grid; place-items:center; width:17px; height:17px; border-radius:50%; background:#346b45; color:#fff; font-size:11px; line-height:1; box-shadow:0 0 0 1px #fff6; }
+.pairs-screen .pairs-card--matched .pairs-face-medallion { border-color:#346b4560; }
+.pairs-size-options { display:grid; gap:.6rem; }
+.zen-dialog .pairs-size-options .zen-game-button { display:flex; align-items:center; justify-content:flex-start; gap:1rem; text-align:left; padding:.8rem 1rem; }
+.pairs-size-preview { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; flex:none; width:76px; height:48px; }
+.pairs-size-preview--more { grid-template-columns:repeat(6,1fr); }
+.pairs-size-preview i { border:1px solid #b6a584; border-radius:2px; background:#344c62; box-shadow:0 1px 0 #a7997e; }
+.zen-dialog .pairs-size-options .pairs-size-selected { border-color:var(--zp-brand-accent); background:var(--zp-green-soft); box-shadow:inset 0 0 0 1px var(--zp-brand-accent); }
+.high-contrast .pairs-screen .pairs-face-medallion { --pairs-picture:#000; color:#000; background:#fff; border-color:#000; }
+.high-contrast .pairs-screen .pairs-card--selected { outline-color:#000; }
+@media(max-width:599px) { .pairs-collection__slot { width:20px; height:20px; } }
+@media(max-height:540px) and (min-width:700px) { .pairs-playing-area { position:relative; }.pairs-board-heading>p:last-child { display:none; }.pairs-screen .pairs-collection { position:absolute; top:0; right:0; min-height:20px; gap:4px; }.pairs-collection__slot { width:16px; height:16px; font-size:11px; } }
+@media(forced-colors:active) { .pairs-collection__slot { color:CanvasText; border-color:CanvasText; }.pairs-collection__slot.is-filled { background:Canvas; color:CanvasText; border-color:Highlight; }.pairs-screen .pairs-face-medallion { color:CanvasText; background:Canvas; border-color:CanvasText; }.pairs-screen .pairs-card--selected:not(.pairs-card--matched) { outline-color:Highlight; }.pairs-screen .pairs-card .pairs-matched-label { forced-color-adjust:none; background:Highlight; color:HighlightText; }.pairs-size-preview i { background:ButtonFace; border-color:ButtonText; } }

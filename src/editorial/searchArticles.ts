@@ -2,12 +2,15 @@ import type { GameId } from '../app/gameCatalogue.ts'
 import { followupArticles } from './followupArticles.ts'
 import { cardGameArticles } from './cardGameArticles.ts'
 import { resourceArticles } from './resourceArticles.ts'
+import { choiceAndSaveArticles } from './choiceAndSaveArticles.ts'
+import { troubleshootingArticles } from './troubleshootingArticles.ts'
 
 export type SearchArticle = {
   id: string; title: string; summary: string; game: GameId; answer: string
-  sections: { title: string; paragraphs?: string[]; steps?: string[]; example?: string; lesson?: 'freecell-capacity' | 'solitaire-rules'; diagram?: { columns: 3 | 4; cells: string[]; label: string; caption: string; highlight?: number[] } }[]
+  sections: { title: string; paragraphs?: string[]; steps?: string[]; example?: string; flags?: string[]; lesson?: 'freecell-capacity' | 'solitaire-rules' | 'fifteen-check'; diagram?: { columns: 3 | 4; cells: string[]; label: string; caption: string; highlight?: number[] } }[]
   related: string[]; games?: GameId[]
   destination?: { path: '/daily/'; label: string }
+  references?: { title: string; url: string }[]
 }
 
 // Original teaching copy, checked against ZenPlay's actual rules and controls.
@@ -79,9 +82,11 @@ export const searchArticles: SearchArticle[] = [
       { title: 'A hidden single can have several notes', paragraphs: ['Now inspect one complete row, column or box. If a missing number occurs in the notes of only one square in that unit, it must go in that square, even if the square has other candidates.', 'For example, three empty squares in a row allow {2, 7}, {2, 5} and {2, 5}. Only the first square permits 7. It must be 7. This conclusion requires checking every remaining square in the row; a partial set of notes cannot prove it.'] },
       { title: 'What a naked pair lets you remove', paragraphs: ['If exactly two squares in one unit each have precisely the candidates {3, 8}, those squares reserve 3 and 8 between them. Remove 3 and 8 from every other square in that same unit.', 'The rule does not apply just because two squares both include 3 and 8. If either also allows 6, they are not a naked pair. Keep the conclusion within the shared row, column or box; it does not remove candidates elsewhere in the grid.'] },
       { title: 'Keep notes useful in ZenPlay', steps: ['Select a square and switch Notes on. Choose a number to toggle its small candidate mark.', 'Switch Notes off before entering a confirmed value.', 'After a confirmed entry, recheck notes in its row, column and box; remove candidates that no longer fit.', 'Use Erase for an unwanted entry or notes, or Undo to revisit the previous change.'], paragraphs: ['Start with one nearly complete unit rather than filling the whole grid with marks at once. If you are stuck, move to another unit and return later. Hint can fill an unsolved square, and Show mistakes is optional. For a first worked decision, try the interactive first-move lesson.'] },
-    ], related: ['sudoku-first-move', 'offline-games-no-ads', 'daily-puzzle-games'],
+    ], related: ['sudoku-first-move', 'sudoku-mistakes-no-duplicates', 'offline-games-no-ads', 'daily-puzzle-games'],
   },
   ...followupArticles,
   ...cardGameArticles,
   ...resourceArticles,
+  ...choiceAndSaveArticles,
+  ...troubleshootingArticles,
 ]

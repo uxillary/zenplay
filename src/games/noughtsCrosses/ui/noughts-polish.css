@@ -1,0 +1,29 @@
+/* Noughts-only polish; retain the accepted square board and mark geometry. */
+.noughts-screen .noughts-mode-choices { padding:3px; border:1px solid var(--zp-border); border-radius:9px; background:var(--zp-panel); gap:3px; }
+.noughts-screen .noughts-mode-choices .zen-game-button { border:1px solid transparent; border-radius:6px; min-height:44px; padding:.4rem .7rem; }
+.noughts-screen .noughts-mode-choices .zen-game-button[aria-pressed='true'] { background:var(--zp-green-soft); border-color:var(--zp-brand-accent); text-decoration:none; }
+.noughts-players { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; width:min(100%,28rem); margin-inline:auto; }
+.noughts-player { display:flex; align-items:center; gap:.6rem; min-width:0; padding:clamp(8px,.6rem,12px); border:1px solid var(--zp-border); border-radius:8px; background:var(--zp-panel); }
+.noughts-player[data-active='true'] { border-color:var(--zp-brand-accent); box-shadow:inset 0 0 0 1px var(--zp-brand-accent); background:var(--zp-green-soft); }
+.noughts-player>span:first-child { width:2rem; height:2rem; flex:none; }
+.noughts-player svg { width:100%; height:100%; }
+.noughts-player>div { display:grid; flex:1; gap:.15rem; min-width:0; overflow-wrap:anywhere; }
+.noughts-player strong { font-size:.8125rem; }
+.noughts-player small { font-size:.6875rem; color:var(--zp-muted); }
+.noughts-player-active { margin-left:auto; font-size:.625rem; color:var(--zp-brand-accent); }
+.noughts-screen .noughts-turn-mark { display:block; width:1.5rem; height:1.5rem; flex:none; }
+.noughts-turn-mark svg { width:100%; height:100%; }
+.noughts-screen .noughts-cell--last:not(.noughts-cell--winning) { box-shadow:inset 0 0 0 2px var(--zp-brand-gold); }
+.noughts-screen .noughts-cell>.noughts-ghost { opacity:0; animation:none; pointer-events:none; }
+.noughts-screen .noughts-cell[aria-disabled='false']:focus-visible>.noughts-ghost { opacity:.25; }
+@media(hover:hover) { .noughts-screen .noughts-cell[aria-disabled='false']:hover>.noughts-ghost { opacity:.25; } }
+.noughts-round-recap { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; width:144px; max-width:100%; aspect-ratio:1; margin-inline:auto; padding:5px; border-radius:7px; background:var(--zp-border); }
+.noughts-round-recap>span { display:grid; place-items:center; min-width:0; aspect-ratio:1; border-radius:2px; background:var(--zp-panel); }
+.noughts-round-recap svg { width:80%; height:80%; }
+.noughts-round-recap .is-winning { background:var(--zp-green-soft); outline:1px solid var(--zp-brand-accent); outline-offset:-2px; }
+.noughts-result-note { color:var(--zp-muted); font-size:.875rem; }
+dialog.zen-dialog:has(.noughts-round-recap) { width:min(34rem,calc(100% - 24px)); max-width:calc(100% - 24px); padding:clamp(12px,3vw,24px); overflow-wrap:anywhere; }
+@container(max-width:14rem) { .noughts-players { grid-template-columns:1fr; }.noughts-player { gap:8px; }.noughts-player>span:first-child { width:32px; height:32px; } }
+@media(max-width:359px) { .noughts-player { gap:.35rem; padding:.5rem; } }
+@media(min-width:600px) and (max-height:540px) { .noughts-screen>.noughts-toolbar { grid-column:1; grid-row:1; }.noughts-screen>.noughts-players { grid-column:1; grid-row:2; align-self:start; }.noughts-screen>.noughts-playing-area { grid-column:2; grid-row:1 / span 2; } }
+@media(forced-colors:active) { .noughts-player[data-active='true'] { outline:2px solid Highlight; outline-offset:-3px; }.noughts-player-active { color:CanvasText; }.noughts-screen .noughts-cell--last:not(.noughts-cell--winning) { outline:1px solid Highlight; outline-offset:-4px; }.noughts-round-recap { background:CanvasText; }.noughts-round-recap>span { color:CanvasText; background:Canvas; }.noughts-round-recap .is-winning { outline-color:Highlight; } }

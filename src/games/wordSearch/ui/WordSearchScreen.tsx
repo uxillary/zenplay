@@ -19,6 +19,8 @@ import { WORD_SEARCH_PUZZLES, findWordSearchPuzzle } from '../model/puzzles'
 import { restoreWordSearchState, serializeWordSearchState } from '../model/persistence'
 import type { WordSearchCell, WordSearchPuzzle, WordSearchState } from '../model/types'
 import { loadWordSearchSave } from '../save'
+import { ThemeStamp } from './ThemeStamp'
+import './word-search-polish.css'
 
 type Props = { challenge?: ChallengePort<WordSearchState>; settings: AppSettings; onBack: () => void; onSaveAvailabilityChange: (hasSave: boolean) => void; onSaveFailure: () => void; onSaveRecovery: () => void }
 const initialPuzzle = WORD_SEARCH_PUZZLES[0]
@@ -202,6 +204,16 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
     hintTimer.current = window.setTimeout(() => setHint(null), 4000)
   }
 
+  const clearSelection = () => {
+    const captured = pointerId.current
+    pointerStart.current = null; pointerId.current = null; pointerMoved.current = false
+    if (captured !== null && gridRef.current?.hasPointerCapture(captured)) gridRef.current.releasePointerCapture(captured)
+    if (hintTimer.current !== null) window.clearTimeout(hintTimer.current)
+    hintTimer.current = null
+    setStart(null); setEnd(null); setHint(null); setMessage('Selection cleared.')
+    gridRef.current?.querySelector<HTMLButtonElement>(`[data-word-cell="${focusedIndex}"]`)?.focus({ preventScroll: true })
+  }
+
   const onCellKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     const row = Math.floor(index / puzzle.grid.length); const column = index % puzzle.grid.length
     const offsets: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }
@@ -213,12 +225,14 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
       setFocusedIndex(nextIndex); gridRef.current?.querySelectorAll<HTMLButtonElement>('[data-word-cell]')[nextIndex]?.focus()
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault(); chooseCell({ row, column })
-    } else if (event.key === 'Escape') { setStart(null); setEnd(null); setMessage('Selection cleared.') }
+    } else if (event.key === 'Escape') { event.preventDefault(); clearSelection() }
   }
 
   if (!ready) return <div role="status" aria-live="polite" className="zen-game-message">Loading Word Search…</div>
   const hasProgress = !complete && state.foundWords.length > 0
   const gridLarge = settings.gamePieceScale === 'large' || settings.simpleMode
+  const selectedLetters = selectedCells.map(cell => puzzle.grid[cell.row][cell.column]).join('')
+  const availablePuzzles = challenge ? [puzzle] : WORD_SEARCH_PUZZLES
 
   return <div className="word-search-screen puzzle-workspace">
     <GameToolbar>
@@ -226,7 +240,7 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
       <button type="button" onClick={requestHint} disabled={complete} className="zen-game-button"><GameIcon name="hint" />Hint</button>
     </GameToolbar>
     <div className="puzzle-sheet word-search-sheet">
-    <div className="puzzle-heading"><h2>{puzzle.theme}</h2><span>{state.foundWords.length} of {puzzle.words.length} found</span></div>
+    <div className="puzzle-heading"><div className="word-search-theme-heading"><ThemeStamp theme={puzzle.theme} /><h2>{puzzle.theme}</h2></div><span>{state.foundWords.length} of {puzzle.words.length} found</span></div>
     <progress className="puzzle-progress" value={state.foundWords.length} max={puzzle.words.length} aria-label="Words found" />
     <div className="word-search-layout">
       <section className="word-search-paper" aria-label={`${puzzle.theme} word search puzzle`}>
@@ -260,18 +274,22 @@ export const WordSearchScreen = ({ settings, onBack, onSaveAvailabilityChange, o
         <div className="word-search-list-heading"><h3>Words to find</h3><span>{puzzle.words.length - state.foundWords.length} remaining</span></div>
         <ul className="word-search-word-list">
           {puzzle.words.map(({ word }, index) => <li key={word} className={`word-search-trail--${index % 3} ${state.foundWords.includes(word) ? 'word-search-word--found' : ''} ${lastFound === word ? 'word-search-word--new' : ''}`}>
-            <span aria-hidden="true" className="word-search-word-mark">{state.foundWords.includes(word) ? '✓' : '·'}</span><span className="word-search-word-label">{word}</span><span className="sr-only">{state.foundWords.includes(word) ? 'found' : 'remaining'}</span>
+            <span aria-hidden="true" className="word-search-word-mark">{state.foundWords.includes(word) ? '✓' : ''}</span><span className="word-search-word-label">{word}</span><span className="sr-only">{state.foundWords.includes(word) ? 'found' : 'remaining'}</span>
           </li>)}
         </ul>
         <p id="word-search-instructions" className="word-search-instructions">Trace a word, or tap its first and last letters. Any direction.<span>Keyboard: arrows to move, Enter to select, Escape to clear.</span></p>
       </section>
     </div>
-    <p className="puzzle-feedback" role="status" aria-live="polite" aria-atomic="true">{message}</p>
+    <div className="word-search-feedback">
+      {start ? <div className="word-search-selection" role="img" aria-label={`Selected letters: ${selectedLetters.split('').join(' ')}`}><span className="sr-only">Selected letters</span>{selectedLetters.split('').map((letter,index)=><span aria-hidden="true" key={index}>{letter}</span>)}</div> : null}
+      {start || hint ? <button type="button" className="word-search-clear" onClick={clearSelection} aria-label={start ? 'Clear selection' : 'Dismiss hint'}>Clear</button> : null}
+      <p className="puzzle-feedback" role="status" aria-live="polite" aria-atomic="true">{start && end && !sameCell(start,end) && !selection.length ? 'Use a straight row, column or diagonal.' : message || 'Trace a word to begin, or tap its first and last letters.'}</p>
+    </div>
     </div>
 
     {showNewPuzzle ? <GameDialog title="New Word Search puzzle" description={challenge ? 'Replay the same dated puzzle. Only this attempt is replaced.' : hasProgress ? 'Starting another puzzle replaces your unfinished progress. Choose a puzzle to continue.' : 'Choose a theme and puzzle.'} onDismiss={() => setShowNewPuzzle(false)}>
-      <div className="max-h-[55vh] space-y-2 overflow-y-auto" role="group" aria-label="Available puzzles">
-        {(challenge ? [puzzle] : WORD_SEARCH_PUZZLES).map((item) => <button key={item.id} type="button" className="word-search-puzzle-choice" onClick={() => startNewPuzzle(item)}>{item.theme} · Puzzle {item.id.endsWith('1') ? '1' : '2'}{item.id === puzzle.id ? ' · Current' : ''}</button>)}
+      <div className="word-search-theme-choices max-h-[55vh] overflow-y-auto" role="group" aria-label="Available puzzles">
+        {[...new Set(availablePuzzles.map(item=>item.theme))].map(theme=><section key={theme} className="word-search-theme-choice"><h3><ThemeStamp theme={theme} />{theme}</h3><div>{availablePuzzles.filter(item=>item.theme===theme).map(item=><button key={item.id} type="button" className="word-search-puzzle-choice" data-puzzle-id={item.id} aria-current={item.id === puzzle.id ? 'true' : undefined} onClick={() => startNewPuzzle(item)}><span className="sr-only">{item.theme} · </span>Puzzle {item.id.endsWith('1') ? '1' : '2'}{item.id === puzzle.id ? ' · Current' : ''}</button>)}</div></section>)}
       </div>
       <button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">Keep current puzzle</button>
     </GameDialog> : null}

@@ -2,13 +2,14 @@ import { audio } from '../../../audio/service'
 import { useCompletionSound } from '../../../audio/useCompletionSound'
 import { useEffect, useRef, useState } from 'react'
 import { continueFlagsPractice, continueFlagsRound, createFlagsGameState, createFlagsPracticeState, getReverseFlagOptionStatus, ROUND_LENGTH, submitFlagsAnswer, submitFlagsPracticeAnswer, type FlagsGameState, type FlagsPracticeState } from '../model/engine'
-import { FLAG_REGIONS, getCountriesForRegion, type FlagRegion } from '../model/countries'
+import { COUNTRIES, FLAG_REGIONS, getCountriesForRegion, type FlagRegion } from '../model/countries'
 import { getFlagMemoryHook } from '../model/memoryHooks'
 import { FlagCard } from './FlagCard'
 import { FlagLearningFeedback } from './FlagLearningFeedback'
 import { CompletionMark } from '../../../components/CompletionMark'
 import { createSessionId } from '../../../persistence/gameSave'
 import { recordSessionStarted, recordSessionCompleted } from '../../../progression/service'
+import './flags-polish.css'
 
 type Props = { onBack: () => void }
 type Mode = 'classic' | 'practice' | 'reverse'
@@ -26,6 +27,20 @@ const regionOptions: readonly { value: Region; label: string }[] = [
   { value: 'all', label: 'All countries' },
   ...FLAG_REGIONS.map((region) => ({ value: region, label: region })),
 ]
+
+const ModeIllustration = ({ mode }: { mode: Mode }) => (
+  <svg className="flags-mode-art" viewBox="0 0 80 44" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {mode === 'practice' ? <>
+      <path d="M19 12a19 19 0 0 1 36-1m0-7 1 8-8-1M59 32a19 19 0 0 1-36 1m0 7-1-8 8 1" />
+      <path d="M35 32V14l13 3-13 5" /><path d="m45 29 3 3 6-7" />
+    </> : <>
+      <path d={mode === 'classic' ? 'M9 34V9l21 4-21 7' : 'M54 34V9l21 4-21 7'} />
+      <path d="M34 22h12m-4-4 4 4-4 4" />
+      <rect x={mode === 'classic' ? 53 : 5} y="12" width="23" height="20" rx="3" />
+      <path d={mode === 'classic' ? 'M59 19h11m-11 6h7' : 'M11 19h11m-11 6h7'} />
+    </>}
+  </svg>
+)
 
 export const FlagsScreen = ({ onBack }: Props) => {
   const [mode, setMode] = useState<Mode>('classic')
@@ -106,13 +121,21 @@ export const FlagsScreen = ({ onBack }: Props) => {
 
   if (!session) return (
     <section className="flags-screen flags-setup mx-auto w-full max-w-xl space-y-5" aria-labelledby="flags-setup-title">
-      <p className="flags-edition">The world in colour</p>
-      <h2 ref={setupHeading} id="flags-setup-title" tabIndex={-1} data-screen-heading className="text-2xl font-semibold">Choose how to play</h2>
+      <div className="flags-setup-hero">
+        <div className="flags-setup-fan" aria-hidden="true">
+          {['jp', 'br', 'za'].map(id => <img key={id} src={COUNTRIES.find(country => country.id === id)!.flag} alt="" />)}
+        </div>
+        <div><p className="flags-edition">The world in colour</p>
+          <h2 ref={setupHeading} id="flags-setup-title" tabIndex={-1} data-screen-heading className="text-2xl font-semibold">Choose how to play</h2>
+          <p className="flags-setup-note">Ten flags. A little world to discover.</p>
+        </div>
+      </div>
       <fieldset className="space-y-2">
         <legend className="font-semibold">Mode</legend>
         <div className="flags-setup__options flags-setup__options--mode" role="group" aria-label="Mode">
           {modeOptions.map((option) => (
             <button key={option.value} type="button" className={`zen-choice-button flags-setup__mode-option${mode === option.value ? ' is-selected' : ''}`} aria-pressed={mode === option.value} onClick={() => setMode(option.value)}>
+              <ModeIllustration mode={option.value} />
               <span className="font-semibold">{option.label}</span><span className="flags-setup__mode-description">{option.description}</span>
             </button>
           ))}
@@ -140,6 +163,16 @@ export const FlagsScreen = ({ onBack }: Props) => {
         <p className="text-2xl font-semibold" role="status">{session.game.learnedIds.length} flags learned</p>
         {session.game.additionalAttempts > 0 ? <p className="text-lg">{session.game.additionalAttempts} extra {session.game.additionalAttempts === 1 ? 'attempt' : 'attempts'}</p> : null}
       </>}
+      <section className="flags-recap" aria-labelledby="flags-recap-title">
+        <h3 id="flags-recap-title">{session.mode === 'practice' ? 'Your learned flags' : 'Flags in this round'}</h3>
+        <ul className="flags-recap-grid">
+          {(session.mode === 'practice'
+            ? session.game.learnedIds.map(id => COUNTRIES.find(country => country.id === id)!)
+            : session.game.round.map(item => item.country)).map(country => (
+              <li key={country.id}><img src={country.flag} alt="" /><span>{country.name}</span></li>
+            ))}
+        </ul>
+      </section>
       <div className="flex flex-wrap gap-3">
         <button type="button" className="zen-game-button zen-game-button--primary" onClick={replay}>{session.mode === 'practice' ? 'Practice again' : 'Play again'}</button>
         <button type="button" className="zen-game-button" onClick={endSession}>Back to setup</button>
@@ -159,7 +192,9 @@ export const FlagsScreen = ({ onBack }: Props) => {
         : `Not quite — that's ${feedback.answer.name}.${session.mode === 'practice' ? ' You’ll see this flag again later.' : ` You chose ${feedback.selected.name}.`}`
     : session.mode === 'practice'
       ? 'Choose the country that matches the flag. Missed flags will return for another try.'
-      : 'Choose the country that matches the flag.'
+      : session.mode === 'reverse' ? 'Choose the flag that matches the country.' : 'Choose the country that matches the flag.'
+
+  const progress = session.mode === 'practice' ? session.game.learnedIds.length : session.game.index
 
   return (
     <section className="flags-screen flags-question mx-auto w-full max-w-2xl space-y-4" aria-labelledby="flags-question-title">
@@ -167,7 +202,9 @@ export const FlagsScreen = ({ onBack }: Props) => {
         <span>{regionOptions.find(option => option.value === session.region)?.label} · {modeOptions.find(option => option.value === session.mode)?.label}</span>
         {session.mode === 'practice' ? <span aria-live="polite">{progressLabel}</span> : <span aria-hidden="true">{session.game.index + 1} of {ROUND_LENGTH}</span>}
       </div>
-      <div className="flags-progress-track" aria-hidden="true"><span style={{width: `${(session.mode === 'practice' ? session.game.learnedIds.length : session.game.index) / ROUND_LENGTH * 100}%`}} /></div>
+      <div className="flags-round-stops" aria-hidden="true">
+        {Array.from({ length: ROUND_LENGTH }, (_, index) => <span key={index} className={index < progress ? 'is-complete' : index === progress ? 'is-current' : ''}>{index < progress ? '✓' : index + 1}</span>)}
+      </div>
       <div className="flags-question-layout">
       <div className="flags-prompt-area">
       {question && session.mode !== 'reverse' ? <FlagCard src={question.country.flag} /> : null}

@@ -13,10 +13,12 @@ import { GameToolbar } from '../../../components/GameToolbar'
 import { GameIcon } from '../../../components/GameIcon'
 import { chooseComputerMove, createNoughtsState, makeNoughtsMove } from '../model/engine'
 import type { Difficulty, GameMode, Mark, NoughtsState } from '../model/types'
+import './noughts-polish.css'
 
 type Props = { settings: AppSettings; onBack: () => void }
 const markName = (mark: Mark) => mark === 'X' ? 'cross' : 'nought'
 const playerMessage = (mark: Mark, mode: GameMode) => mode === 'computer' && mark === 'O' ? 'Computer’s turn.' : `${mark === 'X' ? 'Crosses' : 'Noughts'}’ turn.`
+const MarkDrawing = ({ mark }: { mark: Mark }) => <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" aria-hidden="true" focusable="false">{mark === 'X' ? <path d="m20 20 40 40m0-40L20 60" /> : <circle cx="40" cy="40" r="24" />}</svg>
 
 export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
   const [state, setState] = useState<NoughtsState>(createNoughtsState)
@@ -27,6 +29,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
   const [statistics, setStatistics] = useState<GameStatistics | null>(null)
   const computerPending = mode === 'computer' && state.status === 'playing' && state.currentPlayer === 'O'
   const [announcement, setAnnouncement] = useState('Crosses’ turn.')
+  const [lastMove, setLastMove] = useState<number | null>(null)
   const session = useRef(createSessionId())
   const inputLocked = useRef(false)
   const completedSession = useRef<string | null>(null)
@@ -62,6 +65,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
         const next = makeNoughtsMove(state, index)
         audio.play('piece-move')
         setState(next)
+        setLastMove(index)
         setAnnouncement(next.status === 'playing' ? 'Computer placed a nought. Crosses’ turn.' : next.status === 'draw' ? 'Computer placed a nought. It’s a draw.' : 'Computer placed a nought. Noughts win.')
       }
       inputLocked.current = false
@@ -77,6 +81,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
     if (computerTimer.current !== null) window.clearTimeout(computerTimer.current)
     inputLocked.current = false
     setState(createNoughtsState())
+    setLastMove(null)
     setAnnouncement('New round. Crosses’ turn.')
     session.current = createSessionId()
     completedSession.current = null
@@ -97,6 +102,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
       session.current = nextSession
       completedSession.current = null
       setState(createNoughtsState())
+      setLastMove(null)
       void recordGameStarted('noughts-crosses', undefined, session.current)
       void recordSessionStarted('noughts-crosses', nextSession, { mode: nextMode, difficulty })
     }
@@ -112,6 +118,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
     if (mode === 'computer' && next.status === 'playing') inputLocked.current = true
     audio.play('piece-move')
     setState(next)
+    setLastMove(index)
     if (next.status === 'playing') setAnnouncement(playerMessage(next.currentPlayer, mode))
     else setAnnouncement(next.status === 'draw' ? 'It’s a draw.' : `${next.winner === 'X' ? 'Crosses' : 'Noughts'} win.`)
   }
@@ -125,7 +132,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
         : `${state.winner === 'X' ? 'Crosses' : 'Noughts'} win.`
 
   return <div className="noughts-screen space-y-3">
-    <GameToolbar>
+    <GameToolbar className="noughts-toolbar">
       <div className="noughts-mode-choices" role="group" aria-label="Game mode">
         <button type="button" className="zen-game-button" aria-pressed={mode === 'two-players'} disabled={state.status === 'playing' && state.board.some((mark) => mark !== null)} onClick={() => chooseMode('two-players')}>Two Players</button>
         <button type="button" className="zen-game-button" aria-pressed={mode === 'computer'} disabled={state.status === 'playing' && state.board.some((mark) => mark !== null)} onClick={() => chooseMode('computer')}>Play Computer</button>
@@ -136,8 +143,15 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
         </select>
       </label> : null}
     </GameToolbar>
+    <div className="noughts-players" aria-label="Players">
+      {(['X','O'] as const).map(mark=><div key={mark} className="noughts-player" data-active={state.status === 'playing' && state.currentPlayer === mark}>
+        <span className={mark === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'} aria-hidden="true"><MarkDrawing mark={mark} /></span>
+        <div><strong>{mode === 'computer' ? mark === 'X' ? 'You' : 'Computer' : mark === 'X' ? 'Player 1' : 'Player 2'}</strong><small>{mark === 'X' ? 'Crosses' : 'Noughts'}</small></div>
+        {state.status === 'playing' && state.currentPlayer === mark ? <><span className="noughts-player-active" aria-hidden="true">◀</span><span className="sr-only">To play.</span></> : null}
+      </div>)}
+    </div>
     <div className="noughts-playing-area">
-    <p className="noughts-turn" aria-live="polite" aria-atomic="true"><span aria-hidden="true" className={`noughts-turn-mark ${state.currentPlayer === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'}`}>{state.currentPlayer === 'X' ? '×' : '○'}</span>{computerPending ? 'Computer is choosing a square.' : announcement}</p>
+    <p className="noughts-turn" aria-live="polite" aria-atomic="true"><span aria-hidden="true" className={`noughts-turn-mark ${state.currentPlayer === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'}`}><MarkDrawing mark={state.currentPlayer} /></span>{computerPending ? 'Computer is choosing a square.' : announcement}</p>
     <div className={`noughts-board ${settings.gamePieceScale === 'large' || settings.simpleMode ? 'noughts-board--large' : ''}`} role="group" aria-label="Noughts and Crosses board">
       {state.board.map((mark, index) => {
         const row = Math.floor(index / 3) + 1
@@ -147,8 +161,8 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
         return <button
           key={index}
           type="button"
-          className={`noughts-cell ${winning ? 'noughts-cell--winning' : ''}`}
-          aria-label={`Row ${row}, column ${column}, ${label}${winning ? ', winning line' : ''}`}
+          className={`noughts-cell ${winning ? 'noughts-cell--winning' : ''} ${lastMove === index ? 'noughts-cell--last' : ''}`}
+          aria-label={`Row ${row}, column ${column}, ${label}${winning ? ', winning line' : ''}${lastMove === index ? ', last move' : ''}`}
           aria-disabled={mark !== null || state.status !== 'playing' || computerPending || mode === 'computer' && state.currentPlayer === 'O'}
           onKeyDown={(event) => {
             const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[event.key]
@@ -160,7 +174,7 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
           }}
           onClick={() => play(index)}
         >
-          {mark ? <span aria-hidden="true" className={mark === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'}><span className="sr-only">{mark === 'X' ? '×' : '○'}</span><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round">{mark === 'X' ? <path d="m20 20 40 40m0-40L20 60" /> : <circle cx="40" cy="40" r="24" />}</svg></span> : null}
+          {mark ? <span aria-hidden="true" className={mark === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'}><span className="sr-only">{mark === 'X' ? '×' : '○'}</span><MarkDrawing mark={mark} /></span> : state.status === 'playing' && !computerPending ? <span className={`noughts-ghost ${state.currentPlayer === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'}`} aria-hidden="true"><MarkDrawing mark={state.currentPlayer} /></span> : null}
         </button>
       })}
     </div>
@@ -173,6 +187,10 @@ export const NoughtsCrossesScreen = ({ settings, onBack }: Props) => {
 
     {showRules ? <GameHelpExtras>{!settings.simpleMode ? <><p>{statistics ? `${statistics.gamesStarted} rounds played · ${statistics.gamesCompleted} completed.` : 'Statistics are stored on this device.'}</p><p>{statistics ? `Crosses wins: ${statistics.completionBreakdown['crosses-win'] ?? 0} · Noughts wins: ${statistics.completionBreakdown['noughts-win'] ?? 0} · Player wins: ${statistics.completionBreakdown['player-win'] ?? 0} · Computer wins: ${statistics.completionBreakdown['computer-win'] ?? 0} · Draws: ${statistics.completionBreakdown.draw ?? 0}.` : null}</p></> : null}</GameHelpExtras> : null}
     {state.status !== 'playing' ? <GameDialog completion title={completeMessage}>
+      <div className="noughts-round-recap" role="img" aria-label={`Final board. ${state.board.map((mark,index)=>`Row ${Math.floor(index/3)+1}, column ${index%3+1}, ${mark ? markName(mark) : 'empty'}`).join('. ')}`}>
+        {state.board.map((mark,index)=><span key={index} aria-hidden="true" className={`${state.winningLine?.includes(index) ? 'is-winning' : ''} ${mark === 'X' ? 'noughts-mark--cross' : 'noughts-mark--nought'}`}>{mark ? <MarkDrawing mark={mark} /> : null}</span>)}
+      </div>
+      <p className="noughts-result-note">{state.status === 'draw' ? 'Every square filled. Ready for a rematch?' : 'Three in a row.'}</p>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={startAgain} className="zen-game-button zen-game-button--primary">Play Again</button><button type="button" onClick={onBack} className="zen-game-button">Back to Games</button></div>
     </GameDialog> : null}
   </div>

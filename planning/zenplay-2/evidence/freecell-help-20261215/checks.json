@@ -1,0 +1,172 @@
+{
+  "at": "2026-12-15T05:00:09.102Z",
+  "checks": [
+    "Three illustrated steps; full keyboard/rules disclosure; modal focus, Escape and Close Help restore invoking control; exact saved hand preserved",
+    "Other games retain their existing Help content",
+    "Actual production service worker: offline reload, illustrated Help opens and the exact saved hand survives"
+  ],
+  "layouts": [
+    {
+      "theme": "light",
+      "requestedWidth": 320,
+      "height": 700,
+      "scale": 1,
+      "baselinePage": 320,
+      "x": 12,
+      "right": 308,
+      "scroll": 294,
+      "client": 294,
+      "page": 320,
+      "width": 320,
+      "art": [
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "requestedWidth": 390,
+      "height": 844,
+      "scale": 1,
+      "baselinePage": 390,
+      "x": 12,
+      "right": 378,
+      "scroll": 364,
+      "client": 364,
+      "page": 390,
+      "width": 390,
+      "art": [
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "requestedWidth": 1280,
+      "height": 900,
+      "scale": 1,
+      "baselinePage": 1280,
+      "x": 336,
+      "right": 944,
+      "scroll": 591,
+      "client": 591,
+      "page": 1280,
+      "width": 1280,
+      "art": [
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "requestedWidth": 390,
+      "height": 844,
+      "scale": 1,
+      "baselinePage": 390,
+      "x": 12,
+      "right": 378,
+      "scroll": 364,
+      "client": 364,
+      "page": 390,
+      "width": 390,
+      "art": [
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "requestedWidth": 1280,
+      "height": 900,
+      "scale": 1,
+      "baselinePage": 1280,
+      "x": 336,
+      "right": 944,
+      "scroll": 591,
+      "client": 591,
+      "page": 1280,
+      "width": 1280,
+      "art": [
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "requestedWidth": 320,
+      "height": 1000,
+      "scale": 4,
+      "baselinePage": 320,
+      "x": 12,
+      "right": 308,
+      "scroll": 294,
+      "client": 294,
+      "page": 320,
+      "width": 320,
+      "art": [
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        },
+        {
+          "w": 120,
+          "h": 90
+        }
+      ]
+    }
+  ]
+}

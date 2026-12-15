@@ -17,6 +17,9 @@ import { RoomScene } from '../components/RoomScene'
 import { RoomIcon } from '../components/RoomIcon'
 import { BrandLogo } from '../components/BrandLogo'
 import { UtilityNavigation, SiteMenuLinks } from '../components/UtilityNavigation'
+import { SolitaireHelp } from '../components/help/SolitaireHelp'
+import { FreeCellHelp } from '../components/help/FreeCellHelp'
+import { SudokuHelp } from '../components/help/SudokuHelp'
 
 const homeGameOrder: readonly GameId[] = ['solitaire', 'freecell', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
 
@@ -130,10 +133,12 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onNavigate, onP
   const content = gameContent[gameId]
   const game = gameCatalogue.find(entry => entry.id === gameId)!
   return <GameShell title={content.heading} onBack={onBack} onPreferences={onPreferences} backLabel={backLabel} backHref={backHref} help={<>
+      {gameId === 'solitaire' ? <SolitaireHelp /> : gameId === 'freecell' ? <FreeCellHelp /> : gameId === 'sudoku' ? <SudokuHelp /> : <>
       <h2 id="game-rules-title" className="text-xl font-semibold">How to play {content.heading}</h2>
       <p>{content.introduction}</p>
       {content.rules.map(({ heading, text }) => <section key={heading}><h3 className="font-bold">{heading}</h3><p>{text}</p></section>)}
       <section><h3 className="font-bold">Tips</h3><p>{gameTips[gameId]}</p></section>
+      </>}
       <p><a href={guidePath(gameId)} className="underline">Illustrated {content.heading} guide &amp; strategy →</a></p>
       {journey ? <p>This weekly journey attempt is saved separately from the Daily Table and ordinary games. Return to its journey to resume. Every stop and past journey stays available; replay keeps the same puzzle. Editions use UTC. Play offline after ZenPlay is ready for offline use.</p> : daily ? <p>This Daily Table attempt is saved separately on this device. Return to its dated table to resume. Replay keeps the same puzzle; ordinary saved games stay untouched. Dates use UTC. Play offline after ZenPlay is ready for offline use.</p> : game.supportsContinue && gameId !== 'solitaire' ? <p>Your unfinished game is saved on this device when browser storage is available. Choose Continue {game.name} in the library to resume. Play offline after ZenPlay is ready for offline use.</p> : null}
       {daily ? null : installationHelp ?? <InstallHelp identity={game.identity} />}

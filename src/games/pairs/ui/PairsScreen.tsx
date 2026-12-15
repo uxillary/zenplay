@@ -19,6 +19,7 @@ import { PAIR_FACES, PAIRS_PER_BOARD_SIZE, type PairFaceId, type PairsBoardSize,
 import { loadPairsSave } from '../save'
 import { PairFaceIcon } from './PairFaceIcon'
 import { describePairsCard } from './cardAccessibility'
+import './pairs-polish.css'
 
 type Props = { challenge?: ChallengePort<PairsState>;
   settings: AppSettings
@@ -133,8 +134,6 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
     if (hintTimer.current !== null) window.clearTimeout(hintTimer.current)
     mismatchTimer.current = null
     hintTimer.current = null
-    mismatchTimer.current = null
-    hintTimer.current = null
     setMismatchPending(false)
     setHintCardId(null)
     mismatchLocked.current = false
@@ -171,9 +170,11 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
     boardStateRef.current = result.state
     dispatch({ type: 'replace', state: result.state })
     if (result.result === 'first') {
-      setMessage('Card revealed. Choose another card.')
+      const card = result.state.cards.find(item => item.id === cardId)!
+      setMessage(`${faceLabel(card.pairId)} revealed. Choose one more card.`)
     } else if (result.result === 'match') {
-      setMessage('Match.')
+      const card = result.state.cards.find(item => item.id === cardId)!
+      setMessage(`${faceLabel(card.pairId)} pair found.`)
       if (isPairsComplete(result.state)) setShowCompletion(true)
     } else {
       mismatchLocked.current = true
@@ -207,6 +208,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
       setHintCardId(null)
       activeHint.current = null
       hintTimer.current = null
+      setMessage('Hint finished. Choose a card to continue.')
     }, 3000)
   }
 
@@ -227,7 +229,9 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
           <p className="text-lg font-semibold">{boardSizeLabel[state.boardSize]} · {PAIRS_PER_BOARD_SIZE[state.boardSize]} pairs</p>
           <p className="text-base">{state.matchedPairIds.length} of {PAIRS_PER_BOARD_SIZE[state.boardSize]} pairs found</p>
         </div>
-        <div className="pairs-progress" aria-hidden="true"><span style={{ width: `${state.matchedPairIds.length / PAIRS_PER_BOARD_SIZE[state.boardSize] * 100}%` }} /></div>
+        <div className="pairs-collection" role="img" aria-label={`${state.matchedPairIds.length} of ${PAIRS_PER_BOARD_SIZE[state.boardSize]} pairs found`}>
+          {Array.from({length:PAIRS_PER_BOARD_SIZE[state.boardSize]},(_,index) => <span key={index} className={`pairs-collection__slot ${state.matchedPairIds[index] ? 'is-filled' : ''}`} aria-hidden="true">{state.matchedPairIds[index] ? <PairFaceIcon face={state.matchedPairIds[index]} /> : <span>◇</span>}</span>)}
+        </div>
         <div
           role="group"
           aria-label={`${boardSizeLabel[state.boardSize]} Pairs cards`}
@@ -243,6 +247,8 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
               revealed ? 'pairs-card--face-up' : 'pairs-card--hidden',
               matched ? 'pairs-card--matched' : '',
               hinted ? 'pairs-card--hinted' : '',
+              !matched && state.revealedCardIds.includes(card.id) ? 'pairs-card--selected' : '',
+              mismatchPending && state.revealedCardIds.includes(card.id) ? 'pairs-card--mismatch' : '',
             ].filter(Boolean).join(' ')
             const description = describePairsCard(index, card, revealed, matched, hinted)
             return (
@@ -252,17 +258,18 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
                 aria-label={description}
                 aria-disabled={matched || mismatchPending || Boolean(hintCardId)}
                 aria-pressed={revealed}
+                data-face={revealed ? card.pairId : undefined}
                 className={classes}
                 onClick={() => onReveal(card.id)}
               >
-                {revealed ? <PairFaceIcon face={card.pairId} /> : <span aria-hidden="true" className="pairs-card-back-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M24 5 43 24 24 43 5 24Z" /><path d="m24 13 11 11-11 11-11-11Z" /><circle cx="24" cy="24" r="3" /></svg></span>}
-                {matched ? <span className="pairs-matched-label">Matched</span> : null}
+                {revealed ? <span className="pairs-face-medallion"><PairFaceIcon face={card.pairId} /></span> : <span aria-hidden="true" className="pairs-card-back-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M24 5 43 24 24 43 5 24Z" /><path d="m24 13 11 11-11 11-11-11Z" /><circle cx="24" cy="24" r="3" /></svg></span>}
+                {matched ? <span className="pairs-matched-label" aria-hidden="true">✓</span> : null}
                 {hinted ? <span className="sr-only">Shown by hint</span> : null}
               </button>
             )
           })}
         </div>
-        <p className="min-h-7 text-base" role="status" aria-live="polite" aria-atomic="true">{message}</p>
+        <p className="min-h-7 text-base" role="status" aria-live="polite" aria-atomic="true">{message || 'Turn two cards. Find the same picture to make a pair.'}</p>
       </div>
 
       {showNewGame ? (
@@ -271,10 +278,10 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
           description={challenge ? 'Replay the same cards and board size. Only this attempt is replaced.' : hasProgress ? 'Starting a new game replaces your current progress. Choose a board size, then confirm to continue.' : 'Choose how many pairs to find.'}
           onDismiss={keepCurrentGame}
         >
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Board size">
+          <div className="pairs-size-options" role="group" aria-label="Board size">
             {(challenge ? [state.boardSize] : ['easy', 'standard', 'more'] as const).map((size) => (
               <button key={size} type="button" onClick={() => setSelectedBoardSize(size)} aria-pressed={selectedBoardSize === size} className={`zen-game-button ${selectedBoardSize === size ? 'pairs-size-selected' : ''}`}>
-                {boardSizeLabel[size]} · {PAIRS_PER_BOARD_SIZE[size]} pairs
+                <span className={`pairs-size-preview pairs-size-preview--${size}`} aria-hidden="true">{Array.from({length:PAIRS_PER_BOARD_SIZE[size]*2},(_,index)=><i key={index} />)}</span><span>{boardSizeLabel[size]} · {PAIRS_PER_BOARD_SIZE[size]} pairs</span>
               </button>
             ))}
           </div>

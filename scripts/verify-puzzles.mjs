@@ -7,14 +7,22 @@ import { WORD_SEARCH_PUZZLES } from '../src/games/wordSearch/model/puzzles.ts'
 import { defaultSettings, serializeSettings } from '../src/lib/settings.ts'
 
 const dev = process.env.ZENPLAY_PUZZLES_DEV === '1'
-const server = dev ? await createServer({server:{host:'127.0.0.1',port:0}}) : await preview({preview:{host:'127.0.0.1',port:0}})
+const wordSearchOnly = process.argv.includes('--word-search-only')
+const games = wordSearchOnly ? ['word-search'] : ['sudoku','word-search']
+const server = dev ? await createServer({server:{host:'127.0.0.1',port:0}}) : await preview({build:{outDir:process.env.ZENPLAY_TEST_BUILD_DIR || 'dist'},preview:{host:'127.0.0.1',port:0}})
 if (dev) await server.listen()
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { navigate, viewport, evaluate, waitFor, send, click, clickText } = browser
-const output = new URL('../planning/zenplay-2/evidence/zp05b/', import.meta.url)
+const output = new URL(process.env.ZENPLAY_PUZZLES_EVIDENCE || '../planning/zenplay-2/evidence/zp05b/', import.meta.url)
 await mkdir(output,{recursive:true})
 const checks = [], measurements = [], captures = []
+const capture = async name => {
+  const requested=process.env.ZENPLAY_PUZZLE_CAPTURES
+  if(!requested||requested==='0'||(requested!=='1'&&!requested.split(',').includes(name)))return
+  await evaluate(`(async()=>{await document.fonts.ready;await Promise.allSettled(document.getAnimations().filter(a=>a.effect?.getComputedTiming().endTime!==Infinity).map(a=>a.finished))})()`)
+  const file=`${name}.png`;await browser.screenshot(new URL(file,output));captures.push(file)
+}
 const ready = game => waitFor(`!!document.querySelector('${game === 'sudoku' ? '.sudoku-board' : '.word-search-grid'}')`)
 const preferences = async (game, options = {}) => {
   await evaluate(`localStorage.setItem('zenplay-settings',${JSON.stringify(serializeSettings({...defaultSettings,...options}))})`)
@@ -46,6 +54,7 @@ const trace = async (cells, touch = false, cancel = false) => {
     else await send('Input.dispatchMouseEvent',{type:'mouseMoved',...p,button:'left',buttons:1})
   }
   await waitFor(`!!document.querySelector('.word-search-trail--active')`)
+  await waitFor(`document.querySelector('.word-search-selection')?.getAttribute('aria-label') === 'Selected letters: ' + ${JSON.stringify(cells.map(c=>c.row*8+c.column))}.map(i=>document.querySelector('[data-word-cell="'+i+'"]').textContent.trim()).join(' ')`)
   if (touch) await send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]})
   else await send('Input.dispatchMouseEvent',{type:'mouseReleased',...points.at(-1),button:'left',clickCount:1})
 }
@@ -62,7 +71,7 @@ const geometry = async (game,w,h) => {
 }
 try {
   await navigate(origin)
-  for (const game of ['sudoku','word-search']) {
+  for (const game of games) {
     for (const theme of ['light','dark']) {
       await preferences(game,{theme})
       for (const [w,h] of [[320,740],[390,844],[768,1024],[1280,900],[844,390]]) await geometry(game,w,h)
@@ -83,9 +92,10 @@ try {
     assert.notEqual(await evaluate(`getComputedStyle(document.querySelector('${cell}')).color`),'rgba(0, 0, 0, 0)')
     await send('Emulation.setEmulatedMedia',{features:[]})
   }
-  checks.push('Both themes: 320/390/768/1280 and 844×390 landscape; square boards, safe margins, no page/sheet clipping, ≥44px number keys; enlarged text up to 400%, large pieces, high contrast, reduced motion, forced colours, modal focus return')
+  checks.push(wordSearchOnly ? 'Word Search: both themes at 320/390/768/1280 and landscape; safe square grid, enlarged text/large pieces/contrast/reduced motion/forced colours and modal focus' : 'Both themes: 320/390/768/1280 and 844×390 landscape; square boards, safe margins, no page/sheet clipping, ≥44px number keys; enlarged text up to 400%, large pieces, high contrast, reduced motion, forced colours, modal focus return')
   console.log('PASS puzzle geometry and accessibility')
 
+  if(!wordSearchOnly) {
   await preferences('sudoku')
   await viewport(390,844)
   const before = await stored('sudoku')
@@ -103,10 +113,11 @@ try {
   await clickText('Undo',true)
   await clickText('Hint',true)
   assert.ok(await evaluate(`document.querySelector('.sudoku-hinted-cell').getAttribute('aria-selected')==='true'`))
-  await click('.sudoku-difficulty',true); await clickText('Hard',true); await key('Escape')
+  await click('.sudoku-difficulty',true); await click('button[aria-label="Hard"]',true); await key('Escape')
   assert.equal((await stored('sudoku')).sessionId,before.sessionId)
   checks.push('Sudoku touch entry, reliable remaining counts, Notes/Erase/Undo, Hint selects its cell, difficulty cancel retains session')
   console.log('PASS Sudoku controls')
+  }
 
   await preferences('word-search')
   await viewport(1280,900)
@@ -129,6 +140,29 @@ try {
   const p = WORD_SEARCH_PUZZLES[0]
   await wordSave(p)
   const saved = await stored('word-search')
+  const firstIndex=p.words[0].cells[0].row*8+p.words[0].cells[0].column
+  await click(`[data-word-cell="${firstIndex}"]`,true)
+  assert.equal(await evaluate(`document.querySelector('.word-search-selection').textContent.replace('Selected letters','').trim()`),p.grid.flat()[firstIndex])
+  assert.match(await evaluate(`document.querySelector('.word-search-feedback [role=status]').textContent`),/Choose the last letter/)
+  await click('button[aria-label="Clear selection"]',true)
+  assert.equal(await evaluate(`!!document.querySelector('.word-search-selection')`),false)
+  assert.ok(await evaluate(`document.activeElement.matches('[data-word-cell]')`),'Clear returns keyboard focus to the grid')
+  assert.equal((await stored('word-search')).sessionId,saved.sessionId)
+  await clickText('Hint',true)
+  assert.ok(await evaluate(`!!document.querySelector('.word-search-cell--hint')`))
+  await click('button[aria-label="Dismiss hint"]',true)
+  assert.equal(await evaluate(`!!document.querySelector('.word-search-cell--hint')`),false)
+  await clickText('New Puzzle',true)
+  assert.equal(await evaluate(`document.querySelectorAll('.word-search-theme-choice').length`),6)
+  assert.equal(await evaluate(`document.querySelectorAll('[data-puzzle-id]').length`),12)
+  await capture('word-search-themes')
+  await viewport(320,1000)
+  await evaluate(`document.documentElement.style.setProperty('--zen-ui-scale',4)`)
+  assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('dialog:modal').scrollWidth<=document.querySelector('dialog:modal').clientWidth+1`),'Theme picker reflows at enlarged text')
+  await evaluate(`document.documentElement.style.removeProperty('--zen-ui-scale')`)
+  await viewport(390,844)
+  await clickText('Keep current puzzle',true)
+  assert.equal((await stored('word-search')).sessionId,saved.sessionId)
   await trace(p.words[0].cells,true,true)
   await waitFor(`!document.querySelector('.word-search-trail--active')`)
   assert.equal(await evaluate(`document.querySelectorAll('[data-found-trail],.word-search-trail--active').length`),0)
@@ -201,13 +235,12 @@ try {
     console.log('PASS Word Search offline reload, play and resume')
   }
   if(process.env.ZENPLAY_PUZZLE_CAPTURES) {
-    for(const game of ['sudoku','word-search']) for(const [name,w,h,theme] of [['desktop',1280,900,'light'],['mobile',390,844,'dark']]) {
+    for(const game of games) for(const [name,w,h,theme] of [['desktop',1280,900,'light'],['mobile',390,844,'dark']]) {
       if(process.env.ZENPLAY_PUZZLE_CAPTURES!=='1' && !process.env.ZENPLAY_PUZZLE_CAPTURES.split(',').includes(`${game}-${name}`)) continue
       await preferences(game,{theme})
       if(game==='word-search') await wordSave(p,[p.words[0].word,p.words[1].word])
       await viewport(w,h);await evaluate('window.scrollTo(0,0)')
-      const file=`${game}-${name}.png`
-      await browser.screenshot(new URL(file,output)); captures.push(file)
+      await capture(`${game}-${name}`)
     }
   }
   const errors=browser.events.filter(e=>e.method==='Runtime.exceptionThrown')

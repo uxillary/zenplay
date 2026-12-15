@@ -1,0 +1,2485 @@
+{
+  "capturedAt": "2026-12-15T04:14:06.254Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.55",
+    "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.4"
+  },
+  "checks": [
+    "Both themes at 320/360/390/768/1280 and 844×390; all Pairs sizes; all Flags modes; square boards; ≥44px targets; enlarged text to 400%, large pieces, high contrast, forced colours, handedness and modal focus return",
+    "Flags: all six regions, full Classic/Reverse rounds and Practice with a real missed-answer retry, answer locking, prompt/Next focus, results and replay",
+    "Flags: ten authentic named recap flags, missed Practice answer does not advance learned progress, anonymous Reverse choices and direction-specific instructions",
+    "Actual production service worker: offline reload and real play in all four games, with saves for Pairs/Fifteen"
+  ],
+  "measurements": [
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 607.140625,
+        "bottom": 692.140625
+      },
+      "targets": [
+        {
+          "w": 96,
+          "h": 167.609375,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 167.609375,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 167.609375,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 60.5625,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 60.5625,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 60.5625,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 304,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 360,
+      "h": 800,
+      "scale": 1,
+      "page": 360,
+      "width": 360,
+      "board": {
+        "x": 8,
+        "right": 352,
+        "w": 344,
+        "h": 592.171875,
+        "bottom": 673.171875
+      },
+      "targets": [
+        {
+          "w": 109.328125,
+          "h": 167.609375,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 167.609375,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.34375,
+          "h": 167.609375,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.34375,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.34375,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 344,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 576.5,
+        "bottom": 657.5
+      },
+      "targets": [
+        {
+          "w": 119.328125,
+          "h": 150.71875,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 150.71875,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.34375,
+          "h": 150.71875,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.34375,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.34375,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 374,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 768,
+      "h": 1024,
+      "scale": 1,
+      "page": 753,
+      "width": 768,
+      "board": {
+        "x": 32.5,
+        "right": 720.5,
+        "w": 688,
+        "h": 574.734375,
+        "bottom": 663.734375
+      },
+      "targets": [
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 688,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 288.5,
+        "right": 976.5,
+        "w": 688,
+        "h": 584.015625,
+        "bottom": 673.015625
+      },
+      "targets": [
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 688,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 70.5,
+        "right": 758.5,
+        "w": 688,
+        "h": 577.765625,
+        "bottom": 666.765625
+      },
+      "targets": [
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 688,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 504.5,
+        "bottom": 589.5
+      },
+      "targets": [
+        {
+          "w": 148,
+          "h": 60.96875,
+          "label": "1Saint Lucia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 60.96875,
+          "label": "2North Macedonia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 56,
+          "label": "3North Korea",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 56,
+          "label": "4Paraguay",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 516.625,
+        "bottom": 597.625
+      },
+      "targets": [
+        {
+          "w": 183,
+          "h": 56,
+          "label": "1Saint Lucia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "2North Macedonia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "3North Korea",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "4Paraguay",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 200.5,
+        "right": 1064.5,
+        "w": 864,
+        "h": 513.296875,
+        "bottom": 602.296875
+      },
+      "targets": [
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "1Saint Lucia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "2North Macedonia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "3North Korea",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "4Paraguay",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 24,
+        "right": 805,
+        "w": 781,
+        "h": 329.796875,
+        "bottom": 418.796875
+      },
+      "targets": [
+        {
+          "w": 176.234375,
+          "h": 56,
+          "label": "1Saint Lucia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.25,
+          "h": 56,
+          "label": "2North Macedonia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.234375,
+          "h": 56,
+          "label": "3North Korea",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.25,
+          "h": 56,
+          "label": "4Paraguay",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 527,
+        "bottom": 612
+      },
+      "targets": [
+        {
+          "w": 148,
+          "h": 60.96875,
+          "label": "1Samoa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 60.96875,
+          "label": "2United Arab Emirates",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 56,
+          "label": "3Haiti",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 56,
+          "label": "4Andorra",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 544.09375,
+        "bottom": 625.09375
+      },
+      "targets": [
+        {
+          "w": 183,
+          "h": 60.96875,
+          "label": "1Samoa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 60.96875,
+          "label": "2United Arab Emirates",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "3Haiti",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "4Andorra",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 200.5,
+        "right": 1064.5,
+        "w": 864,
+        "h": 513.296875,
+        "bottom": 602.296875
+      },
+      "targets": [
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "1Samoa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "2United Arab Emirates",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "3Haiti",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "4Andorra",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 24,
+        "right": 805,
+        "w": 781,
+        "h": 329.796875,
+        "bottom": 418.796875
+      },
+      "targets": [
+        {
+          "w": 176.234375,
+          "h": 56,
+          "label": "1Samoa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.25,
+          "h": 56,
+          "label": "2United Arab Emirates",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.234375,
+          "h": 56,
+          "label": "3Haiti",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.25,
+          "h": 56,
+          "label": "4Andorra",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 553.703125,
+        "bottom": 638.703125
+      },
+      "targets": [
+        {
+          "w": 146,
+          "h": 132,
+          "label": "Flag option 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 146,
+          "h": 132,
+          "label": "Flag option 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 146,
+          "h": 132,
+          "label": "Flag option 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 146,
+          "h": 132,
+          "label": "Flag option 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 528.75,
+        "bottom": 609.75
+      },
+      "targets": [
+        {
+          "w": 181,
+          "h": 132,
+          "label": "Flag option 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 181,
+          "h": 132,
+          "label": "Flag option 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 181,
+          "h": 132,
+          "label": "Flag option 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 181,
+          "h": 132,
+          "label": "Flag option 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 200.5,
+        "right": 1064.5,
+        "w": 864,
+        "h": 539.890625,
+        "bottom": 628.890625
+      },
+      "targets": [
+        {
+          "w": 188.28125,
+          "h": 160.046875,
+          "label": "Flag option 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 188.296875,
+          "h": 160.046875,
+          "label": "Flag option 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 188.28125,
+          "h": 160.046875,
+          "label": "Flag option 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 188.296875,
+          "h": 160.046875,
+          "label": "Flag option 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 24,
+        "right": 805,
+        "w": 781,
+        "h": 373.484375,
+        "bottom": 462.484375
+      },
+      "targets": [
+        {
+          "w": 174.234375,
+          "h": 92.84375,
+          "label": "Flag option 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 174.25,
+          "h": 92.84375,
+          "label": "Flag option 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 174.234375,
+          "h": 92.84375,
+          "label": "Flag option 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 174.25,
+          "h": 92.84375,
+          "label": "Flag option 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 607.140625,
+        "bottom": 692.140625
+      },
+      "targets": [
+        {
+          "w": 96,
+          "h": 167.609375,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 167.609375,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 167.609375,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 60.5625,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 60.5625,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 60.5625,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 96,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 304,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 360,
+      "h": 800,
+      "scale": 1,
+      "page": 360,
+      "width": 360,
+      "board": {
+        "x": 8,
+        "right": 352,
+        "w": 344,
+        "h": 592.171875,
+        "bottom": 673.171875
+      },
+      "targets": [
+        {
+          "w": 109.328125,
+          "h": 167.609375,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 167.609375,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.34375,
+          "h": 167.609375,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.34375,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.328125,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 109.34375,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 344,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 576.5,
+        "bottom": 657.5
+      },
+      "targets": [
+        {
+          "w": 119.328125,
+          "h": 150.71875,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 150.71875,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.34375,
+          "h": 150.71875,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.34375,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.328125,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 119.34375,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 374,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 768,
+      "h": 1024,
+      "scale": 1,
+      "page": 753,
+      "width": 768,
+      "board": {
+        "x": 32.5,
+        "right": 720.5,
+        "w": 688,
+        "h": 574.734375,
+        "bottom": 663.734375
+      },
+      "targets": [
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 688,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 288.5,
+        "right": 976.5,
+        "w": 688,
+        "h": 584.015625,
+        "bottom": 673.015625
+      },
+      "targets": [
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 688,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 70.5,
+        "right": 758.5,
+        "w": 688,
+        "h": 577.765625,
+        "bottom": 666.765625
+      },
+      "targets": [
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 133.828125,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 224,
+          "h": 44,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 688,
+          "h": 44,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 504.5,
+        "bottom": 589.5
+      },
+      "targets": [
+        {
+          "w": 148,
+          "h": 56,
+          "label": "1Nauru",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 56,
+          "label": "2Liberia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 60.96875,
+          "label": "3Rwanda",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 60.96875,
+          "label": "4United Arab Emirates",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 521.59375,
+        "bottom": 602.59375
+      },
+      "targets": [
+        {
+          "w": 183,
+          "h": 56,
+          "label": "1Nauru",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "2Liberia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 60.96875,
+          "label": "3Rwanda",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 60.96875,
+          "label": "4United Arab Emirates",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 200.5,
+        "right": 1064.5,
+        "w": 864,
+        "h": 513.296875,
+        "bottom": 602.296875
+      },
+      "targets": [
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "1Nauru",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "2Liberia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "3Rwanda",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "4United Arab Emirates",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 24,
+        "right": 805,
+        "w": 781,
+        "h": 329.796875,
+        "bottom": 418.796875
+      },
+      "targets": [
+        {
+          "w": 176.234375,
+          "h": 56,
+          "label": "1Nauru",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.25,
+          "h": 56,
+          "label": "2Liberia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.234375,
+          "h": 56,
+          "label": "3Rwanda",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.25,
+          "h": 56,
+          "label": "4United Arab Emirates",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 522.03125,
+        "bottom": 607.03125
+      },
+      "targets": [
+        {
+          "w": 148,
+          "h": 56,
+          "label": "1Comoros",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 56,
+          "label": "2Iran",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 56,
+          "label": "3Switzerland",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 148,
+          "h": 56,
+          "label": "4Djibouti",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 539.125,
+        "bottom": 620.125
+      },
+      "targets": [
+        {
+          "w": 183,
+          "h": 56,
+          "label": "1Comoros",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "2Iran",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "3Switzerland",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 183,
+          "h": 56,
+          "label": "4Djibouti",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 200.5,
+        "right": 1064.5,
+        "w": 864,
+        "h": 513.296875,
+        "bottom": 602.296875
+      },
+      "targets": [
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "1Comoros",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "2Iran",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "3Switzerland",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 388.578125,
+          "h": 56,
+          "label": "4Djibouti",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 24,
+        "right": 805,
+        "w": 781,
+        "h": 329.796875,
+        "bottom": 418.796875
+      },
+      "targets": [
+        {
+          "w": 176.234375,
+          "h": 56,
+          "label": "1Comoros",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.25,
+          "h": 56,
+          "label": "2Iran",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.234375,
+          "h": 56,
+          "label": "3Switzerland",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 176.25,
+          "h": 56,
+          "label": "4Djibouti",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 528.75,
+        "bottom": 613.75
+      },
+      "targets": [
+        {
+          "w": 146,
+          "h": 132,
+          "label": "Flag option 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 146,
+          "h": 132,
+          "label": "Flag option 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 146,
+          "h": 132,
+          "label": "Flag option 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 146,
+          "h": 132,
+          "label": "Flag option 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 528.75,
+        "bottom": 609.75
+      },
+      "targets": [
+        {
+          "w": 181,
+          "h": 132,
+          "label": "Flag option 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 181,
+          "h": 132,
+          "label": "Flag option 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 181,
+          "h": 132,
+          "label": "Flag option 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 181,
+          "h": 132,
+          "label": "Flag option 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 200.5,
+        "right": 1064.5,
+        "w": 864,
+        "h": 539.890625,
+        "bottom": 628.890625
+      },
+      "targets": [
+        {
+          "w": 188.28125,
+          "h": 160.046875,
+          "label": "Flag option 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 188.296875,
+          "h": 160.046875,
+          "label": "Flag option 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 188.28125,
+          "h": 160.046875,
+          "label": "Flag option 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 188.296875,
+          "h": 160.046875,
+          "label": "Flag option 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 24,
+        "right": 805,
+        "w": 781,
+        "h": 373.484375,
+        "bottom": 462.484375
+      },
+      "targets": [
+        {
+          "w": 174.234375,
+          "h": 92.84375,
+          "label": "Flag option 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 174.25,
+          "h": 92.84375,
+          "label": "Flag option 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 174.234375,
+          "h": 92.84375,
+          "label": "Flag option 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 174.25,
+          "h": 92.84375,
+          "label": "Flag option 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 205.234375,
+          "h": 44,
+          "label": "End session and change setup",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 1000,
+      "scale": 4,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 32,
+        "right": 288,
+        "w": 256,
+        "h": 6984.5,
+        "bottom": 8071.8125
+      },
+      "targets": [
+        {
+          "w": 256,
+          "h": 745.53125,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 880.71875,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 745.53125,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 313.96875,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 238.375,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 162.78125,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 162.78125,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 238.375,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 238.375,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 256,
+          "h": 282.34375,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "flags",
+      "w": 320,
+      "h": 1000,
+      "scale": 4,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 10,
+        "right": 310,
+        "w": 300,
+        "h": 5795.03125,
+        "bottom": 6760.15625
+      },
+      "targets": [
+        {
+          "w": 300,
+          "h": 602.34375,
+          "label": "ClassicSee a flag, choose the country.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 745.53125,
+          "label": "PracticeLearn flags and retry missed answers.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 610.34375,
+          "label": "ReverseSee a country, choose the flag.",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 313.96875,
+          "label": "All countries",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 162.78125,
+          "label": "Europe",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 162.78125,
+          "label": "Asia",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 162.78125,
+          "label": "Africa",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 238.375,
+          "label": "Americas",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 162.78125,
+          "label": "Oceania",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 300,
+          "h": 215.15625,
+          "label": "Start game",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -141,14 +141,14 @@ export const gameContent = {
 export const metadataForNavigation = (navigation: AppNavigation): PageMetadata => {
   if (navigation.screen === 'profile' && navigation.showcaseId !== undefined) return { title: 'Player collection — ZenPlay', description: 'An optional player-selected collection showcase. Private account and purchase records are never included.', canonical: null, noindex: true }
   if (navigation.screen === 'home') return publicPages.home
-  if (navigation.screen === 'discover') return { title: 'The Games Library: Rules, Ideas & Strategy — ZenPlay', description: 'Learn eight classic games with illustrated rules, worked examples and practical strategies. Find your next game and make play more comfortable.', canonical: `${canonicalOrigin}/discover/`, noindex: false }
+  if (navigation.screen === 'discover') return { title: 'The Games Library: Rules, Ideas & Strategy — ZenPlay', description: 'Learn nine classic games with illustrated rules, worked examples and practical strategies. Find your next game and make play more comfortable.', canonical: `${canonicalOrigin}/discover/`, noindex: false }
   if (navigation.screen === 'guide' && navigation.gameId && navigation.gameId in gameContent) {
     const content = gameContent[navigation.gameId as GameId]
     const searchName = navigation.gameId === 'fifteen' ? '15 Puzzle' : navigation.gameId === 'pairs' ? 'Pairs (Memory & Concentration)' : navigation.gameId === 'noughts-crosses' ? 'Tic-Tac-Toe (Noughts & Crosses)' : content.heading
     return { title: `How to Play ${searchName}: Rules & Strategy — ZenPlay`, description: `Learn ${content.heading} with clear rules, a worked example, beginner strategies and common mistakes. Go straight from the guide to free play.`, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
   }
   const article = navigation.screen === 'article' && supportingArticles.find(article => article.id === navigation.gameId)
-  if (article) return { title: `${article.id === 'comfortable-play' ? 'Games Without Dragging: Bigger Text & Clear Controls' : article.title} — ZenPlay`, description: article.summary, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
+  if (article) return { title: `${article.id === 'comfortable-play' ? 'Games Without Dragging: Bigger Text & Clear Controls' : article.id === 'choosing-a-game' ? 'Find a Free Puzzle Game: Cards, Words or Logic' : article.title} — ZenPlay`, description: article.summary, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
   const game = gameCatalogue.find((entry) => navigation.screen === 'game' && entry.id === navigation.gameId)
   if (game) return { ...gameContent[game.id], canonical: `${canonicalOrigin}${game.target}`, noindex: false }
   const utility = utilityRoutes.find(({ screen }) => screen === navigation.screen)

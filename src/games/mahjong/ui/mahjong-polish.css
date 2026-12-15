@@ -1,0 +1,19 @@
+/* Mahjong-only control and feedback polish; saved slot geometry is untouched. */
+.mahjong-screen .mahjong-view-controls .zen-game-button { min-height:44px; }
+.mahjong-screen .mahjong-match-count { padding:3px 9px; border:1px solid color-mix(in srgb,var(--mj-muted) 25%,transparent); border-radius:1rem; background:#001b1714; }
+.mahjong-screen .mahjong-feedback { display:flex; flex:none; align-items:center; gap:.65rem; width:min(100%,1024px); min-height:64px; margin-inline:auto; padding:.35rem .6rem; border:1px solid transparent; border-radius:8px; }
+.mahjong-screen .mahjong-feedback[data-kind='hint'],.mahjong-screen .mahjong-feedback[data-kind='selection'] { border-color:color-mix(in srgb,var(--mj-muted) 35%,transparent); background:#001b1726; }
+.mahjong-screen .mahjong-feedback .mahjong-announcement { flex:1; min-width:0; min-height:0; width:auto; max-width:none; margin:0; text-align:left; }
+.mahjong-screen .mahjong-feedback[data-kind='quiet'] .mahjong-announcement { text-align:center; }
+.mahjong-feedback__tiles { display:flex; gap:4px; flex:none; }
+.mahjong-feedback__tile { display:block; position:relative; width:32px; height:42px; padding:2px; border:1px solid #d8c8a0; border-radius:4px; background:linear-gradient(135deg,#fffef7,#f4e7c8); box-shadow:0 2px 0 #85704d; }
+.mahjong-screen .mahjong-feedback__tile .mahjong-face { padding:0; }
+.mahjong-clear { flex:none; min-width:44px; min-height:44px; padding:4px; color:var(--mj-ink); font-size:.75rem; text-decoration:underline; text-underline-offset:3px; }
+.mahjong-clear:focus-visible { outline:3px solid var(--mj-ink); outline-offset:1px; border-radius:4px; }
+.mahjong-screen .mahjong-feedback__tile .mahjong-face__art { width:100%; height:100%; }
+.mahjong-screen .mahjong-no-moves { width:min(100%,48rem); margin:.25rem auto; padding:.85rem; border:1px solid var(--mj-muted); border-radius:8px; background:var(--mj-felt); color:var(--mj-ink); }
+.mahjong-screen .zen-dialog .zen-game-button { background:var(--zp-panel); color:var(--zp-text); border-color:var(--zp-border); }
+.mahjong-screen .zen-dialog .zen-game-button:hover { background:var(--zp-green-soft); }
+.high-contrast .mahjong-feedback__tile { background:#fff; border:2px solid #000; box-shadow:none; }
+@media(max-width:600px) { .mahjong-screen .mahjong-feedback { gap:.5rem; padding-inline:.3rem; }.mahjong-screen .mahjong-feedback .mahjong-announcement { font-size:.75rem; }.mahjong-screen .mahjong-match-count { font-size:.6875rem; } }
+@media(forced-colors:active) { .mahjong-screen .mahjong-feedback[data-kind='hint'],.mahjong-screen .mahjong-feedback[data-kind='selection'] { background:Canvas; border-color:CanvasText; }.mahjong-feedback__tile { forced-color-adjust:none; background:#fff; border-color:#000; }.mahjong-clear { color:ButtonText; }.mahjong-screen .mahjong-match-count { background:Canvas; border-color:CanvasText; } }

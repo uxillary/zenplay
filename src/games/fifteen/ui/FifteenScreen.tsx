@@ -13,11 +13,14 @@ import { GameHelpExtras } from '../../../components/GameHelpExtras'
 import { useGameHelp } from '../../../components/gameHelpContext'
 import { GameToolbar } from '../../../components/GameToolbar'
 import { GameIcon } from '../../../components/GameIcon'
-import { createShuffledFifteenState, isFifteenSolved, moveFifteenTile } from '../model/engine'
+import { canMoveFifteenTile, createShuffledFifteenState, createSolvedFifteenState, isFifteenSolved, moveFifteenTile } from '../model/engine'
 import { restoreFifteenState, serializeFifteenState } from '../model/persistence'
 import type { FifteenState } from '../model/types'
 import { loadFifteenSave } from '../save'
 import { formatFifteenStartedCount } from './statisticsCopy'
+import './fifteen-polish.css'
+
+const goalTiles = createSolvedFifteenState().tiles
 
 type Props = { challenge?: ChallengePort<FifteenState>; settings: AppSettings; onBack: () => void; onSaveAvailabilityChange: (hasSave: boolean) => void; onSaveFailure: () => void; onSaveRecovery: () => void }
 
@@ -148,7 +151,10 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
     if (solved) {
       setAnnouncement('Puzzle solved. You did it.')
       setShowCompletion(true)
-    } else setAnnouncement(settings.calmStats ? 'Tile moved.' : `Move ${next.moves}.`)
+    } else {
+      const destination = state.tiles.indexOf(null)
+      setAnnouncement(`Tile ${movedTile} moved to row ${Math.floor(destination / 4) + 1}, column ${destination % 4 + 1}.`)
+    }
   }
 
   const requestNewPuzzle = () => {
@@ -157,6 +163,7 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
   }
 
   const piecesLarge = settings.gamePieceScale === 'large' || settings.simpleMode
+  const emptyIndex = state.tiles.indexOf(null)
   return <div className="fifteen-screen space-y-3">
     <GameToolbar>
       <button type="button" onClick={requestNewPuzzle} className="zen-game-button"><GameIcon name="new" />{challenge ? 'Replay challenge' : 'New Puzzle'}</button>
@@ -177,8 +184,8 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
         const row = Math.floor(index / 4) + 1
         const column = index % 4 + 1
         const empty = tile === null
-        const emptyIndex = state.tiles.indexOf(null)
-        const movable = !empty && (Math.abs(index - emptyIndex) === 4 || Math.floor(index / 4) === Math.floor(emptyIndex / 4) && Math.abs(index - emptyIndex) === 1)
+        const movable = canMoveFifteenTile(state, index)
+        const slideDirection = emptyIndex - index === 1 ? 'right' : emptyIndex - index === -1 ? 'left' : emptyIndex - index === 4 ? 'down' : 'up'
         return <button
           key={tile ?? 'empty'}
           type="button"
@@ -186,14 +193,21 @@ export const FifteenScreen = ({ settings, onBack, onSaveAvailabilityChange, onSa
           data-tile={tile ?? ''}
           data-position={index}
           data-movable={movable && !complete}
+          data-slide-direction={movable && !complete ? slideDirection : undefined}
           aria-description={movable && !complete ? 'Can slide into the empty space.' : undefined}
           aria-label={empty ? `Empty space, row ${row}, column ${column}` : `Tile ${tile}, row ${row}, column ${column}`}
           aria-disabled={empty || !ready || complete}
           onClick={() => moveTile(index)}
-        >{tile ?? <span aria-hidden="true">·</span>}</button>
+        >{empty ? <svg className="fifteen-empty-mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M11 5H5v6m16-6h6v6M5 21v6h6m16-6v6h-6" /><path d="m16 12 4 4-4 4-4-4Z" /></svg> : <><span>{tile}</span>{movable && !complete ? <svg className="fifteen-move-cue" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-5-5 5 5-5 5" /></svg> : null}</>}</button>
       })}
     </div>
-    <p className="fifteen-instructions">Slide neighbouring tiles. Put 1–15 in order.</p>
+    <div className="fifteen-reference">
+      <p className="fifteen-instructions">Highlighted tiles slide into the gap. Put 1–15 in order.</p>
+      <details className="fifteen-goal">
+        <summary><GameIcon name="library" /><span>Goal layout</span><span aria-hidden="true">⌄</span></summary>
+        <div className="fifteen-goal-content"><div className="fifteen-goal-grid" role="img" aria-label="Goal: numbers 1 to 15 in rows from left to right, with the empty space at bottom right.">{goalTiles.map((tile,index)=><span key={index} className={tile === null ? 'is-empty' : ''} aria-hidden="true">{tile}</span>)}</div><p>Read left to right, top to bottom.<br />Leave the gap in the last square.</p></div>
+      </details>
+    </div>
 
     {showNewPuzzle ? <GameDialog title="Start a new puzzle?" description="Starting a new puzzle replaces your unfinished arrangement." onDismiss={() => setShowNewPuzzle(false)}>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={startNewPuzzle} className="zen-game-button zen-game-button--primary">{challenge ? 'Replay challenge' : 'New Puzzle'}</button><button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">Keep Current Puzzle</button></div>

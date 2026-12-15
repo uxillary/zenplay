@@ -1,0 +1,24 @@
+/* Sudoku-only polish. Preserve the accepted board geometry and shared puzzles. */
+.sudoku-screen .sudoku-sheet { border-radius:9px; }
+.sudoku-screen .sudoku-selection { min-height:1.25rem; }
+.sudoku-screen .sudoku-selection>span { display:inline-flex; align-items:center; gap:.3rem; }
+.sudoku-selection .zen-control-icon { width:.9rem; height:.9rem; }
+.sudoku-screen[data-entry-mode='notes'] .sudoku-selection>span { padding:.25rem .5rem; border-radius:1rem; color:var(--puzzle-ink); background:var(--sdk-related); }
+.sudoku-screen[data-entry-mode='notes'] .sudoku-number-button { border-style:dashed; }
+.sudoku-screen .sudoku-number-pad .sudoku-number-current { background:var(--sdk-selected); border-color:var(--sdk-selection); box-shadow:inset 0 0 0 1px var(--sdk-selection),0 2px 0 var(--puzzle-rule); }
+.sudoku-screen .sudoku-options { display:flex; align-items:center; justify-content:space-between; gap:.25rem .75rem; flex-wrap:wrap; }
+.sudoku-count-guide { max-width:13rem; color:var(--puzzle-muted); font-size:.625rem; line-height:1.5; }
+.sudoku-screen .sudoku-feedback { border-left:2px solid var(--puzzle-rule); padding-left:.65rem; }
+.sudoku-difficulty-choices { display:grid; gap:.65rem; }
+.zen-dialog .sudoku-difficulty-choice { display:flex; align-items:center; justify-content:flex-start; gap:.9rem; width:100%; padding:.9rem; text-align:left; }
+.sudoku-difficulty-choice>span:nth-child(2) { display:grid; gap:.25rem; flex:1; min-width:0; }
+.sudoku-difficulty-choice strong { font:600 1.15rem var(--zp-font-display); }
+.sudoku-difficulty-choice small { font-size:.8rem; font-weight:400; line-height:1.45; color:var(--zp-muted); }
+.sudoku-choice-art { flex:none; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; width:2.6rem; height:2.6rem; padding:5px; border:1px solid var(--zp-border); border-radius:5px; background:var(--zp-panel-alt); }
+.sudoku-choice-art i { background:var(--zp-brand-accent); opacity:.7; border-radius:1px; }
+.sudoku-choice-art i:nth-child(2),.sudoku-choice-art i:nth-child(6),.sudoku-choice-art i:nth-child(7),.sudoku-choice-art--medium i:nth-child(3),.sudoku-choice-art--hard i:nth-child(3),.sudoku-choice-art--hard i:nth-child(5),.sudoku-choice-art--hard i:nth-child(9) { opacity:.1; }
+.sudoku-choice-check { flex:none; color:var(--zp-brand-accent); font-size:1.25rem; }
+.zen-dialog .sudoku-difficulty-choice[aria-pressed='true'] { border-color:var(--zp-brand-accent); box-shadow:inset 0 0 0 1px var(--zp-brand-accent); background:var(--zp-green-soft); text-decoration:none; }
+.sudoku-choice-note { color:var(--zp-muted); font-size:.8rem; }
+@media(min-width:800px) { .sudoku-screen .sudoku-count-guide { max-width:7rem; text-align:right; } }
+@media(forced-colors:active) { .sudoku-screen .sudoku-number-pad .sudoku-number-current { outline:2px solid Highlight; outline-offset:-3px; }.sudoku-choice-art i { background:CanvasText; }.sudoku-choice-check { color:CanvasText; }.zen-dialog .sudoku-difficulty-choice[aria-pressed='true'] { outline:2px solid Highlight; outline-offset:-3px; } }

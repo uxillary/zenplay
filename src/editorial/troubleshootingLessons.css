@@ -1,0 +1,11 @@
+.zp-editorial .zp-fifteen-check { margin: 1.4rem 0; padding: 1rem; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; background: var(--zp-brand-panel); }
+.zp-editorial .zp-fifteen-check label { display: block; font-weight: 700; }
+.zp-editorial .zp-fifteen-check textarea { display: block; box-sizing: border-box; width: 100%; min-height: 7rem; padding: .6rem; resize: vertical; color: inherit; background: var(--zp-brand-panel); border: 1px solid currentColor; border-radius: .4rem; font: inherit; }
+.zp-editorial .zp-fifteen-check .zp-teaching-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 22rem; margin: 1rem auto; }
+.zp-editorial .zp-fifteen-check-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.zp-editorial .zp-fifteen-check-actions button { min-height: 44px; white-space: normal; }
+.zp-editorial .zp-flag-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.zp-editorial .zp-flag-comparison figure { min-width: 0; margin: 0; }
+.zp-editorial .zp-flag-comparison img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.zp-editorial .zp-flag-comparison figcaption { margin-top: .5rem; font-weight: 700; }
+@media (max-width: 400px) { .zp-editorial .zp-flag-comparison { gap: .5rem; } }

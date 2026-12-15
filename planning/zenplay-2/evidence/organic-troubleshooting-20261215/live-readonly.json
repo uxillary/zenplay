@@ -1,0 +1,68 @@
+[
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "urls": [
+      "https://playadfree.games/",
+      "https://playadfree.games/games/solitaire/",
+      "https://playadfree.games/games/freecell/",
+      "https://playadfree.games/games/sudoku/",
+      "https://playadfree.games/games/pairs/",
+      "https://playadfree.games/games/word-search/",
+      "https://playadfree.games/games/noughts-crosses/",
+      "https://playadfree.games/games/fifteen/",
+      "https://playadfree.games/games/mahjong/",
+      "https://playadfree.games/games/flags/",
+      "https://playadfree.games/discover/",
+      "https://playadfree.games/guides/solitaire/",
+      "https://playadfree.games/guides/freecell/",
+      "https://playadfree.games/guides/sudoku/",
+      "https://playadfree.games/guides/pairs/",
+      "https://playadfree.games/guides/word-search/",
+      "https://playadfree.games/guides/noughts-crosses/",
+      "https://playadfree.games/guides/fifteen/",
+      "https://playadfree.games/guides/mahjong/",
+      "https://playadfree.games/guides/flags/",
+      "https://playadfree.games/discover/sudoku-first-move/",
+      "https://playadfree.games/discover/choosing-a-game/",
+      "https://playadfree.games/discover/comfortable-play/",
+      "https://playadfree.games/discover/offline-games-no-ads/",
+      "https://playadfree.games/discover/install-games-phone-computer/",
+      "https://playadfree.games/discover/solitaire-draw-1-vs-draw-3/",
+      "https://playadfree.games/discover/solitaire-no-more-moves/",
+      "https://playadfree.games/discover/mahjong-free-tiles/",
+      "https://playadfree.games/discover/sudoku-notes-and-candidates/",
+      "https://playadfree.games/discover/word-search-tips/",
+      "https://playadfree.games/discover/fifteen-puzzle-last-two-tiles/",
+      "https://playadfree.games/discover/tic-tac-toe-strategy/",
+      "https://playadfree.games/discover/learn-country-flags/",
+      "https://playadfree.games/discover/daily-puzzle-games/",
+      "https://playadfree.games/discover/freecell-moving-stacks/",
+      "https://playadfree.games/discover/freecell-vs-solitaire/",
+      "https://playadfree.games/discover/pairs-memory-game-strategy/",
+      "https://playadfree.games/discover/solitaire-rules-cheat-sheet/",
+      "https://playadfree.games/discover/mahjong-vs-mahjong-solitaire/"
+    ]
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "robots": "User-agent: *\nAllow: /\n\nSitemap: https://playadfree.games/sitemap.xml\n"
+  },
+  {
+    "path": "/discover/",
+    "status": 200,
+    "canonical": "https://playadfree.games/discover/",
+    "title": "The Games Library: Rules, Ideas &amp; Strategy — ZenPlay"
+  },
+  {
+    "path": "/discover/sudoku-mistakes-no-duplicates/",
+    "status": 404,
+    "title": "Page not found — ZenPlay"
+  },
+  {
+    "path": "/discover/similar-country-flags/",
+    "status": 404,
+    "title": "Page not found — ZenPlay"
+  }
+]

@@ -6,7 +6,8 @@ import { gzipSync } from 'node:zlib'
 import { preview } from 'vite'
 import { editorialCases, gameCases, pageCases, utilityCases } from './seoCases.mjs'
 
-const read = (name) => readFile(new URL(`../dist/${name}`, import.meta.url), 'utf8')
+const buildDirectory = new URL(`../${process.env.ZENPLAY_TEST_BUILD_DIR || 'dist'}/`, import.meta.url)
+const read = (name) => readFile(new URL(name, buildDirectory), 'utf8')
 const sw = await read('sw.js')
 const entries = [...sw.matchAll(/\{url:"([^"]+)",revision:(?:"([^"]+)"|null)\}/g)].map(([, url, revision]) => ({ url, revision }))
 assert.ok(entries.length > 200, 'All existing game assets should remain precached')
@@ -45,7 +46,21 @@ for (const name of documentNames) {
       assert.equal(game.url, `https://playadfree.games${path}`)
       assert.equal(game.isAccessibleForFree, true)
       assert.ok(html.includes('aria-label="Related games"'))
-      const help = html.match(/<details\b[^>]*>([\s\S]*?)<\/details>/)
+      // Help can contain native disclosures of its own; find its matching close.
+      const opening = /<details\b[^>]*class="zen-game-help"[^>]*>/.exec(html)
+      let help
+      if (opening) {
+        const tags = /<\/?details\b[^>]*>/g
+        tags.lastIndex = opening.index + opening[0].length
+        let depth = 1
+        for (let tag = tags.exec(html); tag; tag = tags.exec(html)) {
+          depth += tag[0].startsWith('</') ? -1 : 1
+          if (depth === 0) {
+            help = [html.slice(opening.index, tags.lastIndex), html.slice(opening.index + opening[0].length, tag.index)]
+            break
+          }
+        }
+      }
       assert.ok(help && !/\bopen\b/.test(help[0].slice(0, help[0].indexOf('>'))), `Native closed Help: ${path}`)
       assert.match(help[1], /aria-label="Related games"/)
       assert.doesNotMatch(html.replace(help[0], ''), /game-rules-title|Related games|how-to-play/)
@@ -61,7 +76,7 @@ for (const name of documentNames) {
 
 }
 assert.doesNotMatch(sw, /NavigationRoute|createHandlerBoundToURL/)
-const files = await readdir(new URL('../dist/', import.meta.url))
+const files = await readdir(buildDirectory)
 const xml = await read('sitemap.xml')
 assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), ['https://playadfree.games/', ...gameCases.map(game => `https://playadfree.games${game.path}`), ...editorialCases.map(page => `https://playadfree.games${page.path}`)])
 assert.equal(new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).size, 1 + gameCases.length + editorialCases.length)
@@ -77,13 +92,13 @@ assert.ok(!files.includes('render.js'), 'The static renderer must not be deploye
 for (const file of ['license.xml', 'editorial-text.candidate.json', 'verification.template.json']) assert.ok(!files.includes(file), `Inactive licensing material must stay outside deployment: ${file}`)
 const manifest = JSON.parse(await read('manifest.webmanifest'))
 assert.deepEqual([manifest.id, manifest.scope, manifest.start_url], ['/', '/', '/'])
-const assets = await readdir(new URL('../dist/assets/', import.meta.url))
+const assets = await readdir(new URL('assets/', buildDirectory))
 for (const game of ['Solitaire', 'Sudoku', 'Pairs', 'WordSearch', 'NoughtsCrosses', 'Fifteen', 'Mahjong', 'Flags']) {
   const chunk = assets.find((name) => name.startsWith(`${game}Screen-`) && name.endsWith('.js'))
   assert.ok(chunk && entries.some(({ url }) => url === `assets/${chunk}`), `Lazy/offline game chunk missing: ${game}`)
 }
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, strictPort: true } })
+const server = await preview({ build: { outDir: process.env.ZENPLAY_TEST_BUILD_DIR || 'dist' }, preview: { host: '127.0.0.1', port: 0, strictPort: true } })
 try {
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`
   const bodies = new Set()
@@ -123,10 +138,10 @@ try {
 
 const sizes = []
 for (const file of assets.filter((name) => /^(?:index|App|SolitaireScreen)-.*\.(?:js|css)$/.test(name))) {
-  const data = await readFile(new URL(`../dist/assets/${file}`, import.meta.url))
+  const data = await readFile(new URL(`assets/${file}`, buildDirectory))
   sizes.push({ file, bytes: data.length, gzipBytes: gzipSync(data).length })
 }
 let precacheBytes = 0
-for (const url of new Set(entries.map((entry) => entry.url))) precacheBytes += (await stat(new URL(`../dist/${url}`, import.meta.url))).size
+for (const url of new Set(entries.map((entry) => entry.url))) precacheBytes += (await stat(new URL(url, buildDirectory))).size
 console.log(JSON.stringify({ finalHtmlBytes: Object.fromEntries(await Promise.all(documentNames.map(async name => [name, Buffer.byteLength(await read(name))]))), precacheEntries: entries.length, uniquePrecacheBytes: precacheBytes, assets: sizes }, null, 2))
 console.log('PASS final HTML precache revisions, root PWA identity and existing lazy game assets; Cloudflare not tested')

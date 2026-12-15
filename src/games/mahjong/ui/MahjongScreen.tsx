@@ -15,12 +15,13 @@ import type { MahjongState, MahjongTile } from '../model/types'
 import { loadMahjongSave } from '../save'
 import { MahjongTileFace } from './MahjongTileFace'
 import { getMahjongAccessibleName } from './mahjongFaceData'
-import { getMahjongPairCountLabel } from './mahjongStatus'
+import { getMahjongAvailableMatchLabel, getMahjongHintMessage, getMahjongPairCountLabel, getMahjongSelectionMessage } from './mahjongStatus'
 import { getMahjongBoardGeometry, getMahjongBoardWidth } from './boardGeometry'
 import { loadMahjongAppearance, mahjongFaceKey, mahjongSurfaces, mahjongTilePacks } from './tilePack'
 import { RewardChoices } from '../../../components/RewardChoices'
 import { useRewards } from '../../../rewards/context'
 import { equippedReward } from '../../../rewards/catalogue'
+import './mahjong-polish.css'
 
 type Props = { settings: AppSettings; onSaveAvailabilityChange: (hasSave: boolean) => void; onSaveFailure: () => void; onSaveRecovery: () => void }
 
@@ -52,7 +53,6 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
   const boardWidth = getMahjongBoardWidth(viewportSize.width, viewportSize.height, geometry.ratio, geometry.columns, enlarged)
   const session = useRef<{ sessionId: string; createdAt: string } | null>(null)
   const queue = useRef<Promise<void>>(Promise.resolve())
-  const hintTimer = useRef<number | null>(null)
   const complete = isMahjongComplete(state)
   useCompletionSound(complete, ready)
   const pairs = getAvailableMahjongPairs(state)
@@ -125,8 +125,6 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     trackGameWrites('mahjong', queue.current)
   }, [onSaveAvailabilityChange, onSaveFailure, ready, state])
 
-  useEffect(() => () => { if (hintTimer.current !== null) window.clearTimeout(hintTimer.current) }, [])
-
   const startNew = () => {
     const nextSession = { sessionId: createSessionId(), createdAt: new Date().toISOString() }
     session.current = nextSession
@@ -149,7 +147,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     }
     setFocusId(tile.id)
     setHinted([])
-    if (!selected) { audio.play('tile-select'); setSelected(tile.id); setAnnouncement(`${getMahjongAccessibleName(tile)} selected. Choose a matching free tile.`); return }
+    if (!selected) { audio.play('tile-select'); setSelected(tile.id); setAnnouncement(getMahjongSelectionMessage(tile, state.tiles)); return }
     if (selected === tile.id) { setSelected(null); setAnnouncement('Selection cleared.'); return }
     const first = state.tiles.find((candidate) => candidate.id === selected)
     if (first && first.matchKey === tile.matchKey) {
@@ -170,21 +168,23 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     } else {
       setFeedback({ kind: 'invalid', ids: [selected, tile.id] })
       setSelected(tile.id)
-      setAnnouncement(`Those tiles do not match. ${getMahjongAccessibleName(tile)} selected. Choose a matching free tile.`)
+      setAnnouncement(`Those tiles do not match. ${getMahjongSelectionMessage(tile, state.tiles)}`)
     }
   }
   const requestHint = () => {
-    if (hintTimer.current !== null) window.clearTimeout(hintTimer.current)
     const result = applyMahjongHint(state)
     const pair = result.pair
-    if (!pair) { setAnnouncement(complete ? 'Every tile has been removed.' : 'No available matches. Undo a pair or start a new game.'); return }
+    if (!pair) { setSelected(null); setHinted([]); setAnnouncement(complete ? 'Every tile has been removed.' : 'No available matches. Undo a pair or start a new game.'); return }
     setState(result.state)
-    setSelected(null); setHinted(pair); setAnnouncement('Hint: two highlighted tiles match.');
+    setSelected(null); setHinted(pair); setAnnouncement(getMahjongHintMessage(pair.map(id => state.tiles.find(tile => tile.id === id)!)))
     setFocusId(pair[0])
     // A repeated hint can target the current focus ID, so its effect will not
     // rerun after the Hint button takes focus. Return to the tile explicitly.
     document.getElementById(`${showFreeTiles ? 'mahjong-free-' : 'mahjong-'}${pair[0]}`)?.focus()
-    hintTimer.current = window.setTimeout(() => { setHinted([]); hintTimer.current = null }, settings.reducedMotion ? 2000 : 3000)
+  }
+  const clearSelection = () => {
+    setSelected(null); setHinted([]); setFeedback({ kind: '', ids: [] })
+    setAnnouncement(hinted.length ? 'Hint dismissed. Select any free tile to continue.' : 'Selection cleared.')
   }
   const undo = () => {
     if (!state.removedPairs.length) return
@@ -194,6 +194,7 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
     setState(next); setSelected(null); setShowWin(false); setFocusId(pair?.[0] ?? null); setAnnouncement('Last pair restored.')
   }
   const onBoardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') { event.preventDefault(); clearSelection(); return }
     if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return
     event.preventDefault()
     const current = state.tiles.find((tile) => tile.id === focusId)
@@ -209,10 +210,11 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
   }
 
   if (!ready) return <p role="status">Loading Mahjong…</p>
+  const previewTiles = (hinted.length ? hinted : selected ? [selected] : []).map(id => state.tiles.find(tile => tile.id === id)).filter((tile): tile is MahjongTile => Boolean(tile && !tile.removed))
   return <div className={`mahjong-screen ${settings.reducedMotion ? 'mahjong-reduced-motion' : ''}`} data-surface={appearance.surface} data-tile-pack={settings.highContrast ? 'contrast' : appearance.pack}>
     <div className="mahjong-board-status" aria-label="Board status">
       <span className="mahjong-board-name">Classic Turtle <span>· {state.tiles.filter(tile => !tile.removed).length} tiles</span></span>
-      <span>{pairs.length} available matches{!settings.calmStats ? ` · ${getMahjongPairCountLabel(state.moves)}` : ''}</span>
+      <span className="mahjong-match-count">{getMahjongAvailableMatchLabel(pairs.length)}{!settings.calmStats ? ` · ${getMahjongPairCountLabel(state.moves)}` : ''}</span>
     </div>
     <div className="mahjong-view-controls" role="group" aria-label="Board view">
       <button type="button" className="zen-game-button" aria-pressed={!showFreeTiles && !enlarged} onClick={() => { setShowFreeTiles(false); setEnlarged(false) }}>Fit board</button>
@@ -266,7 +268,11 @@ export const MahjongScreen = ({ settings, onSaveAvailabilityChange, onSaveFailur
       </div>
       </div>
     </div>
-    <p role="status" aria-live="polite" aria-atomic="true" className="mahjong-announcement">{announcement}</p>
+    <div className="mahjong-feedback" data-kind={hinted.length ? 'hint' : selected ? 'selection' : 'quiet'}>
+      {previewTiles.length ? <div className="mahjong-feedback__tiles" aria-hidden="true">{previewTiles.map(tile => <span key={tile.id} className="mahjong-feedback__tile"><MahjongTileFace tile={tile} labels={false} /></span>)}</div> : null}
+      <p role="status" aria-live="polite" aria-atomic="true" className="mahjong-announcement">{announcement}</p>
+      {selected || hinted.length ? <button type="button" className="mahjong-clear" aria-label={hinted.length ? 'Dismiss hint' : 'Cancel selection'} onClick={clearSelection}>Clear</button> : null}
+    </div>
     {!pairs.length && !complete ? <div className="mahjong-no-moves" role="status"><p>No available matches. You can undo a pair or start a new game.</p><button type="button" onClick={undo} disabled={!state.removedPairs.length} className="zen-game-button">Undo</button><button type="button" onClick={startNew} className="zen-game-button">New Game</button></div> : null}
     {showNew ? <GameDialog title="Start a new Mahjong game?" description="Your current board will be replaced." onDismiss={() => setShowNew(false)}><div className="flex gap-3"><button type="button" className="zen-game-button" onClick={() => setShowNew(false)}>Keep current game</button><button type="button" className="zen-game-button" onClick={startNew}>Start new game</button></div></GameDialog> : null}
     {showWin ? <GameDialog completion title="Board cleared" description={`${state.moves} pairs`}><div className="flex gap-3"><button type="button" className="zen-game-button" onClick={startNew}>New Game</button><button type="button" className="zen-game-button" onClick={() => setShowWin(false)}>Close</button></div></GameDialog> : null}

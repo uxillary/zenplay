@@ -1,0 +1,8 @@
+.zp-editorial .zp-chooser-types { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.zp-editorial .zp-chooser-types button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
+.zp-editorial .zp-chooser-types img { flex: 0 0 28px; border-radius: .35rem; }
+.zp-editorial .zp-chooser-types [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; font-weight: 700; }
+.zp-editorial .zp-chooser-resume { display: flex; align-items: center; gap: .65rem; min-height: 44px; margin: .6rem 0; }
+.zp-editorial .zp-chooser-resume input { width: 20px; height: 20px; flex: 0 0 20px; accent-color: var(--zp-brand-accent); }
+.zp-editorial .zp-chooser-status { margin: .6rem 0; }
+.zp-editorial .zp-chooser-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }

@@ -46,5 +46,9 @@ export const editorialCases = [
   { path: '/discover/pairs-memory-game-strategy/', heading: 'Pairs memory game: how to remember card positions.' },
   { path: '/discover/solitaire-rules-cheat-sheet/', heading: 'Printable Solitaire rules: a Klondike cheat sheet.' },
   { path: '/discover/mahjong-vs-mahjong-solitaire/', heading: 'Mahjong vs Mahjong Solitaire: what is the difference?' },
+  { path: '/discover/sudoku-vs-word-search/', heading: 'Sudoku vs Word Search: which puzzle should you try?' },
+  { path: '/discover/browser-game-saves/', heading: 'Do browser games save progress without an account?' },
+  { path: '/discover/sudoku-mistakes-no-duplicates/', heading: 'Why is my Sudoku number wrong with no duplicates?' },
+  { path: '/discover/similar-country-flags/', heading: 'Similar country flags: how to tell them apart.' },
 ]
 export const pageCases = [{ path: '/', heading: 'Your games room.' }, ...gameCases, ...editorialCases, ...utilityCases]

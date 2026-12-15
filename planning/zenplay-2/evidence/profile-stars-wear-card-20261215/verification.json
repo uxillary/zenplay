@@ -1,0 +1,21 @@
+{
+  "milestone": "profile-stars-wear-card",
+  "checkedAtUtc": "2026-12-15T03:51:47.6219747Z",
+  "browserFocus": "Complete profile regression",
+  "browserScenarioGroups": 53,
+  "solitaireChecks": 8,
+  "screenshots": 2,
+  "pngExports": 4,
+  "wearingCard": "Rose Quartz worn, matching card saved, correct focus return",
+  "keepCurrent": "Aquamarine retained after Emerald unlock with five owned forms",
+  "contextInvalidation": "Offline closes finished preview; reconnect does not reopen it",
+  "visualReview": "Phone wearing moment and desktop card reviewed",
+  "typecheck": "passed",
+  "scopedLint": "passed",
+  "ssrClientPwaBuild": "passed",
+  "buildOutput": "node_modules/.tmp/wear-star-card-production-20261215",
+  "physicalDevices": 0,
+  "realPlayerSessions": 0,
+  "remoteOperations": [],
+  "deployed": false
+}

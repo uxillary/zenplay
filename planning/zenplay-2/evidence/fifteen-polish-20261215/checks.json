@@ -1,0 +1,1825 @@
+{
+  "capturedAt": "2026-12-15T03:47:24.721Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.55",
+    "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.4"
+  },
+  "checks": [
+    "Fifteen: both themes at 320–1280px and landscape; square tray, ≥44px tiles, enlarged text/large pieces, contrast and modal focus return",
+    "Fifteen: illegal-move explanation, arrow/Enter slide and focus follows tile, schema-1 exact reload, new-puzzle cancel, touch victory/statistics, no animation under reduced motion",
+    "Directional legal-slide cues, exact goal-layout reference without save changes, named tile/destination feedback",
+    "Fifteen: production service worker offline reopening and real tile slide/save"
+  ],
+  "measurements": [
+    {
+      "game": "fifteen",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 304,
+        "bottom": 541.390625
+      },
+      "targets": [
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 360,
+      "h": 800,
+      "scale": 1,
+      "page": 360,
+      "width": 360,
+      "board": {
+        "x": 8,
+        "right": 352,
+        "w": 344,
+        "h": 344,
+        "bottom": 533.390625
+      },
+      "targets": [
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 374,
+        "bottom": 559.390625
+      },
+      "targets": [
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 768,
+      "h": 1024,
+      "scale": 1,
+      "page": 753,
+      "width": 768,
+      "board": {
+        "x": 144.5,
+        "right": 608.5,
+        "w": 464,
+        "h": 464,
+        "bottom": 657.390625
+      },
+      "targets": [
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 400.5,
+        "right": 864.5,
+        "w": 464,
+        "h": 464,
+        "bottom": 657.390625
+      },
+      "targets": [
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 437.796875,
+        "right": 712.796875,
+        "w": 275,
+        "h": 275,
+        "bottom": 364
+      },
+      "targets": [
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 320,
+      "h": 700,
+      "scale": 1,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 8,
+        "right": 312,
+        "w": 304,
+        "h": 304,
+        "bottom": 541.390625
+      },
+      "targets": [
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 64.75,
+          "h": 64.75,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 360,
+      "h": 800,
+      "scale": 1,
+      "page": 360,
+      "width": 360,
+      "board": {
+        "x": 8,
+        "right": 352,
+        "w": 344,
+        "h": 344,
+        "bottom": 533.390625
+      },
+      "targets": [
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 74.75,
+          "h": 74.75,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "page": 390,
+      "width": 390,
+      "board": {
+        "x": 8,
+        "right": 382,
+        "w": 374,
+        "h": 374,
+        "bottom": 559.390625
+      },
+      "targets": [
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 82.25,
+          "h": 82.25,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 768,
+      "h": 1024,
+      "scale": 1,
+      "page": 753,
+      "width": 768,
+      "board": {
+        "x": 144.5,
+        "right": 608.5,
+        "w": 464,
+        "h": 464,
+        "bottom": 657.390625
+      },
+      "targets": [
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 1280,
+      "h": 900,
+      "scale": 1,
+      "page": 1265,
+      "width": 1280,
+      "board": {
+        "x": 400.5,
+        "right": 864.5,
+        "w": 464,
+        "h": 464,
+        "bottom": 657.390625
+      },
+      "targets": [
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 98.75,
+          "h": 98.75,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "page": 829,
+      "width": 844,
+      "board": {
+        "x": 437.796875,
+        "right": 712.796875,
+        "w": 275,
+        "h": 275,
+        "bottom": 364
+      },
+      "targets": [
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 51.5,
+          "h": 51.5,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 320,
+      "h": 1000,
+      "scale": 4,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 32,
+        "right": 288,
+        "w": 256,
+        "h": 256,
+        "bottom": 2571.296875
+      },
+      "targets": [
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 55.25,
+          "h": 55.25,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "game": "fifteen",
+      "w": 320,
+      "h": 1000,
+      "scale": 4,
+      "page": 320,
+      "width": 320,
+      "board": {
+        "x": 10,
+        "right": 310,
+        "w": 300,
+        "h": 300,
+        "bottom": 2291.546875
+      },
+      "targets": [
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Empty space, row 1, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 10, row 1, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 8, row 1, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 12, row 1, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 5, row 2, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 2, row 2, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 1, row 2, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 14, row 2, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 11, row 3, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 9, row 3, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 3, row 3, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 6, row 3, column 4",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 15, row 4, column 1",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 4, row 4, column 2",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 13, row 4, column 3",
+          "name": true,
+          "clipped": false
+        },
+        {
+          "w": 66.25,
+          "h": 66.25,
+          "label": "Tile 7, row 4, column 4",
+          "name": true,
+          "clipped": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

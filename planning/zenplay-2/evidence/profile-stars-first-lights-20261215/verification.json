@@ -1,0 +1,27 @@
+{
+  "milestone": "profile-stars-first-lights",
+  "checkedAtUtc": "2026-12-15T03:38:19.8546053Z",
+  "browserFocus": "First five transformations",
+  "browserScenarioGroups": 12,
+  "solitaireChecks": 8,
+  "screenshots": 2,
+  "pngExports": 1,
+  "verifiedSimulatedPurchases": "Amber, Rose Quartz, Peridot, Aquamarine, Emerald",
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "motion": "Finite ripple and reduced-motion checks passed",
+  "visualReview": "Rose Quartz phone and Peridot desktop reviewed",
+  "typecheck": "passed",
+  "scopedLint": "passed",
+  "ssrClientPwaBuild": "passed",
+  "buildOutput": "node_modules/.tmp/first-lights-production-20261215",
+  "fullLaterProfileRegression": "Not repeated in final focused run; remains available with early-only flag unset",
+  "physicalDevices": 0,
+  "realPlayerSessions": 0,
+  "remoteOperations": [],
+  "deployed": false
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-15",
+  "head": "431ce5bbf0461bbd4581ffac5c26b8d84b846b9d",
+  "scope": "SEO/chooser source and acceptance files only; not a production release manifest",
+  "sha256": {
+    "src/editorial/GameChooser.tsx": "ae4b0f29ea6fb510b64b5c0a24af273639ee355f8685d39543306530a868fabd",
+    "src/editorial/gameChooser.css": "467e94d85ddde98617263d9dbd06a7501a19811ad7f3b8c448d492a96a36957e",
+    "src/editorial/choiceAndSaveArticles.ts": "6907e2504c29f408921bc28ca3c15e6fd93d79f38885f4fcf28b0445ba50b228",
+    "src/editorial/searchArticles.ts": "0911c1006ba6d5321fdb8707cfaa576015dbbc4aa4979f46d77864b8e8c16f5c",
+    "src/editorial/SearchArticleBody.tsx": "e6ddb460cb63a46fff8361e3db37a18c84a01a6af25a697993970e1ab44b466c",
+    "src/editorial/catalogue.ts": "ec1195d725bb9dac6d4b45d26a5ed008d6ad497297b03385b003c5c5a1563955",
+    "src/editorial/Editorial.tsx": "2cabe83b631c5247eb8b8a8b61051d34697d362bdb562a04abd2301eb97450fa",
+    "src/seo/publicContent.ts": "2b75df4930c52332218b17f60216e6b5d655b86dd973fde4f6ab7d4baae85ac4",
+    "src/seo/discovery.test.ts": "c91aee752b041c0c56a0ae6a5e69bd872397b129e3abd290ee7f42a8c510f9c1",
+    "scripts/seoCases.mjs": "88dd9ca9ab459cfff70ec7156b057958a410e06d9a7260a84b55c8563ca8c2f6",
+    "scripts/verify-organic-discovery.mjs": "4dcd7d8106a80e67262eea790b25dcd3012b76f1302c7fb9e0d4c0bda551b044",
+    "scripts/verify-zp10.mjs": "327abe77f6535c82bc3bc19b3d19612c573a09821984f219d0d39d76274e05a0"
+  }
+}

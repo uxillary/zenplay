@@ -8,6 +8,7 @@ import { articlePath, guidePath, supportingArticles } from './catalogue'
 import { strategies } from './strategies'
 import { searchArticles } from './searchArticles'
 import { SearchArticleBody } from './SearchArticleBody'
+import { GameChooser } from './GameChooser'
 
 const Heading = ({ children }: { children: ReactNode }) => <h1 data-screen-heading tabIndex={-1}>{children}</h1>
 const LibraryFrame = ({ title, children }: { title?: string; children: ReactNode }) => <div className="zp-editorial">
@@ -68,23 +69,14 @@ const ArticleBody = ({ id }: { id: string }) => id === 'sudoku-first-move' ? <>
   <a className="zp-primary-link" href="/games/sudoku/">Put the idea into play →</a><a href="/guides/sudoku/">Read the complete Sudoku guide →</a>
 </> : searchArticles.some(article => article.id === id) ? <SearchArticleBody id={id} /> : id === 'choosing-a-game' ? <>
   <AnswerCard>Choose the kind of attention you feel like giving: recall, deduction, spatial planning or recognition. There is no required order and no account needed to start.</AnswerCard>
-  <LessonSection title="Choose by what you enjoy"><div className="zp-game-comparison">{[
-    ['pairs', 'Remember a place', 'Pairs turns hidden positions into remembered matches. A small board gives you fewer locations to hold at once.'],
-    ['mahjong', 'Open a path', 'Mahjong Solitaire shows you the faces, but layers and blocked sides decide what you can remove.'],
-    ['sudoku', 'Explain a decision', 'Sudoku uses elimination. A move is satisfying when you can say why the number must go there.'],
-    ['solitaire', 'Explore a sequence', 'Klondike mixes visible planning with hidden cards. Draw 1 and Draw 3 change how the stock becomes available.'],
-    ['word-search', 'Follow a pattern', 'Word Search asks you to scan a letter field and keep a direction. Existing puzzles use English vocabulary.'],
-    ['fifteen', 'Move through space', 'Fifteen turns a gap into a route for arranging numbered tiles. You work with one shared empty square.'],
-    ['noughts-crosses', 'Share a short round', 'Two players can share one device. Noughts & Crosses is also called Tic-Tac-Toe.'],
-    ['flags', 'Notice a detail', 'Flags Practice lets you compare designs and revisit missed answers. Begin with a region you want to learn.'],
-  ].map(([id, title, text]) => <section key={id}><img src={gameCatalogue.find(game => game.id === id)!.identity.icons.apple} width="64" height="64" alt="" /><div><h3>{title}</h3><p>{text}</p><a href={guidePath(id as GameId)}>{gameContent[id as GameId].heading} guide →</a></div></section>)}</div></LessonSection>
+  <LessonSection title="Choose by what you enjoy"><GameChooser /></LessonSection>
   <LessonSection title="A quieter alternative"><p>ZenPlay’s nine games have no adverts or account requirement. That leaves room to learn a rule, change the display, or leave a game without a promotional interruption. Seven games support local resume; Flags and Noughts &amp; Crosses rounds are session-only. Offline play is available after the browser reports that ZenPlay is ready.</p><p>Choose by the experience you want rather than a promised health benefit. These are games to enjoy, not a treatment or a test of your ability.</p></LessonSection>
 </> : <>
   <AnswerCard>Start with the display and controls that feel easy to use. Bigger text, contrast, quieter audio and a different input method can be chosen independently.</AnswerCard>
   <LessonSection title="Make the board easier to read"><ul><li>Open Display settings to adjust text size, high contrast and reduced motion. Simple Mode offers a quieter presentation.</li><li>In Solitaire, Simplified faces keep the rank and suit together. Large Print and High Contrast are separate choices; changing artwork does not require changing the face style.</li><li>In Mahjong, try Fit overview for the whole layout, or Large free tiles for an alternative view of selectable pieces. Use tile labels when the faces are unfamiliar.</li></ul><a href="/settings/">Open Display settings →</a></LessonSection>
   <LessonSection title="Choose an input that suits you"><p>Dragging is optional. In Solitaire, select a face-up card or valid run, then select the destination pile. In Word Search, select the first and last letters of the word. Pairs uses two separate card selections. A touch gesture is not required for every move.</p><ol><li>With a keyboard, use Tab to reach a control or card. Keep the visible focus indicator in view.</li><li>Use Enter or Space to select a focused card or control. In Solitaire, select the destination after selecting the card.</li><li>Open the game’s Help for its full keyboard controls and spoken labels. Sudoku and Word Search also support arrow-key movement inside their grids.</li></ol><p>Browser zoom is available too. On a small screen, allow scrolling rather than squeezing every object into a tiny view. If a control is uncomfortable on your device, pause and choose another game or layout.</p><p><a href="/games/solitaire/">Try tap-to-move Solitaire →</a> · <a href="/guides/word-search/">Word Search controls →</a></p></LessonSection>
   <LessonSection title="Keep the session quiet"><p>Sound effects and ambient scenes are optional, with separate volume controls. Silence remains a complete way to play. Reduce motion if movement distracts you, and take a break whenever you want; the Daily Table has no missed-day penalty.</p><p>In Settings, Hide move and time counts removes those visible counters. This display choice does not change a puzzle’s rules. Simple Mode combines Extra Large text, Large pieces, high contrast and reduced motion; switching it off returns to your individual choices.</p></LessonSection>
-  <LessonSection title="Know where progress lives"><p>Supported unfinished games save on this device when browser storage is available. Clearing site data can remove local progress. An account is never required to play. If you use an optional online account, check its sync status before relying on another device. Use the local data controls to inspect or export your records before changing devices.</p></LessonSection>
+  <LessonSection title="Know where progress lives"><p>Supported unfinished games save on this device when browser storage is available. Clearing site data can remove local progress. An account is never required to play. If you use an optional online account, check its sync status before relying on another device. Before changing devices, inspect your local records and any online sync status. Clearing local data does not create a backup.</p></LessonSection>
 </>
 
 export const ArticlePage = ({ id }: { id: string }) => {

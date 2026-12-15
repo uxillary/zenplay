@@ -16,6 +16,7 @@ const results = []
 const open = async path => {
   await navigate(origin + path)
   await waitFor(`!!document.querySelector('.zp-editorial') && !!document.querySelector('select')`)
+  await waitFor(`history.state?.zenplayNavigationVersion===2`)
   await waitFor(`!document.querySelector('#root').textContent.includes('Loading game…')`)
 }
 const layout = async (path, width, scale = 1) => {
@@ -83,7 +84,9 @@ try {
   await waitFor(`!!document.querySelector('.zp-discovery-hero')`)
   await click('a[href="/guides/sudoku/"]')
   await waitFor(`document.querySelector('h1')?.textContent==='How to playSudoku.'`)
-  await click('.zp-guide-hero a[href="/games/sudoku/"]')
+  await evaluate(`document.querySelector('.zp-guide-hero a[href="/games/sudoku/"]').focus()`)
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 })
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
   await waitFor(`!!document.querySelector('.sudoku-board')`)
   await click('.zen-game-help summary')
   await click('.zen-game-help a[href="/guides/sudoku/"]')

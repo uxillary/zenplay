@@ -1,0 +1,28 @@
+{
+  "scope": "Existing chooser and two search articles; current nine-game workspace",
+  "checks": {
+    "unit": "437 passed",
+    "buildTypecheck": "passed",
+    "lint": "editorial/SEO and runner checks passed",
+    "seo": "41 public URLs and generated HTML/metadata/schema/canonical/alias/offline hashes passed",
+    "focusedBrowser": "18 search links; chooser filters, empty state, Reset, native keyboard, actual Pairs/Back and Solitaire/Back/install paths passed",
+    "offline": "chooser and both new articles reopened offline",
+    "solitaire": "8 permanent design groups passed",
+    "screenshots": "2 inspected",
+    "diff": "passed"
+  },
+  "widerEditorialBrowser": "UNVERIFIED: 31-route suite did not complete after CDP timeouts and a guide-to-Sudoku action wait",
+  "reusedEvidence": [
+    "../organic-card-guides-20261214/",
+    "../organic-resources-20261214/"
+  ],
+  "screenshots": [
+    "game-chooser-desktop.png",
+    "browser-game-saves-phone.png"
+  ],
+  "publication": "not performed",
+  "searchConsole": "not accessed",
+  "indexingTrafficInstalls": "not established",
+  "analytics": "unchanged",
+  "messagesOrPromotions": "none sent"
+}

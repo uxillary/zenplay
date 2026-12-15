@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "path": "/discover/sudoku-vs-word-search/",
+      "play": "/games/sudoku/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/sudoku-vs-word-search/",
+      "words": 592
+    },
+    {
+      "path": "/discover/browser-game-saves/",
+      "play": "/games/solitaire/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/browser-game-saves/",
+      "words": 622
+    }
+  ],
+  "full": false,
+  "screenshots": 2,
+  "checks": [
+    "eighteen search links, previous order preserved",
+    "chooser: nine initial games, Cards, local-resume empty state, Reset, keyboard Matching and actual Pairs/Back",
+    "substantive initial HTML",
+    "canonical and play/install paths",
+    "unchanged calculator/print evidence reused from earlier milestones",
+    "article to playable Solitaire and Back",
+    "article to installation help",
+    "chooser and both new articles reopened offline"
+  ],
+  "errors": []
+}

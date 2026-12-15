@@ -1,0 +1,154 @@
+{
+  "checks": [
+    "Fit/enlarged geometry at 320/360/390/768/1024/1440 and 844×390; all 144 silhouettes fit; no document overflow; enlarged faces ≥52px",
+    "Native phone pan cancels tile selection; touch exposed spatial pair/Undo/reload retains exact tiles and session",
+    "Unmatched/blocked feedback without move; upper-layer point occlusion; hint, spatial arrows and Enter selection",
+    "Live selected-tile preview; named two-tile hints persist beyond three seconds; touch dismissal and Escape clear previews without moving tiles",
+    "Appearance modal/Escape/focus return; pack, surface and existing label preference persist without changing session",
+    "Large-free touch matching/Undo, enlarged text, high contrast, reduced motion and left-handed actions",
+    "Schema-1 endgame touch completion, native shared celebration, active save deletion and exactly one recorded completion",
+    "Installed production worker: offline reload, vector artwork, appearance, Hint, touch match/Undo and same-session resume; no forced skipWaiting",
+    "Solitaire five back thumbnails load, remain painted-size/visible through repeated selection and modal reopening; reported blank state not reproduced"
+  ],
+  "measurements": [
+    {
+      "width": 320,
+      "height": 720,
+      "fitTile": {
+        "x": 183.609375,
+        "y": 466.296875,
+        "right": 197.28125,
+        "bottom": 484.671875,
+        "w": 13.671875,
+        "h": 18.375
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "fitTile": {
+        "x": 206.734375,
+        "y": 514.421875,
+        "right": 222.484375,
+        "bottom": 535.5,
+        "w": 15.75,
+        "h": 21.078125
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 360,
+        "viewport": 360
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "fitTile": {
+        "x": 224.078125,
+        "y": 542.515625,
+        "right": 241.390625,
+        "bottom": 565.625,
+        "w": 17.3125,
+        "h": 23.109375
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "fitTile": {
+        "x": 442.609375,
+        "y": 688.703125,
+        "right": 479.609375,
+        "bottom": 737.40625,
+        "w": 37,
+        "h": 48.703125
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 768,
+        "viewport": 768
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "fitTile": {
+        "x": 566.140625,
+        "y": 549.09375,
+        "right": 600.171875,
+        "bottom": 593.9375,
+        "w": 34.03125,
+        "h": 44.84375
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "fitTile": {
+        "x": 803.234375,
+        "y": 740.75,
+        "right": 856.65625,
+        "bottom": 810.8125,
+        "w": 53.421875,
+        "h": 70.0625
+      },
+      "enlarged": {
+        "w": 53.421875,
+        "h": 70.0625,
+        "page": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "fitTile": {
+        "x": 435.90625,
+        "y": 294.71875,
+        "right": 448.109375,
+        "bottom": 311.1875,
+        "w": 12.203125,
+        "h": 16.46875
+      },
+      "enlarged": {
+        "w": 51.984375,
+        "h": 68.1875,
+        "page": 829,
+        "viewport": 844
+      }
+    }
+  ],
+  "captures": [
+    "phone-hint",
+    "desktop-jade",
+    "phone-accessible-free-tiles"
+  ],
+  "retainedScreenshots": [
+    "before-1440.png",
+    "before-390.png",
+    "desktop-jade.png",
+    "phone-accessible-free-tiles.png",
+    "phone-hint.png"
+  ],
+  "errors": []
+}

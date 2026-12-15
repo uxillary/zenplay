@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "path": "/discover/sudoku-mistakes-no-duplicates/",
+      "game": "sudoku",
+      "initialHtml": true,
+      "layouts": [
+        320,
+        390,
+        1440
+      ],
+      "enlargedText": true,
+      "playAndInstall": true,
+      "guideLink": true
+    },
+    {
+      "path": "/discover/similar-country-flags/",
+      "game": "flags",
+      "initialHtml": true,
+      "layouts": [
+        320,
+        390,
+        1440
+      ],
+      "enlargedText": true,
+      "playAndInstall": true,
+      "guideLink": true
+    },
+    {
+      "path": "/discover/fifteen-puzzle-last-two-tiles/",
+      "game": "fifteen",
+      "initialHtml": true,
+      "layouts": [
+        320,
+        390,
+        1440
+      ],
+      "enlargedText": true,
+      "playAndInstall": true,
+      "guideLink": true
+    }
+  ],
+  "checks": [
+    "twenty Discover search links",
+    "strict checker input, both examples and keyboard editing",
+    "all six local flag images load offline",
+    "all three articles reopen offline; checker still works",
+    "no runtime errors"
+  ],
+  "screenshots": 2,
+  "errors": []
+}
