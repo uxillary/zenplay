@@ -1,6 +1,7 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react'
 import { shouldHandleLinkClick, type AppNavigation, type AppScreen } from '../app/navigation'
 import { RoomIcon } from './RoomIcon'
+import { BrandLogo } from './BrandLogo'
 
 const primary = [
   { screen: 'home', href: '/', label: 'Games', icon: 'cards' },
@@ -10,6 +11,7 @@ const primary = [
 
 const groups = [
   { label: 'Your ZenPlay', links: [
+    { screen: 'journeys', href: '/journeys/', label: 'Weekly journeys', icon: 'leaf' },
     { screen: 'profile', href: '/profile/', label: 'Profile', icon: 'profile' },
     { screen: 'collections', href: '/collections/', label: 'Collections', icon: 'cards' },
     { screen: 'achievements', href: '/achievements/', label: 'Achievements', icon: 'star' },
@@ -51,7 +53,7 @@ export const UtilityNavigation = ({ current, onNavigate, profileEntry }: Navigat
   }, [])
   const activePrimary = ['guide', 'article'].includes(current.screen) ? 'discover' : current.screen
   return <header className="zp-site-header">
-    <a className="zp-site-brand" href="/" aria-label="ZenPlay home" onClick={handleNavigation('home', onNavigate)}><span aria-hidden="true">♠</span>ZenPlay</a>
+    <a className="zp-site-brand" href="/" aria-label="ZenPlay home" onClick={handleNavigation('home', onNavigate)}><BrandLogo /></a>
     <nav className="zp-site-primary" aria-label="Main navigation">{primary.map(link => <a key={link.screen} href={link.href} aria-label={link.screen === 'home' && current.screen !== 'home' ? 'Back to Games' : undefined} aria-current={activePrimary === link.screen ? activePrimary === current.screen ? 'page' : 'location' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span></a>)}</nav>
     <details className="zp-site-menu" ref={menu} onKeyDown={event => { if (event.key === 'Escape' && menu.current?.open) { event.preventDefault(); event.stopPropagation(); close(true) } }}>
       <summary><RoomIcon name="menu" /><span>Menu</span></summary>

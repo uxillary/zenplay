@@ -16,7 +16,7 @@ export const PlayingJourney = ({ statistics, children }: { statistics?: GameStat
       return <details className="zp-record" key={stat.gameId}>
         <summary><span>{game.name}</span><span><strong>{stat.gamesStarted}</strong> started · <strong>{stat.gamesCompleted}</strong> completed</span></summary>
         <div>
-          {stat.gameId === 'solitaire' || stat.gameId === 'fifteen' ? <p>{stat.bestMoves === null ? 'Your first completed game will set a personal best.' : `Fewest moves in a completed game: ${stat.bestMoves}.`}</p> : null}
+          {stat.gameId === 'solitaire' || stat.gameId === 'freecell' || stat.gameId === 'fifteen' ? <p>{stat.bestMoves === null ? 'Your first completed game will set a personal best.' : `Fewest moves in a completed game: ${stat.bestMoves}.`}</p> : null}
           {categories.length ? <ul>{categories.map(([category, count]) => <li key={category}>{stat.gameId === 'pairs' && category === 'easy' ? '6 pairs' : categoryNames[category] ?? category}: {count}</li>)}</ul> : null}
           {stat.gameId === 'mahjong' ? <p>Completed boards cleared, with your existing game records.</p> : null}
           {stat.gameId === 'noughts-crosses' ? <p>Rounds are session-only; these totals stay on this device.</p> : null}

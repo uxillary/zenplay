@@ -1,0 +1,20 @@
+{
+  "milestone": "profile-stars-light",
+  "checkedAtUtc": "2026-12-15T00:01:34.8022676Z",
+  "browserScenarioGroups": 48,
+  "solitaireChecks": 8,
+  "screenshotsRetained": 2,
+  "pngExports": 2,
+  "animation": "One iteration, 1.4 seconds, transparent at end; browser sampled at 700ms",
+  "accessibility": "Reduced motion, High Contrast and forced colours passed",
+  "visualReview": "Desktop and phone reviewed; desktop recaptured with actual integrated PNG after dialog entrance completed",
+  "captureTimingCheck": "passed",
+  "typecheck": "passed",
+  "scopedLint": "passed",
+  "ssrClientPwaBuild": "passed",
+  "buildOutput": "node_modules/.tmp/star-light-production-20261214",
+  "physicalDevices": 0,
+  "realPlayerSessions": 0,
+  "remoteOperations": [],
+  "deployed": false
+}

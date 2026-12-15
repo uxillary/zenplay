@@ -1,7 +1,7 @@
 import { gameCatalogue } from './gameCatalogue.ts'
 import { articlePath, guidePath, supportingArticles } from '../editorial/catalogue.ts'
 
-export type AppScreen = 'home' | 'game' | 'discover' | 'guide' | 'article' | 'daily' | 'achievements' | 'journal' | 'collections' | 'settings' | 'profile' | 'support' | 'install' | 'privacy' | 'star-policy' | 'not-found'
+export type AppScreen = 'home' | 'game' | 'discover' | 'guide' | 'article' | 'daily' | 'journeys' | 'achievements' | 'journal' | 'collections' | 'settings' | 'profile' | 'support' | 'install' | 'privacy' | 'star-policy' | 'not-found'
 
 export type AppNavigation = {
   screen: AppScreen
@@ -10,6 +10,8 @@ export type AppNavigation = {
   dailyGame?: string
   dailyVersion?: string
   showcaseId?: string
+  journeyWeek?: string
+  journeyStep?: string
 }
 
 const NAVIGATION_KEY = 'zenplayNavigation'
@@ -19,6 +21,7 @@ export const solitaireNavigation: AppNavigation = { screen: 'game', gameId: 'sol
 export const notFoundNavigation: AppNavigation = { screen: 'not-found', gameId: null }
 
 export const utilityRoutes = [
+  { screen: 'journeys', path: '/journeys/', heading: 'Weekly puzzle journeys', description: 'Four puzzles, one illustrated journey. Play in any order, collect a keepsake and return to past journeys without deadlines.' },
   { screen: 'collections', path: '/collections/', heading: 'Your Personal Collections', description: 'Collect and equip earned game accessories, kept privately on this device. Existing free appearances remain available.' },
   { screen: 'achievements', path: '/achievements/', heading: 'The Achievement Cabinet', description: 'A personal collection of recorded accomplishments. Discover emblems and enjoy them at your own pace.' },
   { screen: 'journal', path: '/journal/', heading: 'Your Playing Journal', description: 'Your recorded games, personal bests, Daily Tables and achievements, kept privately on this device.' },
@@ -49,6 +52,12 @@ export const parseAppPath = (pathname: string): AppNavigation | null => {
 }
 
 export const appPathForNavigation = (navigation: AppNavigation): string => {
+  if (navigation.screen === 'journeys') {
+    const query = new URLSearchParams()
+    if (navigation.journeyWeek !== undefined) query.set('week', navigation.journeyWeek)
+    if (navigation.journeyStep !== undefined) query.set('step', navigation.journeyStep)
+    return `/journeys/${query.size ? `?${query}` : ''}`
+  }
   if (navigation.screen === 'profile' && navigation.showcaseId !== undefined) return `/profile/?${new URLSearchParams({ showcase: navigation.showcaseId })}`
   if (navigation.screen === 'daily') {
     const query = new URLSearchParams()
@@ -79,6 +88,7 @@ export const readAppNavigation = (
     || navigation.screen === 'privacy'
     || navigation.screen === 'star-policy'
     || navigation.screen === 'daily'
+    || navigation.screen === 'journeys'
     || navigation.screen === 'achievements'
     || navigation.screen === 'journal'
     || navigation.screen === 'collections') {
@@ -99,6 +109,10 @@ export const createAppHistoryState = (historyState: unknown, navigation: AppNavi
 export const resolveAppNavigation = (pathname: string, historyState: unknown, knownGameIds: ReadonlySet<string>, search = ''): AppNavigation => {
   const route = parseAppPath(pathname)
   if (!route) return notFoundNavigation
+  if (route.screen === 'journeys') {
+    const query = new URLSearchParams(search)
+    return { ...route, ...(query.has('week') ? { journeyWeek: query.get('week')! } : {}), ...(query.has('step') ? { journeyStep: query.get('step')! } : {}) }
+  }
   if (route.screen === 'profile') {
     const query = new URLSearchParams(search)
     return query.has('showcase') ? { ...route, showcaseId: query.get('showcase')!.slice(0, 80) } : route

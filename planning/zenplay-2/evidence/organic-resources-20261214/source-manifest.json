@@ -1,0 +1,19 @@
+{
+  "completed": "2026-12-15",
+  "head": "1dc00387fff97b420b30401775e59eebf8160744",
+  "scope": "Only resource/editorial SEO source and acceptance files; other shared workspace changes excluded from the batch scope",
+  "sha256": {
+    "src/editorial/resourceArticles.ts": "f9d71d3ccb7e737ff0a55ec5cb232de9dc19672ab4e77027780344c29e21d11b",
+    "src/editorial/SolitaireRulesSheet.tsx": "9d9b26691a707bf039d2df7bfc1b45e584903750693bb17b051a4f16e64f2519",
+    "src/editorial/solitaireQuickRules.ts": "50aed535672bb32bcba571d7c1f15f69af36b593ee80e621b20a6a66223dad24",
+    "src/editorial/rulesSheet.css": "4f2b7be8c6fe6b88af41a95d7a923191206ceb2e6db1e5214d3011494009b5a9",
+    "src/editorial/searchArticles.ts": "b2293a3fe487e0619d7d1bde502b8c4e1098c2e264339237645f9a49583668e7",
+    "src/editorial/SearchArticleBody.tsx": "890d4dc8e5125111de54ad00304fff8d0212948437e8ec078a50f621b31e204b",
+    "src/editorial/Editorial.tsx": "d5135319c5628cdc42dfd0bb7e6225fabd79fa6c66bb7295a5f3af38684b25b4",
+    "src/editorial/catalogue.ts": "1b6b276acce47edaa5f1b8aef11326c21f03acd7e0e8c707cb614602ad09c0e5",
+    "src/seo/publicContent.ts": "00095a6a490532976e703541fc1d0604aa38025e482fa859db8333140288ff6b",
+    "src/seo/discovery.test.ts": "e71ca151747779551dfae21a3a3cf11f2b95d491b87f63cd2dd6bfb89a509bca",
+    "scripts/seoCases.mjs": "be1810e470ade5ce914c51c322dcff7a5d2b6f9c95444112f6a42dc02e4efb45",
+    "scripts/verify-organic-discovery.mjs": "125feb3564ba3b745e67349effdc6715facfae06abe078f013d04d5a9761ca62"
+  }
+}

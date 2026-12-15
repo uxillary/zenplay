@@ -1,0 +1,21 @@
+{
+  "baseline": "47ea3451a225114019f96cc3ce305e7617d88dfc",
+  "snapshot": "C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\output\\seo-review-followup-20261214",
+  "overlays": {
+    "package.json": "dc26208c1661027376e87cea2437206ee888fd9b456fee7c79966b97c1ed8308",
+    "src/editorial/Editorial.tsx": "19e923edcb52a277df0ed781a905455aa3b9f80d4db7c489aee2bc178905723f",
+    "src/editorial/catalogue.ts": "6f0c731c64badf983729a1fefca3d92bc534de60650f875b83c9ed41f08fac5b",
+    "src/editorial/SearchArticleBody.tsx": "258b9cb0431f091807706ca6f4c2b8f2e448e522b9d241df52b5fb8e45fa9374",
+    "src/editorial/searchArticles.ts": "a8f56fc8b5ec8027c686eeaf6958d74a4e80d8a4b10f40da29021b5b6c711dbb",
+    "src/editorial/followupArticles.ts": "b420053f3ccb446e3b84865c2d8b1a59a583bf16099e5f63f86693399d1b4536",
+    "src/editorial/examples.test.ts": "2f4fb83804ac1b7e0c974e5a79561f158b059cc239c24cab054fdd3206fccd43",
+    "src/styles/editorial.css": "7a5dcf75a6677e65b3efdccff0b5e0588a7bab8bac149d925eba8eed6f98441d",
+    "src/seo/publicContent.ts": "83c61cf6ea4bc74f1478047ca8542c805b0264b6dc4b8427e90c293ef80b6792",
+    "src/seo/discovery.test.ts": "753b7e2ef91ad98f4bce2fb460d1bc6b6a821f13afbca779654cee52d4a4397c",
+    "scripts/seoCases.mjs": "b0555d44d388ac69291b8fc35c74794859938684166139f6a7caffe299f90e82",
+    "scripts/verify-seo-build.mjs": "dd10668a884e7e65a3a9ca10a70e7905269014a725215b1fa673d17d6d68ac18",
+    "scripts/verify-zp10.mjs": "46013cb6cd80cde49bbf6f0ae7b8ec262544c3f23341a73f3ca8db0fbbc52dc5",
+    "scripts/verify-organic-discovery.mjs": "ab7bcc88fbdbf9fc02c2fe866f09841ebf86cd95cf402be8bcd72610eb454f80"
+  },
+  "note": "Frozen eight-game baseline plus both SEO batches; concurrent FreeCell/profile work excluded. Not a production deployment candidate."
+}

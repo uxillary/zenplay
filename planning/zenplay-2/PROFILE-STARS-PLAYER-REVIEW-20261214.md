@@ -92,3 +92,15 @@ one directly from the header and save the PNG card. Ask whether it feels like
 their collection, what information the card contains and whether saving made
 anything public. Confirm they can distinguish local saving from explicit public
 showcase publishing, and that hiding the badge removes the decorative shelf.
+
+For the constellation, compare a partial and completed card. Ask what one light
+means, how the chapter diamonds differ, and whether changing the worn favourite
+changes what is collected. Confirm they distinguish form count from paid-star
+quantity and understand that a saved image is a personal snapshot, not proof of
+current ownership.
+
+For the card close-up, let the player open their card before saving. Observe
+whether it feels recognisably theirs and whether they can return to their shelf
+with Done or Escape. Confirm they understand that opening is private, Save image
+downloads the displayed card and sharing it remains their choice. Ask whether
+the card is legible on their own phone; browser viewport checks do not answer that.

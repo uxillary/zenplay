@@ -7,6 +7,7 @@ import type { ChallengeDefinition, GameResult, SessionContext } from '../progres
 import { supportedChallenge } from './catalogue.ts'
 
 export type ChallengePort<State> = {
+  backLabel?: string
   definition: ChallengeDefinition
   initial: () => State
   load: () => Promise<ActiveSaveLoadResult<State>>
@@ -38,6 +39,7 @@ export const createChallengePort = <State,>(definition: ChallengeDefinition, ini
     return raw as ChallengeSave<State>
   }
   return {
+    ...(definition.journeyWeek ? { backLabel: 'Back to journey' } : {}),
     definition, initial,
     async load() {
       await waitForGameWrites(key)
@@ -68,7 +70,7 @@ export const createChallengePort = <State,>(definition: ChallengeDefinition, ini
     },
     start: (sessionId, context) => {
       sessionIdentity = sessionId
-      return recordSessionStarted(definition.gameId, sessionId, { ...context, challengeId: definition.id, calendarDate: definition.calendarDate })
+      return recordSessionStarted(definition.gameId, sessionId, { ...context, challengeId: definition.id, calendarDate: definition.calendarDate, ...(definition.journeyWeek ? { journeyWeek: definition.journeyWeek } : {}) })
     },
     complete: (sessionId, result) => {
       if (result.gameId !== definition.gameId

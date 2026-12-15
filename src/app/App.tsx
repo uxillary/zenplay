@@ -20,6 +20,7 @@ import { ProfilePanel } from '../components/ProfilePanel'
 import { LocalDataPanel } from '../components/LocalDataPanel'
 import { AchievementFeedback } from '../components/AchievementFeedback'
 import { DailyEntry } from '../components/DailyEntry'
+import { JourneyEntry } from '../journeys/JourneyExtras'
 import { PersonalEntry } from '../components/PersonalEntry'
 import { RewardsProvider } from '../rewards/RewardsProvider'
 import { useRewards } from '../rewards/context'
@@ -37,9 +38,11 @@ import type { GameStatistics } from '../persistence/types'
 import { appPathForNavigation, createAppHistoryState, resolveAppNavigation, shouldHandleLinkClick, type AppNavigation, type AppScreen } from './navigation'
 
 const DailyTable = lazy(() => import('../components/DailyTable').then(module => ({ default: module.DailyTable })))
+const WeeklyJourneys = lazy(() => import('../journeys/WeeklyJourneys').then(module => ({ default: module.WeeklyJourneys })))
 const PersonalCollection = lazy(() => import('../components/PersonalCollection').then(module => ({ default: module.PersonalCollection })))
 const RewardCollections = lazy(() => import('../components/RewardCollections').then(module => ({ default: module.RewardCollections })))
 const SolitaireScreen = lazy(() => import('../games/solitaire/ui/SolitaireScreen').then(({ SolitaireScreen }) => ({ default: SolitaireScreen })))
+const FreeCellScreen = lazy(() => import('../games/freecell/FreeCellScreen').then(module => ({ default: module.FreeCellScreen })))
 const SudokuScreen = lazy(() => import('../games/sudoku/ui/SudokuScreen').then(({ SudokuScreen }) => ({ default: SudokuScreen })))
 const PairsScreen = lazy(() => import('../games/pairs/ui/PairsScreen').then(({ PairsScreen }) => ({ default: PairsScreen })))
 const WordSearchScreen = lazy(() => import('../games/wordSearch/ui/WordSearchScreen').then(({ WordSearchScreen }) => ({ default: WordSearchScreen })))
@@ -77,7 +80,7 @@ const Application = () => {
   }, [])
   const [navigation, setNavigation] = useState<AppNavigation>(() => resolveAppNavigation(window.location.pathname, window.history.state, knownGameIds, window.location.search))
   const { screen, gameId } = navigation
-  const playing = screen === 'game' || screen === 'daily' && navigation.dailyGame !== undefined
+  const playing = screen === 'game' || screen === 'daily' && navigation.dailyGame !== undefined || screen === 'journeys' && navigation.journeyStep !== undefined
   useEffect(() => {
     continuity.setPaused(playing)
     if (playing) return
@@ -194,7 +197,7 @@ const Application = () => {
     const restoreNavigation = (state: unknown) => {
       const next = resolveAppNavigation(window.location.pathname, state, knownGameIds, window.location.search)
       const url = next.screen === 'not-found' ? window.location.href
-        : `${appPathForNavigation(next)}${next.screen === 'daily' || next.showcaseId !== undefined ? '' : window.location.search}${window.location.hash}`
+        : `${appPathForNavigation(next)}${next.screen === 'daily' || next.screen === 'journeys' || next.showcaseId !== undefined ? '' : window.location.search}${window.location.hash}`
       window.history.replaceState(createAppHistoryState(state, next), '', url)
       return next
     }
@@ -210,6 +213,9 @@ const Application = () => {
 
   const updateSolitaireSaveAvailability = useCallback((hasSave: boolean) => {
     setContinueAvailability((current) => ({ ...current, solitaire: hasSave }))
+  }, [])
+  const updateFreeCellSaveAvailability = useCallback((hasSave: boolean) => {
+    setContinueAvailability(current => ({ ...current, freecell: hasSave }))
   }, [])
   const updateSudokuSaveAvailability = useCallback((hasSave: boolean) => {
     setContinueAvailability((current) => ({ ...current, sudoku: hasSave }))
@@ -281,7 +287,7 @@ const Application = () => {
         </p> : null}
         {screen === 'not-found' ? <NotFoundPage /> : null}
         {screen === 'discover' || screen === 'guide' || screen === 'article' ? <EditorialPage navigation={navigation} /> : null}
-        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />} personalEntry={<PersonalEntry onOpen={navigateTo} />}
+        {screen === 'home' ? <HomePage continueAvailability={continueAvailability} room={room} statistics={statistics} roomMessage={roomMessage} dailyEntry={<DailyEntry onOpen={() => navigateTo('daily')} />} personalEntry={<PersonalEntry onOpen={navigateTo} />} weeklyEntry={<JourneyEntry />}
           onFavourite={id => changeRoom(current => toggleFavourite(current, id))}
           onClearRecent={() => changeRoom(current => ({ ...current, recent: [] }))} onSelect={(game, event) => {
           if (!shouldHandleLinkClick(event)) return
@@ -296,6 +302,7 @@ const Application = () => {
             <GameScreenErrorBoundary key={selectedGame.id}>
               <Suspense fallback={<p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>}>
                 {selectedGame.id === 'solitaire' ? <SolitaireScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateSolitaireSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} onSettingChange={setSetting} /> : null}
+                {selectedGame.id === 'freecell' ? <FreeCellScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateFreeCellSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
                 {selectedGame.id === 'sudoku' ? <SudokuScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateSudokuSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
                 {selectedGame.id === 'pairs' ? <PairsScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updatePairsSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
                 {selectedGame.id === 'word-search' ? <WordSearchScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateWordSearchSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
@@ -313,6 +320,7 @@ const Application = () => {
         ) : null}
 
         {screen === 'daily' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening the Daily Table…</p>}><DailyTable navigation={navigation} onNavigate={navigate} onReady={focusRoute} /></Suspense></GameScreenErrorBoundary> : null}
+        {screen === 'journeys' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening your journey…</p>}><WeeklyJourneys navigation={navigation} onNavigate={navigate} onReady={focusRoute} /></Suspense></GameScreenErrorBoundary> : null}
         {screen === 'achievements' || screen === 'journal' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening your collection…</p>}><PersonalCollection key={screen} view={screen} onNavigate={navigate} onReady={focusRoute} /></Suspense></GameScreenErrorBoundary> : null}
         {screen === 'collections' ? <GameScreenErrorBoundary><Suspense fallback={<p role="status">Opening your accessories…</p>}><RewardCollections onNavigate={navigate} onReady={focusRoute} onDefaults={restoreAppearanceDefaults} /></Suspense></GameScreenErrorBoundary> : null}
 
@@ -347,7 +355,7 @@ const Application = () => {
 
         {screen === 'install' ? (
           <section className="zp-utility-page zp-install-page" aria-labelledby="install-title">
-            <header className="zp-install-heading"><div><p className="zp-eyebrow">A familiar place, one tap away</p><h1 id="install-title" data-screen-heading tabIndex={-1}>Install ZenPlay</h1><p>Your favourite games. A place on your home screen.</p></div><div className="zp-install-art" aria-hidden="true"><RoomIcon name="phone" /><span>♠</span></div></header>
+            <header className="zp-install-heading"><div><p className="zp-eyebrow">A familiar place, one tap away</p><h1 id="install-title" data-screen-heading tabIndex={-1}>Install ZenPlay</h1><p>Your favourite games. A place on your home screen.</p></div><div className="zp-install-art" aria-hidden="true"><RoomIcon name="phone" /><img src="/icons/brand-mark.svg" width="44" height="44" alt="" /></div></header>
             <InstallHelp identity={identity} installation={installation} standalone />
           </section>
         ) : null}

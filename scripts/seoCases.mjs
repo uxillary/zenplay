@@ -1,6 +1,8 @@
-// Acceptance expectations, deliberately independent of the implementation's catalogue.
+import { sceneForWeek, weekOf } from '../src/journeys/catalogue.ts'
+// Route expectations are independent; the weekly title follows the current UTC edition.
 export const gameCases = [
   { id: 'solitaire', heading: 'Solitaire', selector: '.zen-solitaire-table', resume: true },
+  { id: 'freecell', heading: 'FreeCell', selector: '.zen-freecell-table', resume: true },
   { id: 'sudoku', heading: 'Sudoku', selector: '.sudoku-board', resume: true },
   { id: 'pairs', heading: 'Pairs', selector: '.pairs-grid', resume: true },
   { id: 'word-search', heading: 'Word Search', selector: '.word-search-grid', resume: true },
@@ -11,6 +13,7 @@ export const gameCases = [
 ].map(game => ({ ...game, path: `/games/${game.id}/` }))
 
 export const utilityCases = [
+  { path: '/journeys/', heading: 'Weekly puzzle journeys', runtimeHeading: `${sceneForWeek(weekOf(new Date().toISOString().slice(0,10))).name}.` },
     { path: '/achievements/', heading: 'The Achievement Cabinet', runtimeHeading: 'Your cabinet.' },
     { path: '/journal/', heading: 'Your Playing Journal', runtimeHeading: 'Your journal.' },
     { path: '/collections/', heading: 'Your Personal Collections', runtimeHeading: 'Your collections.' },
@@ -27,5 +30,21 @@ export const editorialCases = [
   { path: '/discover/sudoku-first-move/', heading: 'Find your first Sudoku move.' },
   { path: '/discover/choosing-a-game/', heading: 'Find a game for this moment.' },
   { path: '/discover/comfortable-play/', heading: 'Make room for comfortable play.' },
+  { path: '/discover/offline-games-no-ads/', heading: 'Free offline puzzle games with no ads.' },
+  { path: '/discover/install-games-phone-computer/', heading: 'How to install ZenPlay on your phone or computer.' },
+  { path: '/discover/solitaire-draw-1-vs-draw-3/', heading: 'Solitaire Draw 1 vs Draw 3: which should you choose?' },
+  { path: '/discover/solitaire-no-more-moves/', heading: 'Stuck in Solitaire? What to check before a new deal.' },
+  { path: '/discover/mahjong-free-tiles/', heading: 'Why is my Mahjong tile blocked? Free tiles explained.' },
+  { path: '/discover/sudoku-notes-and-candidates/', heading: 'How to use Sudoku notes without guessing.' },
+  { path: '/discover/word-search-tips/', heading: 'Word search tips: find diagonal and backwards words.' },
+  { path: '/discover/fifteen-puzzle-last-two-tiles/', heading: '15 puzzle: why the last two tiles can seem impossible.' },
+  { path: '/discover/tic-tac-toe-strategy/', heading: 'Tic-Tac-Toe strategy: wins, blocks and forks.' },
+  { path: '/discover/learn-country-flags/', heading: 'How to learn country flags without memorising everything at once.' },
+  { path: '/discover/daily-puzzle-games/', heading: 'Free daily puzzle games without streak pressure.' },
+  { path: '/discover/freecell-moving-stacks/', heading: 'How many cards can you move in FreeCell?' },
+  { path: '/discover/freecell-vs-solitaire/', heading: 'FreeCell vs Solitaire: which card game should you try?' },
+  { path: '/discover/pairs-memory-game-strategy/', heading: 'Pairs memory game: how to remember card positions.' },
+  { path: '/discover/solitaire-rules-cheat-sheet/', heading: 'Printable Solitaire rules: a Klondike cheat sheet.' },
+  { path: '/discover/mahjong-vs-mahjong-solitaire/', heading: 'Mahjong vs Mahjong Solitaire: what is the difference?' },
 ]
 export const pageCases = [{ path: '/', heading: 'Your games room.' }, ...gameCases, ...editorialCases, ...utilityCases]

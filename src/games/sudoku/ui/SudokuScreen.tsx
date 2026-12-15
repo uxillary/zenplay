@@ -386,7 +386,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
         <GameDialog completion title="Beautifully solved." >
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => startNewPuzzle(state.difficulty)} className="zen-game-button">{challenge ? 'Replay challenge' : 'New Puzzle'}</button>
-            <button type="button" onClick={onBack} className="zen-game-button">{challenge ? 'Back to Daily Table' : 'Back to Games'}</button>
+            <button type="button" onClick={onBack} className="zen-game-button">{challenge ? challenge.backLabel ?? 'Back to Daily Table' : 'Back to Games'}</button>
           </div>
         </GameDialog>
       ) : null}

@@ -295,7 +295,7 @@ export const PairsScreen = ({ settings, onBack, onSaveAvailabilityChange, onSave
         <GameDialog completion title="Every pair found." description={settings.calmStats ? undefined : `${state.turns} ${state.turns === 1 ? 'turn' : 'turns'}`}>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => { setSelectedBoardSize(state.boardSize); setShowCompletion(false); setShowNewGame(true) }} className="zen-game-button zen-game-button--primary">{challenge ? 'Replay challenge' : 'New Game'}</button>
-            <button type="button" onClick={onBack} className="zen-game-button">{challenge ? 'Back to Daily Table' : 'Back to Games'}</button>
+            <button type="button" onClick={onBack} className="zen-game-button">{challenge ? challenge.backLabel ?? 'Back to Daily Table' : 'Back to Games'}</button>
           </div>
         </GameDialog>
       ) : null}

@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "path": "/discover/word-search-tips/",
+      "play": "/games/word-search/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/word-search-tips/",
+      "words": 526
+    },
+    {
+      "path": "/discover/fifteen-puzzle-last-two-tiles/",
+      "play": "/games/fifteen/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/fifteen-puzzle-last-two-tiles/",
+      "words": 555
+    },
+    {
+      "path": "/discover/tic-tac-toe-strategy/",
+      "play": "/games/noughts-crosses/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/tic-tac-toe-strategy/",
+      "words": 541
+    },
+    {
+      "path": "/discover/learn-country-flags/",
+      "play": "/games/flags/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/learn-country-flags/",
+      "words": 614
+    },
+    {
+      "path": "/discover/daily-puzzle-games/",
+      "play": "/daily/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/daily-puzzle-games/",
+      "words": 591
+    }
+  ],
+  "screenshots": 3,
+  "checks": [
+    "eleven discoverable search pages, original six order preserved",
+    "substantive initial HTML",
+    "canonical and play/install paths",
+    "article to Daily Table and Back",
+    "article to installation help"
+  ],
+  "errors": []
+}

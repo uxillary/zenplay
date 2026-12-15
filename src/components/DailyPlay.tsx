@@ -4,6 +4,7 @@ import type { AppNavigation } from '../app/navigation'
 import { createChallengePort, resetChallengeSave } from '../daily/session'
 import { generateDailyState } from '../daily/generation'
 import { dailyDifficulty, formatDailyDate } from '../daily/catalogue'
+import { sceneForWeek, weekLabel } from '../journeys/catalogue'
 import { isSudokuState } from '../games/sudoku/model/persistence'
 import { isPairsState } from '../games/pairs/model/persistence'
 import { isWordSearchState } from '../games/wordSearch/model/persistence'
@@ -35,6 +36,8 @@ const sessionFor = (definition: ChallengeDefinition) => {
 
 export const DailyPlay = ({ definition, onBack, onNavigate }: { definition: ChallengeDefinition; onBack: () => void; onNavigate: (navigation: AppNavigation) => void }) => {
   const { settings, effectiveSettings, setSetting } = useAccessibility()
+  const journey = definition.journeyWeek ? sceneForWeek(definition.journeyWeek) : null
+  const backHref = journey ? `/journeys/?week=${definition.journeyWeek}` : `/daily/?date=${definition.calendarDate}`
   const [session] = useState(() => sessionFor(definition))
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -50,8 +53,8 @@ export const DailyPlay = ({ definition, onBack, onNavigate }: { definition: Chal
     return () => { active = false }
   }, [attempt, session])
   const props = { settings: effectiveSettings, onBack, onSaveAvailabilityChange: ignoreAvailability, onSaveFailure: saveFailed, onSaveRecovery: recoveryFailed }
-  return <PublicGamePage gameId={definition.gameId} onBack={onBack} onNavigate={onNavigate} backLabel="Back to Daily Table" backHref={`/daily/?date=${definition.calendarDate}`} onPreferences={() => setPreferences(true)} daily>
-    <aside className="zp-daily-attempt" aria-label="Daily challenge"><div><span className="zp-eyebrow">The Daily Table · <time dateTime={definition.calendarDate}>{formatDailyDate(definition.calendarDate, true)}</time></span><p>{dailyDifficulty(definition)} <span>· Unlimited attempts</span></p></div><span className="zp-daily-edition">Edition {definition.calendarDate.replaceAll('-', '.')}</span></aside>
+  return <PublicGamePage gameId={definition.gameId} onBack={onBack} onNavigate={onNavigate} backLabel={journey ? 'Back to journey' : 'Back to Daily Table'} backHref={backHref} onPreferences={() => setPreferences(true)} daily journey={!!journey}>
+    <aside className="zp-daily-attempt" aria-label={journey ? 'Weekly journey stop' : 'Daily challenge'}><div><span className="zp-eyebrow">{journey ? `${journey.name} · Stop ${definition.journeyStep! + 1} of 4` : 'The Daily Table'} · <time dateTime={definition.calendarDate}>{journey ? weekLabel(definition.calendarDate) : formatDailyDate(definition.calendarDate, true)}</time></span><p>{dailyDifficulty(definition)} <span>· Unlimited attempts</span></p></div><span className="zp-daily-edition">{journey ? 'Yours to finish, any time' : `Edition ${definition.calendarDate.replaceAll('-', '.')}`}</span></aside>
     {warning ? <p role="status" className="zp-daily-notice">This attempt could not be saved. Keep this page open to continue. <button type="button" onClick={() => setWarning(false)}>Dismiss</button></p> : null}
     {failed ? <div className="zp-daily-unavailable"><h2>We couldn’t open this saved attempt.</h2><p>It may use a newer version or damaged data. Your ordinary game and completion records are safe.</p><button className="zen-game-button" type="button" onClick={() => setReset(true)}>Reset this challenge save</button></div> : ready ? <Suspense fallback={<p role="status">Opening your challenge…</p>}>
       {session.gameId === 'sudoku' ? <Sudoku key={attempt} {...props} challenge={session.port} /> : session.gameId === 'pairs' ? <Pairs key={attempt} {...props} challenge={session.port} /> : session.gameId === 'word-search' ? <WordSearch key={attempt} {...props} challenge={session.port} /> : <Fifteen key={attempt} {...props} challenge={session.port} />}

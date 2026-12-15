@@ -16,7 +16,7 @@ const click = async (...args) => {
   await browser.click(...args)
 }
 const results = []
-const ready = () => waitFor(`document.querySelectorAll('.zp-favourite').length===8`)
+const ready = () => waitFor(`document.querySelectorAll('.zp-favourite').length===9`)
 const key = async key => {
   const windowsVirtualKeyCode = { Tab: 9, Enter: 13, ' ': 32 }[key]
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key, windowsVirtualKeyCode })
@@ -30,7 +30,7 @@ const layout = async (width, scale = 1) => {
     clipped:[...document.querySelectorAll('.zp-home-header a,.zp-game-caption,.zp-resume-game,.zp-record summary')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent)})`)
   if (actual.scroll > width + 1) console.error('Overflow', await evaluate(`JSON.stringify([...document.querySelectorAll('.zen-home *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>${width}+1&&r.width>0}).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.slice(0,80),right:e.getBoundingClientRect().right})).slice(-15))`))
   assert.ok(actual.scroll <= width + 1, JSON.stringify({ scale, ...actual }))
-  assert.equal(actual.cards, 8)
+  assert.equal(actual.cards, 9)
   assert.ok(actual.favourites.every(b => b.name && b.width >= 44 && b.height >= 44))
   assert.deepEqual(actual.clipped, [])
   results.push({ width, scale, ...actual })

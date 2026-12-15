@@ -25,7 +25,7 @@ try {
   } else {
     const results = []
     const primary = ['Games', 'Daily Table', 'Discover']
-    const menu = ['Profile', 'Collections', 'Achievements', 'Journal', 'Settings', 'Install & offline', 'Privacy notice', 'Payment policy', 'Support ZenPlay']
+    const menu = ['Weekly journeys', 'Profile', 'Collections', 'Achievements', 'Journal', 'Settings', 'Install & offline', 'Privacy notice', 'Payment policy', 'Support ZenPlay']
     for (const { path, navigation } of pageRoutes.filter(route => route.navigation.screen !== 'game')) {
       console.log('Checking navigation', path)
       await navigate(origin + path)

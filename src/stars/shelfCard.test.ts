@@ -8,11 +8,13 @@ test('shelf card preserves ordered owned favourites and includes no account, pri
   assert.equal((svg.match(/<image /g)??[]).length,3)
   assert(svg.indexOf('>Opal<')<svg.indexOf('>Amber<'))
   assert.match(svg,/#29243e/);assert.match(svg,/My jewel shelf/)
+  assert.match(svg,/10 \/ 20 FORMS/)
   assert.doesNotMatch(svg,/£|verified|account|Order|15 stars/i)
 })
 test('hidden stars and refunds cannot leak unavailable jewel artwork or a locked display into a card',()=>{
   const hidden=shelfCardDocument({...input,visible:false},{amethyst:art,opal:art,amber:art})
   assert.doesNotMatch(hidden,/<image|Amethyst|Opal/);assert.match(hidden,/Private games room/)
+  assert.doesNotMatch(hidden,/data-constellation-form|20 FORMS/)
   const refund=shelfCardDocument({...input,count:1},{amber:art})
   assert.doesNotMatch(refund,/Amethyst|Opal|#29243e/);assert.match(refund,/Amber/)
   assert.throws(()=>shelfCardDocument({...input,count:NaN},{}))
@@ -23,4 +25,10 @@ test('card names and earned labels are escaped, unicode is complete and missing 
   assert(shelfCardDocument({...input,name:'🌟'.repeat(40)},{amethyst:art,opal:art,amber:art}).includes('🌟'.repeat(32)))
   assert.throws(()=>shelfCardDocument(input,{}))
   assert.throws(()=>shelfCardDocument(input,{amethyst:'https://example.invalid/jewel.png',opal:art,amber:art}))
+})
+
+test('invalid XML controls and isolated surrogates cannot corrupt a saved card',()=>{
+  const svg=shelfCardDocument({...input,name:'A'+String.fromCharCode(0)+'name'+String.fromCharCode(0xd800),keepsake:'A\n  lovely start'},{amethyst:art,opal:art,amber:art})
+  assert(!svg.includes(String.fromCharCode(0)));assert(!svg.includes(String.fromCharCode(0xd800)))
+  assert.match(svg,/A name/);assert.match(svg,/A lovely start/)
 })

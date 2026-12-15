@@ -5,6 +5,7 @@ import { hasResumablePairsSave } from '../games/pairs/save'
 import { hasResumableWordSearchSave } from '../games/wordSearch/save'
 import { hasResumableFifteenSave } from '../games/fifteen/save'
 import { hasResumableMahjongSave } from '../games/mahjong/save'
+import { hasResumableFreeCellSave } from '../games/freecell/save'
 import type { ContinueAvailability } from '../persistence/gameSave'
 
 export type { GameId } from './gameCatalogue'
@@ -12,6 +13,7 @@ export type GameDefinition = GameSummary & { getContinueAvailability?: () => Pro
 
 const continueLoaders: Partial<Record<GameId, () => Promise<ContinueAvailability>>> = {
   solitaire: hasResumableSolitaireSave,
+  freecell: hasResumableFreeCellSave,
   sudoku: hasResumableSudokuSave,
   pairs: hasResumablePairsSave,
   'word-search': hasResumableWordSearchSave,

@@ -1,0 +1,9 @@
+{
+  "documents": [
+    {
+      "url": "http://127.0.0.1:5173/games/solitaire/",
+      "initiator": "other"
+    }
+  ],
+  "reloads": []
+}

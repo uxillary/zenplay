@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "Menu shows the saved draw mode; opening options preserves the exact hand",
+    "Native touch recycle and Undo restore every card in the saved hand at 320px",
+    "Requested hints take priority; dismiss restores safe finish, which completes the real hand",
+    "Simple Mode continues to hide counts in the table and menu"
+  ]
+}

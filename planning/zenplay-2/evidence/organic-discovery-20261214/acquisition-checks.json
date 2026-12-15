@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "path": "/discover/offline-games-no-ads/",
+      "play": "/games/pairs/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/offline-games-no-ads/",
+      "words": 489
+    },
+    {
+      "path": "/discover/install-games-phone-computer/",
+      "play": "/games/solitaire/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/install-games-phone-computer/",
+      "words": 518
+    },
+    {
+      "path": "/discover/solitaire-draw-1-vs-draw-3/",
+      "play": "/games/solitaire/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/solitaire-draw-1-vs-draw-3/",
+      "words": 483
+    },
+    {
+      "path": "/discover/solitaire-no-more-moves/",
+      "play": "/games/solitaire/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/solitaire-no-more-moves/",
+      "words": 520
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "play": "/games/mahjong/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/mahjong-free-tiles/",
+      "words": 502
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "play": "/games/sudoku/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/sudoku-notes-and-candidates/",
+      "words": 518
+    }
+  ],
+  "screenshots": 3,
+  "checks": [
+    "six discoverable pages",
+    "substantive initial HTML",
+    "canonical and play/install paths",
+    "article to playable Sudoku and Back",
+    "article to installation help"
+  ],
+  "errors": []
+}

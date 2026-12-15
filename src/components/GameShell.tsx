@@ -27,7 +27,7 @@ export const GameShell = ({ title, onBack, children, help, onPreferences, backLa
     <header className="zen-game-shell__header">
       <a href={backHref} onClick={onBack ? (event) => {
         if (shouldHandleLinkClick(event)) { event.preventDefault(); onBack() }
-      } : undefined} className="zen-game-button zen-game-button--back" aria-label={backLabel} title={backLabel}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg><span>{backLabel === 'Back to Games' ? 'Games' : 'Daily Table'}</span></a>
+      } : undefined} className="zen-game-button zen-game-button--back" aria-label={backLabel} title={backLabel}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg><span>{backLabel === 'Back to Games' ? 'Games' : backLabel === 'Back to journey' ? 'Journey' : 'Daily Table'}</span></a>
       <h1 data-screen-heading tabIndex={-1} className="zen-game-title">{title}</h1>
       <details ref={details} className="zen-game-help" onToggle={event => { if (event.target === event.currentTarget) setIsOpen(event.currentTarget.open) }} onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeHelp() }

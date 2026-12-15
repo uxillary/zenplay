@@ -1,0 +1,26 @@
+{
+  "scope": "Local organic discovery batch; no publication",
+  "checks": {
+    "application_tests": "409 passed",
+    "typecheck": "passed",
+    "lint": "passed, including focused lint of new browser runner",
+    "build": "passed",
+    "seo": "passed: initial HTML, unique metadata, schema, canonical/alias routes, 27 sitemap URLs, final precache hashes",
+    "game_browser": "passed: eight games, utility metadata, saves, offline, explicit update",
+    "editorial_browser": "passed: 18 routes, 94 responsive/enlarged-text layouts, links, lesson, offline",
+    "acquisition_browser": "passed: six new pages, actual game/Back/install flow",
+    "solitaire_design": "8 groups passed",
+    "screenshots": "3 inspected",
+    "diff_check": "passed"
+  },
+  "initial_editorial_attempt": "CDP navigation timed out during concurrent browser runs; sequential rerun passed",
+  "production_accessibility": "not verified from this environment",
+  "search_console": "not accessed",
+  "indexing_traffic_installs": "not established",
+  "publication": "not performed",
+  "screenshots": [
+    "discover-desktop.png",
+    "offline-games-no-ads-phone.png",
+    "solitaire-draw-1-vs-draw-3-phone.png"
+  ]
+}

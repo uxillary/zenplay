@@ -15,9 +15,10 @@ import { PrivacyPage } from '../privacy/PrivacyPage'
 import { ProfileStarPolicyPage } from '../stars/ProfileStarPolicyPage'
 import { RoomScene } from '../components/RoomScene'
 import { RoomIcon } from '../components/RoomIcon'
+import { BrandLogo } from '../components/BrandLogo'
 import { UtilityNavigation, SiteMenuLinks } from '../components/UtilityNavigation'
 
-const homeGameOrder: readonly GameId[] = ['solitaire', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
+const homeGameOrder: readonly GameId[] = ['solitaire', 'freecell', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
 
 export const AppFrame = ({ navigation, onNavigate, profileEntry, solitaire = false, workspace = false, solitaireTableTheme = 'classic-green', children, rewardAppearance }: { navigation?: AppNavigation; onNavigate?: (navigation: AppNavigation) => void; profileEntry?: ReactNode; solitaire?: boolean; workspace?: boolean; solitaireTableTheme?: string; children: ReactNode; rewardAppearance?: { attributes: Record<string, string>; style: CSSProperties } }) => <>
   <a href="#main-content" onClick={(event) => {
@@ -36,7 +37,7 @@ export const AppFrame = ({ navigation, onNavigate, profileEntry, solitaire = fal
   </main>
 </>
 
-export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry, personalEntry }: {
+export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics, onFavourite, onClearRecent, roomMessage, dailyEntry, personalEntry, weeklyEntry }: {
   continueAvailability?: Record<string, boolean>
   onSelect?: (game: GameSummary, event: MouseEvent<HTMLElement>) => void
   room?: GamesRoom
@@ -46,6 +47,7 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
   roomMessage?: string
   dailyEntry?: ReactNode
   personalEntry?: ReactNode
+  weeklyEntry?: ReactNode
 }) => {
   const available = gameCatalogue.filter(game => game.status === 'available').sort((a, b) => homeGameOrder.indexOf(a.id) - homeGameOrder.indexOf(b.id))
   const recent = (room?.recent ?? []).map(id => available.find(game => game.id === id)!).filter(Boolean)
@@ -62,7 +64,7 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
       <section className="zp-room-welcome" aria-labelledby="home-title">
         <div className="zp-room-intro"><p className="zp-eyebrow"><RoomIcon name="leaf" />{returning ? 'Welcome back' : 'A good place to play'}</p>
           <h1 id="home-title" data-screen-heading tabIndex={-1}>Your games room.</h1>
-          <p>{nextGame ? 'Pick up where you left off. Take your time.' : <>Familiar favourites. A quieter moment.<br />Eight free games, at your own pace.</>}</p>
+          <p>{nextGame ? 'Pick up where you left off. Take your time.' : <>Familiar favourites. A quieter moment.<br />Nine free games, at your own pace.</>}</p>
           <div className="zp-hero-actions"><a className="zp-primary-link" href={nextGame?.target ?? '#games'} onClick={nextGame ? launch(nextGame) : undefined}><RoomIcon name="play" />{nextGame ? `Continue ${nextGame.name}` : 'Find your game'}</a><a className="zp-hero-secondary" href={nextGame ? '#games' : '/discover/'}>{nextGame ? 'All games' : 'Learn to play'}<RoomIcon name="arrow" /></a></div>
           <ul className="zp-room-promises" aria-label="The ZenPlay experience"><li><RoomIcon name="shield" />No adverts</li><li><RoomIcon name="offline" />Offline ready*</li><li><RoomIcon name="leaf" />No rush</li></ul>
           <small className="zp-offline-note">*Once saved for offline use. <a href="/install/">How it works</a></small>
@@ -89,6 +91,7 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
         </section> : null}
       </div>
       </div>
+      {weeklyEntry ?? <aside className="zp-weekly-entry zp-weekly-entry--shell"><RoomIcon name="leaf" /><div><p className="zp-eyebrow">Weekly puzzle journeys</p><h2>A little further, at your pace.</h2><p>Four puzzles. One keepsake. No deadline.</p></div><a href="/journeys/">Explore <RoomIcon name="arrow" /></a></aside>}
       <section id="games" className="zp-library" aria-labelledby="games-heading" tabIndex={-1}>
         <div className="zp-section-title"><div><p className="zp-eyebrow">Find your next favourite</p><h2 id="games-heading">All games</h2></div><span>Pick one. Make yourself at home.</span></div>
         <div className="zen-game-library">
@@ -105,13 +108,13 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
       <PlayingJourney statistics={statistics}>{personalEntry}</PlayingJourney>
       <aside className="zp-room-help" aria-label="Playing help"><details><summary>New to ZenPlay?</summary><p>Each game has Help &amp; rules. Unfinished supported games appear in Continue playing.</p></details><a href="/install/">Install &amp; offline play <span aria-hidden="true">↗</span></a></aside>
     </div>
-    <footer className="zp-home-footer"><span>♠ ZenPlay · A good place to play.</span><a href="/privacy/" className="underline">Privacy notice</a><span>Eight games. No adverts.</span></footer>
+    <footer className="zp-home-footer"><span className="zp-footer-signature"><BrandLogo /><span>· A good place to play.</span></span><a href="/privacy/" className="underline">Privacy notice</a><span>Nine games. No adverts.</span></footer>
   </div>
 }
 
 export const GameLoading = () => <p className="my-3 text-lg" role="status" aria-live="polite">{english.loadingGame}</p>
 
-export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onNavigate, onPreferences, installationHelp, backLabel, backHref, daily, children = <GameLoading /> }: {
+export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onNavigate, onPreferences, installationHelp, backLabel, backHref, daily, journey, children = <GameLoading /> }: {
   gameId: GameId
   onBack?: () => void
   onGameNavigate?: (id: GameId) => void
@@ -122,6 +125,7 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onNavigate, onP
   backLabel?: string
   backHref?: string
   daily?: boolean
+  journey?: boolean
 }) => {
   const content = gameContent[gameId]
   const game = gameCatalogue.find(entry => entry.id === gameId)!
@@ -131,15 +135,15 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onNavigate, onP
       {content.rules.map(({ heading, text }) => <section key={heading}><h3 className="font-bold">{heading}</h3><p>{text}</p></section>)}
       <section><h3 className="font-bold">Tips</h3><p>{gameTips[gameId]}</p></section>
       <p><a href={guidePath(gameId)} className="underline">Illustrated {content.heading} guide &amp; strategy →</a></p>
-      {daily ? <p>This Daily Table attempt is saved separately on this device. Return to its dated table to resume. Replay keeps the same puzzle; ordinary saved games stay untouched. Dates use UTC. Play offline after ZenPlay is ready for offline use.</p> : game.supportsContinue && gameId !== 'solitaire' ? <p>Your unfinished game is saved on this device when browser storage is available. Choose Continue {game.name} in the library to resume. Play offline after ZenPlay is ready for offline use.</p> : null}
+      {journey ? <p>This weekly journey attempt is saved separately from the Daily Table and ordinary games. Return to its journey to resume. Every stop and past journey stays available; replay keeps the same puzzle. Editions use UTC. Play offline after ZenPlay is ready for offline use.</p> : daily ? <p>This Daily Table attempt is saved separately on this device. Return to its dated table to resume. Replay keeps the same puzzle; ordinary saved games stay untouched. Dates use UTC. Play offline after ZenPlay is ready for offline use.</p> : game.supportsContinue && gameId !== 'solitaire' ? <p>Your unfinished game is saved on this device when browser storage is available. Choose Continue {game.name} in the library to resume. Play offline after ZenPlay is ready for offline use.</p> : null}
       {daily ? null : installationHelp ?? <InstallHelp identity={game.identity} />}
       <nav aria-label="Related games" className="flex flex-wrap gap-4">
-        <a href={backHref ?? '/'} onClick={onBack ? event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onBack() } } : undefined} className="underline">{daily ? 'Daily Table' : 'Game library'}</a>
+        <a href={backHref ?? '/'} onClick={onBack ? event => { if (shouldHandleLinkClick(event)) { event.preventDefault(); onBack() } } : undefined} className="underline">{journey ? 'Weekly journey' : daily ? 'Daily Table' : 'Game library'}</a>
         {content.related.map(id => <a key={id} href={gameCatalogue.find(entry => entry.id === id)!.target} className="underline" onClick={onGameNavigate ? event => {
           if (shouldHandleLinkClick(event)) { event.preventDefault(); onGameNavigate(id) }
         } : undefined}>{gameContent[id].heading}</a>)}
       </nav>
-      <SiteMenuLinks current={{ screen: daily ? 'daily' : 'game', gameId }} onNavigate={onNavigate} includePlay />
+      <SiteMenuLinks current={{ screen: journey ? 'journeys' : daily ? 'daily' : 'game', gameId }} onNavigate={onNavigate} includePlay />
     </>}>
     <section className="zen-game-stage" aria-label={`${content.heading} game`}>{children}</section>
   </GameShell>

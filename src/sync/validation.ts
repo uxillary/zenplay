@@ -2,6 +2,7 @@ import type { SyncDocument } from './contracts.ts'
 import { canonical } from './contracts.ts'
 import { isGameplayEvent, parseProgression } from '../progression/model.ts'
 import { isSolitaireState } from '../games/solitaire/model/persistence.ts'
+import { isFreeCellState } from '../games/freecell/model.ts'
 import { isSudokuState } from '../games/sudoku/model/persistence.ts'
 import { isPairsState } from '../games/pairs/model/persistence.ts'
 import { isWordSearchState } from '../games/wordSearch/model/persistence.ts'
@@ -19,6 +20,7 @@ const count = (v: unknown) => Number.isSafeInteger(v) && (v as number) >= 0
 const time = (v: unknown) => typeof v === 'string' && Number.isFinite(Date.parse(v))
 const games = gameCatalogue.map(game => game.id as string)
 const validators: Record<string, (v: unknown) => boolean> = {
+  freecell: isFreeCellState,
   solitaire: v => object(v) && ['one', 'three'].includes(v.drawMode as string) && isSolitaireState(v.gameState),
   sudoku: isSudokuState, pairs: isPairsState, 'word-search': isWordSearchState, fifteen: isFifteenState, mahjong: isMahjongState,
 }
@@ -46,7 +48,7 @@ export const validateValue = (key: string, value: unknown): void => {
       || !['gamesStarted', 'gamesCompleted', 'totalMoves'].every(field => count(value[field])) || !(value.bestMoves === null || count(value.bestMoves))
       || !(value.lastCompletedSessionId === null || typeof value.lastCompletedSessionId === 'string') || !object(value.completionBreakdown) || !Object.values(value.completionBreakdown).every(count) || value.continuity) fail()
   } else if (key.startsWith('stat/')) {
-    if (!/^stat\/(solitaire|sudoku|pairs|word-search|noughts-crosses|fifteen|mahjong|flags)\/(start|complete)\/.+/.test(key)
+    if (!/^stat\/(solitaire|freecell|sudoku|pairs|word-search|noughts-crosses|fifteen|mahjong|flags)\/(start|complete)\/.+/.test(key)
       || !object(value) || !(value.type === 'started' || value.type === 'completed' && count(value.moves) && (value.category === undefined || typeof value.category === 'string'))) fail()
   } else if (key.startsWith('favourite/')) {
     if (!games.includes(key.slice(10)) || typeof value !== 'boolean') fail()

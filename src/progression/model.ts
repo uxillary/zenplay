@@ -1,10 +1,10 @@
 import { evaluateAchievements } from './catalogue.ts'
 import { evaluateRewards, rewardSlots } from '../rewards/catalogue.ts'
 import { isChallengeDefinition } from './challenges.ts'
-import { dailyDefinitions, DAILY_VERSION, supportedChallenge, validDate } from '../daily/catalogue.ts'
+import { dailyDefinitions, DAILY_VERSION, supportedChallenge, supportedDailyChallenge, validDate } from '../daily/catalogue.ts'
 import type { GameplayEvent, GameResult, ProgressionRecord } from './types.ts'
 
-const gameIds = ['solitaire', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags']
+const gameIds = ['solitaire', 'freecell', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags']
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0
 const timestamp = (value: unknown): value is string => typeof value === 'string' && Number.isFinite(Date.parse(value))
@@ -24,8 +24,14 @@ export const isGameplayEvent = (raw: unknown): raw is GameplayEvent => {
   if (raw.type !== 'game-completed') return false
   const event = raw as unknown as Extract<GameplayEvent, { type: 'game-completed' }>
   if (event.challenge !== undefined && !isChallengeDefinition(event.challenge, event.gameId)) return false
+  if (event.challenge?.journeyWeek !== undefined && (!supportedChallenge(event.challenge)
+    || 'puzzleId' in event && event.puzzleId !== event.challenge.contentId
+    || event.gameId === 'sudoku' && event.difficulty !== event.challenge.difficulty
+    || event.gameId === 'pairs' && event.boardSize !== event.challenge.difficulty
+    || event.gameId === 'word-search' && event.wordsFound !== 6)) return false
   switch (event.gameId) {
     case 'solitaire': return event.outcome === 'won' && count(event.moves)
+    case 'freecell': return event.outcome === 'won' && count(event.moves)
     case 'mahjong': return event.outcome === 'won' && count(event.moves) && event.layout === 'turtle'
     case 'fifteen': return event.outcome === 'solved' && count(event.moves)
     case 'sudoku': return event.outcome === 'solved' && nonempty(event.puzzleId) && ['easy', 'medium', 'hard'].includes(event.difficulty)
@@ -130,7 +136,7 @@ export const applyGameplayEvent = (record: ProgressionRecord, event: GameplayEve
         ? { ...previous, attemptsCompleted: previous.attemptsCompleted + 1 }
         : { definition: event.challenge, completedAt: now, firstSessionId: event.sessionId, attemptsCompleted: 1 }
       if (!previous) next.history.push({ type: 'challenge-completed', id: `${id}/challenge`, occurredAt: now, gameId: event.gameId, sessionId: event.sessionId, challengeId: event.challenge.id })
-      if (supportedChallenge(event.challenge) && !next.tables[event.challenge.calendarDate]) {
+      if (supportedDailyChallenge(event.challenge) && !next.tables[event.challenge.calendarDate]) {
         const definitions = dailyDefinitions(event.challenge.calendarDate)
         if (definitions.length === 3 && definitions.every(definition => next.challenges[definition.id])) {
           next.tables[event.challenge.calendarDate] = { completedAt: now, challengeIds: definitions.map(definition => definition.id), catalogueVersion: DAILY_VERSION }

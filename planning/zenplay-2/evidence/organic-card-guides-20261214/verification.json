@@ -1,0 +1,24 @@
+{
+  "scope": "Three card-game search articles and teaching calculator in current shared nine-game workspace",
+  "checks": {
+    "unit": "432 passed",
+    "build": "passed",
+    "typecheck": "passed through tsc -b and production build",
+    "lint": "full passed; focused final edge-case files passed",
+    "seo": "37 public URLs; HTML/metadata/schema/canonical/redirect/offline hashes passed",
+    "editorial": "27 routes, 139 layouts, links, lesson and offline passed",
+    "acquisition": "14 search links, eight acquisition pages, calculator interactions/reflow and actual Pairs/Back/install navigation passed",
+    "solitaire": "8 permanent groups passed",
+    "screenshots": "2 final captures inspected",
+    "diff": "passed"
+  },
+  "screenshots": [
+    "freecell-calculator-phone.png",
+    "card-comparison-desktop.png"
+  ],
+  "publication": "not performed; FreeCell pages depend on approved FreeCell release",
+  "searchConsole": "not accessed",
+  "indexingTrafficInstalls": "not established",
+  "analytics": "unchanged",
+  "distribution": "three local drafts; no posts or messages sent"
+}

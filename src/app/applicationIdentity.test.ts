@@ -39,7 +39,7 @@ const rgbPixels = (data: Buffer) => {
 }
 
 test('all registered game identities have stable unique IDs, real launch routes and complete manifests', () => {
-  const stableIds = ['solitaire', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags'].map(id => `/games/${id}/`)
+  const stableIds = ['solitaire', 'freecell', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags'].map(id => `/games/${id}/`)
   assert.deepEqual(gameCatalogue.map(game => game.identity.id), stableIds)
   assert.equal(new Set(stableIds).size, gameCatalogue.length)
   for (const game of gameCatalogue) {
@@ -87,10 +87,26 @@ test('maskable assets are opaque and all illustration pixels fit within the cent
   }
 })
 
-test('Home, utilities and unknown routes restore the unchanged ZenPlay identity', () => {
+test('the approved ZenPlay brand exports complete favicon, touch and safely cropped install assets', () => {
+  for (const [name, size] of [['favicon-16',16], ['favicon-32',32], ['favicon-48',48], ['apple-touch-icon',180], ['icon-192',192], ['icon-512',512]] as const) {
+    assert.deepEqual(pngSize(asset(`/public/icons/${name}.png`)), [size, size], name)
+  }
+  const ico = asset('/public/icons/favicon.ico')
+  assert.equal(ico.readUInt16LE(2), 1)
+  assert.equal(ico.readUInt16LE(4), 3)
+  assert.deepEqual([ico[6], ico[22], ico[38]], [16,32,48])
+  const { width, pixels } = rgbPixels(asset('/public/icons/icon-512-maskable.png'))
+  const background = pixels.subarray(0, 3)
+  for (let y = 0; y < width; y++) for (let x = 0; x < width; x++) {
+    if (Math.hypot(x + .5 - width / 2, y + .5 - width / 2) <= .4 * width) continue
+    assert.ok(pixels.subarray((y * width + x) * 3, (y * width + x) * 3 + 3).equals(background), 'Brand illustration stays inside maskable safe circle')
+  }
+})
+
+test('Home, utilities and unknown routes restore the ZenPlay identity independently of game icons', () => {
   assert.deepEqual([rootIdentity.id, rootIdentity.startUrl, rootIdentity.scope, rootIdentity.name], ['/', '/', '/', 'ZenPlay'])
   assert.equal(rootIdentity.manifest, '/manifest.webmanifest')
-  assert.equal(rootIdentity.icons.favicon, '/icons/icon-192.svg')
+  assert.equal(rootIdentity.icons.favicon, '/icons/favicon.svg')
   for (const screen of ['home','settings','profile','support','install','not-found']) assert.equal(identityForNavigation({ screen, gameId: null }), rootIdentity)
   for (const game of gameCatalogue) {
     assert.equal(identityForNavigation({ screen: 'game', gameId: game.id }), game.identity)

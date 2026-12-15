@@ -1,6 +1,6 @@
 import type { GameId } from '../app/gameCatalogue.ts'
 import type { ProgressionRecord } from './types.ts'
-import { supportedChallenge } from '../daily/catalogue.ts'
+import { supportedDailyChallenge } from '../daily/catalogue.ts'
 
 export type Requirement =
   | { type: 'completions'; gameId?: GameId; target: number }
@@ -37,7 +37,7 @@ export const achievements: readonly Achievement[] = [
   { id: 'noughts-draw', title: 'Honours even', description: 'Finish a drawn round of Noughts & Crosses.', requirement: { type: 'outcome', gameId: 'noughts-crosses', outcome: 'draw', target: 1 } },
   { id: 'flags-classic', title: 'The world in colour', description: 'Finish a Classic Flags round.', requirement: { type: 'outcome', gameId: 'flags', outcome: 'classic-completed', target: 1 } },
   { id: 'flags-reverse', title: 'A different perspective', description: 'Finish a Reverse Flags round.', requirement: { type: 'outcome', gameId: 'flags', outcome: 'reverse-completed', target: 1 } },
-  { id: 'all-games', title: 'Every room explored', description: 'Try all eight games, whenever you like.', requirement: { type: 'games-tried', target: 8 } },
+  { id: 'all-games', title: 'Every room explored', description: 'Try eight different games, whenever you like.', requirement: { type: 'games-tried', target: 8 } },
   { id: 'four-finishes', title: 'A varied collection', description: 'Finish a game or round in four different games.', requirement: { type: 'games-finished', target: 4 } },
   { id: 'familiar-pleasure', title: 'A familiar pleasure', description: 'Finish five games or rounds in any one game, at your own pace.', requirement: { type: 'favourite-finishes', target: 5 } },
   { id: 'sudoku-spectrum', title: 'A change of pace', description: 'Record solved Sudoku puzzles at Easy, Medium and Hard.', requirement: { type: 'sudoku-grades', target: 3 } },
@@ -70,15 +70,15 @@ export const achievementProgress = (record: ProgressionRecord, requirement: Requ
     case 'games-tried': return Object.values(record.games).filter(game => game.started > 0).length
     case 'completions': return requirement.gameId ? record.games[requirement.gameId]?.completed ?? 0 : Object.values(record.games).reduce((sum, game) => sum + game.completed, 0)
     case 'outcome': return record.games[requirement.gameId]?.outcomes[requirement.outcome] ?? 0
-    case 'daily-challenges': return Object.values(record.challenges).filter(challenge => supportedChallenge(challenge.definition)).length
+    case 'daily-challenges': return Object.values(record.challenges).filter(challenge => supportedDailyChallenge(challenge.definition)).length
     case 'daily-tables': return Object.keys(record.tables).length
     case 'games-finished': return Object.values(record.games).filter(game => game.completed > 0).length
     case 'favourite-finishes': return Math.max(0, ...Object.values(record.games).map(game => game.completed))
     case 'sudoku-grades': return record.observations.sudokuDifficulties.length
     case 'pairs-sizes': return record.observations.pairsBoardSizes.length
     case 'improved-games': return record.observations.improvedGames.length
-    case 'daily-games': return new Set(Object.values(record.challenges).filter(challenge => supportedChallenge(challenge.definition)).map(challenge => challenge.definition.gameId)).size
-    case 'daily-dates': return new Set(Object.values(record.challenges).filter(challenge => supportedChallenge(challenge.definition)).map(challenge => challenge.definition.calendarDate)).size
+    case 'daily-games': return new Set(Object.values(record.challenges).filter(challenge => supportedDailyChallenge(challenge.definition)).map(challenge => challenge.definition.gameId)).size
+    case 'daily-dates': return new Set(Object.values(record.challenges).filter(challenge => supportedDailyChallenge(challenge.definition)).map(challenge => challenge.definition.calendarDate)).size
   }
 }
 

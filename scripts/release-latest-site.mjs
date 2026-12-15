@@ -71,9 +71,9 @@ if (command === 'prepare') {
     await browser.send('Network.setBlockedURLs', { urls: ['*create-profile-checkout*', '*create-support-checkout*'] })
     await browser.viewport(390, 1000, true)
     for (const path of ['/', '/settings/', '/profile/', '/achievements/', '/profile-stars/terms/', ...(c.newPublicPaths || [])]) {
-      await browser.navigate(origin + path); await browser.waitFor("!!document.querySelector('[data-screen-heading]')")
-      assert.equal(await browser.evaluate("document.querySelectorAll('.zp-site-header').length"), 1)
-      assert.equal(await browser.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), true)
+      await browser.navigate(origin + path); await browser.waitFor(path.startsWith('/games/') ? "!!document.querySelector('.zen-game-shell')" : "!!document.querySelector('[data-screen-heading]')")
+      assert.equal(await browser.evaluate("document.querySelectorAll('.zp-site-header').length"), path.startsWith('/games/') ? 0 : 1)
+      if (!path.startsWith('/games/')) assert.equal(await browser.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), true)
     }
     await browser.navigate(origin + '/profile-stars/terms/'); await browser.waitFor("!!document.querySelector('#star-policy-contract pre')")
     assert.equal(await browser.evaluate("document.querySelector('#star-policy-contract pre').textContent"), liveStarPurchaseTerms)
@@ -97,7 +97,8 @@ if (command === 'prepare') {
       assert.equal(await browser.evaluate("document.querySelector('#star-quantity').options.length"), 25)
       checks.push('Existing disposable account reads live availability; quantity and unchecked consent gate checkout; Buy never clicked and checkout endpoints blocked')
     }
-    if (c.newPublicPaths?.length) { await browser.navigate(origin + c.newPublicPaths[0]); await browser.waitFor("!!document.querySelector('.zp-play-next')") }
+    const newReading = c.newPublicPaths?.find(path => path.startsWith('/discover/'))
+    if (newReading) { await browser.navigate(origin + newReading); await browser.waitFor("!!document.querySelector('.zp-play-next')") }
     await browser.screenshot(resolve(output, live ? 'live-profile-phone.png' : 'candidate-profile-phone.png'))
     const checkoutRequests = browser.events.filter(e => e.method === 'Network.requestWillBeSent' && /create-(?:profile|support)-checkout/.test(e.params.request.url)).length
     assert.equal(checkoutRequests, 0); assert.deepEqual(browser.events.filter(e => e.method === 'Runtime.exceptionThrown'), [])

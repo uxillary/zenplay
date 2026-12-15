@@ -2,6 +2,13 @@ import type { GameId } from '../app/gameCatalogue.ts'
 
 // Original editorial copy. Mechanics are checked against the local game rules.
 export const strategies: Record<GameId, { answer: string; steps: string[]; example: string; mistake: string; deeper: string }> = {
+  freecell: {
+    answer: 'Build the four foundations from Ace to King. Arrange columns in descending alternating colours, using four single-card free cells to make room.',
+    steps: ['Find the Aces and the cards covering them before making your first move.', 'Move an exposed card into a free cell only when you know what that space will uncover.', 'Open a column when possible. Any card can fill it, and leaving it empty temporarily makes longer transfers possible.'],
+    example: 'A black 7 can receive a red 6 followed by a black 5. With one empty free cell and no empty columns, those two cards can move together. If every cell and column is occupied, only one card can move at a time.',
+    mistake: 'An empty destination column cannot also be used as temporary storage for the same transfer. A run that fits on an occupied column may therefore be too long to move into an empty one.',
+    deeper: 'All 52 cards are visible, so you can plan for buried cards. Keep useful spaces free, compare routes with Undo and try the same arrangement again with Replay deal. Hint offers a legal move rather than a solver or a guarantee that the shuffled deal is winnable.',
+  },
   solitaire: {
     answer: 'Build down in alternating colours on the table, and up by suit on the four foundations. Uncover hidden cards to create more choices.',
     steps: ['Before drawing, scan for a move that turns over a hidden card.', 'An empty column needs a King. Decide which King and its attached sequence you could move there before making the gap.', 'Compare two legal moves by what each reveals, rather than by how long the moved stack is.'],

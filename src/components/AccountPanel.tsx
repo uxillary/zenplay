@@ -51,7 +51,7 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
   const sendInProgress = useRef(false)
   const deleteInProgress = useRef(false)
   const emailInputRef = useRef<HTMLInputElement>(null)
-  const gameIds = useMemo(() => games.map((game) => game.id), [games])
+  const gameIds = useMemo(() => games.filter(game => game.supportsAccountFavourite !== false).map((game) => game.id), [games])
   const accountUserId = accountUser?.id ?? null
   const localProfileId = localProfile?.profileId ?? null
   const localDisplayName = localProfile?.displayName ?? ''
@@ -405,7 +405,7 @@ export const AccountPanel = ({ localProfile, games }: Props) => {
                   className="w-full min-w-0 rounded-lg border border-current bg-transparent p-3"
                 >
                   <option value="">No favourite selected</option>
-                  {games.map((game) => <option key={game.id} value={game.id}>{game.name}</option>)}
+                  {games.map((game) => <option key={game.id} value={game.id} disabled={game.supportsAccountFavourite === false}>{game.name}{game.supportsAccountFavourite === false ? ' · local profile only' : ''}</option>)}
                 </select>
               </div>
               {currentRemoteProfile ? (

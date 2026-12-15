@@ -14,6 +14,8 @@ import { useProfileKeepsake } from '../stars/useProfileKeepsake'
 import { AchievementEmblem } from '../components/AchievementEmblem'
 import {StarPortrait} from '../stars/StarPortrait'
 import {ProfileStarShelf} from './ProfileStarShelf'
+import {starStories} from '../stars/presentation'
+import {FormConstellation} from '../stars/FormConstellation'
 
 export const CollectionHub = ({ name, onEdit, inventory }: { name?: string; onEdit: () => void; inventory: ProfileInventory }) => {
   const data = useRewards(), keepsake = useProfileKeepsake()
@@ -25,8 +27,8 @@ export const CollectionHub = ({ name, onEdit, inventory }: { name?: string; onEd
   const forms = allForms || inventory.forms.length <= 6 ? inventory.forms : [inventory.worn!, ...inventory.forms.filter(item => item.id !== inventory.worn?.id).slice(-5)].filter(Boolean)
   return <section className="zp-collection-hub" aria-label="Your collection hub">
     <header className="zp-hub-identity zp-profile-hero" tabIndex={-1} data-profile-star-setting={inventory.worn ? inventory.setting.id : undefined} data-signature-portrait={inventory.visible?inventory.worn?.id:undefined} style={inventory.preferences.accent && inventory.worn ? { '--star-accent': starAccent(inventory.worn) } as CSSProperties : undefined}>
-      <div className={'zp-hub-avatar'+(inventory.worn&&inventory.visible?' zp-hub-avatar--jewel':'')} data-profile-avatar aria-hidden="true">{inventory.worn&&inventory.visible?<><StarPortrait key={inventory.worn.id} stage={inventory.worn} small/><span className="zp-hub-monogram">{name?.slice(0,1).toUpperCase()??'Z'}</span></>:name?.slice(0,1).toUpperCase()??'Z'}</div>
-      <div className="zp-hub-name"><p>Your personal collection</p><h2 className="zp-star-name">{name ?? 'Make yourself at home'}{inventory.worn && inventory.visible ? <StarBadge count={inventory.count} worn={inventory.worn.id} /> : null}{keepsake.selected ? <span className="zp-hub-emblem zp-profile-earned" role="img" aria-label={`Earned emblem: ${keepsake.selected.title}`}><AchievementEmblem reference={keepsake.selected.artworkRef ?? `achievement/${keepsake.selected.id}`} earned /></span> : null}</h2><span>Little discoveries. Favourite looks. All in one place.</span></div>
+      <div className={'zp-hub-avatar'+(inventory.worn&&inventory.visible?' zp-hub-avatar--jewel':'')} data-profile-avatar aria-hidden="true">{inventory.worn&&inventory.visible?<><StarPortrait key={inventory.worn.id} stage={inventory.worn} small/><FormConstellation count={inventory.count} worn={inventory.worn.id}/><span className="zp-hub-monogram">{name?.slice(0,1).toUpperCase()??'Z'}</span></>:name?.slice(0,1).toUpperCase()??'Z'}</div>
+      <div className="zp-hub-name"><p>Your personal collection</p><h2 className="zp-star-name">{name ?? 'Make yourself at home'}{inventory.worn && inventory.visible ? <StarBadge count={inventory.count} worn={inventory.worn.id} /> : null}{keepsake.selected ? <span className="zp-hub-emblem zp-profile-earned" role="img" aria-label={`Earned emblem: ${keepsake.selected.title}`}><AchievementEmblem reference={keepsake.selected.artworkRef ?? `achievement/${keepsake.selected.id}`} earned /></span> : null}</h2><span>{inventory.worn&&inventory.visible?inventory.worn.name+' · '+starStories[inventory.worn.id]:'Your quiet corner.'}</span></div>
       <button type="button" className="zp-profile-edit" onClick={onEdit}>{name ? 'Edit profile' : 'Add your name'}<RoomIcon name="settings" /></button>
       <ProfileStarShelf key={'shelf/'+(inventory.account??'guest')} inventory={inventory} name={name} keepsake={keepsake.selected?.title}/>
       <div className="zp-hub-totals"><span><strong>{inventory.status === 'verified' ? inventory.forms.length : '—'}</strong> star forms</span><span><strong>{inventory.status === 'verified' ? owned.length : '—'}</strong> bonus collections</span><span><strong>{data.status === 'available' ? earned.length : '—'}</strong> earned accessories</span></div>

@@ -1,0 +1,21 @@
+{
+  "milestone": "profile-stars-card-preview",
+  "checkedAtUtc": "2026-12-14T23:36:23.1929162Z",
+  "unitTests": 430,
+  "unitFailures": 0,
+  "browserScenarioGroups": 47,
+  "screenshots": 2,
+  "pngExports": 2,
+  "previewDownloadSha256": "matched in browser flow",
+  "focusedComponentCheck": "Escape and Done focus return; invalidation and no stale reopen",
+  "typecheck": "passed",
+  "scopedLint": "passed",
+  "ssrClientPwaBuild": "passed",
+  "buildOutput": "node_modules/.tmp/star-card-preview-production-20261214",
+  "solitaireChecks": 8,
+  "visualReview": "Desktop and phone previews reviewed",
+  "physicalDevices": 0,
+  "realPlayerSessions": 0,
+  "remoteOperations": [],
+  "deployed": false
+}

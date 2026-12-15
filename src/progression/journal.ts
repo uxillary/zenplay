@@ -1,6 +1,7 @@
 import { gameCatalogue, type GameId } from '../app/gameCatalogue.ts'
 import { achievements, isAchievementEarned } from './catalogue.ts'
 import type { GameResult, ProgressionRecord } from './types.ts'
+import { collectedJourneyWeeks, journeyDefinitions, sceneForWeek } from '../journeys/catalogue.ts'
 
 export const gameName = (id: GameId): string => gameCatalogue.find(game => game.id === id)!.name
 export const recordedDate = (timestamp: string): string => new Date(timestamp).toISOString().slice(0, 10)
@@ -11,6 +12,7 @@ const titleCase = (value: string): string => value[0].toUpperCase() + value.slic
 export const resultDescription = (result: GameResult): string => {
   switch (result.gameId) {
     case 'solitaire': return `Hand won · ${result.moves} recorded moves`
+    case 'freecell': return `FreeCell won · ${result.moves} recorded moves`
     case 'mahjong': return `Turtle cleared · ${result.moves} pairs removed`
     case 'sudoku': return `${titleCase(result.difficulty)} puzzle solved`
     case 'word-search': return `${result.theme} · ${result.wordsFound} words found`
@@ -30,7 +32,7 @@ export const describeBest = (metric: string, value: number): { label: string; re
   return null
 }
 
-export type JournalEntry = { id: string; occurredAt: string; kind: 'achievement' | 'game' | 'daily' | 'table' | 'best' | 'visit'; title: string; detail: string; gameId?: GameId; achievementId?: string; dailyDate?: string }
+export type JournalEntry = { id: string; occurredAt: string; kind: 'achievement' | 'game' | 'daily' | 'table' | 'best' | 'visit'; title: string; detail: string; gameId?: GameId; achievementId?: string; dailyDate?: string; journeyWeek?: string }
 
 export const journalEntries = (record: ProgressionRecord | null): JournalEntry[] => {
   if (!record) return []
@@ -38,10 +40,11 @@ export const journalEntries = (record: ProgressionRecord | null): JournalEntry[]
   const represented = new Set(record.history.filter(event => event.type === 'game-completed').map(event => JSON.stringify([event.gameId, event.sessionId])))
   for (const event of record.history) {
     const base = { id: event.id, occurredAt: event.occurredAt }
-    if (event.type === 'game-started') entries.set(event.id, { ...base, kind: 'visit', gameId: event.gameId, title: `Opened ${gameName(event.gameId)}`, detail: event.context.calendarDate ? `Daily Table · ${event.context.calendarDate}` : 'Free-play session started' })
+    if (event.type === 'game-started') entries.set(event.id, { ...base, kind: 'visit', gameId: event.gameId, title: `Opened ${gameName(event.gameId)}`, detail: event.context.journeyWeek ? `Weekly journey · ${event.context.journeyWeek}` : event.context.calendarDate ? `Daily Table · ${event.context.calendarDate}` : 'Free-play session started' })
     else if (event.type === 'game-completed') {
       const replay = event.challenge && record.challenges[event.challenge.id]?.firstSessionId !== event.sessionId
-      entries.set(event.id, { ...base, kind: event.challenge ? 'daily' : 'game', gameId: event.gameId, title: gameName(event.gameId), detail: `${event.challenge ? `${replay ? 'Replay' : 'Daily challenge'} · ${event.challenge.calendarDate} edition · ` : ''}${resultDescription(event)}`, ...(event.challenge ? { dailyDate: event.challenge.calendarDate } : {}) })
+      const journeyWeek = event.challenge?.journeyWeek
+      entries.set(event.id, { ...base, kind: journeyWeek ? 'game' : event.challenge ? 'daily' : 'game', gameId: event.gameId, title: gameName(event.gameId), detail: `${event.challenge ? `${replay ? 'Replay' : journeyWeek ? 'Journey stop' : 'Daily challenge'} · ${event.challenge.calendarDate} edition · ` : ''}${resultDescription(event)}`, ...(journeyWeek ? { journeyWeek } : event.challenge ? { dailyDate: event.challenge.calendarDate } : {}) })
     } else if (event.type === 'personal-best-improved') {
       const best = describeBest(event.metric, event.value)
       if (best) entries.set(`best:${event.metric}:${event.sessionId}`, { ...base, id: `best:${event.metric}:${event.sessionId}`, kind: 'best', gameId: event.gameId, title: 'A new personal best', detail: `${best.label} · ${best.result}` })
@@ -50,9 +53,14 @@ export const journalEntries = (record: ProgressionRecord | null): JournalEntry[]
   }
   for (const [id, challenge] of Object.entries(record.challenges)) {
     if (represented.has(JSON.stringify([challenge.definition.gameId, challenge.firstSessionId]))) continue
-    entries.set(`challenge:${id}`, { id: `challenge:${id}`, occurredAt: challenge.completedAt, kind: 'daily', gameId: challenge.definition.gameId, title: `${gameName(challenge.definition.gameId)} daily challenge`, detail: `${challenge.definition.calendarDate} edition · First recorded completion`, dailyDate: challenge.definition.calendarDate })
+    const journeyWeek = challenge.definition.journeyWeek
+    entries.set(`challenge:${id}`, { id: `challenge:${id}`, occurredAt: challenge.completedAt, kind: journeyWeek ? 'game' : 'daily', gameId: challenge.definition.gameId, title: `${gameName(challenge.definition.gameId)} ${journeyWeek ? 'journey stop' : 'daily challenge'}`, detail: `${challenge.definition.calendarDate} edition · First recorded completion`, ...(journeyWeek ? { journeyWeek } : { dailyDate: challenge.definition.calendarDate }) })
   }
   for (const [date, table] of Object.entries(record.tables)) entries.set(`table:${date}`, { id: `table:${date}`, occurredAt: table.completedAt, kind: 'table', title: 'A table well spent', detail: `All three challenges completed · ${date} edition`, dailyDate: date })
+  for (const week of collectedJourneyWeeks(record)) {
+    const occurredAt = journeyDefinitions(week).map(definition => record.challenges[definition.id].completedAt).sort((a,b) => Date.parse(a) - Date.parse(b)).at(-1)!
+    entries.set(`journey:${week}`, { id: `journey:${week}`, occurredAt, kind: 'game', journeyWeek: week, title: 'A journey to keep', detail: `${sceneForWeek(week).name} · Four stops complete · Keepsake collected` })
+  }
   for (const [metric, best] of Object.entries(record.bests)) {
     const key = `best:${metric}:${best.sessionId}`
     const label = describeBest(metric, best.value)

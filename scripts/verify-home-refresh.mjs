@@ -14,14 +14,14 @@ const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const layouts = []
 try {
   await navigate(origin)
-  await waitFor(`document.querySelectorAll('.zp-favourite').length === 8`)
+  await waitFor(`document.querySelectorAll('.zp-favourite').length === 9`)
   for (const width of before ? [1440, 390] : [1440, 768, 390, 320]) {
     await viewport(width, width < 768 ? 844 : 1000)
     await evaluate(`document.fonts.ready`)
     if (width === 1440 || width === 390) await browser.screenshot(new URL(`${before ? 'before' : 'after'}-${width}.png`, output), true)
     const layout = await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,cards:document.querySelectorAll('.zen-game-card').length,small:[...document.querySelectorAll('.zp-favourite,.zp-site-header a,.zp-site-header summary,.zp-hero-actions a,.zp-shelf-start,.zp-daily-entry__link')].filter(e=>{const r=e.getBoundingClientRect();return e.checkVisibility()&&r.width>0&&(r.width<44||r.height<44)}).map(e=>e.textContent)})`)
     assert.ok(layout.scroll <= width + 1, JSON.stringify(layout))
-    assert.equal(layout.cards, 8)
+    assert.equal(layout.cards, 9)
     assert.deepEqual(layout.small, [])
     layouts.push(layout)
   }
@@ -57,7 +57,7 @@ try {
     await browser.click('.zp-site-menu>summary')
     await browser.screenshot(new URL('menu-390.png', output))
     assert.deepEqual(browser.events.filter(event => event.method === 'Runtime.exceptionThrown'), [])
-    await writeFile(new URL('checks.json', output), JSON.stringify({ layouts, checks: ['8 game links and 44px controls', 'responsive 320–1440', 'dark and high contrast', '200% and 400% text', 'persistent favourite', 'launch and resume Sudoku from the hero', 'fresh and returning composition with shared menu', 'no runtime exceptions'] }, null, 2))
+    await writeFile(new URL('checks.json', output), JSON.stringify({ layouts, checks: ['9 game links and 44px controls', 'responsive 320–1440', 'dark and high contrast', '200% and 400% text', 'persistent favourite', 'launch and resume Sudoku from the hero', 'fresh and returning composition with shared menu', 'no runtime exceptions'] }, null, 2))
   }
   console.log(JSON.stringify({ phase: before ? 'before' : 'after', layouts }))
 } catch (error) {

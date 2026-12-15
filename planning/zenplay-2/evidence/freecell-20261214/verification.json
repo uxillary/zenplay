@@ -1,0 +1,23 @@
+{
+  "scope": "Local FreeCell expansion, 14 December 2026",
+  "passed": true,
+  "applicationAndFunctionUnitTests": 420,
+  "freeCellModelAndIntegrationTests": 7,
+  "solitaireArtworkPipelineTests": 6,
+  "typecheck": true,
+  "lint": true,
+  "productionBuild": true,
+  "seoAndInstallIdentities": true,
+  "navigationRoutes": 35,
+  "freeCellBrowser": "checks.json",
+  "navigationBrowser": "navigation/checks.json",
+  "gamesRoomBrowser": "games-room/checks.json",
+  "originalGameplayAndOfflineBrowser": "gameplay/checks.json",
+  "permanentSolitaireDesign": "solitaire/results.json",
+  "freeCellNativeTouchPan": true,
+  "finalCaptures": ["table-1440.png", "table-390.png", "complete-390.png"],
+  "ownerVisualAndHumanGameAcceptance": "pending",
+  "physicalDeviceAcceptance": "pending",
+  "hostedFreeCellContinuityQualification": "not performed",
+  "deployed": false
+}

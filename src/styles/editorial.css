@@ -75,3 +75,10 @@
 .zp-editorial .zp-article-body > a { display: inline-flex; min-height: 44px; align-items: center; margin: .5rem .8rem .5rem 0; }
 @media (prefers-reduced-motion: reduce) { .zp-editorial .zp-primary-link:hover { transform: none; } }
 .high-contrast .zp-editorial .zp-game-art { filter: grayscale(1); }
+
+/* Worked examples on new articles only; no gameplay or existing page geometry. */
+.zp-editorial .zp-teaching-figure { margin: 1.4rem 0; padding: 1rem; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; background: var(--zp-brand-panel); }
+.zp-editorial .zp-teaching-grid { display: grid; gap: 4px; width: min(100%, 280px); margin: 0 auto 1rem; }
+.zp-editorial .zp-teaching-cell { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid currentColor; border-radius: .3rem; font-size: clamp(1.1rem, 5vw, 1.7rem); font-weight: 600; }
+.zp-editorial .zp-teaching-cell--highlight { background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); border: 3px double currentColor; }
+@media (forced-colors: active) { .zp-editorial .zp-teaching-cell--highlight { background: Highlight; color: HighlightText; } }

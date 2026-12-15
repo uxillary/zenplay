@@ -250,4 +250,30 @@ dialog.zen-dialog:has(.zen-appearance-panel) { width:min(46rem,calc(100% - 24px)
   .zen-app-frame--solitaire .zen-game-help > summary > span:last-child { display:none; }
 }
 .high-contrast .zen-app-frame--solitaire .zen-app-panel--solitaire { background:transparent; border:0; }
+/* Solitaire quality pass: table controls and menu only; approved card geometry stays above. */
+.zen-solitaire-stock { position:relative; }
+.zen-solitaire-recycle { position:absolute; inset:0; margin:auto; width:52%; height:52%; color:#f4e4b9; pointer-events:none; }
+.zen-solitaire-home-count { display:inline-flex; align-items:center; gap:.25rem; padding-right:.7rem; border-right:1px solid #eee6ce40; }
+.zen-solitaire-home-count > span:first-child { color:#e1c485; }
+.zen-solitaire-home-count__total { opacity:.7; margin-left:-.15rem; }
+.zen-solitaire-context:has(.zen-solitaire-finish) { justify-content:center; }
+.zen-solitaire-context .zen-solitaire-finish { display:flex; align-items:center; gap:1rem; padding:.4rem .9rem; border:1px solid #ead29788; border-radius:.5rem; color:#fff2cf; background:#071f1960; text-decoration:none; }
+.zen-solitaire-menu-summary { display:flex; align-items:center; gap:1rem; }
+.zen-solitaire-menu-emblem { display:grid; place-items:center; flex:none; width:3.4rem; height:4rem; border:1px solid #b7ad9380; border-radius:.55rem; background:linear-gradient(140deg,#fffdf4,#e9e3d2); color:#214f3c; font:2.5rem Georgia,serif; box-shadow:3px 3px 0 #b7ad9330; transform:rotate(-5deg); }
+.zen-solitaire-menu-summary strong { font:600 1.15rem Georgia,serif; }
+.zen-solitaire-menu-summary p { font-size:.85rem; opacity:.75; margin-top:.2rem; }
+.zen-solitaire-progress > div { display:flex; justify-content:space-between; gap:1rem; font-size:.8rem; margin-bottom:.35rem; }
+.zen-solitaire-progress progress { display:block; width:100%; height:.35rem; border:0; border-radius:1rem; overflow:hidden; accent-color:#3d8061; background:#74836c30; }
+.zen-solitaire-progress progress::-webkit-progress-bar { background:#74836c30; }
+.zen-solitaire-progress progress::-webkit-progress-value { background:#3d8061; border-radius:1rem; }
+.zen-solitaire-menu .zen-solitaire-menu-choice { display:flex; align-items:center; gap:.85rem; padding:1rem; text-align:left; }
+.zen-solitaire-menu-choice svg { width:1.6rem; height:1.6rem; flex:none; }
+.zen-solitaire-menu-choice > span:nth-child(2) { display:grid; gap:.25rem; flex:1; min-width:0; }
+.zen-solitaire-menu-choice small { font-weight:400; font-size:.8rem; line-height:1.4; opacity:.8; }
+.zen-solitaire-menu-choice > span:last-child { font-size:1.5rem; opacity:.6; }
+.zen-app-frame--solitaire .zen-solitaire-toolbar .zen-solitaire-action:not(:disabled):active { background:#ffffff18; }
+.zen-app-frame--solitaire .zen-solitaire-toolbar .zen-solitaire-action[aria-expanded='true'] { background:#ffffff18; border-color:#eee6ce60; }
+.high-contrast .zen-solitaire-home-count__total { opacity:1; }
+@media(max-width:359px) { .zen-app-frame--solitaire .zen-solitaire-action[title='Choose cards and playing surface'] > span { font-size:.625rem; letter-spacing:-.02em; white-space:nowrap; } }
+@media(forced-colors:active) { .zen-solitaire-recycle,.zen-solitaire-home-count > span:first-child { color:CanvasText; }.zen-solitaire-menu-emblem { background:Canvas; color:CanvasText; }.zen-solitaire-progress progress { accent-color:Highlight; }.zen-solitaire-context .zen-solitaire-finish { color:ButtonText; background:ButtonFace; border-color:ButtonText; } }
 @media(forced-colors:active) { .zen-appearance-choice[aria-pressed='true'] { outline:3px solid Highlight; outline-offset:-3px; }.zen-appearance-choice[aria-pressed='true']::before { color:HighlightText; background:Highlight; forced-color-adjust:none; } }

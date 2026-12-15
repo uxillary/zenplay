@@ -1,0 +1,10 @@
+.zp-editorial .zp-capacity-lesson { margin: 1.4rem 0; padding: 1.2rem; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; background: var(--zp-brand-panel); }
+.zp-editorial .zp-capacity-controls { display: grid; gap: 1rem; }
+.zp-editorial .zp-capacity-controls label { display: grid; gap: .4rem; font-weight: 600; }
+.zp-editorial .zp-capacity-controls select { width: 100%; min-height: 44px; min-width: 0; padding: .5rem; color: inherit; background: var(--zp-brand-panel); border: 1px solid currentColor; border-radius: .4rem; font-weight: 400; }
+.zp-editorial .zp-capacity-spaces { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem; margin: 1.2rem 0; }
+.zp-editorial .zp-capacity-spaces span { padding: .6rem .1rem; text-align: center; border: 2px solid currentColor; border-radius: .4rem; font-size: .85em; }
+.zp-editorial .zp-capacity-spaces [data-empty="true"] { border-style: dashed; }
+.zp-editorial .zp-capacity-result { display: block; font-size: 1.3em; margin: 1rem 0; }
+.zp-editorial .zp-capacity-result strong { color: var(--zp-brand-accent); font-size: 1.5em; }
+.zp-editorial .zp-capacity-lesson p { margin: .8rem 0; }

@@ -1,0 +1,29 @@
+{
+  "completed": "2026-12-15",
+  "checks": {
+    "unit": "435 passed",
+    "buildTypecheck": "passed",
+    "lint": "editorial and changed SEO files passed",
+    "seo": "39 public URLs, metadata/schema/canonical/aliases/offline HTML hashes passed",
+    "editorial": "29 routes, 149 layouts, links, lesson and offline passed",
+    "acquisition": "16 search links, ten article paths, prior calculator, Print action, scoped print styling and actual Mahjong/Back/install navigation passed",
+    "solitaire": "8 permanent design groups passed",
+    "screenshots": "2 final captures inspected",
+    "diff": "passed"
+  },
+  "print": {
+    "format": "A4, default scale, no browser header/footer",
+    "pages": 1,
+    "bytes": 84815,
+    "evidenceOnly": true
+  },
+  "screenshots": [
+    "solitaire-print-preview.png",
+    "mahjong-comparison-phone.png"
+  ],
+  "publication": "not performed",
+  "searchConsole": "not accessed",
+  "indexingTrafficInstalls": "not established",
+  "analytics": "unchanged",
+  "sharing": "two local drafts; no messages or posts sent"
+}

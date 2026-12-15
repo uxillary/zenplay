@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { preview } from 'vite'
 import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
-import { editorialCases } from './seoCases.mjs'
+import { editorialCases, gameCases } from './seoCases.mjs'
 
 const output = new URL(process.env.ZENPLAY_EVIDENCE_DIR || '../planning/zenplay-2/evidence/zp10/', import.meta.url)
 const captures = process.env.ZENPLAY_TEST_CAPTURES !== '0'
@@ -74,12 +74,12 @@ try {
   await evaluate(`document.documentElement.classList.remove('dark');document.documentElement.style.removeProperty('--zen-ui-scale')`)
 
   await navigate(origin + '/')
-  await waitFor(`!!document.querySelector('.zp-home-options a[href="/profile/"]')`)
+  await waitFor(`!!document.querySelector('#home-title') && !!document.querySelector('.zp-site-primary')`)
   await viewport(390, 1000)
   await evaluate(`[...document.querySelectorAll('.zen-pwa-notice button')].find(e=>e.textContent==='Dismiss')?.click()`)
-  assert.equal(await evaluate(`document.querySelectorAll('.zen-game-card').length`), 8)
+  assert.equal(await evaluate(`document.querySelectorAll('.zen-game-card').length`), gameCases.length)
   if (captures) await browser.screenshot(new URL('home-390.png', output))
-  await click('.zp-room-nav a[href="/discover/"]')
+  await click('.zp-site-primary a[href="/discover/"]')
   await waitFor(`!!document.querySelector('.zp-discovery-hero')`)
   await click('a[href="/guides/sudoku/"]')
   await waitFor(`document.querySelector('h1')?.textContent==='How to playSudoku.'`)
@@ -101,4 +101,4 @@ try {
   assert.deepEqual(errors, [])
   await writeFile(new URL('browser-checks.json', output), JSON.stringify({ results, checks: ['all editorial routes', 'canonical and English alternates', 'internal links', '320–1440 and enlarged text', 'browser language fallback and persistent override', 'interactive lesson and disclosures', 'guide-to-game-to-guide and Back', 'all editorial pages offline'], screenshots: captures ? 4 : 0, errors }, null, 2))
   console.log(`PASS ZP10: ${editorialCases.length} editorial routes, ${results.length} layouts, lesson, language, links and offline; ${captures ? 4 : 0} captures`)
-} finally { browser.close(); await new Promise(resolve => server.httpServer.close(resolve)) }
+} finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)) }

@@ -20,6 +20,8 @@ import './styles/visual-first.css'
 import './styles/home-refresh.css'
 import './styles/settings-refresh.css'
 import './styles/navigation.css'
+import './games/freecell/freecell.css'
+import './journeys/journeys.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
 

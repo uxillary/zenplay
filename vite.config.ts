@@ -31,6 +31,11 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
       disable: isSsrBuild,
       registerType: 'prompt',
       includeAssets: [
+        'icons/brand-mark.svg',
+        'icons/favicon.svg',
+        'icons/favicon.ico',
+        'icons/favicon-16.png',
+        'icons/favicon-32.png',
         'icons/icon-192.svg',
         'icons/icon-512.svg',
         'icons/icon-192.png',

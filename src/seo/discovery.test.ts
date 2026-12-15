@@ -3,13 +3,14 @@ import test from 'node:test'
 import { allowIndexing, headersTxt, indexableRoutes, redirectsTxt, robotsTxt, sitemapXml } from './discovery.ts'
 import { serializeStructuredData } from './publicContent.ts'
 
-test('sitemap includes Home, eight games and twelve public editorial routes only', () => {
-  assert.equal(indexableRoutes.length, 21)
-  assert.equal((sitemapXml().match(/<loc>/g) ?? []).length, 21)
-  assert.doesNotMatch(sitemapXml(), /collections|achievements|journal|daily|settings|profile|support|install|404|lastmod/)
+test('sitemap includes Home, nine games and twenty-nine public editorial routes only', () => {
+  assert.equal(indexableRoutes.length, 39)
+  assert.equal((sitemapXml().match(/<loc>/g) ?? []).length, 39)
+  assert.doesNotMatch(sitemapXml(), /lastmod/)
+  for (const path of ['/collections/', '/achievements/', '/journal/', '/daily/', '/journeys/', '/settings/', '/profile/', '/support/', '/install/', '/404.html']) assert.ok(!sitemapXml().includes(`<loc>https://playadfree.games${path}</loc>`))
   assert.match(robotsTxt(true), /Sitemap: https:\/\/playadfree.games\/sitemap.xml/)
   const redirects = redirectsTxt().trim().split('\n')
-  assert.equal(redirects.length, 30)
+  assert.equal(redirects.length, 49)
   assert(redirects.includes('/profile-stars/terms /profile-stars/terms/ 301'))
   assert.match(headersTxt(true), /\/daily\/\n {2}X-Robots-Tag: noindex/)
   assert.ok(redirects.every(line => line.endsWith('/ 301') && !line.includes('*')))

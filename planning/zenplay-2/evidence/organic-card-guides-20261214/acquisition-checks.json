@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "path": "/discover/word-search-tips/",
+      "play": "/games/word-search/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/word-search-tips/",
+      "words": 526
+    },
+    {
+      "path": "/discover/fifteen-puzzle-last-two-tiles/",
+      "play": "/games/fifteen/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/fifteen-puzzle-last-two-tiles/",
+      "words": 555
+    },
+    {
+      "path": "/discover/tic-tac-toe-strategy/",
+      "play": "/games/noughts-crosses/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/tic-tac-toe-strategy/",
+      "words": 541
+    },
+    {
+      "path": "/discover/learn-country-flags/",
+      "play": "/games/flags/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/learn-country-flags/",
+      "words": 614
+    },
+    {
+      "path": "/discover/daily-puzzle-games/",
+      "play": "/daily/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/daily-puzzle-games/",
+      "words": 591
+    },
+    {
+      "path": "/discover/freecell-moving-stacks/",
+      "play": "/games/freecell/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/freecell-moving-stacks/",
+      "words": 699
+    },
+    {
+      "path": "/discover/freecell-vs-solitaire/",
+      "play": "/games/freecell/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/freecell-vs-solitaire/",
+      "words": 604
+    },
+    {
+      "path": "/discover/pairs-memory-game-strategy/",
+      "play": "/games/pairs/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/pairs-memory-game-strategy/",
+      "words": 654
+    }
+  ],
+  "screenshots": 2,
+  "checks": [
+    "fourteen discoverable search pages, previous order preserved",
+    "substantive initial HTML",
+    "canonical and play/install paths",
+    "calculator: 6 to 3, destination reset, 1-card minimum, 13-card cap, Reset and enlarged-text reflow",
+    "article to playable Pairs and Back",
+    "article to installation help"
+  ],
+  "errors": []
+}

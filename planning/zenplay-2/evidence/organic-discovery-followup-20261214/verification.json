@@ -1,0 +1,24 @@
+{
+  "scope": "Both SEO batches against frozen eight-game baseline 47ea3451a225114019f96cc3ce305e7617d88dfc; excludes concurrent FreeCell/profile integration",
+  "checks": {
+    "unit": "412 passed; includes three engine-validated editorial example tests",
+    "build": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "seo": "passed; 32 indexable URLs, metadata/schema/canonical/alias/offline HTML",
+    "editorial": "23 routes and 119 layouts; rules/lesson/links and offline",
+    "acquisition": "five new pages; original six order preserved; actual Daily Table/Back/install links",
+    "solitaire": "8 permanent design groups passed",
+    "screenshots": "3 final browser captures inspected",
+    "diff": "passed"
+  },
+  "firstBatchEvidence": "../organic-discovery-20261214/",
+  "production": "not published",
+  "searchConsole": "not accessed",
+  "indexingTrafficInstalls": "not established",
+  "snapshots": [
+    "word-search-tips-phone.png",
+    "fifteen-puzzle-last-two-tiles-phone.png",
+    "tic-tac-toe-example-desktop.png"
+  ]
+}

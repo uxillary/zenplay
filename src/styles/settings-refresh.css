@@ -81,7 +81,7 @@ main.zen-app-frame:has(.zp-utility-page) { background: var(--zp-brand-paper); }
 .zp-settings--embedded .zp-choice-preview { height: 36px; }
 .zp-install-art { position: relative; display: grid; place-items: center; flex: 0 0 140px; height: 150px; color: var(--zp-brand-accent); }
 .zp-install-art>.zp-room-icon { width: 90px; height: 140px; stroke-width: .9; }
-.zp-install-art>span { position: absolute; font: 36px Georgia,serif; color: var(--zp-brand-gold); }
+.zp-install-art>img { position: absolute; width: 44px; height: 44px; }
 .zp-install-help { display: grid; gap: 22px; min-width: 0; color: var(--zp-brand-ink); overflow-wrap: anywhere; }
 .zp-install-help>h2,.zp-install-help>h3 { font: 1.5rem/1.3 var(--zp-font-display); }
 .zp-install-devices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 18px; }

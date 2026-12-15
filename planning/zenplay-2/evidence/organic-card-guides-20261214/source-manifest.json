@@ -1,0 +1,19 @@
+{
+  "head": "1dc00387fff97b420b30401775e59eebf8160744",
+  "scope": "Current shared nine-game workspace; this manifest lists only SEO batch source and checks, not unrelated work or production configuration",
+  "sha256": {
+    "src/editorial/cardGameArticles.ts": "0cda721a721f00a4c64dd4361dfb370a46e38fc4d8b7447d3f13465177b63075",
+    "src/editorial/freecellMoveCapacity.ts": "bb4a83237d1461e4d51a6428d9381a5feea77fde0b5ac91a103a64ec9dc350f7",
+    "src/editorial/freecellMoveCapacity.test.ts": "c218142f45aac54ab9ed6e91ba58c2e3818b7230e7b8ec370528e1efadf2069e",
+    "src/editorial/FreeCellCapacityLesson.tsx": "5b594baead28fbd069eeceef57d939a2bca53aef634d3ea96f67b7d08d800f23",
+    "src/editorial/capacityLesson.css": "565aadb8af82745911cfeb3669c418b7d84172f64a44aa171bff79a0cf808d2a",
+    "src/editorial/searchArticles.ts": "f1c321b8f8a67e402513f69070d089c7c86ded4eb1b50e12ca18d193f47c3c08",
+    "src/editorial/SearchArticleBody.tsx": "0c89d9abc79bc7cf2211aa169baa13dbfab9f189ba75382ee80e4c2bed37f76a",
+    "src/editorial/Editorial.tsx": "7689f7c510dbb004b8e7613a0e74201e5f06012b6fce8de4085071276322c5b6",
+    "src/seo/publicContent.ts": "dd4c94b8c48dd608779818a67645f70ea005758469b55d916a4d5d319a42c702",
+    "src/seo/discovery.test.ts": "cbff8c28820decdf80d0e755bf69ceb75a79b1965d1802f2807f078a73b70162",
+    "scripts/seoCases.mjs": "fd522557c15018d267f064fed46a09c61bfc6a7d4dd66473f32778c23a7d11a1",
+    "scripts/verify-zp10.mjs": "695a63624aa80b74041cb8c8eb5de36badfdafc05786e376e6fde6df77322a87",
+    "scripts/verify-organic-discovery.mjs": "0faf37b688683c520240f81bcb53e817b1aa771a9fce0f75154286a0b53e5ba0"
+  }
+}

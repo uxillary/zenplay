@@ -9,7 +9,7 @@ import { join, resolve } from 'node:path'
 import { preview } from 'vite'
 import { gameCases, pageCases, utilityCases } from './seoCases.mjs'
 import { gameCatalogue } from '../src/app/gameCatalogue.ts'
-import { rootIdentity } from '../src/app/applicationIdentity.ts'
+import { identityLinks, rootIdentity } from '../src/app/applicationIdentity.ts'
 import { closeBrowserConnection } from '../planning/zenplay-2/tools/browser.mjs'
 
 const screenshots = process.env.ZENPLAY_TEST_SCREENSHOTS === '1'
@@ -66,7 +66,7 @@ const verifyIdentity = async (path) => {
   assert.equal(await evaluate(`document.querySelector('link[rel=manifest]').getAttribute('href')`), app.manifest)
   assert.equal(await evaluate(`document.querySelectorAll('link[rel=manifest]').length`), 1)
   assert.equal(await evaluate(`document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')`), app.icons.apple)
-  assert.equal(await evaluate(`document.querySelector('link[rel=icon]').getAttribute('href')`), app.icons.favicon)
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('link[rel=icon]')].map(link=>link.getAttribute('href'))`), identityLinks(app).filter(link => link.rel === 'icon').map(link => link.href))
   assert.equal(await evaluate(`document.querySelector('meta[name=application-name]').content`), app.name)
   assert.equal(await evaluate(`document.querySelector('meta[name=apple-mobile-web-app-title]').content`), app.shortName)
   const result = await send('Page.getAppManifest')
@@ -260,6 +260,12 @@ try {
       })()`)
     }
     if (game.id === 'solitaire') await click('button[aria-label^="Stock,"]')
+    if (game.id === 'freecell') {
+      await waitFor(`!!document.querySelector('.fc-actions button') && !document.querySelector('.fc-actions button').disabled`)
+      await click('[data-freecell-column="0"] .fc-card:last-child button')
+      await waitFor(`!!document.querySelector('.zen-card-selected')`)
+      await click('[data-freecell-cell="0"] .fc-slot')
+    }
     if (game.id === 'sudoku') {
       const index=seed.state.values.indexOf(0)
       await evaluate(`document.querySelectorAll('.sudoku-board [role=gridcell]')[${index}].click()`)
@@ -367,6 +373,7 @@ try {
       assert.notDeepEqual(restored.state,seed.state,`${game.id}: real move was not saved`)
       assert.deepEqual(await storeOperation('statistics',game.id),expectedStatistics)
       if(game.id==='sudoku')assert.ok(await evaluate(`[...document.querySelectorAll('.sudoku-board [role=gridcell]')][${seed.state.values.indexOf(0)}].textContent.trim()==='1'`))
+      if(game.id==='freecell')assert.equal(restored.state.cells[0].id,seed.state.tableau[0].at(-1).id)
       if(game.id==='pairs')assert.equal(restored.state.matchedPairIds.length,seed.state.matchedPairIds.length+1)
       if(game.id==='word-search')assert.equal(restored.state.foundWords.length,seed.state.foundWords.length+1)
       if(game.id==='fifteen')assert.equal(restored.state.moves,seed.state.moves+1)

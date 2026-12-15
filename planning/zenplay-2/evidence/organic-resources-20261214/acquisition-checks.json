@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "path": "/discover/word-search-tips/",
+      "play": "/games/word-search/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/word-search-tips/",
+      "words": 526
+    },
+    {
+      "path": "/discover/fifteen-puzzle-last-two-tiles/",
+      "play": "/games/fifteen/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/fifteen-puzzle-last-two-tiles/",
+      "words": 555
+    },
+    {
+      "path": "/discover/tic-tac-toe-strategy/",
+      "play": "/games/noughts-crosses/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/tic-tac-toe-strategy/",
+      "words": 541
+    },
+    {
+      "path": "/discover/learn-country-flags/",
+      "play": "/games/flags/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/learn-country-flags/",
+      "words": 614
+    },
+    {
+      "path": "/discover/daily-puzzle-games/",
+      "play": "/daily/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/daily-puzzle-games/",
+      "words": 591
+    },
+    {
+      "path": "/discover/freecell-moving-stacks/",
+      "play": "/games/freecell/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/freecell-moving-stacks/",
+      "words": 699
+    },
+    {
+      "path": "/discover/freecell-vs-solitaire/",
+      "play": "/games/freecell/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/freecell-vs-solitaire/",
+      "words": 604
+    },
+    {
+      "path": "/discover/pairs-memory-game-strategy/",
+      "play": "/games/pairs/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/pairs-memory-game-strategy/",
+      "words": 654
+    },
+    {
+      "path": "/discover/solitaire-rules-cheat-sheet/",
+      "play": "/games/solitaire/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/solitaire-rules-cheat-sheet/",
+      "words": 792
+    },
+    {
+      "path": "/discover/mahjong-vs-mahjong-solitaire/",
+      "play": "/games/mahjong/",
+      "install": true,
+      "canonical": "https://playadfree.games/discover/mahjong-vs-mahjong-solitaire/",
+      "words": 584
+    }
+  ],
+  "screenshots": 2,
+  "checks": [
+    "sixteen search links, previous order preserved",
+    "substantive initial HTML",
+    "canonical and play/install paths",
+    "calculator interactions and enlarged-text reflow",
+    "print button, one-page A4 PDF, print chrome hidden only on resource",
+    "article to playable Mahjong and Back",
+    "article to installation help"
+  ],
+  "errors": []
+}

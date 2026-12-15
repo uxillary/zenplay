@@ -464,10 +464,11 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
   }
 
   const showHint = () => {
+    setInvalidMove(false)
     setActionMessage('')
     const suggestion = findHint(state)
     setHint(suggestion)
-    setHintMessage(suggestion ? '' : 'No move found.')
+    setHintMessage(suggestion ? '' : 'No move found. You can Undo or start a new game.')
   }
 
   if (!ready) {
@@ -496,7 +497,7 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
     hint?.type === 'move' && sameLocation(hint.move.to, location)
 
   const hintDescription = (): string => {
-    if (hint?.type === 'deal') return 'Draw from the stock.'
+    if (hint?.type === 'deal') return state.stock.length ? `Draw ${gameDrawMode === 'three' ? 'three cards' : 'a card'} from the stock.` : 'Turn the waste pile back over to refill the stock.'
     if (hint?.type !== 'move') return hintMessage
     const card = hint.move.from.type === 'waste'
       ? getTopCard(state.waste)
@@ -513,6 +514,8 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
 
   const selectedDescription = describeSelectedSolitaireCard(selected, state)
   const foundationGuides = foundationGuideSuits(state.foundations)
+  const cardsHome = state.foundations.reduce((total, pile) => total + pile.length, 0)
+  const canRecycle = state.stock.length === 0 && state.waste.length > 0
   const feedback = resolveFeedback({
     verbose: settings.solitaireVerboseFeedback,
     invalid: invalidMove,
@@ -566,8 +569,11 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
             </>
           ) : feedback.mode === 'action' ? (
             <span role="status" className="zen-solitaire-context__text">{actionMessage}</span>
+          ) : autoFinishPlan ? (
+            <button type="button" className="zen-solitaire-finish" onClick={autoFinish}>Finish the hand <span aria-hidden="true">→</span></button>
           ) : !settings.calmStats ? (
             <div className="zen-solitaire-stats">
+              <span className="zen-solitaire-home-count"><span aria-hidden="true">♠</span><span className="sr-only">Cards in the foundations: </span> {cardsHome}<span className="zen-solitaire-home-count__total">/52</span></span>
               <span className="zen-game-stat">Moves {state.history.length}</span>
               {settings.timer ? <span className="zen-game-stat">Time {formatTime(elapsedSeconds)}</span> : null}
             </div>
@@ -585,10 +591,12 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
             <button
               type="button"
               onClick={deal}
-              className={`zen-card-button ${hint?.type === 'deal' ? 'zen-hint-source' : ''}`}
-              aria-label={`Stock, ${cardCount(state.stock.length)} remaining${gameDrawMode === 'three' ? ', draw three' : ', draw one'}`}
+              className={`zen-card-button zen-solitaire-stock ${hint?.type === 'deal' ? 'zen-hint-source' : ''}`}
+              disabled={state.stock.length === 0 && state.waste.length === 0}
+              aria-label={canRecycle ? 'Turn waste back into stock' : `Stock, ${cardCount(state.stock.length)} remaining${gameDrawMode === 'three' ? ', draw three' : ', draw one'}`}
             >
               <CardView card={getTopCard(state.stock)} placeholder={state.stock.length === 0} largeCards={(settings.gamePieceScale === 'large')} animate={motionEnabled} cardFaces={settings.solitaireCardFaces} />
+              {canRecycle ? <svg className="zen-solitaire-recycle" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5" /></svg> : null}
             </button>
             <button
               type="button"
@@ -730,9 +738,14 @@ export const SolitaireScreen = ({ settings, onBack, onSaveAvailabilityChange, on
 
       {activeDialog === 'menu' ? (
         <GameDialog title="Solitaire menu" onDismiss={() => setActiveDialog(null)}>
+          <div className="zen-solitaire-menu-summary">
+            <span className="zen-solitaire-menu-emblem" aria-hidden="true">♠</span>
+            <div><strong>Make yourself at home</strong><p>Klondike · Draw {gameDrawMode === 'three' ? 'three' : 'one'}</p></div>
+          </div>
+          {!settings.simpleMode && !settings.calmStats ? <div className="zen-solitaire-progress"><div><span>Cards home</span><strong>{cardsHome} / 52</strong></div><progress value={cardsHome} max={52} aria-label="Cards in the foundations" /></div> : null}
           <div className="zen-solitaire-menu">
-            <button type="button" onClick={() => setActiveDialog('appearance')} className="zen-game-button">Appearance</button>
-            <button type="button" onClick={() => setActiveDialog('options')} className="zen-game-button">Game Options</button>
+            <button type="button" aria-label="Appearance" aria-describedby="solitaire-appearance-description" onClick={() => setActiveDialog('appearance')} className="zen-game-button zen-solitaire-menu-choice"><ToolbarIcon name="appearance" /><span><strong>Appearance</strong><small id="solitaire-appearance-description">Choose your deck, card back and table</small></span><span aria-hidden="true">›</span></button>
+            <button type="button" aria-label="Game Options" aria-describedby="solitaire-options-description" onClick={() => setActiveDialog('options')} className="zen-game-button zen-solitaire-menu-choice"><ToolbarIcon name="menu" /><span><strong>Game Options</strong><small id="solitaire-options-description">Draw mode, helpful outlines and statistics</small></span><span aria-hidden="true">›</span></button>
             {autoFinishPlan ? <button type="button" onClick={autoFinish} className="zen-game-button">Auto-finish cards</button> : null}
             {selected ? <button type="button" onClick={() => { clearSelection(); setActiveDialog(null) }} className="zen-game-button">Cancel selection</button> : null}
           </div>

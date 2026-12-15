@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-14T21:01:11.513Z",
+  "currentUnitTests": 420,
+  "currentUnit": "passed",
+  "currentTypecheck": "passed",
+  "currentProfileBoot": "passed",
+  "focusedCardTests": 4,
+  "scopedLint": "passed",
+  "isolatedBaselineCommit": "47ea345",
+  "isolatedUnitTests": 410,
+  "isolatedProductionBuild": "passed",
+  "isolatedBuildOutput": ".star-card-review.local/dist-card",
+  "isolatedBrowserScenarioGroups": 44,
+  "reviewScreenshots": 2,
+  "cardExports": 1,
+  "cardPixels": [
+    1200,
+    900
+  ],
+  "isolatedPermanentSolitaireChecks": 8,
+  "financialHandlersChanged": false,
+  "remoteOperationsPerformed": false,
+  "physicalDeviceSessions": 0,
+  "realPlayerStudySessions": 0
+}

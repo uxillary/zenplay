@@ -9,11 +9,13 @@ export type SessionContext = {
   layout?: string
   challengeId?: string
   calendarDate?: string
+  journeyWeek?: string
 }
 
 // Only values the engines actually expose. A quiz result is never a win/loss.
 export type GameResult =
   | { gameId: 'solitaire'; outcome: 'won'; moves: number }
+  | { gameId: 'freecell'; outcome: 'won'; moves: number }
   | { gameId: 'mahjong'; outcome: 'won'; moves: number; layout: 'turtle' }
   | { gameId: 'fifteen'; outcome: 'solved'; moves: number }
   | { gameId: 'sudoku'; outcome: 'solved'; puzzleId: string; difficulty: 'easy' | 'medium' | 'hard' }
@@ -28,6 +30,8 @@ export type GameplayEvent =
   | ({ type: 'game-completed'; sessionId: string; challenge?: ChallengeDefinition } & GameResult)
 
 export type ChallengeDefinition = {
+  journeyWeek?: string
+  journeyStep?: number
   id: string
   calendarDate: string
   timezone: 'UTC'

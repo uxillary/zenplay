@@ -12,7 +12,8 @@ export const CardFan = () => <div className="zp-card-fan" aria-hidden="true">
 </div>
 
 export const GameArtwork = ({ id }: { id: GameId }) => <div className={`zp-game-art zp-game-art--${id}`} aria-hidden="true">
-  {id === 'solitaire' ? <div className="zp-mini-cards"><IllustratedCard /><IllustratedCard court="king" /></div>
+  {id === 'freecell' ? <div className="zp-mini-freecell"><div><i /><i /><i /><i /></div><IllustratedCard /><span>4</span></div>
+    : id === 'solitaire' ? <div className="zp-mini-cards"><IllustratedCard /><IllustratedCard court="king" /></div>
     : id === 'sudoku' ? <div className="zp-mini-sudoku">{[5, 3, '', 6, '', 7, '', 2, 8].map((n, i) => <span key={i}>{n}</span>)}</div>
     : id === 'mahjong' ? <div className="zp-mini-tiles"><span>發</span><span>中</span></div>
     : id === 'pairs' ? <div className="zp-mini-pairs"><span>✿</span><span>✿</span></div>

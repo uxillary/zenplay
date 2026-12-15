@@ -64,9 +64,10 @@ assert.doesNotMatch(sw, /NavigationRoute|createHandlerBoundToURL/)
 const files = await readdir(new URL('../dist/', import.meta.url))
 const xml = await read('sitemap.xml')
 assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), ['https://playadfree.games/', ...gameCases.map(game => `https://playadfree.games${game.path}`), ...editorialCases.map(page => `https://playadfree.games${page.path}`)])
-assert.equal(new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).size, 21)
-assert.doesNotMatch(xml, /daily|settings|profile|support|install|404|lastmod/)
-assert.equal((await read('_redirects')).trim().split('\n').length, 30)
+assert.equal(new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).size, 1 + gameCases.length + editorialCases.length)
+for (const { path } of utilityCases) assert.ok(!xml.includes(`<loc>https://playadfree.games${path}</loc>`), path)
+assert.doesNotMatch(xml, /lastmod/)
+assert.equal((await read('_redirects')).trim().split('\n').length, pageCases.length - 1)
 assert.doesNotMatch(await read('_redirects'), /\*/)
 assert.match(await read('robots.txt'), previewBuild ? /Disallow: \// : /Sitemap: https:\/\/playadfree.games\/sitemap.xml/)
 if (previewBuild) assert.match(await read('_headers'), /^\/\*/)
@@ -115,7 +116,7 @@ try {
     assert.equal(response.status, 200)
     assert.match(response.headers.get('content-type'), type)
   }
-  console.log('PASS 29 distinct HTTP page documents, all aliases, 404s, sitemap/robots MIME and local preview noindex headers')
+  console.log(`PASS ${documentNames.length} distinct HTTP page documents, all aliases, 404s, sitemap/robots MIME and local preview noindex headers`)
 } finally {
   await new Promise((resolve) => server.httpServer.close(resolve))
 }

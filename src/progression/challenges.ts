@@ -5,12 +5,13 @@ import type { ChallengeDefinition } from './types.ts'
 export const challengeDate = (now = new Date()): string => now.toISOString().slice(0, 10)
 
 export const challengeId = (definition: Omit<ChallengeDefinition, 'id'>): string =>
-  ['daily', definition.gameId, definition.calendarDate, definition.timezone, definition.generatorVersion, definition.seed, definition.difficulty, definition.contentId, definition.completionRule].map(encodeURIComponent).join('/')
+  [...(definition.journeyWeek === undefined ? ['daily'] : ['journey', definition.journeyWeek, definition.journeyStep]), definition.gameId, definition.calendarDate, definition.timezone, definition.generatorVersion, definition.seed, definition.difficulty, definition.contentId, definition.completionRule].map(value => encodeURIComponent(String(value))).join('/')
 
 export const isChallengeDefinition = (value: unknown, gameId: GameId): value is ChallengeDefinition => {
   if (!value || typeof value !== 'object') return false
   const definition = value as ChallengeDefinition
   return definition.gameId === gameId && definition.timezone === 'UTC'
+    && (definition.journeyWeek === undefined && definition.journeyStep === undefined || typeof definition.journeyWeek === 'string' && definition.journeyWeek === definition.calendarDate && Number.isInteger(definition.journeyStep) && definition.journeyStep! >= 0 && definition.journeyStep! < 4)
     && ['solitaire', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags'].includes(definition.gameId)
     && (definition.completionRule === 'finish' || definition.completionRule === 'solve-or-win')
     && typeof definition.calendarDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(definition.calendarDate)

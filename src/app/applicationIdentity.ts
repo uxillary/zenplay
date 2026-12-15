@@ -8,13 +8,13 @@ export type ApplicationIdentity = {
   manifest: string
   themeColor: string
   backgroundColor: string
-  icons: { favicon: string; favicon16?: string; favicon32?: string; apple: string; pwa192: string; pwa512: string; maskable192: string; maskable512: string; artwork?: string }
+  icons: { favicon: string; faviconIco?: string; favicon16?: string; favicon32?: string; apple: string; pwa192: string; pwa512: string; maskable192: string; maskable512: string; artwork?: string }
 }
 
 export const rootIdentity: ApplicationIdentity = {
   id: '/', name: 'ZenPlay', shortName: 'ZenPlay', startUrl: '/', scope: '/', manifest: '/manifest.webmanifest',
   themeColor: '#1e4e37', backgroundColor: '#f1ede2',
-  icons: { favicon: '/icons/icon-192.svg', apple: '/icons/apple-touch-icon.png', pwa192: '/icons/icon-192.png', pwa512: '/icons/icon-512.png', maskable192: '/icons/icon-512-maskable.png', maskable512: '/icons/icon-512-maskable.png' },
+  icons: { favicon: '/icons/favicon.svg', faviconIco: '/icons/favicon.ico', favicon16: '/icons/favicon-16.png', favicon32: '/icons/favicon-32.png', apple: '/icons/apple-touch-icon.png', pwa192: '/icons/icon-192.png', pwa512: '/icons/icon-512.png', maskable192: '/icons/icon-512-maskable.png', maskable512: '/icons/icon-512-maskable.png' },
 }
 
 export const createGameIdentity = (id: string, name: string, shortName = name): ApplicationIdentity => {
@@ -46,6 +46,7 @@ export const manifestForGame = (game: { identity: ApplicationIdentity; descripti
 
 export const identityLinks = (app: ApplicationIdentity) => [
   { rel: 'manifest', href: app.manifest },
+  ...(app.icons.faviconIco ? [{ rel: 'icon', href: app.icons.faviconIco, type: 'image/x-icon' }] : []),
   { rel: 'icon', href: app.icons.favicon, type: app === rootIdentity ? 'image/svg+xml' : 'image/x-icon' },
   ...(app.icons.favicon16 ? [{ rel: 'icon', href: app.icons.favicon16, sizes: '16x16', type: 'image/png' }] : []),
   ...(app.icons.favicon32 ? [{ rel: 'icon', href: app.icons.favicon32, sizes: '32x32', type: 'image/png' }] : []),

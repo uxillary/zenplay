@@ -1,18 +1,15 @@
 import { challengeId } from '../progression/challenges.ts'
 import type { ChallengeDefinition } from '../progression/types.ts'
+import { validDate } from './dates.ts'
+import { supportedJourneyChallenge } from '../journeys/catalogue.ts'
+export { validDate, shiftDate, formatDailyDate } from './dates.ts'
 
 export const ARCHIVE_START = '2026-12-10'
 export const DAILY_VERSION = '1'
 export const dailyGames = ['sudoku', 'word-search', 'pairs', 'fifteen'] as const
 export type DailyGameId = typeof dailyGames[number]
 
-export const validDate = (date: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(date)
-  && Number.isFinite(Date.parse(`${date}T00:00:00Z`)) && new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date
 export const availableDate = (date: string, today: string): boolean => validDate(date) && date >= ARCHIVE_START && date <= today
-export const shiftDate = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10)
-export const formatDailyDate = (date: string, short = false): string => new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'UTC', day: 'numeric', month: short ? 'short' : 'long', ...(short ? {} : { weekday: 'long', year: 'numeric' }),
-}).format(new Date(`${date}T12:00:00Z`))
 
 // Frozen V1 schedule/content IDs. New generator/content changes need a new version;
 // keep this mapping available so existing archive links and saves remain reproducible.
@@ -35,8 +32,9 @@ export const dailyDefinitions = (date: string, version = DAILY_VERSION): Challen
   })
 }
 
-export const supportedChallenge = (definition: ChallengeDefinition): boolean => typeof definition.calendarDate === 'string' && dailyDefinitions(definition.calendarDate).some(item =>
+export const supportedDailyChallenge = (definition: ChallengeDefinition): boolean => definition.journeyWeek === undefined && definition.journeyStep === undefined && typeof definition.calendarDate === 'string' && dailyDefinitions(definition.calendarDate).some(item =>
   (Object.keys(item) as (keyof ChallengeDefinition)[]).every(key => item[key] === definition[key]))
+export const supportedChallenge = (definition: ChallengeDefinition): boolean => supportedDailyChallenge(definition) || supportedJourneyChallenge(definition)
 export const dailyDifficulty = (definition: ChallengeDefinition): string => definition.gameId === 'pairs'
   ? `${({ easy: 6, standard: 8, more: 12 } as Record<string, number>)[definition.difficulty]} pairs`
   : definition.gameId === 'fifteen' ? `${definition.difficulty === 'gentle' ? 'Gentle · 20' : 'Steady · 40'} shuffle steps`

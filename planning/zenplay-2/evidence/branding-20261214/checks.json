@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "games": [
+    "solitaire",
+    "freecell",
+    "sudoku",
+    "pairs",
+    "word-search",
+    "noughts-crosses",
+    "fifteen",
+    "mahjong",
+    "flags"
+  ],
+  "unchangedGameAssets": 90,
+  "checks": [
+    "built site logo loads",
+    "root favicon and install assets available",
+    "nine direct game identities",
+    "SPA game navigation and back restores branding",
+    "320/390/768/1440 light/dark/high-contrast reflow",
+    "game artwork byte-for-byte preserved",
+    "no runtime exceptions"
+  ]
+}

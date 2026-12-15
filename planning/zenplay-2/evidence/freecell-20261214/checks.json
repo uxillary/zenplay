@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 1440,
+      "scroll": 1425,
+      "pan": false,
+      "card": 88,
+      "small": []
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "pan": false,
+      "card": 79.625,
+      "small": []
+    },
+    {
+      "width": 430,
+      "scroll": 430,
+      "pan": true,
+      "card": 44,
+      "small": []
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "pan": true,
+      "card": 44,
+      "small": []
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "pan": true,
+      "card": 44,
+      "small": []
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "pan": true,
+      "card": 44,
+      "small": []
+    }
+  ],
+  "checks": [
+    "separate full-deck saves and untouched Klondike session",
+    "native touch pan without page overflow; touch move, keyboard selection/Escape and actual Undo",
+    "home hero Continue restores exact session",
+    "Replay confirms and restores exact deal",
+    "hint, enlarged text, dark/high contrast/simple modes",
+    "four real foundation moves complete, record once and retire save",
+    "production service worker offline reopening",
+    "no nested buttons or runtime exceptions"
+  ]
+}

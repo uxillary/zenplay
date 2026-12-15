@@ -1,0 +1,28 @@
+.zp-editorial .zp-rule-sheet { border: 1px solid var(--zp-brand-rule); border-radius: 1rem; padding: 1.4rem; background: var(--zp-brand-panel); }
+.zp-editorial .zp-rule-sheet-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-bottom: 1.4rem; }
+.zp-editorial .zp-rule-sheet-tools span { font-size: .85em; }
+.zp-editorial .zp-rule-sheet header h3 { font-size: 2em; margin: .5rem 0; }
+.zp-editorial .zp-rule-sheet-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; margin: 1.4rem 0; }
+.zp-editorial .zp-rule-sheet-grid section { border-top: 2px solid currentColor; padding-top: .7rem; break-inside: avoid; }
+.zp-editorial .zp-rule-sheet h4 { font-weight: 700; margin-bottom: .4rem; }
+.zp-editorial .zp-rule-sheet footer { border-top: 1px solid var(--zp-brand-rule); padding-top: 1rem; }
+.zp-editorial .zp-rule-sheet footer a { display: block; overflow-wrap: anywhere; min-height: 44px; }
+.zp-editorial .zp-rule-sheet footer p { margin: .6rem 0; }
+.zp-editorial .zp-rule-sheet small { display: block; font-size: .8em; }
+@media (max-width: 600px) { .zp-editorial .zp-rule-sheet-grid { grid-template-columns: 1fr; } .zp-editorial .zp-rule-sheet { padding: 1rem; } }
+@page zenplay-rules { size: A4; margin: 14mm; }
+@media print {
+  body:has(.zp-rule-sheet), body:has(.zp-rule-sheet) #root, body:has(.zp-rule-sheet) .zen-app-frame, body:has(.zp-rule-sheet) .zen-app-panel, body:has(.zp-rule-sheet) .zp-editorial, body:has(.zp-rule-sheet) article, body:has(.zp-rule-sheet) .zp-lesson-body, body:has(.zp-rule-sheet) [data-print-resource] { margin: 0 !important; padding: 0 !important; min-height: 0 !important; max-width: none !important; width: auto; overflow: visible; border: 0; box-shadow: none; border-radius: 0; background: white; }
+  body:has(.zp-rule-sheet) .zp-site-header, body:has(.zp-rule-sheet) .zen-pwa-notice, body:has(.zp-rule-sheet) .sr-only,
+  .zp-editorial:has(.zp-rule-sheet) > :not(article), .zp-editorial:has(.zp-rule-sheet) article > :not(.zp-lesson-body),
+  .zp-editorial:has(.zp-rule-sheet) .zp-lesson-body > :not([data-print-resource]),
+  .zp-editorial:has(.zp-rule-sheet) [data-print-resource] > :not(.zp-rule-sheet), .zp-editorial .zp-rule-sheet-tools { display: none !important; }
+  .zp-editorial .zp-rule-sheet { page: zenplay-rules; padding: 0; margin: 0; border: 0; border-radius: 0; color: #111; background: white; font: 11pt/1.4 Arial, sans-serif; }
+  .zp-editorial .zp-rule-sheet header h3 { font-size: 25pt; line-height: 1.1; }
+  .zp-editorial .zp-rule-sheet header p { margin: 5pt 0; }
+  .zp-editorial .zp-rule-sheet-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13pt 18pt; margin: 16pt 0; }
+  .zp-editorial .zp-rule-sheet h4 { margin-bottom: 4pt; }
+  .zp-editorial .zp-rule-sheet footer { padding-top: 10pt; color: #111; }
+  .zp-editorial .zp-rule-sheet footer a { min-height: 0; color: #111; }
+  .zp-editorial .zp-rule-sheet footer p { margin: 6pt 0; }
+}

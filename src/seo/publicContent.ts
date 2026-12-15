@@ -40,6 +40,7 @@ export const solitaireContent = {
 }
 
 export const gameTips: Record<GameId, string> = {
+  freecell: 'Keep free cells open when you can. Empty cells and columns give you room to rearrange cards. Hint suggests a legal move, not a guaranteed solution.',
   solitaire: 'Look for moves that uncover face-down cards. Empty suit symbols show suits still needed; any Ace may start any empty foundation. Use Hint when you would like a suggestion.',
   sudoku: 'Start with rows, columns or boxes that have only a few gaps. Use Notes to keep track of possible numbers.',
   pairs: 'Work through the board in a familiar order and remember the cards you have already seen.',
@@ -51,6 +52,18 @@ export const gameTips: Record<GameId, string> = {
 }
 
 export const gameContent = {
+  freecell: {
+    heading: 'FreeCell', title: 'Free FreeCell Solitaire, No Adverts — ZenPlay',
+    description: 'Play FreeCell with every card face up, four free cells, Undo, hints and separate local saves. Free, with no adverts or account required.',
+    introduction: 'A full deck in plain sight. Make room, plan a few moves and build each suit from Ace to King.',
+    rules: [
+      { heading: 'Goal', text: 'Move all 52 cards to the four suit foundations, building from Ace to King. All cards are dealt face up into eight columns: seven in each of the first four, six in each of the others.' },
+      { heading: 'Columns and free cells', text: 'Build columns down in alternating red and black. Any exposed card can enter an empty column or an empty free cell. Each of the four free cells holds one card. Foundation cards stay home; Undo can reverse a foundation move.' },
+      { heading: 'Moving runs', text: 'An alternating descending run can move together only when you have enough free space to move it one card at a time. The limit is one plus the number of empty free cells, doubled for each empty column available as temporary storage. An empty destination column does not count as temporary storage.' },
+      { heading: 'Controls', text: 'Tap a card or ordered run, then its destination. Use Tab and Enter or Space for the same actions with a keyboard; Escape clears the selection. Double-tap an exposed card to move it to its foundation when legal. On narrow screens, scroll across the table; the cards keep their readable size.' },
+      { heading: 'Undo, Hint and Replay', text: 'Undo reverses your latest move. Hint suggests one legal move without making it or promising a solution. Replay deal restores the exact initial arrangement; New deal shuffles another. A random deal is not guaranteed to be solvable. FreeCell saves separately from Klondike Solitaire.' },
+    ], related: ['solitaire', 'mahjong', 'sudoku'],
+  },
   solitaire: { ...solitaireContent, heading: 'Solitaire', title: publicPages.solitaire.title, description: publicPages.solitaire.description, related: ['mahjong', 'sudoku'] },
   sudoku: {
     heading: 'Sudoku', title: 'Free Sudoku, No Adverts — ZenPlay',
@@ -63,7 +76,7 @@ export const gameContent = {
     ], related: ['word-search', 'fifteen'],
   },
   pairs: {
-    heading: 'Pairs', title: 'Free Pairs Matching Game — ZenPlay',
+    heading: 'Pairs', title: 'Free Pairs Memory Game (Concentration) — ZenPlay',
     description: 'Find matching cards in free Pairs. Choose 6, 8 or 12 pairs, use a gentle hint and resume locally. No adverts or account required.',
     introduction: 'Turn over cards and find their matching partners at your own pace.',
     rules: [
@@ -83,7 +96,7 @@ export const gameContent = {
     ], related: ['sudoku', 'pairs'],
   },
   'noughts-crosses': {
-    heading: 'Noughts & Crosses', title: 'Free Noughts & Crosses — ZenPlay',
+    heading: 'Noughts & Crosses', title: 'Free Tic-Tac-Toe (Noughts & Crosses) — ZenPlay',
     description: 'Play Noughts & Crosses, also called Tic-Tac-Toe, against the computer or with two players sharing a device. Free, clear and ad-free.',
     introduction: 'Play a familiar game of Noughts & Crosses, also known as Tic-Tac-Toe.',
     rules: [
@@ -93,7 +106,7 @@ export const gameContent = {
     ], related: ['fifteen', 'flags'],
   },
   fifteen: {
-    heading: 'Fifteen Puzzle', title: 'Free Fifteen Puzzle — ZenPlay',
+    heading: 'Fifteen Puzzle', title: 'Free 15 Puzzle (Fifteen Sliding Puzzle) — ZenPlay',
     description: 'Slide numbered tiles into order in the classic Fifteen Puzzle. Clear controls, solvable new puzzles and local resume. Free with no adverts.',
     introduction: 'Slide the numbered tiles into order in this classic 4 × 4 puzzle.',
     rules: [
@@ -131,10 +144,11 @@ export const metadataForNavigation = (navigation: AppNavigation): PageMetadata =
   if (navigation.screen === 'discover') return { title: 'The Games Library: Rules, Ideas & Strategy — ZenPlay', description: 'Learn eight classic games with illustrated rules, worked examples and practical strategies. Find your next game and make play more comfortable.', canonical: `${canonicalOrigin}/discover/`, noindex: false }
   if (navigation.screen === 'guide' && navigation.gameId && navigation.gameId in gameContent) {
     const content = gameContent[navigation.gameId as GameId]
-    return { title: `How to Play ${content.heading}: Rules & Strategy — ZenPlay`, description: `Learn ${content.heading} with clear rules, a worked example, beginner strategies and common mistakes. Go straight from the guide to free play.`, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
+    const searchName = navigation.gameId === 'fifteen' ? '15 Puzzle' : navigation.gameId === 'pairs' ? 'Pairs (Memory & Concentration)' : navigation.gameId === 'noughts-crosses' ? 'Tic-Tac-Toe (Noughts & Crosses)' : content.heading
+    return { title: `How to Play ${searchName}: Rules & Strategy — ZenPlay`, description: `Learn ${content.heading} with clear rules, a worked example, beginner strategies and common mistakes. Go straight from the guide to free play.`, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
   }
   const article = navigation.screen === 'article' && supportingArticles.find(article => article.id === navigation.gameId)
-  if (article) return { title: `${article.title} — ZenPlay`, description: article.summary, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
+  if (article) return { title: `${article.id === 'comfortable-play' ? 'Games Without Dragging: Bigger Text & Clear Controls' : article.title} — ZenPlay`, description: article.summary, canonical: `${canonicalOrigin}${appPathForNavigation(navigation)}`, noindex: false }
   const game = gameCatalogue.find((entry) => navigation.screen === 'game' && entry.id === navigation.gameId)
   if (game) return { ...gameContent[game.id], canonical: `${canonicalOrigin}${game.target}`, noindex: false }
   const utility = utilityRoutes.find(({ screen }) => screen === navigation.screen)
@@ -142,7 +156,7 @@ export const metadataForNavigation = (navigation: AppNavigation): PageMetadata =
   return publicPages.notFound
 }
 
-export const socialImage = { url: `${canonicalOrigin}/icons/icon-512.png`, width: 512, height: 512, alt: 'ZenPlay: a cream Z on a deep green background' }
+export const socialImage = { url: `${canonicalOrigin}/icons/icon-512.png`, width: 512, height: 512, alt: 'ZenPlay: two warm game tiles with a leaf on an evergreen background' }
 
 export const structuredDataForNavigation = (navigation: AppNavigation): Record<string, unknown> | null => {
   const page = metadataForNavigation(navigation)

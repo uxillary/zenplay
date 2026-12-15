@@ -13,7 +13,7 @@ const actionLabels: Record<Action, { label: string; note: string }> = {
   statistics: { label: 'Game statistics', note: 'Game totals and personal bests.' },
   preferences: { label: 'Your preferences', note: 'Display, sound and equipped accessories.' },
   progression: { label: 'Progression & collections', note: 'Earned achievements, accessories and history.' },
-  challenges: { label: 'Daily Table saves', note: 'Unfinished Daily Table attempts.' },
+  challenges: { label: 'Daily & journey saves', note: 'Unfinished Daily Table and weekly journey attempts.' },
 }
 
 type Props = {
@@ -24,7 +24,7 @@ type Props = {
 const actionContent: Record<Action, { title: string; description: string; confirm: string; success: string; failure: string }> = {
   saves: {
     title: 'Clear saved games?',
-    description: 'Your free-play resumable games will be removed. Daily Table attempts, statistics, achievements and settings will stay.',
+    description: 'Your free-play resumable games will be removed. Daily Table and weekly journey attempts, statistics, achievements and settings will stay.',
     confirm: 'Clear saved games',
     success: 'Saved games cleared.',
     failure: 'Saved games could not be cleared. Please try again.',
@@ -45,17 +45,17 @@ const actionContent: Record<Action, { title: string; description: string; confir
   },
   progression: {
     title: 'Reset progression?',
-    description: 'Achievements, progression history, challenge results, earned accessories and equipped collectibles will be reset. Your existing free appearance choices return. Existing session IDs are retained to prevent the same games earning credit again. Saves, game statistics and free artwork stay. Clearing browser site data removes all local ownership and session IDs.',
+    description: 'Achievements, progression history, challenge results, journey keepsakes, earned accessories and equipped collectibles will be reset. Your existing free appearance choices return. Existing session IDs are retained to prevent the same games earning credit again. Saves, game statistics and free artwork stay. Clearing browser site data removes all local ownership and session IDs.',
     confirm: 'Reset progression',
     success: 'Progression reset. New sessions can earn achievements again.',
     failure: 'Progression could not be reset. Please try again.',
   },
   challenges: {
-    title: 'Clear Daily Table saves?',
-    description: 'Unfinished Daily Table attempts will be removed. Completed challenges, achievements, ordinary saves and settings will stay.',
-    confirm: 'Clear Daily Table saves',
-    success: 'Daily Table saves cleared.',
-    failure: 'Daily Table saves could not be cleared. Please try again.',
+    title: 'Clear Daily & journey saves?',
+    description: 'Unfinished Daily Table and weekly journey attempts will be removed. Completed challenges, journey keepsakes, achievements, ordinary saves and settings will stay.',
+    confirm: 'Clear Daily & journey saves',
+    success: 'Daily Table and journey saves cleared.',
+    failure: 'Daily Table and journey saves could not be cleared. Please try again.',
   },
 }
 
