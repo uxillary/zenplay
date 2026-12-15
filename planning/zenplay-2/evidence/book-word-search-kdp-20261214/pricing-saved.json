@@ -1,0 +1,78 @@
+{
+  "draft": "RE9AJZV3P79",
+  "url": "https://kdp.amazon.com/en_US/print-setup/paperback/RE9AJZV3P79/pricing",
+  "prices": [
+    {
+      "marketplace": "Price for Amazon.co.uk in GBP",
+      "value": "8.99"
+    },
+    {
+      "marketplace": "Price for Amazon.ca in CAD",
+      "value": "16.70"
+    },
+    {
+      "marketplace": "Price for Amazon.co.jp in JPY",
+      "value": "1874"
+    },
+    {
+      "marketplace": "Price for Amazon.com in USD",
+      "value": "11.61"
+    },
+    {
+      "marketplace": "Price for Amazon.com.au in AUD",
+      "value": "17.80"
+    },
+    {
+      "marketplace": "Price for Amazon.com.be in EUR",
+      "value": "10,77"
+    },
+    {
+      "marketplace": "Price for Amazon.de in EUR",
+      "value": "10,77"
+    },
+    {
+      "marketplace": "Price for Amazon.es in EUR",
+      "value": "10,77"
+    },
+    {
+      "marketplace": "Price for Amazon.fr in EUR",
+      "value": "10,77"
+    },
+    {
+      "marketplace": "Price for Amazon.ie in EUR",
+      "value": "10,77"
+    },
+    {
+      "marketplace": "Price for Amazon.it in EUR",
+      "value": "10,77"
+    },
+    {
+      "marketplace": "Price for Amazon.nl in EUR",
+      "value": "10,77"
+    },
+    {
+      "marketplace": "Price for Amazon.pl in PLN",
+      "value": "48,10"
+    },
+    {
+      "marketplace": "Price for Amazon.se in SEK",
+      "value": "121,35"
+    }
+  ],
+  "expandedDistribution": [
+    {
+      "checked": false,
+      "label": "Enroll all marketplaces in Expanded Distribution program"
+    },
+    {
+      "checked": false,
+      "label": "Enroll in Expanded Distribution program for Amazon.co.uk"
+    },
+    {
+      "checked": false,
+      "label": "Enroll in Expanded Distribution program for Amazon.com"
+    }
+  ],
+  "ukRow": "Amazon.co.uk\n\n(Primary Marketplace)\n\n£\nGBP\n\nMin. £6.64, Max. £250.00\n\nAll marketplaces are based on this price\n\n£8.99\n\nincl. GB VAT\n\n£3.32\n\n\t\n\n60%\n\n£2.07\n\n\t\n\n40%\n\n£0.27",
+  "publicationSubmitted": false
+}

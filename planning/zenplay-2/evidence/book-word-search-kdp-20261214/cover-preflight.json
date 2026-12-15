@@ -1,0 +1,54 @@
+{
+  "pages": 206,
+  "trim_inches": [
+    8.5,
+    11
+  ],
+  "cover_full_inches": [
+    17.713912,
+    11.25
+  ],
+  "spine_inches": "0.463912",
+  "template_source": "https://kdp.amazon.com/cover-calculator",
+  "template_sha256": "8dddac28901c29dcabfc5c0cc5aa4efbf522dbd32076812ef92e2ec4fbd952a3",
+  "official_template_comparison": true,
+  "template_page_bounds_delta_points": [
+    0.4016639999999825,
+    0.0
+  ],
+  "template_artwork_width_matches": true,
+  "barcode_reserve": {
+    "x0": 459.0,
+    "y0": 27.0,
+    "x1": 603.0,
+    "y1": 113.4
+  },
+  "all_text_in_template_live_areas": true,
+  "spine_text_safe": true,
+  "barcode_reserve_clear": true,
+  "cover_colour_space": "DeviceCMYK",
+  "cover_fonts_embedded": true,
+  "no_transparency_or_layers": true,
+  "colour_conversion": "sRGB to USWebCoatedSWOP using installed ICC transform; no profile embedded in upload",
+  "illustration_native_pixels": [
+    1536,
+    1024
+  ],
+  "illustration_dpi": 300,
+  "illustration_placement_points": [
+    121.68,
+    170.12,
+    368.64,
+    245.76
+  ],
+  "artwork_upscaled": false,
+  "approved_front_text_and_positions_preserved": true,
+  "interior_sha256": "da6c302be27334e67d6ac96f22cf94108b69cfe55a1276a3de97d5694e7e1b1c",
+  "interior_unchanged_from_100_puzzle_validation": true,
+  "cover_sha256": "64cfc8c42a940484832a563d6d3d735c5c105a8376cb523da336c1947c88c071",
+  "cover_file": "zenplay-word-search-cover-206p-PRINT.pdf",
+  "interior_file": "zenplay-word-search-interior-206p-PRINT.pdf",
+  "guide_layer_in_upload": false,
+  "amazon_previewer_complete": false,
+  "physical_proof_complete": false
+}

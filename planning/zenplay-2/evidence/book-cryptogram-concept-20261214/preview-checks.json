@@ -1,0 +1,11 @@
+{
+  "independentContent": "3 bijective derangements; exact decryption/punctuation; 9 accurate hints; page references and printed line joins pass",
+  "desktop": "9 labelled rendered pages load; PDF link works; answers hidden until requested; hint and answer controls checked",
+  "mobile": "390px, no overflow, single-column spreads, anchor navigation and touch hint reveal pass",
+  "screenshots": [
+    "cover-browser.png",
+    "sample-browser.png"
+  ],
+  "browser": "Edg/159.0.4402.55",
+  "humanSolvingAcceptance": "Pending; machine checks do not prove uniqueness or enjoyable difficulty"
+}

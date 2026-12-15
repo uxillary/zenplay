@@ -1,0 +1,10 @@
+{
+  "independentPuzzleCheck": "36 words each occur exactly once; only across/down; all solution paths match",
+  "desktop": "Seven labelled images load; PDF link and two-column spreads checked",
+  "mobile": "390px single-column reflow, no horizontal overflow, section navigation works",
+  "screenshots": [
+    "cover-browser.png",
+    "garden-spread-browser.png"
+  ],
+  "browser": "Edg/159.0.4402.55"
+}

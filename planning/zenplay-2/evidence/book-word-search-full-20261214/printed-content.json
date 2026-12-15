@@ -1,0 +1,829 @@
+{
+  "interior_pages": 206,
+  "printed_puzzles_checked": 100,
+  "printed_answers_checked": 100,
+  "printed_target_entries_checked": 1200,
+  "printed_grid_letters_checked": 28800,
+  "printed_answer_outlines_checked": 1200,
+  "unique_vocabulary": 1055,
+  "maximum_word_reuse": 4,
+  "unique_grids_including_symmetries": 100,
+  "unique_word_banks": 100,
+  "sequential_folios": 206,
+  "puzzle_and_answer_references_checked": 200,
+  "approved_samples_preserved": 3,
+  "fonts_embedded": true,
+  "interior_device_gray": true,
+  "interior_minimum_font_points": 16,
+  "approved_front_text_and_positions_preserved": true,
+  "barcode_reserve_clear": true,
+  "qr_destination": "https://playadfree.games/games/word-search/",
+  "live_qr_verified": false,
+  "physical_qr_scan_verified": false,
+  "amazon_previewer_complete": false,
+  "physical_proof_complete": false,
+  "interior_sha256": "da6c302be27334e67d6ac96f22cf94108b69cfe55a1276a3de97d5694e7e1b1c",
+  "cover_sha256": "af5de1079741f22730f30dc74db6b6a6eee383ebe151b4716a9b47e094ee5c20",
+  "puzzles": [
+    {
+      "puzzle": 1,
+      "puzzle_page": 5,
+      "answer_page": 106,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 2,
+      "puzzle_page": 6,
+      "answer_page": 107,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 3,
+      "puzzle_page": 7,
+      "answer_page": 108,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 4,
+      "puzzle_page": 8,
+      "answer_page": 109,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 5,
+      "puzzle_page": 9,
+      "answer_page": 110,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 6,
+      "puzzle_page": 10,
+      "answer_page": 111,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 7,
+      "puzzle_page": 11,
+      "answer_page": 112,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 8,
+      "puzzle_page": 12,
+      "answer_page": 113,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 9,
+      "puzzle_page": 13,
+      "answer_page": 114,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 10,
+      "puzzle_page": 14,
+      "answer_page": 115,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 11,
+      "puzzle_page": 15,
+      "answer_page": 116,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 12,
+      "puzzle_page": 16,
+      "answer_page": 117,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 13,
+      "puzzle_page": 17,
+      "answer_page": 118,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 14,
+      "puzzle_page": 18,
+      "answer_page": 119,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 15,
+      "puzzle_page": 19,
+      "answer_page": 120,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 16,
+      "puzzle_page": 20,
+      "answer_page": 121,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 17,
+      "puzzle_page": 21,
+      "answer_page": 122,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 18,
+      "puzzle_page": 22,
+      "answer_page": 123,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 19,
+      "puzzle_page": 23,
+      "answer_page": 124,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 20,
+      "puzzle_page": 24,
+      "answer_page": 125,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 21,
+      "puzzle_page": 25,
+      "answer_page": 126,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 22,
+      "puzzle_page": 26,
+      "answer_page": 127,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 23,
+      "puzzle_page": 27,
+      "answer_page": 128,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 24,
+      "puzzle_page": 28,
+      "answer_page": 129,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 25,
+      "puzzle_page": 29,
+      "answer_page": 130,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 26,
+      "puzzle_page": 30,
+      "answer_page": 131,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 27,
+      "puzzle_page": 31,
+      "answer_page": 132,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 28,
+      "puzzle_page": 32,
+      "answer_page": 133,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 29,
+      "puzzle_page": 33,
+      "answer_page": 134,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 30,
+      "puzzle_page": 34,
+      "answer_page": 135,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 31,
+      "puzzle_page": 35,
+      "answer_page": 136,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 32,
+      "puzzle_page": 36,
+      "answer_page": 137,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 33,
+      "puzzle_page": 37,
+      "answer_page": 138,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 34,
+      "puzzle_page": 38,
+      "answer_page": 139,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 35,
+      "puzzle_page": 39,
+      "answer_page": 140,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 36,
+      "puzzle_page": 40,
+      "answer_page": 141,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 37,
+      "puzzle_page": 41,
+      "answer_page": 142,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 38,
+      "puzzle_page": 42,
+      "answer_page": 143,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 39,
+      "puzzle_page": 43,
+      "answer_page": 144,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 40,
+      "puzzle_page": 44,
+      "answer_page": 145,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 41,
+      "puzzle_page": 45,
+      "answer_page": 146,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 42,
+      "puzzle_page": 46,
+      "answer_page": 147,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 43,
+      "puzzle_page": 47,
+      "answer_page": 148,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 44,
+      "puzzle_page": 48,
+      "answer_page": 149,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 45,
+      "puzzle_page": 49,
+      "answer_page": 150,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 46,
+      "puzzle_page": 50,
+      "answer_page": 151,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 47,
+      "puzzle_page": 51,
+      "answer_page": 152,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 48,
+      "puzzle_page": 52,
+      "answer_page": 153,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 49,
+      "puzzle_page": 53,
+      "answer_page": 154,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 50,
+      "puzzle_page": 54,
+      "answer_page": 155,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 51,
+      "puzzle_page": 55,
+      "answer_page": 156,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 52,
+      "puzzle_page": 56,
+      "answer_page": 157,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 53,
+      "puzzle_page": 57,
+      "answer_page": 158,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 54,
+      "puzzle_page": 58,
+      "answer_page": 159,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 55,
+      "puzzle_page": 59,
+      "answer_page": 160,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 56,
+      "puzzle_page": 60,
+      "answer_page": 161,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 57,
+      "puzzle_page": 61,
+      "answer_page": 162,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 58,
+      "puzzle_page": 62,
+      "answer_page": 163,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 59,
+      "puzzle_page": 63,
+      "answer_page": 164,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 60,
+      "puzzle_page": 64,
+      "answer_page": 165,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 61,
+      "puzzle_page": 65,
+      "answer_page": 166,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 62,
+      "puzzle_page": 66,
+      "answer_page": 167,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 63,
+      "puzzle_page": 67,
+      "answer_page": 168,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 64,
+      "puzzle_page": 68,
+      "answer_page": 169,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 65,
+      "puzzle_page": 69,
+      "answer_page": 170,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 66,
+      "puzzle_page": 70,
+      "answer_page": 171,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 67,
+      "puzzle_page": 71,
+      "answer_page": 172,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 68,
+      "puzzle_page": 72,
+      "answer_page": 173,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 69,
+      "puzzle_page": 73,
+      "answer_page": 174,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 70,
+      "puzzle_page": 74,
+      "answer_page": 175,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 71,
+      "puzzle_page": 75,
+      "answer_page": 176,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 72,
+      "puzzle_page": 76,
+      "answer_page": 177,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 73,
+      "puzzle_page": 77,
+      "answer_page": 178,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 74,
+      "puzzle_page": 78,
+      "answer_page": 179,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 75,
+      "puzzle_page": 79,
+      "answer_page": 180,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 76,
+      "puzzle_page": 80,
+      "answer_page": 181,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 77,
+      "puzzle_page": 81,
+      "answer_page": 182,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 78,
+      "puzzle_page": 82,
+      "answer_page": 183,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 79,
+      "puzzle_page": 83,
+      "answer_page": 184,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 80,
+      "puzzle_page": 84,
+      "answer_page": 185,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 81,
+      "puzzle_page": 85,
+      "answer_page": 186,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 82,
+      "puzzle_page": 86,
+      "answer_page": 187,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 83,
+      "puzzle_page": 87,
+      "answer_page": 188,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 84,
+      "puzzle_page": 88,
+      "answer_page": 189,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 85,
+      "puzzle_page": 89,
+      "answer_page": 190,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 86,
+      "puzzle_page": 90,
+      "answer_page": 191,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 87,
+      "puzzle_page": 91,
+      "answer_page": 192,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 88,
+      "puzzle_page": 92,
+      "answer_page": 193,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 89,
+      "puzzle_page": 93,
+      "answer_page": 194,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 90,
+      "puzzle_page": 94,
+      "answer_page": 195,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 91,
+      "puzzle_page": 95,
+      "answer_page": 196,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 92,
+      "puzzle_page": 96,
+      "answer_page": 197,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 93,
+      "puzzle_page": 97,
+      "answer_page": 198,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 94,
+      "puzzle_page": 98,
+      "answer_page": 199,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 95,
+      "puzzle_page": 99,
+      "answer_page": 200,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 96,
+      "puzzle_page": 100,
+      "answer_page": 201,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 97,
+      "puzzle_page": 101,
+      "answer_page": 202,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 98,
+      "puzzle_page": 102,
+      "answer_page": 203,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 99,
+      "puzzle_page": 103,
+      "answer_page": 204,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    },
+    {
+      "puzzle": 100,
+      "puzzle_page": 104,
+      "answer_page": 205,
+      "targets": 12,
+      "printed_outlines": 12,
+      "passed": true
+    }
+  ]
+}

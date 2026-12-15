@@ -1,0 +1,96 @@
+{
+  "draftId": "RE9AJZV3P79",
+  "detailsUrl": "https://kdp.amazon.com/en_US/title-setup/paperback/RE9AJZV3P79/details?ref_=kdp_BS_D_ta_de_main",
+  "author": "A J Charles",
+  "isbn": "9798152641103",
+  "imprint": "Independently published",
+  "description": "Enjoy 100 gentle large-print word-search puzzles inspired by everyday pleasures, from garden birds and seaside walks to baking, books and cosy evenings at home.\n\nEach puzzle has its own generous page, with clear letters and an easy-to-read word list. Words run across or down only, with no backwards or diagonal searching.\n\nInside you will find:\n- 100 original themed puzzles, with 12 words to find in every grid\n- Ten collections covering nature, home, food, animals, countryside, crafts, days out, everyday comforts, seasons and quiet moments\n- One puzzle per page in a roomy 8.5 x 11-inch paperback\n- Large 24-point puzzle letters and 18-point word lists\n- A complete answer page for every puzzle, with readable 22-point letters and all words outlined\n- Clear instructions, British English vocabulary and page references for easy checking\n\nPick up a pencil and enjoy a little time, just for you.",
+  "fields": [
+    {
+      "id": "data-print-book-title",
+      "value": "ZenPlay Large-Print Word Search"
+    },
+    {
+      "id": "data-print-book-subtitle",
+      "value": "Inspired by everyday pleasures"
+    },
+    {
+      "id": "data-print-book-edition-number",
+      "value": ""
+    },
+    {
+      "id": "data-print-book-primary-author-prefix",
+      "value": ""
+    },
+    {
+      "id": "data-print-book-primary-author-first-name",
+      "value": "A"
+    },
+    {
+      "id": "data-print-book-primary-author-middle-name",
+      "value": "J"
+    },
+    {
+      "id": "data-print-book-primary-author-last-name",
+      "value": "Charles"
+    },
+    {
+      "id": "data-print-book-primary-author-suffix",
+      "value": ""
+    },
+    {
+      "id": "data-print-book-contributors-0-prefix",
+      "value": ""
+    },
+    {
+      "id": "data-print-book-contributors-0-first-name",
+      "value": ""
+    },
+    {
+      "id": "data-print-book-contributors-0-middle-name",
+      "value": ""
+    },
+    {
+      "id": "data-print-book-contributors-0-last-name",
+      "value": ""
+    },
+    {
+      "id": "data-print-book-contributors-0-suffix",
+      "value": ""
+    },
+    {
+      "id": "data-print-book-keywords-0",
+      "value": "adults seniors"
+    },
+    {
+      "id": "data-print-book-keywords-1",
+      "value": "across and down only"
+    },
+    {
+      "id": "data-print-book-keywords-2",
+      "value": "no diagonal backwards words"
+    },
+    {
+      "id": "data-print-book-keywords-3",
+      "value": "one puzzle per page"
+    },
+    {
+      "id": "data-print-book-keywords-4",
+      "value": "British English vocabulary"
+    },
+    {
+      "id": "data-print-book-keywords-5",
+      "value": "readable answers"
+    },
+    {
+      "id": "data-print-book-keywords-6",
+      "value": "garden baking seaside nature"
+    }
+  ],
+  "category": "Books > Sports, Hobbies & Games > Hobbies & Games > Puzzles & Quizzes > Brain Teasers",
+  "primaryMarketplace": "Amazon.co.uk",
+  "largePrint": true,
+  "lowContent": false,
+  "bookshelfStatus": "Draft",
+  "publicationSubmitted": false
+}

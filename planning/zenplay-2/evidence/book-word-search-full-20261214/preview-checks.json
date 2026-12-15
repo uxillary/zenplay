@@ -1,0 +1,10 @@
+{
+  "browser": "Edg/159.0.4402.55",
+  "desktop": "100 choices; eight representative puzzle/answer pairs load with matching labels and references; PDF link works",
+  "mobile": "390px; single-column reflow; no overflow; Previous/Next touch controls and end boundaries pass",
+  "screenshots": [
+    "book-review-desktop.png",
+    "puzzle-100-answer-browser.png"
+  ],
+  "printed_validation_sha256": "f7917cd6527cb8174b4cf7b440b249f42a1083a48b55b9ab18ca1ddacbb93d25"
+}

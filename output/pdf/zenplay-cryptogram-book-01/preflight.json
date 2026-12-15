@@ -1,0 +1,65 @@
+{
+  "stage": "complete-local-manuscript-review",
+  "puzzles": 100,
+  "hints": 300,
+  "pages": 242,
+  "puzzle_pages": [
+    5,
+    104
+  ],
+  "hint_pages": [
+    106,
+    139
+  ],
+  "answer_pages": [
+    141,
+    240
+  ],
+  "trim_inches": [
+    8.5,
+    11
+  ],
+  "cipher_pt": 22,
+  "answer_pt": 26,
+  "minimum_interior_pt": 18,
+  "inside_margin_inches": 1,
+  "outside_margin_inches": 0.75,
+  "approved_sample_ids": [
+    1,
+    11,
+    21
+  ],
+  "source_sha256": "165a77078c0d978a5a9de98f6aecbf41e71e712a59f7271f9e96dd4183253590",
+  "data_sha256": "06293beb769c2e902cb5f15ec688e99ef99cd50c88476813cc33dbc5424b3aa2",
+  "interior": {
+    "file": "zenplay-cryptograms-interior-242p-REVIEW.pdf",
+    "sha256": "d426276123daf3b4dd6092f4826d8d13c53c120e64dae1f08846bb148fc15fad"
+  },
+  "cover": {
+    "file": "zenplay-cryptograms-cover-242p-DRAFT.pdf",
+    "sha256": "c8289c8f8d3aa09f3eda90a8482abbf958d311c47388868804660078804a98d7",
+    "full_inches": [
+      "17.794984",
+      "11.25"
+    ],
+    "spine_inches": "0.544984",
+    "front_origin_points": [
+      660.238848,
+      9
+    ],
+    "barcode_reserve": [
+      459,
+      27,
+      144,
+      86.4
+    ],
+    "official_template_verified": false,
+    "print_colour_preflight_complete": false
+  },
+  "qr_destination": "https://playadfree.games/",
+  "physical_qr_scan_verified": false,
+  "isbn": null,
+  "amazon_previewer_complete": false,
+  "physical_proof_complete": false,
+  "publication_submitted": false
+}

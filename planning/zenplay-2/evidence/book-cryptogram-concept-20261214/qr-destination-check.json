@@ -1,0 +1,10 @@
+{
+  "checked_on": "2026-12-14",
+  "destination": "https://playadfree.games/",
+  "method": "Actual in-app browser navigation and visible accessibility state",
+  "observed_title": "Free Classic Games, No Adverts — ZenPlay",
+  "observed_content": "ZenPlay homepage with Your games room heading and game catalogue",
+  "physical_print_scan_verified": false,
+  "local_review_auto_open": "Blocked by in-app browser URL policy; HTTP/HTTPS only; no workaround attempted",
+  "local_review_test": "Separate existing Edge test workflow passed before in-app open was attempted"
+}

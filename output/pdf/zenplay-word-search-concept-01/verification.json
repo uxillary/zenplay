@@ -1,0 +1,66 @@
+{
+  "stage": "local-owner-visual-review",
+  "pages": 7,
+  "puzzles": 3,
+  "words_per_puzzle": 12,
+  "grid_size": [
+    12,
+    12
+  ],
+  "trim_inches": [
+    8.5,
+    11
+  ],
+  "puzzle_letter_pt": 24,
+  "answer_letter_pt": 22,
+  "word_list_pt": 18,
+  "minimum_interior_pt": 16,
+  "allowed_directions": [
+    "left-to-right",
+    "top-to-bottom"
+  ],
+  "target_occurrences": "Each of 36 listed words appears exactly once, scanned in all eight directions",
+  "printed_grids": [
+    {
+      "pdf_page": 2,
+      "letters": 144,
+      "font_points": 24,
+      "matches_source": true
+    },
+    {
+      "pdf_page": 3,
+      "letters": 144,
+      "font_points": 22,
+      "matches_source": true
+    },
+    {
+      "pdf_page": 4,
+      "letters": 144,
+      "font_points": 24,
+      "matches_source": true
+    },
+    {
+      "pdf_page": 5,
+      "letters": 144,
+      "font_points": 22,
+      "matches_source": true
+    },
+    {
+      "pdf_page": 6,
+      "letters": 144,
+      "font_points": 24,
+      "matches_source": true
+    },
+    {
+      "pdf_page": 7,
+      "letters": 144,
+      "font_points": 22,
+      "matches_source": true
+    }
+  ],
+  "qr_destination": "https://playadfree.games/games/word-search/",
+  "live_qr_verified": false,
+  "physical_scan_verified": false,
+  "artwork": "Original illustration generated with the built-in image-generation tool; exact typography typeset separately",
+  "pdf_sha256": "0d5b2632c3c3054452ce80d2a33563efd8fc0a76a84bd8c008cd4e8d0d27ce61"
+}

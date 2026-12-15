@@ -1,0 +1,16 @@
+{
+  "puzzles": 100,
+  "targets": 1200,
+  "unique_vocabulary": 1055,
+  "maximum_word_reuse": 4,
+  "unique_word_banks": 100,
+  "unique_grids_including_symmetries": 100,
+  "preserved_samples": [
+    1,
+    21,
+    41
+  ],
+  "exhaustive_scan": "Every target occurs exactly once across all eight directions; all intended paths are right/down",
+  "filler_screen": "Seven specified offensive strings; supplementary, not exhaustive editorial certification",
+  "batch_sha256": "425af88816a4725139a77cd2f3bbdfc4fab415cf0a078b80377137ff639bce85"
+}

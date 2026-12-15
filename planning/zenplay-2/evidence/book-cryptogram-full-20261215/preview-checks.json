@@ -1,0 +1,11 @@
+{
+  "browser": "Edg/159.0.4402.55",
+  "content": "Independent JavaScript decryption and all 300 hints match",
+  "desktop": "100 choices; eight representative puzzle/hint/answer page sets; accurate references; hidden help resets; PDF links pass",
+  "mobile": "390px, single-column reflow, no overflow, touch Previous/Next and hint reveal, first/last boundaries pass",
+  "screenshots": [
+    "book-review-desktop.png",
+    "puzzle-100-answer-browser.png"
+  ],
+  "interior_sha256": "d426276123daf3b4dd6092f4826d8d13c53c120e64dae1f08846bb148fc15fad"
+}

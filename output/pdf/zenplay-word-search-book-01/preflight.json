@@ -1,0 +1,62 @@
+{
+  "stage": "complete-local-manuscript-review",
+  "batch_sha256": "425af88816a4725139a77cd2f3bbdfc4fab415cf0a078b80377137ff639bce85",
+  "puzzles": 100,
+  "targets": 1200,
+  "pages": 206,
+  "puzzle_pages": [
+    5,
+    104
+  ],
+  "answer_pages": [
+    106,
+    205
+  ],
+  "trim_inches": [
+    8.5,
+    11
+  ],
+  "grid_size": [
+    12,
+    12
+  ],
+  "puzzle_letter_pt": 24,
+  "answer_letter_pt": 22,
+  "word_list_pt": 18,
+  "minimum_interior_pt": 16,
+  "inside_margin_inches": 1,
+  "outside_margin_inches": 0.75,
+  "qr_destination": "https://playadfree.games/games/word-search/",
+  "live_qr_verified": false,
+  "physical_qr_scan_verified": false,
+  "interior": {
+    "file": "zenplay-word-search-interior-206p-REVIEW.pdf",
+    "sha256": "da6c302be27334e67d6ac96f22cf94108b69cfe55a1276a3de97d5694e7e1b1c"
+  },
+  "cover": {
+    "file": "zenplay-word-search-cover-206p-DRAFT.pdf",
+    "sha256": "af5de1079741f22730f30dc74db6b6a6eee383ebe151b4716a9b47e094ee5c20",
+    "full_inches": [
+      "17.713912",
+      "11.25"
+    ],
+    "spine_inches": "0.463912",
+    "front_origin_points": [
+      654.401664,
+      9
+    ],
+    "approved_front_source_sha256": "0d5b2632c3c3054452ce80d2a33563efd8fc0a76a84bd8c008cd4e8d0d27ce61",
+    "barcode_reserved_points": {
+      "x": 459,
+      "y": 27,
+      "width": 144,
+      "height": 86.4
+    },
+    "official_template_verified": false,
+    "print_colour_preflight_complete": false
+  },
+  "isbn": null,
+  "amazon_previewer_complete": false,
+  "physical_proof_complete": false,
+  "publication_submitted": false
+}

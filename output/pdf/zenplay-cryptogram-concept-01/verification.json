@@ -1,0 +1,43 @@
+{
+  "stage": "local-owner-visual-review",
+  "pages": 9,
+  "puzzles": 3,
+  "trim_inches": [
+    8.5,
+    11
+  ],
+  "cipher_pt": 22,
+  "answer_pt": 26,
+  "minimum_interior_pt": 18,
+  "printed_content_checks": [
+    {
+      "pdf_page": 3,
+      "ciphertext_matches": true
+    },
+    {
+      "pdf_page": 4,
+      "ciphertext_matches": true
+    },
+    {
+      "pdf_page": 5,
+      "ciphertext_matches": true
+    },
+    {
+      "pdf_page": 7,
+      "answer_matches": true
+    },
+    {
+      "pdf_page": 8,
+      "answer_matches": true
+    },
+    {
+      "pdf_page": 9,
+      "answer_matches": true
+    }
+  ],
+  "hint_checks": 9,
+  "qr_destination": "https://playadfree.games/",
+  "physical_scan_verified": false,
+  "solvability": "Mappings and hints checked; human difficulty and ambiguity acceptance still required. No unique-solution claim.",
+  "pdf_sha256": "24c52ed70f2622e2169d78885bcef754e32dc9e1d045ab58172009f7b7e2ef8a"
+}

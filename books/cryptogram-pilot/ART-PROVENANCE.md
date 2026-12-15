@@ -1,0 +1,7 @@
+# Cover illustration v01
+
+Created with the built-in image-generation tool on 14 December 2026. The selected original is copied unchanged into `assets/codebreaking-v01.png`. Cover typography and all puzzle content are typeset separately. This is a concept asset; final print colour and resolution preflight remain for production. Preserve this record for accurate KDP disclosure.
+
+## Final generation prompt
+
+> Use case: illustration-story. Asset type: a single original editorial illustration for a sophisticated adult large-print cryptogram puzzle paperback, to be placed in the lower half of the cover. Create a beautiful gouache and fine coloured-pencil still life: an antique brass magnifying glass resting diagonally across a small cream sheet with a few abstract pencil strokes (no readable words), a forest-green fountain pen, a small muted-gold key and one delicate leafy olive branch. Compact harmonious arrangement, subtle warm shadows, generous negative space around all sides, on a perfectly flat warm cream background #f4efe4. Warm, thoughtful, inviting quiet afternoon mood; fine bookshop gift-book quality, tactile brushwork and delicate brass highlights. Palette forest green #274e3c, cream #f4efe4, antique gold #92703c and warm stone grey. Landscape composition, approximately 3:2. Art only, no book mockup, no lettering, no alphabet, no logos, no watermark, no border, no people. Avoid dark mystery/thriller styling and avoid photorealism. Actual title, typography and real cipher example will be typeset separately.

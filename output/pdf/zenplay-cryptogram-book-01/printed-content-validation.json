@@ -1,0 +1,1034 @@
+{
+  "interior_sha256": "d426276123daf3b4dd6092f4826d8d13c53c120e64dae1f08846bb148fc15fad",
+  "source_sha256": "165a77078c0d978a5a9de98f6aecbf41e71e712a59f7271f9e96dd4183253590",
+  "pages_checked": 242,
+  "printed_puzzles_checked": 100,
+  "printed_answers_checked": 100,
+  "printed_hints_checked": 300,
+  "printed_cipher_characters_checked": 9489,
+  "writing_lines_checked": 7808,
+  "printed_letter_key_pairs_checked": 1991,
+  "cross_references_checked": 400,
+  "folios_checked": 242,
+  "contents_ranges_checked": 10,
+  "approved_samples_preserved": [
+    1,
+    11,
+    21
+  ],
+  "approved_front_text_and_positions_preserved": true,
+  "fonts_embedded": [
+    "/AAAAAA+Arial-BoldMT",
+    "/AAAAAA+ArialMT",
+    "/AAAAAA+Consolas",
+    "/AAAAAA+Georgia",
+    "/AAAAAA+Georgia-Italic"
+  ],
+  "interior_device_gray": true,
+  "minimum_interior_points": 18,
+  "mirrored_text_margins_checked": true,
+  "barcode_reserve_clear_of_text": true,
+  "human_difficulty_and_alternative_english_solutions": "Not established by these checks; no unique-solution claim",
+  "records": [
+    {
+      "id": 1,
+      "puzzle_page": 5,
+      "hint_page": 106,
+      "answer_page": 141,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 49,
+      "hints_checked": 3,
+      "key_pairs_checked": 16
+    },
+    {
+      "id": 2,
+      "puzzle_page": 6,
+      "hint_page": 106,
+      "answer_page": 142,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 71,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 3,
+      "puzzle_page": 7,
+      "hint_page": 106,
+      "answer_page": 143,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 4,
+      "puzzle_page": 8,
+      "hint_page": 107,
+      "answer_page": 144,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 74,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 5,
+      "puzzle_page": 9,
+      "hint_page": 107,
+      "answer_page": 145,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 67,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 6,
+      "puzzle_page": 10,
+      "hint_page": 107,
+      "answer_page": 146,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 7,
+      "puzzle_page": 11,
+      "hint_page": 108,
+      "answer_page": 147,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 77,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 8,
+      "puzzle_page": 12,
+      "hint_page": 108,
+      "answer_page": 148,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 9,
+      "puzzle_page": 13,
+      "hint_page": 108,
+      "answer_page": 149,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 10,
+      "puzzle_page": 14,
+      "hint_page": 109,
+      "answer_page": 150,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 11,
+      "puzzle_page": 15,
+      "hint_page": 109,
+      "answer_page": 151,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 70,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 12,
+      "puzzle_page": 16,
+      "hint_page": 109,
+      "answer_page": 152,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 67,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 13,
+      "puzzle_page": 17,
+      "hint_page": 110,
+      "answer_page": 153,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 14,
+      "puzzle_page": 18,
+      "hint_page": 110,
+      "answer_page": 154,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 15,
+      "puzzle_page": 19,
+      "hint_page": 110,
+      "answer_page": 155,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 16,
+      "puzzle_page": 20,
+      "hint_page": 111,
+      "answer_page": 156,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 75,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 17,
+      "puzzle_page": 21,
+      "hint_page": 111,
+      "answer_page": 157,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 18,
+      "puzzle_page": 22,
+      "hint_page": 111,
+      "answer_page": 158,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 82,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 19,
+      "puzzle_page": 23,
+      "hint_page": 112,
+      "answer_page": 159,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 74,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 20,
+      "puzzle_page": 24,
+      "hint_page": 112,
+      "answer_page": 160,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 76,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 21,
+      "puzzle_page": 25,
+      "hint_page": 112,
+      "answer_page": 161,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 84,
+      "hints_checked": 3,
+      "key_pairs_checked": 18
+    },
+    {
+      "id": 22,
+      "puzzle_page": 26,
+      "hint_page": 113,
+      "answer_page": 162,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 18
+    },
+    {
+      "id": 23,
+      "puzzle_page": 27,
+      "hint_page": 113,
+      "answer_page": 163,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 24,
+      "puzzle_page": 28,
+      "hint_page": 113,
+      "answer_page": 164,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 23
+    },
+    {
+      "id": 25,
+      "puzzle_page": 29,
+      "hint_page": 114,
+      "answer_page": 165,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 75,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 26,
+      "puzzle_page": 30,
+      "hint_page": 114,
+      "answer_page": 166,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 74,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 27,
+      "puzzle_page": 31,
+      "hint_page": 114,
+      "answer_page": 167,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 83,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 28,
+      "puzzle_page": 32,
+      "hint_page": 115,
+      "answer_page": 168,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 29,
+      "puzzle_page": 33,
+      "hint_page": 115,
+      "answer_page": 169,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 30,
+      "puzzle_page": 34,
+      "hint_page": 115,
+      "answer_page": 170,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 82,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 31,
+      "puzzle_page": 35,
+      "hint_page": 116,
+      "answer_page": 171,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 32,
+      "puzzle_page": 36,
+      "hint_page": 116,
+      "answer_page": 172,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 76,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 33,
+      "puzzle_page": 37,
+      "hint_page": 116,
+      "answer_page": 173,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 82,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 34,
+      "puzzle_page": 38,
+      "hint_page": 117,
+      "answer_page": 174,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 84,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 35,
+      "puzzle_page": 39,
+      "hint_page": 117,
+      "answer_page": 175,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 67,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 36,
+      "puzzle_page": 40,
+      "hint_page": 117,
+      "answer_page": 176,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 72,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 37,
+      "puzzle_page": 41,
+      "hint_page": 118,
+      "answer_page": 177,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 38,
+      "puzzle_page": 42,
+      "hint_page": 118,
+      "answer_page": 178,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 39,
+      "puzzle_page": 43,
+      "hint_page": 118,
+      "answer_page": 179,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 75,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 40,
+      "puzzle_page": 44,
+      "hint_page": 119,
+      "answer_page": 180,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 90,
+      "hints_checked": 3,
+      "key_pairs_checked": 23
+    },
+    {
+      "id": 41,
+      "puzzle_page": 45,
+      "hint_page": 119,
+      "answer_page": 181,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 83,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 42,
+      "puzzle_page": 46,
+      "hint_page": 119,
+      "answer_page": 182,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 82,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 43,
+      "puzzle_page": 47,
+      "hint_page": 120,
+      "answer_page": 183,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 67,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 44,
+      "puzzle_page": 48,
+      "hint_page": 120,
+      "answer_page": 184,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 87,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 45,
+      "puzzle_page": 49,
+      "hint_page": 120,
+      "answer_page": 185,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 88,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 46,
+      "puzzle_page": 50,
+      "hint_page": 121,
+      "answer_page": 186,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 47,
+      "puzzle_page": 51,
+      "hint_page": 121,
+      "answer_page": 187,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 75,
+      "hints_checked": 3,
+      "key_pairs_checked": 18
+    },
+    {
+      "id": 48,
+      "puzzle_page": 52,
+      "hint_page": 121,
+      "answer_page": 188,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 49,
+      "puzzle_page": 53,
+      "hint_page": 122,
+      "answer_page": 189,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 76,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 50,
+      "puzzle_page": 54,
+      "hint_page": 122,
+      "answer_page": 190,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 89,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 51,
+      "puzzle_page": 55,
+      "hint_page": 122,
+      "answer_page": 191,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 52,
+      "puzzle_page": 56,
+      "hint_page": 123,
+      "answer_page": 192,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 53,
+      "puzzle_page": 57,
+      "hint_page": 123,
+      "answer_page": 193,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 77,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 54,
+      "puzzle_page": 58,
+      "hint_page": 123,
+      "answer_page": 194,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 85,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 55,
+      "puzzle_page": 59,
+      "hint_page": 124,
+      "answer_page": 195,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 83,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 56,
+      "puzzle_page": 60,
+      "hint_page": 124,
+      "answer_page": 196,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 57,
+      "puzzle_page": 61,
+      "hint_page": 124,
+      "answer_page": 197,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 82,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 58,
+      "puzzle_page": 62,
+      "hint_page": 125,
+      "answer_page": 198,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 76,
+      "hints_checked": 3,
+      "key_pairs_checked": 18
+    },
+    {
+      "id": 59,
+      "puzzle_page": 63,
+      "hint_page": 125,
+      "answer_page": 199,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 85,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 60,
+      "puzzle_page": 64,
+      "hint_page": 125,
+      "answer_page": 200,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 76,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 61,
+      "puzzle_page": 65,
+      "hint_page": 126,
+      "answer_page": 201,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 69,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 62,
+      "puzzle_page": 66,
+      "hint_page": 126,
+      "answer_page": 202,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 87,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 63,
+      "puzzle_page": 67,
+      "hint_page": 126,
+      "answer_page": 203,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 64,
+      "puzzle_page": 68,
+      "hint_page": 127,
+      "answer_page": 204,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 65,
+      "puzzle_page": 69,
+      "hint_page": 127,
+      "answer_page": 205,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 78,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 66,
+      "puzzle_page": 70,
+      "hint_page": 127,
+      "answer_page": 206,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 89,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 67,
+      "puzzle_page": 71,
+      "hint_page": 128,
+      "answer_page": 207,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 86,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 68,
+      "puzzle_page": 72,
+      "hint_page": 128,
+      "answer_page": 208,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 76,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 69,
+      "puzzle_page": 73,
+      "hint_page": 128,
+      "answer_page": 209,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 82,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 70,
+      "puzzle_page": 74,
+      "hint_page": 129,
+      "answer_page": 210,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 84,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 71,
+      "puzzle_page": 75,
+      "hint_page": 129,
+      "answer_page": 211,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 75,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 72,
+      "puzzle_page": 76,
+      "hint_page": 129,
+      "answer_page": 212,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 73,
+      "puzzle_page": 77,
+      "hint_page": 130,
+      "answer_page": 213,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 77,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 74,
+      "puzzle_page": 78,
+      "hint_page": 130,
+      "answer_page": 214,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 82,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 75,
+      "puzzle_page": 79,
+      "hint_page": 130,
+      "answer_page": 215,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 18
+    },
+    {
+      "id": 76,
+      "puzzle_page": 80,
+      "hint_page": 131,
+      "answer_page": 216,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 90,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 77,
+      "puzzle_page": 81,
+      "hint_page": 131,
+      "answer_page": 217,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 78,
+      "puzzle_page": 82,
+      "hint_page": 131,
+      "answer_page": 218,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 84,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 79,
+      "puzzle_page": 83,
+      "hint_page": 132,
+      "answer_page": 219,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 74,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 80,
+      "puzzle_page": 84,
+      "hint_page": 132,
+      "answer_page": 220,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 23
+    },
+    {
+      "id": 81,
+      "puzzle_page": 85,
+      "hint_page": 132,
+      "answer_page": 221,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 81,
+      "hints_checked": 3,
+      "key_pairs_checked": 22
+    },
+    {
+      "id": 82,
+      "puzzle_page": 86,
+      "hint_page": 133,
+      "answer_page": 222,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 83,
+      "puzzle_page": 87,
+      "hint_page": 133,
+      "answer_page": 223,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 71,
+      "hints_checked": 3,
+      "key_pairs_checked": 17
+    },
+    {
+      "id": 84,
+      "puzzle_page": 88,
+      "hint_page": 133,
+      "answer_page": 224,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 85,
+      "puzzle_page": 89,
+      "hint_page": 134,
+      "answer_page": 225,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 71,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 86,
+      "puzzle_page": 90,
+      "hint_page": 134,
+      "answer_page": 226,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 87,
+      "puzzle_page": 91,
+      "hint_page": 134,
+      "answer_page": 227,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 74,
+      "hints_checked": 3,
+      "key_pairs_checked": 19
+    },
+    {
+      "id": 88,
+      "puzzle_page": 92,
+      "hint_page": 135,
+      "answer_page": 228,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 86,
+      "hints_checked": 3,
+      "key_pairs_checked": 21
+    },
+    {
+      "id": 89,
+      "puzzle_page": 93,
+      "hint_page": 135,
+      "answer_page": 229,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 74,
+      "hints_checked": 3,
+      "key_pairs_checked": 16
+    },
+    {
+      "id": 90,
+      "puzzle_page": 94,
+      "hint_page": 135,
+      "answer_page": 230,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 72,
+      "hints_checked": 3,
+      "key_pairs_checked": 18
+    },
+    {
+      "id": 91,
+      "puzzle_page": 95,
+      "hint_page": 136,
+      "answer_page": 231,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 73,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 92,
+      "puzzle_page": 96,
+      "hint_page": 136,
+      "answer_page": 232,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 18
+    },
+    {
+      "id": 93,
+      "puzzle_page": 97,
+      "hint_page": 136,
+      "answer_page": 233,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 77,
+      "hints_checked": 3,
+      "key_pairs_checked": 18
+    },
+    {
+      "id": 94,
+      "puzzle_page": 98,
+      "hint_page": 137,
+      "answer_page": 234,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 70,
+      "hints_checked": 3,
+      "key_pairs_checked": 16
+    },
+    {
+      "id": 95,
+      "puzzle_page": 99,
+      "hint_page": 137,
+      "answer_page": 235,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 85,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 96,
+      "puzzle_page": 100,
+      "hint_page": 137,
+      "answer_page": 236,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 82,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 97,
+      "puzzle_page": 101,
+      "hint_page": 138,
+      "answer_page": 237,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 75,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 98,
+      "puzzle_page": 102,
+      "hint_page": 138,
+      "answer_page": 238,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 84,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 99,
+      "puzzle_page": 103,
+      "hint_page": 138,
+      "answer_page": 239,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 87,
+      "hints_checked": 3,
+      "key_pairs_checked": 20
+    },
+    {
+      "id": 100,
+      "puzzle_page": 104,
+      "hint_page": 139,
+      "answer_page": 240,
+      "printed_cipher_and_answer_match": true,
+      "writing_lines_checked": 80,
+      "hints_checked": 3,
+      "key_pairs_checked": 17
+    }
+  ]
+}

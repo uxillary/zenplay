@@ -1,0 +1,178 @@
+{
+  "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "puzzles": [
+    {
+      "id": 1,
+      "title": "A rainy afternoon",
+      "plaintext": "THE BEST PART OF A RAINY DAY IS HAVING A GOOD REASON TO STAY IN.",
+      "seed": 202612140300,
+      "plain_to_cipher": {
+        "A": "G",
+        "B": "J",
+        "C": "S",
+        "D": "A",
+        "E": "P",
+        "F": "K",
+        "G": "O",
+        "H": "Z",
+        "I": "X",
+        "J": "R",
+        "K": "Y",
+        "L": "H",
+        "M": "V",
+        "N": "U",
+        "O": "B",
+        "P": "W",
+        "Q": "N",
+        "R": "F",
+        "S": "C",
+        "T": "L",
+        "U": "Q",
+        "V": "T",
+        "W": "E",
+        "X": "D",
+        "Y": "I",
+        "Z": "M"
+      },
+      "ciphertext": "LZP JPCL WGFL BK G FGXUI AGI XC ZGTXUO G OBBA FPGCBU LB CLGI XU.",
+      "hints": [
+        {
+          "plain": "A",
+          "code": "G"
+        },
+        {
+          "plain": "THE",
+          "code": "LZP"
+        },
+        {
+          "plain": "GOOD",
+          "code": "OBBA"
+        }
+      ],
+      "puzzle_page": 2,
+      "hints_page": 5,
+      "answer_page": 6,
+      "printed_lines": [
+        "LZP JPCL WGFL BK G FGXUI AGI",
+        "XC ZGTXUO G OBBA FPGCBU LB",
+        "CLGI XU."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Just one weed",
+      "plaintext": "I WENT INTO THE GARDEN TO PULL UP A WEED AND CAME BACK AN HOUR LATER WITH A PLAN FOR A POND.",
+      "seed": 202612140301,
+      "plain_to_cipher": {
+        "A": "T",
+        "B": "I",
+        "C": "L",
+        "D": "X",
+        "E": "S",
+        "F": "G",
+        "G": "H",
+        "H": "F",
+        "I": "N",
+        "J": "R",
+        "K": "J",
+        "L": "W",
+        "M": "O",
+        "N": "B",
+        "O": "D",
+        "P": "Q",
+        "Q": "Z",
+        "R": "V",
+        "S": "M",
+        "T": "C",
+        "U": "P",
+        "V": "K",
+        "W": "Y",
+        "X": "A",
+        "Y": "U",
+        "Z": "E"
+      },
+      "ciphertext": "N YSBC NBCD CFS HTVXSB CD QPWW PQ T YSSX TBX LTOS ITLJ TB FDPV WTCSV YNCF T QWTB GDV T QDBX.",
+      "hints": [
+        {
+          "plain": "A",
+          "code": "T"
+        },
+        {
+          "plain": "THE",
+          "code": "CFS"
+        },
+        {
+          "plain": "GARDEN",
+          "code": "HTVXSB"
+        }
+      ],
+      "puzzle_page": 3,
+      "hints_page": 5,
+      "answer_page": 7,
+      "printed_lines": [
+        "N YSBC NBCD CFS HTVXSB CD",
+        "QPWW PQ T YSSX TBX LTOS ITLJ",
+        "TB FDPV WTCSV YNCF T QWTB",
+        "GDV T QDBX."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Sea air",
+      "plaintext": "A WALK BESIDE THE SEA IS THE ONLY APPOINTMENT I AM HAPPY TO KEEP WHEN THE WIND HAS OTHER PLANS FOR MY HAIR.",
+      "seed": 202612140302,
+      "plain_to_cipher": {
+        "A": "V",
+        "B": "L",
+        "C": "J",
+        "D": "F",
+        "E": "B",
+        "F": "P",
+        "G": "C",
+        "H": "M",
+        "I": "S",
+        "J": "D",
+        "K": "R",
+        "L": "U",
+        "M": "A",
+        "N": "O",
+        "O": "Q",
+        "P": "Y",
+        "Q": "E",
+        "R": "N",
+        "S": "Z",
+        "T": "K",
+        "U": "I",
+        "V": "T",
+        "W": "X",
+        "X": "H",
+        "Y": "W",
+        "Z": "G"
+      },
+      "ciphertext": "V XVUR LBZSFB KMB ZBV SZ KMB QOUW VYYQSOKABOK S VA MVYYW KQ RBBY XMBO KMB XSOF MVZ QKMBN YUVOZ PQN AW MVSN.",
+      "hints": [
+        {
+          "plain": "I",
+          "code": "S"
+        },
+        {
+          "plain": "THE",
+          "code": "KMB"
+        },
+        {
+          "plain": "SEA",
+          "code": "ZBV"
+        }
+      ],
+      "puzzle_page": 4,
+      "hints_page": 5,
+      "answer_page": 8,
+      "printed_lines": [
+        "V XVUR LBZSFB KMB ZBV SZ KMB",
+        "QOUW VYYQSOKABOK S VA MVYYW",
+        "KQ RBBY XMBO KMB XSOF MVZ",
+        "QKMBN YUVOZ PQN AW MVSN."
+      ]
+    }
+  ]
+}

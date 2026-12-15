@@ -1,0 +1,6078 @@
+{
+  "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "sections": [
+    {
+      "title": "Home comforts",
+      "first_id": 1,
+      "last_id": 10
+    },
+    {
+      "title": "In the garden",
+      "first_id": 11,
+      "last_id": 20
+    },
+    {
+      "title": "Beside the sea",
+      "first_id": 21,
+      "last_id": 30
+    },
+    {
+      "title": "Something in the kitchen",
+      "first_id": 31,
+      "last_id": 40
+    },
+    {
+      "title": "Little days out",
+      "first_id": 41,
+      "last_id": 50
+    },
+    {
+      "title": "Creative afternoons",
+      "first_id": 51,
+      "last_id": 60
+    },
+    {
+      "title": "Books and quiet company",
+      "first_id": 61,
+      "last_id": 70
+    },
+    {
+      "title": "Through the seasons",
+      "first_id": 71,
+      "last_id": 80
+    },
+    {
+      "title": "Small surprises",
+      "first_id": 81,
+      "last_id": 90
+    },
+    {
+      "title": "A slower pace",
+      "first_id": 91,
+      "last_id": 100
+    }
+  ],
+  "puzzles": [
+    {
+      "id": 1,
+      "title": "A rainy afternoon",
+      "collection": "Home comforts",
+      "plaintext": "THE BEST PART OF A RAINY DAY IS HAVING A GOOD REASON TO STAY IN.",
+      "ciphertext": "LZP JPCL WGFL BK G FGXUI AGI XC ZGTXUO G OBBA FPGCBU LB CLGI XU.",
+      "plain_to_cipher": {
+        "A": "G",
+        "B": "J",
+        "C": "S",
+        "D": "A",
+        "E": "P",
+        "F": "K",
+        "G": "O",
+        "H": "Z",
+        "I": "X",
+        "J": "R",
+        "K": "Y",
+        "L": "H",
+        "M": "V",
+        "N": "U",
+        "O": "B",
+        "P": "W",
+        "Q": "N",
+        "R": "F",
+        "S": "C",
+        "T": "L",
+        "U": "Q",
+        "V": "T",
+        "W": "E",
+        "X": "D",
+        "Y": "I",
+        "Z": "M"
+      },
+      "seed": 202612140300,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "G"
+        },
+        {
+          "plain": "THE",
+          "code": "LZP"
+        },
+        {
+          "plain": "GOOD",
+          "code": "OBBA"
+        }
+      ],
+      "printed_lines": [
+        "LZP JPCL WGFL BK G FGXUI",
+        "AGI XC ZGTXUO G OBBA FPGCBU",
+        "LB CLGI XU."
+      ],
+      "puzzle_page": 5,
+      "hints_page": 106,
+      "answer_page": 141,
+      "approved_sample": true
+    },
+    {
+      "id": 2,
+      "title": "The good chair",
+      "collection": "Home comforts",
+      "plaintext": "I MOVED A CHAIR INTO THE SUN AND SOMEHOW THE WHOLE AFTERNOON FOUND A BETTER PLACE TO SIT.",
+      "ciphertext": "B ARMYL Q ZJQBC BENR NJY HKE QEL HRAYJRG NJY GJRTY QINYCERRE IRKEL Q VYNNYC UTQZY NR HBN.",
+      "plain_to_cipher": {
+        "A": "Q",
+        "B": "V",
+        "C": "Z",
+        "D": "L",
+        "E": "Y",
+        "F": "I",
+        "G": "F",
+        "H": "J",
+        "I": "B",
+        "J": "X",
+        "K": "O",
+        "L": "T",
+        "M": "A",
+        "N": "E",
+        "O": "R",
+        "P": "U",
+        "Q": "D",
+        "R": "C",
+        "S": "H",
+        "T": "N",
+        "U": "K",
+        "V": "M",
+        "W": "G",
+        "X": "W",
+        "Y": "P",
+        "Z": "S"
+      },
+      "seed": 202612150002,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "B"
+        },
+        {
+          "plain": "THE",
+          "code": "NJY"
+        },
+        {
+          "plain": "CHAIR",
+          "code": "ZJQBC"
+        }
+      ],
+      "printed_lines": [
+        "B ARMYL Q ZJQBC BENR NJY",
+        "HKE QEL HRAYJRG NJY GJRTY",
+        "QINYCERRE IRKEL Q VYNNYC",
+        "UTQZY NR HBN."
+      ],
+      "puzzle_page": 6,
+      "hints_page": 106,
+      "answer_page": 142,
+      "approved_sample": false
+    },
+    {
+      "id": 3,
+      "title": "A quiet kettle",
+      "collection": "Home comforts",
+      "plaintext": "THE KETTLE HAS ONE JOB AND I ADMIRE THE WAY IT ANNOUNCES EVERY SUCCESS TO THE ENTIRE HOUSE.",
+      "ciphertext": "SMO FOSSAO MGW PVO YPN GVL D GLCDIO SMO UGZ DS GVVPQVEOW OXOIZ WQEEOWW SP SMO OVSDIO MPQWO.",
+      "plain_to_cipher": {
+        "A": "G",
+        "B": "N",
+        "C": "E",
+        "D": "L",
+        "E": "O",
+        "F": "R",
+        "G": "B",
+        "H": "M",
+        "I": "D",
+        "J": "Y",
+        "K": "F",
+        "L": "A",
+        "M": "C",
+        "N": "V",
+        "O": "P",
+        "P": "J",
+        "Q": "H",
+        "R": "I",
+        "S": "W",
+        "T": "S",
+        "U": "Q",
+        "V": "X",
+        "W": "U",
+        "X": "T",
+        "Y": "Z",
+        "Z": "K"
+      },
+      "seed": 202612150003,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "D"
+        },
+        {
+          "plain": "THE",
+          "code": "SMO"
+        },
+        {
+          "plain": "KETTLE",
+          "code": "FOSSAO"
+        }
+      ],
+      "printed_lines": [
+        "SMO FOSSAO MGW PVO YPN GVL",
+        "D GLCDIO SMO UGZ DS",
+        "GVVPQVEOW OXOIZ WQEEOWW SP",
+        "SMO OVSDIO MPQWO."
+      ],
+      "puzzle_page": 7,
+      "hints_page": 106,
+      "answer_page": 143,
+      "approved_sample": false
+    },
+    {
+      "id": 4,
+      "title": "Sofa negotiations",
+      "collection": "Home comforts",
+      "plaintext": "I BOUGHT A SMALL CUSHION FOR THE SOFA AND THE CAT HAS ALREADY CLAIMED IT AS A PRIVATE ISLAND.",
+      "ciphertext": "S ABLOWE Z TVZFF HLTWSBX QBG EWU TBQZ ZXR EWU HZE WZT ZFGUZRI HFZSVUR SE ZT Z CGSKZEU STFZXR.",
+      "plain_to_cipher": {
+        "A": "Z",
+        "B": "A",
+        "C": "H",
+        "D": "R",
+        "E": "U",
+        "F": "Q",
+        "G": "O",
+        "H": "W",
+        "I": "S",
+        "J": "Y",
+        "K": "M",
+        "L": "F",
+        "M": "V",
+        "N": "X",
+        "O": "B",
+        "P": "C",
+        "Q": "N",
+        "R": "G",
+        "S": "T",
+        "T": "E",
+        "U": "L",
+        "V": "K",
+        "W": "D",
+        "X": "J",
+        "Y": "I",
+        "Z": "P"
+      },
+      "seed": 202612150004,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "S"
+        },
+        {
+          "plain": "THE",
+          "code": "EWU"
+        },
+        {
+          "plain": "CAT",
+          "code": "HZE"
+        }
+      ],
+      "printed_lines": [
+        "S ABLOWE Z TVZFF HLTWSBX",
+        "QBG EWU TBQZ ZXR EWU HZE",
+        "WZT ZFGUZRI HFZSVUR SE ZT Z",
+        "CGSKZEU STFZXR."
+      ],
+      "puzzle_page": 8,
+      "hints_page": 107,
+      "answer_page": 144,
+      "approved_sample": false
+    },
+    {
+      "id": 5,
+      "title": "Window weather",
+      "collection": "Home comforts",
+      "plaintext": "A CLEAN WINDOW IS A LOVELY THING UNTIL THE LOW SUN OFFERS ITS OWN OPINION OF MY WORK.",
+      "ciphertext": "Y HZKYX VPXQDV PR Y ZDNKZU OFPXE WXOPZ OFK ZDV RWX DCCKGR POR DVX DIPXPDX DC BU VDGM.",
+      "plain_to_cipher": {
+        "A": "Y",
+        "B": "A",
+        "C": "H",
+        "D": "Q",
+        "E": "K",
+        "F": "C",
+        "G": "E",
+        "H": "F",
+        "I": "P",
+        "J": "S",
+        "K": "M",
+        "L": "Z",
+        "M": "B",
+        "N": "X",
+        "O": "D",
+        "P": "I",
+        "Q": "T",
+        "R": "G",
+        "S": "R",
+        "T": "O",
+        "U": "W",
+        "V": "N",
+        "W": "V",
+        "X": "L",
+        "Y": "U",
+        "Z": "J"
+      },
+      "seed": 202612150005,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "Y"
+        },
+        {
+          "plain": "THE",
+          "code": "OFK"
+        },
+        {
+          "plain": "WINDOW",
+          "code": "VPXQDV"
+        }
+      ],
+      "printed_lines": [
+        "Y HZKYX VPXQDV PR Y ZDNKZU",
+        "OFPXE WXOPZ OFK ZDV RWX",
+        "DCCKGR POR DVX DIPXPDX DC",
+        "BU VDGM."
+      ],
+      "puzzle_page": 9,
+      "hints_page": 107,
+      "answer_page": 145,
+      "approved_sample": false
+    },
+    {
+      "id": 6,
+      "title": "An extra blanket",
+      "collection": "Home comforts",
+      "plaintext": "I KEEP A BLANKET NEAR THE CHAIR BECAUSE A GOOD BOOK HAS A WAY OF MAKING THE ROOM GROW COOLER.",
+      "ciphertext": "C RGGJ O MPOXRGY XGOQ YZG LZOCQ MGLOAIG O SVVE MVVR ZOI O HON VD FORCXS YZG QVVF SQVH LVVPGQ.",
+      "plain_to_cipher": {
+        "A": "O",
+        "B": "M",
+        "C": "L",
+        "D": "E",
+        "E": "G",
+        "F": "D",
+        "G": "S",
+        "H": "Z",
+        "I": "C",
+        "J": "U",
+        "K": "R",
+        "L": "P",
+        "M": "F",
+        "N": "X",
+        "O": "V",
+        "P": "J",
+        "Q": "W",
+        "R": "Q",
+        "S": "I",
+        "T": "Y",
+        "U": "A",
+        "V": "K",
+        "W": "H",
+        "X": "B",
+        "Y": "N",
+        "Z": "T"
+      },
+      "seed": 202612150006,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "C"
+        },
+        {
+          "plain": "THE",
+          "code": "YZG"
+        },
+        {
+          "plain": "BLANKET",
+          "code": "MPOXRGY"
+        }
+      ],
+      "printed_lines": [
+        "C RGGJ O MPOXRGY XGOQ YZG",
+        "LZOCQ MGLOAIG O SVVE MVVR",
+        "ZOI O HON VD FORCXS YZG",
+        "QVVF SQVH LVVPGQ."
+      ],
+      "puzzle_page": 10,
+      "hints_page": 107,
+      "answer_page": 146,
+      "approved_sample": false
+    },
+    {
+      "id": 7,
+      "title": "The spare button",
+      "collection": "Home comforts",
+      "plaintext": "I HAVE A TIN FULL OF SPARE BUTTONS AND A COAT THAT SEEMS DETERMINED TO NEED THE ONLY ONE MISSING.",
+      "ciphertext": "F DUQG U KFI EOMM PE XYUCG SOKKPIX UIB U LPUK KDUK XGGZX BGKGCZFIGB KP IGGB KDG PIMJ PIG ZFXXFIV.",
+      "plain_to_cipher": {
+        "A": "U",
+        "B": "S",
+        "C": "L",
+        "D": "B",
+        "E": "G",
+        "F": "E",
+        "G": "V",
+        "H": "D",
+        "I": "F",
+        "J": "A",
+        "K": "N",
+        "L": "M",
+        "M": "Z",
+        "N": "I",
+        "O": "P",
+        "P": "Y",
+        "Q": "T",
+        "R": "C",
+        "S": "X",
+        "T": "K",
+        "U": "O",
+        "V": "Q",
+        "W": "H",
+        "X": "R",
+        "Y": "J",
+        "Z": "W"
+      },
+      "seed": 202612150007,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "F"
+        },
+        {
+          "plain": "THE",
+          "code": "KDG"
+        },
+        {
+          "plain": "BUTTONS",
+          "code": "SOKKPIX"
+        }
+      ],
+      "printed_lines": [
+        "F DUQG U KFI EOMM PE XYUCG",
+        "SOKKPIX UIB U LPUK KDUK",
+        "XGGZX BGKGCZFIGB KP IGGB",
+        "KDG PIMJ PIG ZFXXFIV."
+      ],
+      "puzzle_page": 11,
+      "hints_page": 108,
+      "answer_page": 147,
+      "approved_sample": false
+    },
+    {
+      "id": 8,
+      "title": "Quiet company",
+      "collection": "Home comforts",
+      "plaintext": "THE CLOCK AND I SPENT A QUIET HOUR TOGETHER WHILE THE REST OF THE HOUSE WAS BUSY ELSEWHERE.",
+      "ciphertext": "KCV HESHT XBG Z NAVBK X UJZVK CSJL KSDVKCVL MCZEV KCV LVNK SI KCV CSJNV MXN QJNR VENVMCVLV.",
+      "plain_to_cipher": {
+        "A": "X",
+        "B": "Q",
+        "C": "H",
+        "D": "G",
+        "E": "V",
+        "F": "I",
+        "G": "D",
+        "H": "C",
+        "I": "Z",
+        "J": "F",
+        "K": "T",
+        "L": "E",
+        "M": "Y",
+        "N": "B",
+        "O": "S",
+        "P": "A",
+        "Q": "U",
+        "R": "L",
+        "S": "N",
+        "T": "K",
+        "U": "J",
+        "V": "W",
+        "W": "M",
+        "X": "P",
+        "Y": "R",
+        "Z": "O"
+      },
+      "seed": 202612150008,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "Z"
+        },
+        {
+          "plain": "THE",
+          "code": "KCV"
+        },
+        {
+          "plain": "CLOCK",
+          "code": "HESHT"
+        }
+      ],
+      "printed_lines": [
+        "KCV HESHT XBG Z NAVBK X",
+        "UJZVK CSJL KSDVKCVL MCZEV",
+        "KCV LVNK SI KCV CSJNV MXN",
+        "QJNR VENVMCVLV."
+      ],
+      "puzzle_page": 12,
+      "hints_page": 108,
+      "answer_page": 148,
+      "approved_sample": false
+    },
+    {
+      "id": 9,
+      "title": "The tidy drawer",
+      "collection": "Home comforts",
+      "plaintext": "I SORTED THE DRAWER AND FOUND THREE KEYS TO LOCKS THAT APPARENTLY MOVED HOUSE WITHOUT ME.",
+      "ciphertext": "S LQUICN IXC NUYOCU YTN MQKTN IXUCC PCWL IQ GQHPL IXYI YJJYUCTIGW FQRCN XQKLC OSIXQKI FC.",
+      "plain_to_cipher": {
+        "A": "Y",
+        "B": "E",
+        "C": "H",
+        "D": "N",
+        "E": "C",
+        "F": "M",
+        "G": "V",
+        "H": "X",
+        "I": "S",
+        "J": "Z",
+        "K": "P",
+        "L": "G",
+        "M": "F",
+        "N": "T",
+        "O": "Q",
+        "P": "J",
+        "Q": "B",
+        "R": "U",
+        "S": "L",
+        "T": "I",
+        "U": "K",
+        "V": "R",
+        "W": "O",
+        "X": "A",
+        "Y": "W",
+        "Z": "D"
+      },
+      "seed": 202612150009,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "S"
+        },
+        {
+          "plain": "THE",
+          "code": "IXC"
+        },
+        {
+          "plain": "KEYS",
+          "code": "PCWL"
+        }
+      ],
+      "printed_lines": [
+        "S LQUICN IXC NUYOCU YTN",
+        "MQKTN IXUCC PCWL IQ GQHPL",
+        "IXYI YJJYUCTIGW FQRCN XQKLC",
+        "OSIXQKI FC."
+      ],
+      "puzzle_page": 13,
+      "hints_page": 108,
+      "answer_page": 149,
+      "approved_sample": false
+    },
+    {
+      "id": 10,
+      "title": "Sunday slippers",
+      "collection": "Home comforts",
+      "plaintext": "I PUT ON MY SLIPPERS TO DO ONE SMALL JOB AND THE AFTERNOON QUIETLY CANCELLED THE REST OF MY PLANS.",
+      "ciphertext": "Q RMH VW ZJ NGQRRBTN HV XV VWB NZDGG OVY DWX HUB DSHBTWVVW AMQBHGJ FDWFBGGBX HUB TBNH VS ZJ RGDWN.",
+      "plain_to_cipher": {
+        "A": "D",
+        "B": "Y",
+        "C": "F",
+        "D": "X",
+        "E": "B",
+        "F": "S",
+        "G": "P",
+        "H": "U",
+        "I": "Q",
+        "J": "O",
+        "K": "C",
+        "L": "G",
+        "M": "Z",
+        "N": "W",
+        "O": "V",
+        "P": "R",
+        "Q": "A",
+        "R": "T",
+        "S": "N",
+        "T": "H",
+        "U": "M",
+        "V": "L",
+        "W": "K",
+        "X": "I",
+        "Y": "J",
+        "Z": "E"
+      },
+      "seed": 202612150010,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "Q"
+        },
+        {
+          "plain": "THE",
+          "code": "HUB"
+        },
+        {
+          "plain": "SLIPPERS",
+          "code": "NGQRRBTN"
+        }
+      ],
+      "printed_lines": [
+        "Q RMH VW ZJ NGQRRBTN HV XV",
+        "VWB NZDGG OVY DWX HUB",
+        "DSHBTWVVW AMQBHGJ FDWFBGGBX",
+        "HUB TBNH VS ZJ RGDWN."
+      ],
+      "puzzle_page": 14,
+      "hints_page": 109,
+      "answer_page": 150,
+      "approved_sample": false
+    },
+    {
+      "id": 11,
+      "title": "Just one weed",
+      "collection": "In the garden",
+      "plaintext": "I WENT INTO THE GARDEN TO PULL UP A WEED AND CAME BACK AN HOUR LATER WITH A PLAN FOR A POND.",
+      "ciphertext": "N YSBC NBCD CFS HTVXSB CD QPWW PQ T YSSX TBX LTOS ITLJ TB FDPV WTCSV YNCF T QWTB GDV T QDBX.",
+      "plain_to_cipher": {
+        "A": "T",
+        "B": "I",
+        "C": "L",
+        "D": "X",
+        "E": "S",
+        "F": "G",
+        "G": "H",
+        "H": "F",
+        "I": "N",
+        "J": "R",
+        "K": "J",
+        "L": "W",
+        "M": "O",
+        "N": "B",
+        "O": "D",
+        "P": "Q",
+        "Q": "Z",
+        "R": "V",
+        "S": "M",
+        "T": "C",
+        "U": "P",
+        "V": "K",
+        "W": "Y",
+        "X": "A",
+        "Y": "U",
+        "Z": "E"
+      },
+      "seed": 202612140301,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "T"
+        },
+        {
+          "plain": "THE",
+          "code": "CFS"
+        },
+        {
+          "plain": "GARDEN",
+          "code": "HTVXSB"
+        }
+      ],
+      "printed_lines": [
+        "N YSBC NBCD CFS HTVXSB CD",
+        "QPWW PQ T YSSX TBX LTOS",
+        "ITLJ TB FDPV WTCSV YNCF T",
+        "QWTB GDV T QDBX."
+      ],
+      "puzzle_page": 15,
+      "hints_page": 109,
+      "answer_page": 151,
+      "approved_sample": true
+    },
+    {
+      "id": 12,
+      "title": "The patient robin",
+      "collection": "In the garden",
+      "plaintext": "THE ROBIN WATCHED ME DIG AS IF I WERE A WAITER TAKING FAR TOO LONG TO BRING HIS LUNCH.",
+      "ciphertext": "SCG XWMHD ARSQCGN OG NHU RV HE H AGXG R ARHSGX SRTHDU ERX SWW BWDU SW MXHDU CHV BJDQC.",
+      "plain_to_cipher": {
+        "A": "R",
+        "B": "M",
+        "C": "Q",
+        "D": "N",
+        "E": "G",
+        "F": "E",
+        "G": "U",
+        "H": "C",
+        "I": "H",
+        "J": "P",
+        "K": "T",
+        "L": "B",
+        "M": "O",
+        "N": "D",
+        "O": "W",
+        "P": "K",
+        "Q": "Z",
+        "R": "X",
+        "S": "V",
+        "T": "S",
+        "U": "J",
+        "V": "F",
+        "W": "A",
+        "X": "Y",
+        "Y": "L",
+        "Z": "I"
+      },
+      "seed": 202612150012,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "H"
+        },
+        {
+          "plain": "THE",
+          "code": "SCG"
+        },
+        {
+          "plain": "ROBIN",
+          "code": "XWMHD"
+        }
+      ],
+      "printed_lines": [
+        "SCG XWMHD ARSQCGN OG NHU RV",
+        "HE H AGXG R ARHSGX SRTHDU",
+        "ERX SWW BWDU SW MXHDU CHV",
+        "BJDQC."
+      ],
+      "puzzle_page": 16,
+      "hints_page": 109,
+      "answer_page": 152,
+      "approved_sample": false
+    },
+    {
+      "id": 13,
+      "title": "Seed packet promises",
+      "collection": "In the garden",
+      "plaintext": "A PACKET OF SEEDS TAKES UP VERY LITTLE ROOM UNTIL I START IMAGINING WHERE EVERYTHING WILL GROW.",
+      "ciphertext": "S QSYWRK MP ARRHA KSWRA VQ URJG FDKKFR JMMO VBKDF D AKSJK DOSXDBDBX ILRJR RURJGKLDBX IDFF XJMI.",
+      "plain_to_cipher": {
+        "A": "S",
+        "B": "E",
+        "C": "Y",
+        "D": "H",
+        "E": "R",
+        "F": "P",
+        "G": "X",
+        "H": "L",
+        "I": "D",
+        "J": "Z",
+        "K": "W",
+        "L": "F",
+        "M": "O",
+        "N": "B",
+        "O": "M",
+        "P": "Q",
+        "Q": "C",
+        "R": "J",
+        "S": "A",
+        "T": "K",
+        "U": "V",
+        "V": "U",
+        "W": "I",
+        "X": "N",
+        "Y": "G",
+        "Z": "T"
+      },
+      "seed": 202612150013,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "D"
+        },
+        {
+          "plain": "OF",
+          "code": "MP"
+        },
+        {
+          "plain": "SEEDS",
+          "code": "ARRHA"
+        }
+      ],
+      "printed_lines": [
+        "S QSYWRK MP ARRHA KSWRA VQ",
+        "URJG FDKKFR JMMO VBKDF D",
+        "AKSJK DOSXDBDBX ILRJR",
+        "RURJGKLDBX IDFF XJMI."
+      ],
+      "puzzle_page": 17,
+      "hints_page": 110,
+      "answer_page": 153,
+      "approved_sample": false
+    },
+    {
+      "id": 14,
+      "title": "The ambitious courgette",
+      "collection": "In the garden",
+      "plaintext": "I PLANTED ONE COURGETTE AND NOW THE NEIGHBOURS LOOK NERVOUS WHEN I WALK TOWARDS THEM WITH A BAG.",
+      "ciphertext": "T ZNKQSFJ CQF ACIMUFSSF KQJ QCD SEF QFTUELCIMW NCCO QFMHCIW DEFQ T DKNO SCDKMJW SEFP DTSE K LKU.",
+      "plain_to_cipher": {
+        "A": "K",
+        "B": "L",
+        "C": "A",
+        "D": "J",
+        "E": "F",
+        "F": "X",
+        "G": "U",
+        "H": "E",
+        "I": "T",
+        "J": "B",
+        "K": "O",
+        "L": "N",
+        "M": "P",
+        "N": "Q",
+        "O": "C",
+        "P": "Z",
+        "Q": "Y",
+        "R": "M",
+        "S": "W",
+        "T": "S",
+        "U": "I",
+        "V": "H",
+        "W": "D",
+        "X": "V",
+        "Y": "R",
+        "Z": "G"
+      },
+      "seed": 202612150014,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "T"
+        },
+        {
+          "plain": "THE",
+          "code": "SEF"
+        },
+        {
+          "plain": "COURGETTE",
+          "code": "ACIMUFSSF"
+        }
+      ],
+      "printed_lines": [
+        "T ZNKQSFJ CQF ACIMUFSSF KQJ",
+        "QCD SEF QFTUELCIMW NCCO",
+        "QFMHCIW DEFQ T DKNO SCDKMJW",
+        "SEFP DTSE K LKU."
+      ],
+      "puzzle_page": 18,
+      "hints_page": 110,
+      "answer_page": 154,
+      "approved_sample": false
+    },
+    {
+      "id": 15,
+      "title": "Watering round",
+      "collection": "In the garden",
+      "plaintext": "I WENT OUT TO WATER THE POTS AND FOUND THE RAIN HAD FINISHED MY JOB WITHOUT ASKING FOR A CUP OF TEA.",
+      "ciphertext": "W YJAS PIS SP YMSJG SZJ RPSO MAB QPIAB SZJ GMWA ZMB QWAWOZJB XL FPT YWSZPIS MOVWAH QPG M UIR PQ SJM.",
+      "plain_to_cipher": {
+        "A": "M",
+        "B": "T",
+        "C": "U",
+        "D": "B",
+        "E": "J",
+        "F": "Q",
+        "G": "H",
+        "H": "Z",
+        "I": "W",
+        "J": "F",
+        "K": "V",
+        "L": "C",
+        "M": "X",
+        "N": "A",
+        "O": "P",
+        "P": "R",
+        "Q": "D",
+        "R": "G",
+        "S": "O",
+        "T": "S",
+        "U": "I",
+        "V": "N",
+        "W": "Y",
+        "X": "K",
+        "Y": "L",
+        "Z": "E"
+      },
+      "seed": 202612150015,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "W"
+        },
+        {
+          "plain": "THE",
+          "code": "SZJ"
+        },
+        {
+          "plain": "RAIN",
+          "code": "GMWA"
+        }
+      ],
+      "printed_lines": [
+        "W YJAS PIS SP YMSJG SZJ",
+        "RPSO MAB QPIAB SZJ GMWA ZMB",
+        "QWAWOZJB XL FPT YWSZPIS",
+        "MOVWAH QPG M UIR PQ SJM."
+      ],
+      "puzzle_page": 19,
+      "hints_page": 110,
+      "answer_page": 155,
+      "approved_sample": false
+    },
+    {
+      "id": 16,
+      "title": "A very small jungle",
+      "collection": "In the garden",
+      "plaintext": "THE MINT HAS ESCAPED ITS POT AGAIN AND I AM BEGINNING TO THINK IT HAS A MAP OF THE WHOLE GARDEN.",
+      "ciphertext": "DSO NGPD SRI OIVRXOQ GDI XKD RBRGP RPQ G RN AOBGPPGPB DK DSGPW GD SRI R NRX KJ DSO TSKZO BRUQOP.",
+      "plain_to_cipher": {
+        "A": "R",
+        "B": "A",
+        "C": "V",
+        "D": "Q",
+        "E": "O",
+        "F": "J",
+        "G": "B",
+        "H": "S",
+        "I": "G",
+        "J": "H",
+        "K": "W",
+        "L": "Z",
+        "M": "N",
+        "N": "P",
+        "O": "K",
+        "P": "X",
+        "Q": "E",
+        "R": "U",
+        "S": "I",
+        "T": "D",
+        "U": "F",
+        "V": "L",
+        "W": "T",
+        "X": "C",
+        "Y": "M",
+        "Z": "Y"
+      },
+      "seed": 202612150016,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "G"
+        },
+        {
+          "plain": "THE",
+          "code": "DSO"
+        },
+        {
+          "plain": "MINT",
+          "code": "NGPD"
+        }
+      ],
+      "printed_lines": [
+        "DSO NGPD SRI OIVRXOQ GDI",
+        "XKD RBRGP RPQ G RN",
+        "AOBGPPGPB DK DSGPW GD SRI R",
+        "NRX KJ DSO TSKZO BRUQOP."
+      ],
+      "puzzle_page": 20,
+      "hints_page": 111,
+      "answer_page": 156,
+      "approved_sample": false
+    },
+    {
+      "id": 17,
+      "title": "Borrowed sunshine",
+      "collection": "In the garden",
+      "plaintext": "A PATCH OF SUN MOVED ACROSS THE LAWN WHILE I FOLLOWED IT WITH A CHAIR AND A CUP THAT NEEDED REFILLING.",
+      "ciphertext": "V MVXTU KS RGE HKABI VTDKRR XUB WVJE JUPWB P SKWWKJBI PX JPXU V TUVPD VEI V TGM XUVX EBBIBI DBSPWWPEC.",
+      "plain_to_cipher": {
+        "A": "V",
+        "B": "N",
+        "C": "T",
+        "D": "I",
+        "E": "B",
+        "F": "S",
+        "G": "C",
+        "H": "U",
+        "I": "P",
+        "J": "Q",
+        "K": "L",
+        "L": "W",
+        "M": "H",
+        "N": "E",
+        "O": "K",
+        "P": "M",
+        "Q": "Z",
+        "R": "D",
+        "S": "R",
+        "T": "X",
+        "U": "G",
+        "V": "A",
+        "W": "J",
+        "X": "Y",
+        "Y": "F",
+        "Z": "O"
+      },
+      "seed": 202612150017,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "P"
+        },
+        {
+          "plain": "THE",
+          "code": "XUB"
+        },
+        {
+          "plain": "SUN",
+          "code": "RGE"
+        }
+      ],
+      "printed_lines": [
+        "V MVXTU KS RGE HKABI VTDKRR",
+        "XUB WVJE JUPWB P SKWWKJBI",
+        "PX JPXU V TUVPD VEI V TGM",
+        "XUVX EBBIBI DBSPWWPEC."
+      ],
+      "puzzle_page": 21,
+      "hints_page": 111,
+      "answer_page": 157,
+      "approved_sample": false
+    },
+    {
+      "id": 18,
+      "title": "Compost mystery",
+      "collection": "In the garden",
+      "plaintext": "I PUT A PILE OF LEAVES INTO THE COMPOST AND MONTHS LATER THE GARDEN GAVE THEM BACK IN A DIFFERENT FORM.",
+      "ciphertext": "G AHU S AGBV JT BVSRVC GEUJ UWV MJKAJCU SEL KJEUWC BSUVP UWV YSPLVE YSRV UWVK ISMQ GE S LGTTVPVEU TJPK.",
+      "plain_to_cipher": {
+        "A": "S",
+        "B": "I",
+        "C": "M",
+        "D": "L",
+        "E": "V",
+        "F": "T",
+        "G": "Y",
+        "H": "W",
+        "I": "G",
+        "J": "X",
+        "K": "Q",
+        "L": "B",
+        "M": "K",
+        "N": "E",
+        "O": "J",
+        "P": "A",
+        "Q": "Z",
+        "R": "P",
+        "S": "C",
+        "T": "U",
+        "U": "H",
+        "V": "R",
+        "W": "F",
+        "X": "D",
+        "Y": "O",
+        "Z": "N"
+      },
+      "seed": 202612150018,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "G"
+        },
+        {
+          "plain": "THE",
+          "code": "UWV"
+        },
+        {
+          "plain": "LEAVES",
+          "code": "BVSRVC"
+        }
+      ],
+      "printed_lines": [
+        "G AHU S AGBV JT BVSRVC GEUJ",
+        "UWV MJKAJCU SEL KJEUWC",
+        "BSUVP UWV YSPLVE YSRV UWVK",
+        "ISMQ GE S LGTTVPVEU TJPK."
+      ],
+      "puzzle_page": 22,
+      "hints_page": 111,
+      "answer_page": 158,
+      "approved_sample": false
+    },
+    {
+      "id": 19,
+      "title": "The garden gate",
+      "collection": "In the garden",
+      "plaintext": "THE GATE ALWAYS SQUEAKS AT THE SAME MOMENT AND I NOW THINK OF IT AS A VERY SMALL WELCOME HOME.",
+      "ciphertext": "GSC DHGC HUIHNL LMTCHWL HG GSC LHVC VKVCRG HRZ Y RKI GSYRW KJ YG HL H ECPN LVHUU ICUBKVC SKVC.",
+      "plain_to_cipher": {
+        "A": "H",
+        "B": "Q",
+        "C": "B",
+        "D": "Z",
+        "E": "C",
+        "F": "J",
+        "G": "D",
+        "H": "S",
+        "I": "Y",
+        "J": "O",
+        "K": "W",
+        "L": "U",
+        "M": "V",
+        "N": "R",
+        "O": "K",
+        "P": "F",
+        "Q": "M",
+        "R": "P",
+        "S": "L",
+        "T": "G",
+        "U": "T",
+        "V": "E",
+        "W": "I",
+        "X": "A",
+        "Y": "N",
+        "Z": "X"
+      },
+      "seed": 202612150019,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "Y"
+        },
+        {
+          "plain": "THE",
+          "code": "GSC"
+        },
+        {
+          "plain": "GATE",
+          "code": "DHGC"
+        }
+      ],
+      "printed_lines": [
+        "GSC DHGC HUIHNL LMTCHWL HG",
+        "GSC LHVC VKVCRG HRZ Y RKI",
+        "GSYRW KJ YG HL H ECPN LVHUU",
+        "ICUBKVC SKVC."
+      ],
+      "puzzle_page": 23,
+      "hints_page": 112,
+      "answer_page": 159,
+      "approved_sample": false
+    },
+    {
+      "id": 20,
+      "title": "Evening inspection",
+      "collection": "In the garden",
+      "plaintext": "I TOOK A LAST LOOK AT THE FLOWERS BEFORE DUSK AND FOUND A BEE STILL WORKING LONG AFTER MY SHIFT.",
+      "ciphertext": "Q ELLF N PNAE PLLF NE ETM YPLRMKA JMYLKM UHAF NOU YLHOU N JMM AEQPP RLKFQOW PLOW NYEMK XC ATQYE.",
+      "plain_to_cipher": {
+        "A": "N",
+        "B": "J",
+        "C": "S",
+        "D": "U",
+        "E": "M",
+        "F": "Y",
+        "G": "W",
+        "H": "T",
+        "I": "Q",
+        "J": "I",
+        "K": "F",
+        "L": "P",
+        "M": "X",
+        "N": "O",
+        "O": "L",
+        "P": "G",
+        "Q": "V",
+        "R": "K",
+        "S": "A",
+        "T": "E",
+        "U": "H",
+        "V": "B",
+        "W": "R",
+        "X": "Z",
+        "Y": "C",
+        "Z": "D"
+      },
+      "seed": 202612150020,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "Q"
+        },
+        {
+          "plain": "THE",
+          "code": "ETM"
+        },
+        {
+          "plain": "BEE",
+          "code": "JMM"
+        }
+      ],
+      "printed_lines": [
+        "Q ELLF N PNAE PLLF NE ETM",
+        "YPLRMKA JMYLKM UHAF NOU",
+        "YLHOU N JMM AEQPP RLKFQOW",
+        "PLOW NYEMK XC ATQYE."
+      ],
+      "puzzle_page": 24,
+      "hints_page": 112,
+      "answer_page": 160,
+      "approved_sample": false
+    },
+    {
+      "id": 21,
+      "title": "Sea air",
+      "collection": "Beside the sea",
+      "plaintext": "A WALK BESIDE THE SEA IS THE ONLY APPOINTMENT I AM HAPPY TO KEEP WHEN THE WIND HAS OTHER PLANS FOR MY HAIR.",
+      "ciphertext": "V XVUR LBZSFB KMB ZBV SZ KMB QOUW VYYQSOKABOK S VA MVYYW KQ RBBY XMBO KMB XSOF MVZ QKMBN YUVOZ PQN AW MVSN.",
+      "plain_to_cipher": {
+        "A": "V",
+        "B": "L",
+        "C": "J",
+        "D": "F",
+        "E": "B",
+        "F": "P",
+        "G": "C",
+        "H": "M",
+        "I": "S",
+        "J": "D",
+        "K": "R",
+        "L": "U",
+        "M": "A",
+        "N": "O",
+        "O": "Q",
+        "P": "Y",
+        "Q": "E",
+        "R": "N",
+        "S": "Z",
+        "T": "K",
+        "U": "I",
+        "V": "T",
+        "W": "X",
+        "X": "H",
+        "Y": "W",
+        "Z": "G"
+      },
+      "seed": 202612140302,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "S"
+        },
+        {
+          "plain": "THE",
+          "code": "KMB"
+        },
+        {
+          "plain": "SEA",
+          "code": "ZBV"
+        }
+      ],
+      "printed_lines": [
+        "V XVUR LBZSFB KMB ZBV SZ",
+        "KMB QOUW VYYQSOKABOK S VA",
+        "MVYYW KQ RBBY XMBO KMB XSOF",
+        "MVZ QKMBN YUVOZ PQN AW",
+        "MVSN."
+      ],
+      "puzzle_page": 25,
+      "hints_page": 112,
+      "answer_page": 161,
+      "approved_sample": true
+    },
+    {
+      "id": 22,
+      "title": "The pebble test",
+      "collection": "Beside the sea",
+      "plaintext": "I CHOSE A PERFECT PEBBLE ON THE BEACH AND PUT IT BACK WHEN I REALISED THE SEA HAD A BETTER PLACE FOR IT.",
+      "ciphertext": "G KJUET I RTBPTKH RTQQWT UO HJT QTIKJ IOX RYH GH QIKZ CJTO G BTIWGETX HJT ETI JIX I QTHHTB RWIKT PUB GH.",
+      "plain_to_cipher": {
+        "A": "I",
+        "B": "Q",
+        "C": "K",
+        "D": "X",
+        "E": "T",
+        "F": "P",
+        "G": "V",
+        "H": "J",
+        "I": "G",
+        "J": "M",
+        "K": "Z",
+        "L": "W",
+        "M": "A",
+        "N": "O",
+        "O": "U",
+        "P": "R",
+        "Q": "N",
+        "R": "B",
+        "S": "E",
+        "T": "H",
+        "U": "Y",
+        "V": "S",
+        "W": "C",
+        "X": "D",
+        "Y": "L",
+        "Z": "F"
+      },
+      "seed": 202612150022,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "G"
+        },
+        {
+          "plain": "THE",
+          "code": "HJT"
+        },
+        {
+          "plain": "PEBBLE",
+          "code": "RTQQWT"
+        }
+      ],
+      "printed_lines": [
+        "G KJUET I RTBPTKH RTQQWT UO",
+        "HJT QTIKJ IOX RYH GH QIKZ",
+        "CJTO G BTIWGETX HJT ETI JIX",
+        "I QTHHTB RWIKT PUB GH."
+      ],
+      "puzzle_page": 26,
+      "hints_page": 113,
+      "answer_page": 162,
+      "approved_sample": false
+    },
+    {
+      "id": 23,
+      "title": "Seaside chips",
+      "collection": "Beside the sea",
+      "plaintext": "THE GULL HAD A GREAT DEAL OF INTEREST IN MY CHIPS AND ABSOLUTELY NO INTEREST IN SHARING THE BILL.",
+      "ciphertext": "FIP HGMM IRN R HZPRF NPRM WE TYFPZPLF TY OQ XITKL RYN RCLWMGFPMQ YW TYFPZPLF TY LIRZTYH FIP CTMM.",
+      "plain_to_cipher": {
+        "A": "R",
+        "B": "C",
+        "C": "X",
+        "D": "N",
+        "E": "P",
+        "F": "E",
+        "G": "H",
+        "H": "I",
+        "I": "T",
+        "J": "A",
+        "K": "D",
+        "L": "M",
+        "M": "O",
+        "N": "Y",
+        "O": "W",
+        "P": "K",
+        "Q": "B",
+        "R": "Z",
+        "S": "L",
+        "T": "F",
+        "U": "G",
+        "V": "U",
+        "W": "J",
+        "X": "S",
+        "Y": "Q",
+        "Z": "V"
+      },
+      "seed": 202612150023,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "R"
+        },
+        {
+          "plain": "THE",
+          "code": "FIP"
+        },
+        {
+          "plain": "GULL",
+          "code": "HGMM"
+        }
+      ],
+      "printed_lines": [
+        "FIP HGMM IRN R HZPRF NPRM",
+        "WE TYFPZPLF TY OQ XITKL RYN",
+        "RCLWMGFPMQ YW TYFPZPLF TY",
+        "LIRZTYH FIP CTMM."
+      ],
+      "puzzle_page": 27,
+      "hints_page": 113,
+      "answer_page": 163,
+      "approved_sample": false
+    },
+    {
+      "id": 24,
+      "title": "The long way back",
+      "collection": "Beside the sea",
+      "plaintext": "I WALKED TO THE END OF THE PIER AND FOUND THE VIEW HAD GIVEN ME A GOOD EXCUSE TO TAKE THE LONG WAY BACK.",
+      "ciphertext": "A YIEPTN OX ODT TRN XB ODT JATV IRN BXMRN ODT WATY DIN QAWTR ST I QXXN TLHMZT OX OIPT ODT EXRQ YIF CIHP.",
+      "plain_to_cipher": {
+        "A": "I",
+        "B": "C",
+        "C": "H",
+        "D": "N",
+        "E": "T",
+        "F": "B",
+        "G": "Q",
+        "H": "D",
+        "I": "A",
+        "J": "K",
+        "K": "P",
+        "L": "E",
+        "M": "S",
+        "N": "R",
+        "O": "X",
+        "P": "J",
+        "Q": "G",
+        "R": "V",
+        "S": "Z",
+        "T": "O",
+        "U": "M",
+        "V": "W",
+        "W": "Y",
+        "X": "L",
+        "Y": "F",
+        "Z": "U"
+      },
+      "seed": 202612150024,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "A"
+        },
+        {
+          "plain": "THE",
+          "code": "ODT"
+        },
+        {
+          "plain": "PIER",
+          "code": "JATV"
+        }
+      ],
+      "printed_lines": [
+        "A YIEPTN OX ODT TRN XB ODT",
+        "JATV IRN BXMRN ODT WATY DIN",
+        "QAWTR ST I QXXN TLHMZT OX",
+        "OIPT ODT EXRQ YIF CIHP."
+      ],
+      "puzzle_page": 28,
+      "hints_page": 113,
+      "answer_page": 164,
+      "approved_sample": false
+    },
+    {
+      "id": 25,
+      "title": "Sand in the shoes",
+      "collection": "Beside the sea",
+      "plaintext": "A LITTLE SAND CAME HOME IN MY SHOES AND KEPT REMINDING ME OF THE BEACH FOR THE REST OF THE WEEK.",
+      "ciphertext": "D MUGGMS CDLT NDJS FZJS UL JE CFZSC DLT OSRG ISJULTULW JS ZK GFS HSDNF KZI GFS ISCG ZK GFS PSSO.",
+      "plain_to_cipher": {
+        "A": "D",
+        "B": "H",
+        "C": "N",
+        "D": "T",
+        "E": "S",
+        "F": "K",
+        "G": "W",
+        "H": "F",
+        "I": "U",
+        "J": "V",
+        "K": "O",
+        "L": "M",
+        "M": "J",
+        "N": "L",
+        "O": "Z",
+        "P": "R",
+        "Q": "X",
+        "R": "I",
+        "S": "C",
+        "T": "G",
+        "U": "A",
+        "V": "B",
+        "W": "P",
+        "X": "Q",
+        "Y": "E",
+        "Z": "Y"
+      },
+      "seed": 202612150025,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "D"
+        },
+        {
+          "plain": "THE",
+          "code": "GFS"
+        },
+        {
+          "plain": "SAND",
+          "code": "CDLT"
+        }
+      ],
+      "printed_lines": [
+        "D MUGGMS CDLT NDJS FZJS UL",
+        "JE CFZSC DLT OSRG ISJULTULW",
+        "JS ZK GFS HSDNF KZI GFS",
+        "ISCG ZK GFS PSSO."
+      ],
+      "puzzle_page": 29,
+      "hints_page": 114,
+      "answer_page": 165,
+      "approved_sample": false
+    },
+    {
+      "id": 26,
+      "title": "Rock pool audience",
+      "collection": "Beside the sea",
+      "plaintext": "I LEANED OVER A ROCK POOL TO LOOK FOR A CRAB AND WONDERED WHETHER THE CRAB WAS LOOKING FOR ME.",
+      "ciphertext": "V HDRADX FBDU R UFLT MFFH IF HFFT CFU R LURJ RAX EFAXDUDX EGDIGDU IGD LURJ ERZ HFFTVAP CFU ND.",
+      "plain_to_cipher": {
+        "A": "R",
+        "B": "J",
+        "C": "L",
+        "D": "X",
+        "E": "D",
+        "F": "C",
+        "G": "P",
+        "H": "G",
+        "I": "V",
+        "J": "O",
+        "K": "T",
+        "L": "H",
+        "M": "N",
+        "N": "A",
+        "O": "F",
+        "P": "M",
+        "Q": "K",
+        "R": "U",
+        "S": "Z",
+        "T": "I",
+        "U": "Y",
+        "V": "B",
+        "W": "E",
+        "X": "S",
+        "Y": "Q",
+        "Z": "W"
+      },
+      "seed": 202612150026,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "V"
+        },
+        {
+          "plain": "THE",
+          "code": "IGD"
+        },
+        {
+          "plain": "CRAB",
+          "code": "LURJ"
+        }
+      ],
+      "printed_lines": [
+        "V HDRADX FBDU R UFLT MFFH",
+        "IF HFFT CFU R LURJ RAX",
+        "EFAXDUDX EGDIGDU IGD LURJ",
+        "ERZ HFFTVAP CFU ND."
+      ],
+      "puzzle_page": 30,
+      "hints_page": 114,
+      "answer_page": 166,
+      "approved_sample": false
+    },
+    {
+      "id": 27,
+      "title": "The deckchair puzzle",
+      "collection": "Beside the sea",
+      "plaintext": "I OPENED A DECKCHAIR WITH GREAT CONFIDENCE AND THEN SPENT A QUIET MINUTE WORKING OUT WHICH WAY TO SIT.",
+      "ciphertext": "K VZDHDE J EDILIAJKG OKYA RGDJY IVHBKEDHID JHE YADH XZDHY J TWKDY PKHWYD OVGLKHR VWY OAKIA OJS YV XKY.",
+      "plain_to_cipher": {
+        "A": "J",
+        "B": "Q",
+        "C": "I",
+        "D": "E",
+        "E": "D",
+        "F": "B",
+        "G": "R",
+        "H": "A",
+        "I": "K",
+        "J": "F",
+        "K": "L",
+        "L": "C",
+        "M": "P",
+        "N": "H",
+        "O": "V",
+        "P": "Z",
+        "Q": "T",
+        "R": "G",
+        "S": "X",
+        "T": "Y",
+        "U": "W",
+        "V": "N",
+        "W": "O",
+        "X": "U",
+        "Y": "S",
+        "Z": "M"
+      },
+      "seed": 202612150027,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "K"
+        },
+        {
+          "plain": "A",
+          "code": "J"
+        },
+        {
+          "plain": "DECKCHAIR",
+          "code": "EDILIAJKG"
+        }
+      ],
+      "printed_lines": [
+        "K VZDHDE J EDILIAJKG OKYA",
+        "RGDJY IVHBKEDHID JHE YADH",
+        "XZDHY J TWKDY PKHWYD",
+        "OVGLKHR VWY OAKIA OJS YV",
+        "XKY."
+      ],
+      "puzzle_page": 31,
+      "hints_page": 114,
+      "answer_page": 167,
+      "approved_sample": false
+    },
+    {
+      "id": 28,
+      "title": "Tide timetable",
+      "collection": "Beside the sea",
+      "plaintext": "THE TIDE LEFT A WIDE PATH ALONG THE SHORE AND I TOOK THE INVITATION BEFORE THE SEA CHANGED ITS MIND.",
+      "ciphertext": "FEJ FCYJ BJMF D VCYJ ODFE DBZRU FEJ AEZNJ DRY C FZZS FEJ CRHCFDFCZR PJMZNJ FEJ AJD QEDRUJY CFA XCRY.",
+      "plain_to_cipher": {
+        "A": "D",
+        "B": "P",
+        "C": "Q",
+        "D": "Y",
+        "E": "J",
+        "F": "M",
+        "G": "U",
+        "H": "E",
+        "I": "C",
+        "J": "T",
+        "K": "S",
+        "L": "B",
+        "M": "X",
+        "N": "R",
+        "O": "Z",
+        "P": "O",
+        "Q": "W",
+        "R": "N",
+        "S": "A",
+        "T": "F",
+        "U": "I",
+        "V": "H",
+        "W": "V",
+        "X": "G",
+        "Y": "K",
+        "Z": "L"
+      },
+      "seed": 202612150028,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "C"
+        },
+        {
+          "plain": "THE",
+          "code": "FEJ"
+        },
+        {
+          "plain": "TIDE",
+          "code": "FCYJ"
+        }
+      ],
+      "printed_lines": [
+        "FEJ FCYJ BJMF D VCYJ ODFE",
+        "DBZRU FEJ AEZNJ DRY C FZZS",
+        "FEJ CRHCFDFCZR PJMZNJ FEJ",
+        "AJD QEDRUJY CFA XCRY."
+      ],
+      "puzzle_page": 32,
+      "hints_page": 115,
+      "answer_page": 168,
+      "approved_sample": false
+    },
+    {
+      "id": 29,
+      "title": "A pocketful of shells",
+      "collection": "Beside the sea",
+      "plaintext": "I BROUGHT A SHELL HOME FROM THE BEACH AND NOW A SMALL PART OF THE SEA LIVES BESIDE MY KETTLE.",
+      "ciphertext": "P RVMJDLA E HLXZZ LMCX QVMC ALX RXENL ETF TMO E HCEZZ SEVA MQ ALX HXE ZPWXH RXHPFX CB UXAAZX.",
+      "plain_to_cipher": {
+        "A": "E",
+        "B": "R",
+        "C": "N",
+        "D": "F",
+        "E": "X",
+        "F": "Q",
+        "G": "D",
+        "H": "L",
+        "I": "P",
+        "J": "I",
+        "K": "U",
+        "L": "Z",
+        "M": "C",
+        "N": "T",
+        "O": "M",
+        "P": "S",
+        "Q": "G",
+        "R": "V",
+        "S": "H",
+        "T": "A",
+        "U": "J",
+        "V": "W",
+        "W": "O",
+        "X": "Y",
+        "Y": "B",
+        "Z": "K"
+      },
+      "seed": 202612150029,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "P"
+        },
+        {
+          "plain": "THE",
+          "code": "ALX"
+        },
+        {
+          "plain": "SHELL",
+          "code": "HLXZZ"
+        }
+      ],
+      "printed_lines": [
+        "P RVMJDLA E HLXZZ LMCX QVMC",
+        "ALX RXENL ETF TMO E HCEZZ",
+        "SEVA MQ ALX HXE ZPWXH",
+        "RXHPFX CB UXAAZX."
+      ],
+      "puzzle_page": 33,
+      "hints_page": 115,
+      "answer_page": 169,
+      "approved_sample": false
+    },
+    {
+      "id": 30,
+      "title": "Harbour pause",
+      "collection": "Beside the sea",
+      "plaintext": "A BOAT ROCKED GENTLY IN THE HARBOUR WHILE I STOOD STILL LONG ENOUGH TO FORGET WHAT I WAS HURRYING FOR.",
+      "ciphertext": "X TEXC VEGBLA YLFCPM ZF CSL SXVTERV QSZPL Z JCEEA JCZPP PEFY LFERYS CE UEVYLC QSXC Z QXJ SRVVMZFY UEV.",
+      "plain_to_cipher": {
+        "A": "X",
+        "B": "T",
+        "C": "G",
+        "D": "A",
+        "E": "L",
+        "F": "U",
+        "G": "Y",
+        "H": "S",
+        "I": "Z",
+        "J": "O",
+        "K": "B",
+        "L": "P",
+        "M": "H",
+        "N": "F",
+        "O": "E",
+        "P": "K",
+        "Q": "I",
+        "R": "V",
+        "S": "J",
+        "T": "C",
+        "U": "R",
+        "V": "N",
+        "W": "Q",
+        "X": "W",
+        "Y": "M",
+        "Z": "D"
+      },
+      "seed": 202612150030,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "Z"
+        },
+        {
+          "plain": "THE",
+          "code": "CSL"
+        },
+        {
+          "plain": "BOAT",
+          "code": "TEXC"
+        }
+      ],
+      "printed_lines": [
+        "X TEXC VEGBLA YLFCPM ZF CSL",
+        "SXVTERV QSZPL Z JCEEA JCZPP",
+        "PEFY LFERYS CE UEVYLC QSXC",
+        "Z QXJ SRVVMZFY UEV."
+      ],
+      "puzzle_page": 34,
+      "hints_page": 115,
+      "answer_page": 170,
+      "approved_sample": false
+    },
+    {
+      "id": 31,
+      "title": "The first pancake",
+      "collection": "Something in the kitchen",
+      "plaintext": "I CALL THE FIRST PANCAKE A PRACTICE RUN SO THAT NOBODY CAN COMPLAIN WHEN I EAT IT BESIDE THE COOKER.",
+      "ciphertext": "P WORR QCY TPEGQ ZOMWONY O ZEOWQPWY EBM GA QCOQ MAHAJD WOM WAVZROPM FCYM P YOQ PQ HYGPJY QCY WAANYE.",
+      "plain_to_cipher": {
+        "A": "O",
+        "B": "H",
+        "C": "W",
+        "D": "J",
+        "E": "Y",
+        "F": "T",
+        "G": "U",
+        "H": "C",
+        "I": "P",
+        "J": "X",
+        "K": "N",
+        "L": "R",
+        "M": "V",
+        "N": "M",
+        "O": "A",
+        "P": "Z",
+        "Q": "L",
+        "R": "E",
+        "S": "G",
+        "T": "Q",
+        "U": "B",
+        "V": "I",
+        "W": "F",
+        "X": "S",
+        "Y": "D",
+        "Z": "K"
+      },
+      "seed": 202612150031,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "P"
+        },
+        {
+          "plain": "THE",
+          "code": "QCY"
+        },
+        {
+          "plain": "PANCAKE",
+          "code": "ZOMWONY"
+        }
+      ],
+      "printed_lines": [
+        "P WORR QCY TPEGQ ZOMWONY O",
+        "ZEOWQPWY EBM GA QCOQ MAHAJD",
+        "WOM WAVZROPM FCYM P YOQ PQ",
+        "HYGPJY QCY WAANYE."
+      ],
+      "puzzle_page": 35,
+      "hints_page": 116,
+      "answer_page": 171,
+      "approved_sample": false
+    },
+    {
+      "id": 32,
+      "title": "The biscuit question",
+      "collection": "Something in the kitchen",
+      "plaintext": "A BROKEN BISCUIT IS AN EXCELLENT REASON TO PUT THE KETTLE ON BEFORE ANY MORE DAMAGE CAN OCCUR.",
+      "ciphertext": "Y NJLODI NXMWTXU XM YI DZWDQQDIU JDYMLI UL HTU UVD ODUUQD LI NDSLJD YIG RLJD EYRYCD WYI LWWTJ.",
+      "plain_to_cipher": {
+        "A": "Y",
+        "B": "N",
+        "C": "W",
+        "D": "E",
+        "E": "D",
+        "F": "S",
+        "G": "C",
+        "H": "V",
+        "I": "X",
+        "J": "K",
+        "K": "O",
+        "L": "Q",
+        "M": "R",
+        "N": "I",
+        "O": "L",
+        "P": "H",
+        "Q": "B",
+        "R": "J",
+        "S": "M",
+        "T": "U",
+        "U": "T",
+        "V": "F",
+        "W": "A",
+        "X": "Z",
+        "Y": "G",
+        "Z": "P"
+      },
+      "seed": 202612150032,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "Y"
+        },
+        {
+          "plain": "THE",
+          "code": "UVD"
+        },
+        {
+          "plain": "BISCUIT",
+          "code": "NXMWTXU"
+        }
+      ],
+      "printed_lines": [
+        "Y NJLODI NXMWTXU XM YI",
+        "DZWDQQDIU JDYMLI UL HTU UVD",
+        "ODUUQD LI NDSLJD YIG RLJD",
+        "EYRYCD WYI LWWTJ."
+      ],
+      "puzzle_page": 36,
+      "hints_page": 116,
+      "answer_page": 172,
+      "approved_sample": false
+    },
+    {
+      "id": 33,
+      "title": "Bread on the table",
+      "collection": "Something in the kitchen",
+      "plaintext": "I PUT A WARM LOAF ON THE TABLE AND THE WHOLE KITCHEN SEEMED TO HAVE FOUND SOMETHING NICE TO TALK ABOUT.",
+      "ciphertext": "K EAS M BMGO RZMC ZD SLI SMNRI MDX SLI BLZRI PKSJLID VIIOIX SZ LMHI CZADX VZOISLKDU DKJI SZ SMRP MNZAS.",
+      "plain_to_cipher": {
+        "A": "M",
+        "B": "N",
+        "C": "J",
+        "D": "X",
+        "E": "I",
+        "F": "C",
+        "G": "U",
+        "H": "L",
+        "I": "K",
+        "J": "Y",
+        "K": "P",
+        "L": "R",
+        "M": "O",
+        "N": "D",
+        "O": "Z",
+        "P": "E",
+        "Q": "F",
+        "R": "G",
+        "S": "V",
+        "T": "S",
+        "U": "A",
+        "V": "H",
+        "W": "B",
+        "X": "T",
+        "Y": "Q",
+        "Z": "W"
+      },
+      "seed": 202612150033,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "K"
+        },
+        {
+          "plain": "THE",
+          "code": "SLI"
+        },
+        {
+          "plain": "LOAF",
+          "code": "RZMC"
+        }
+      ],
+      "printed_lines": [
+        "K EAS M BMGO RZMC ZD SLI",
+        "SMNRI MDX SLI BLZRI PKSJLID",
+        "VIIOIX SZ LMHI CZADX",
+        "VZOISLKDU DKJI SZ SMRP",
+        "MNZAS."
+      ],
+      "puzzle_page": 37,
+      "hints_page": 116,
+      "answer_page": 173,
+      "approved_sample": false
+    },
+    {
+      "id": 34,
+      "title": "A pinch of patience",
+      "collection": "Something in the kitchen",
+      "plaintext": "THE RECIPE SAID TO WAIT UNTIL COOL AND I FELT THAT WAS A RATHER LARGE REQUEST TO PRINT IN SUCH SMALL TYPE.",
+      "ciphertext": "PJI ZIATRI DWTF PU CWTP GXPTN AUUN WXF T MINP PJWP CWD W ZWPJIZ NWZHI ZIBGIDP PU RZTXP TX DGAJ DVWNN PORI.",
+      "plain_to_cipher": {
+        "A": "W",
+        "B": "E",
+        "C": "A",
+        "D": "F",
+        "E": "I",
+        "F": "M",
+        "G": "H",
+        "H": "J",
+        "I": "T",
+        "J": "K",
+        "K": "Q",
+        "L": "N",
+        "M": "V",
+        "N": "X",
+        "O": "U",
+        "P": "R",
+        "Q": "B",
+        "R": "Z",
+        "S": "D",
+        "T": "P",
+        "U": "G",
+        "V": "L",
+        "W": "C",
+        "X": "Y",
+        "Y": "O",
+        "Z": "S"
+      },
+      "seed": 202612150034,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "T"
+        },
+        {
+          "plain": "THE",
+          "code": "PJI"
+        },
+        {
+          "plain": "RECIPE",
+          "code": "ZIATRI"
+        }
+      ],
+      "printed_lines": [
+        "PJI ZIATRI DWTF PU CWTP",
+        "GXPTN AUUN WXF T MINP PJWP",
+        "CWD W ZWPJIZ NWZHI ZIBGIDP",
+        "PU RZTXP TX DGAJ DVWNN",
+        "PORI."
+      ],
+      "puzzle_page": 38,
+      "hints_page": 117,
+      "answer_page": 174,
+      "approved_sample": false
+    },
+    {
+      "id": 35,
+      "title": "The missing spoon",
+      "collection": "Something in the kitchen",
+      "plaintext": "I SEARCHED EVERY DRAWER FOR A TEASPOON BEFORE NOTICING THE ONE I HAD LEFT IN MY CUP.",
+      "ciphertext": "R MUBVEYUJ UAUVQ JVBPUV INV B DUBMGNNS FUINVU SNDRERSH DYU NSU R YBJ XUID RS WQ EKG.",
+      "plain_to_cipher": {
+        "A": "B",
+        "B": "F",
+        "C": "E",
+        "D": "J",
+        "E": "U",
+        "F": "I",
+        "G": "H",
+        "H": "Y",
+        "I": "R",
+        "J": "T",
+        "K": "O",
+        "L": "X",
+        "M": "W",
+        "N": "S",
+        "O": "N",
+        "P": "G",
+        "Q": "Z",
+        "R": "V",
+        "S": "M",
+        "T": "D",
+        "U": "K",
+        "V": "A",
+        "W": "P",
+        "X": "C",
+        "Y": "Q",
+        "Z": "L"
+      },
+      "seed": 202612150035,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "R"
+        },
+        {
+          "plain": "THE",
+          "code": "DYU"
+        },
+        {
+          "plain": "TEASPOON",
+          "code": "DUBMGNNS"
+        }
+      ],
+      "printed_lines": [
+        "R MUBVEYUJ UAUVQ JVBPUV INV",
+        "B DUBMGNNS FUINVU SNDRERSH",
+        "DYU NSU R YBJ XUID RS WQ",
+        "EKG."
+      ],
+      "puzzle_page": 39,
+      "hints_page": 117,
+      "answer_page": 175,
+      "approved_sample": false
+    },
+    {
+      "id": 36,
+      "title": "Soup weather",
+      "collection": "Something in the kitchen",
+      "plaintext": "A POT OF SOUP ON THE HOB MAKES A GREY AFTERNOON FEEL AS IF IT HAS AT LEAST ONE VERY GOOD IDEA.",
+      "ciphertext": "W VGA GQ JGCV GS AZR ZGE HWMRJ W BLRT WQARLSGGS QRRF WJ DQ DA ZWJ WA FRWJA GSR KRLT BGGU DURW.",
+      "plain_to_cipher": {
+        "A": "W",
+        "B": "E",
+        "C": "I",
+        "D": "U",
+        "E": "R",
+        "F": "Q",
+        "G": "B",
+        "H": "Z",
+        "I": "D",
+        "J": "P",
+        "K": "M",
+        "L": "F",
+        "M": "H",
+        "N": "S",
+        "O": "G",
+        "P": "V",
+        "Q": "Y",
+        "R": "L",
+        "S": "J",
+        "T": "A",
+        "U": "C",
+        "V": "K",
+        "W": "N",
+        "X": "O",
+        "Y": "T",
+        "Z": "X"
+      },
+      "seed": 202612150036,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "W"
+        },
+        {
+          "plain": "THE",
+          "code": "AZR"
+        },
+        {
+          "plain": "SOUP",
+          "code": "JGCV"
+        }
+      ],
+      "printed_lines": [
+        "W VGA GQ JGCV GS AZR ZGE",
+        "HWMRJ W BLRT WQARLSGGS QRRF",
+        "WJ DQ DA ZWJ WA FRWJA GSR",
+        "KRLT BGGU DURW."
+      ],
+      "puzzle_page": 40,
+      "hints_page": 117,
+      "answer_page": 176,
+      "approved_sample": false
+    },
+    {
+      "id": 37,
+      "title": "The cake tin",
+      "collection": "Something in the kitchen",
+      "plaintext": "I OPENED THE CAKE TIN TO CHECK THE CONTENTS AND DECIDED A SECOND INSPECTION WOULD BE MORE THOROUGH.",
+      "ciphertext": "X ADWSWQ HUW JPRW HXS HA JUWJR HUW JASHWSHZ PSQ QWJXQWQ P ZWJASQ XSZDWJHXAS OAFGQ MW TALW HUALAFVU.",
+      "plain_to_cipher": {
+        "A": "P",
+        "B": "M",
+        "C": "J",
+        "D": "Q",
+        "E": "W",
+        "F": "N",
+        "G": "V",
+        "H": "U",
+        "I": "X",
+        "J": "K",
+        "K": "R",
+        "L": "G",
+        "M": "T",
+        "N": "S",
+        "O": "A",
+        "P": "D",
+        "Q": "Y",
+        "R": "L",
+        "S": "Z",
+        "T": "H",
+        "U": "F",
+        "V": "E",
+        "W": "O",
+        "X": "I",
+        "Y": "B",
+        "Z": "C"
+      },
+      "seed": 202612150037,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "X"
+        },
+        {
+          "plain": "THE",
+          "code": "HUW"
+        },
+        {
+          "plain": "CAKE",
+          "code": "JPRW"
+        }
+      ],
+      "printed_lines": [
+        "X ADWSWQ HUW JPRW HXS HA",
+        "JUWJR HUW JASHWSHZ PSQ",
+        "QWJXQWQ P ZWJASQ XSZDWJHXAS",
+        "OAFGQ MW TALW HUALAFVU."
+      ],
+      "puzzle_page": 41,
+      "hints_page": 118,
+      "answer_page": 177,
+      "approved_sample": false
+    },
+    {
+      "id": 38,
+      "title": "Recipe margin",
+      "collection": "Something in the kitchen",
+      "plaintext": "THE BEST PART OF MY RECIPE BOOK IS A SMALL NOTE IN THE MARGIN THAT SAYS TO ADD A LITTLE MORE BUTTER.",
+      "ciphertext": "YSK GKXY QZIY EV NM IKWCQK GEEL CX Z XNZOO AEYK CA YSK NZIBCA YSZY XZMX YE ZFF Z OCYYOK NEIK GTYYKI.",
+      "plain_to_cipher": {
+        "A": "Z",
+        "B": "G",
+        "C": "W",
+        "D": "F",
+        "E": "K",
+        "F": "V",
+        "G": "B",
+        "H": "S",
+        "I": "C",
+        "J": "R",
+        "K": "L",
+        "L": "O",
+        "M": "N",
+        "N": "A",
+        "O": "E",
+        "P": "Q",
+        "Q": "U",
+        "R": "I",
+        "S": "X",
+        "T": "Y",
+        "U": "T",
+        "V": "H",
+        "W": "P",
+        "X": "J",
+        "Y": "M",
+        "Z": "D"
+      },
+      "seed": 202612150038,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "Z"
+        },
+        {
+          "plain": "THE",
+          "code": "YSK"
+        },
+        {
+          "plain": "BUTTER",
+          "code": "GTYYKI"
+        }
+      ],
+      "printed_lines": [
+        "YSK GKXY QZIY EV NM IKWCQK",
+        "GEEL CX Z XNZOO AEYK CA YSK",
+        "NZIBCA YSZY XZMX YE ZFF Z",
+        "OCYYOK NEIK GTYYKI."
+      ],
+      "puzzle_page": 42,
+      "hints_page": 118,
+      "answer_page": 178,
+      "approved_sample": false
+    },
+    {
+      "id": 39,
+      "title": "The good mug",
+      "collection": "Something in the kitchen",
+      "plaintext": "I OWN PLENTY OF MUGS BUT SOMEHOW A CUP OF TEA ALWAYS FINDS ITS WAY INTO THE SAME FAVOURITE ONE.",
+      "ciphertext": "H TBK AWFKIZ TV QDJE RDI ETQFOTB X MDA TV IFX XWBXZE VHKGE HIE BXZ HKIT IOF EXQF VXSTDLHIF TKF.",
+      "plain_to_cipher": {
+        "A": "X",
+        "B": "R",
+        "C": "M",
+        "D": "G",
+        "E": "F",
+        "F": "V",
+        "G": "J",
+        "H": "O",
+        "I": "H",
+        "J": "U",
+        "K": "P",
+        "L": "W",
+        "M": "Q",
+        "N": "K",
+        "O": "T",
+        "P": "A",
+        "Q": "Y",
+        "R": "L",
+        "S": "E",
+        "T": "I",
+        "U": "D",
+        "V": "S",
+        "W": "B",
+        "X": "C",
+        "Y": "Z",
+        "Z": "N"
+      },
+      "seed": 202612150039,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "H"
+        },
+        {
+          "plain": "OF",
+          "code": "TV"
+        },
+        {
+          "plain": "MUGS",
+          "code": "QDJE"
+        }
+      ],
+      "printed_lines": [
+        "H TBK AWFKIZ TV QDJE RDI",
+        "ETQFOTB X MDA TV IFX XWBXZE",
+        "VHKGE HIE BXZ HKIT IOF EXQF",
+        "VXSTDLHIF TKF."
+      ],
+      "puzzle_page": 43,
+      "hints_page": 118,
+      "answer_page": 179,
+      "approved_sample": false
+    },
+    {
+      "id": 40,
+      "title": "Jam jar collection",
+      "collection": "Something in the kitchen",
+      "plaintext": "I SAVED AN EMPTY JAM JAR FOR SOMETHING USEFUL AND NOW IT IS KEEPING COMPANY WITH A DOZEN OTHER GOOD INTENTIONS.",
+      "ciphertext": "D RLKFC LA FHXZU YLH YLO JPO RPHFZGDAV ERFJEB LAC APT DZ DR QFFXDAV MPHXLAU TDZG L CPIFA PZGFO VPPC DAZFAZDPAR.",
+      "plain_to_cipher": {
+        "A": "L",
+        "B": "S",
+        "C": "M",
+        "D": "C",
+        "E": "F",
+        "F": "J",
+        "G": "V",
+        "H": "G",
+        "I": "D",
+        "J": "Y",
+        "K": "Q",
+        "L": "B",
+        "M": "H",
+        "N": "A",
+        "O": "P",
+        "P": "X",
+        "Q": "W",
+        "R": "O",
+        "S": "R",
+        "T": "Z",
+        "U": "E",
+        "V": "K",
+        "W": "T",
+        "X": "N",
+        "Y": "U",
+        "Z": "I"
+      },
+      "seed": 202612150040,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "D"
+        },
+        {
+          "plain": "AN",
+          "code": "LA"
+        },
+        {
+          "plain": "JAR",
+          "code": "YLO"
+        }
+      ],
+      "printed_lines": [
+        "D RLKFC LA FHXZU YLH YLO",
+        "JPO RPHFZGDAV ERFJEB LAC",
+        "APT DZ DR QFFXDAV MPHXLAU",
+        "TDZG L CPIFA PZGFO VPPC",
+        "DAZFAZDPAR."
+      ],
+      "puzzle_page": 44,
+      "hints_page": 119,
+      "answer_page": 180,
+      "approved_sample": false
+    },
+    {
+      "id": 41,
+      "title": "The early bus",
+      "collection": "Little days out",
+      "plaintext": "I ARRIVED EARLY FOR THE BUS AND ENJOYED A FEW MINUTES IN WHICH BEING STILL COUNTED AS BEING ORGANISED.",
+      "ciphertext": "T KSSTWXA XKSYJ DUS MNX GQF KCA XCRUJXA K DXZ ETCQMXF TC ZNTBN GXTCI FMTYY BUQCMXA KF GXTCI USIKCTFXA.",
+      "plain_to_cipher": {
+        "A": "K",
+        "B": "G",
+        "C": "B",
+        "D": "A",
+        "E": "X",
+        "F": "D",
+        "G": "I",
+        "H": "N",
+        "I": "T",
+        "J": "R",
+        "K": "V",
+        "L": "Y",
+        "M": "E",
+        "N": "C",
+        "O": "U",
+        "P": "H",
+        "Q": "P",
+        "R": "S",
+        "S": "F",
+        "T": "M",
+        "U": "Q",
+        "V": "W",
+        "W": "Z",
+        "X": "O",
+        "Y": "J",
+        "Z": "L"
+      },
+      "seed": 202612150041,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "T"
+        },
+        {
+          "plain": "THE",
+          "code": "MNX"
+        },
+        {
+          "plain": "BUS",
+          "code": "GQF"
+        }
+      ],
+      "printed_lines": [
+        "T KSSTWXA XKSYJ DUS MNX GQF",
+        "KCA XCRUJXA K DXZ ETCQMXF",
+        "TC ZNTBN GXTCI FMTYY",
+        "BUQCMXA KF GXTCI USIKCTFXA."
+      ],
+      "puzzle_page": 45,
+      "hints_page": 119,
+      "answer_page": 181,
+      "approved_sample": false
+    },
+    {
+      "id": 42,
+      "title": "Village detour",
+      "collection": "Little days out",
+      "plaintext": "A SIGN POINTED TO THE VILLAGE SHOP AND I TOOK A DETOUR THAT ENDED WITH A POSTCARD AND A VERY GOOD SCONE.",
+      "ciphertext": "H EZYB KNZBJPM JN JIP LZCCHYP EINK HBM Z JNNQ H MPJNAX JIHJ PBMPM RZJI H KNEJUHXM HBM H LPXT YNNM EUNBP.",
+      "plain_to_cipher": {
+        "A": "H",
+        "B": "V",
+        "C": "U",
+        "D": "M",
+        "E": "P",
+        "F": "G",
+        "G": "Y",
+        "H": "I",
+        "I": "Z",
+        "J": "S",
+        "K": "Q",
+        "L": "C",
+        "M": "W",
+        "N": "B",
+        "O": "N",
+        "P": "K",
+        "Q": "O",
+        "R": "X",
+        "S": "E",
+        "T": "J",
+        "U": "A",
+        "V": "L",
+        "W": "R",
+        "X": "D",
+        "Y": "T",
+        "Z": "F"
+      },
+      "seed": 202612150042,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "Z"
+        },
+        {
+          "plain": "THE",
+          "code": "JIP"
+        },
+        {
+          "plain": "SHOP",
+          "code": "EINK"
+        }
+      ],
+      "printed_lines": [
+        "H EZYB KNZBJPM JN JIP",
+        "LZCCHYP EINK HBM Z JNNQ H",
+        "MPJNAX JIHJ PBMPM RZJI H",
+        "KNEJUHXM HBM H LPXT YNNM",
+        "EUNBP."
+      ],
+      "puzzle_page": 46,
+      "hints_page": 119,
+      "answer_page": 182,
+      "approved_sample": false
+    },
+    {
+      "id": 43,
+      "title": "The museum bench",
+      "collection": "Little days out",
+      "plaintext": "I FOUND A BENCH IN THE MUSEUM AND SPENT A WHILE ADMIRING HOW WELL IT HAD BEEN PLACED.",
+      "ciphertext": "J ACMDQ L VTDNI JD GIT HMETMH LDQ EWTDG L PIJKT LQHJYJDU ICP PTKK JG ILQ VTTD WKLNTQ.",
+      "plain_to_cipher": {
+        "A": "L",
+        "B": "V",
+        "C": "N",
+        "D": "Q",
+        "E": "T",
+        "F": "A",
+        "G": "U",
+        "H": "I",
+        "I": "J",
+        "J": "F",
+        "K": "S",
+        "L": "K",
+        "M": "H",
+        "N": "D",
+        "O": "C",
+        "P": "W",
+        "Q": "X",
+        "R": "Y",
+        "S": "E",
+        "T": "G",
+        "U": "M",
+        "V": "R",
+        "W": "P",
+        "X": "Z",
+        "Y": "B",
+        "Z": "O"
+      },
+      "seed": 202612150043,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "J"
+        },
+        {
+          "plain": "THE",
+          "code": "GIT"
+        },
+        {
+          "plain": "BENCH",
+          "code": "VTDNI"
+        }
+      ],
+      "printed_lines": [
+        "J ACMDQ L VTDNI JD GIT",
+        "HMETMH LDQ EWTDG L PIJKT",
+        "LQHJYJDU ICP PTKK JG ILQ",
+        "VTTD WKLNTQ."
+      ],
+      "puzzle_page": 47,
+      "hints_page": 120,
+      "answer_page": 183,
+      "approved_sample": false
+    },
+    {
+      "id": 44,
+      "title": "Market morning",
+      "collection": "Little days out",
+      "plaintext": "I WENT TO THE MARKET FOR APPLES AND CAME HOME WITH A PLANT THAT HAD MADE A VERY CONVINCING FIRST IMPRESSION.",
+      "ciphertext": "N UIHF FE FJI DMXLIF PEX MGGSIA MHW OMDI JEDI UNFJ M GSMHF FJMF JMW DMWI M YIXV OEHYNHONHC PNXAF NDGXIAANEH.",
+      "plain_to_cipher": {
+        "A": "M",
+        "B": "R",
+        "C": "O",
+        "D": "W",
+        "E": "I",
+        "F": "P",
+        "G": "C",
+        "H": "J",
+        "I": "N",
+        "J": "K",
+        "K": "L",
+        "L": "S",
+        "M": "D",
+        "N": "H",
+        "O": "E",
+        "P": "G",
+        "Q": "T",
+        "R": "X",
+        "S": "A",
+        "T": "F",
+        "U": "Q",
+        "V": "Y",
+        "W": "U",
+        "X": "Z",
+        "Y": "V",
+        "Z": "B"
+      },
+      "seed": 202612150044,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "N"
+        },
+        {
+          "plain": "THE",
+          "code": "FJI"
+        },
+        {
+          "plain": "APPLES",
+          "code": "MGGSIA"
+        }
+      ],
+      "printed_lines": [
+        "N UIHF FE FJI DMXLIF PEX",
+        "MGGSIA MHW OMDI JEDI UNFJ M",
+        "GSMHF FJMF JMW DMWI M YIXV",
+        "OEHYNHONHC PNXAF",
+        "NDGXIAANEH."
+      ],
+      "puzzle_page": 48,
+      "hints_page": 120,
+      "answer_page": 184,
+      "approved_sample": false
+    },
+    {
+      "id": 45,
+      "title": "The scenic route",
+      "collection": "Little days out",
+      "plaintext": "THE SCENIC ROUTE ADDED A FEW MILES TO THE JOURNEY AND GAVE US MUCH BETTER THINGS TO DISCUSS THAN THE TRAFFIC.",
+      "ciphertext": "CGZ WMZBXM NYQCZ KSSZS K LZA DXJZW CY CGZ IYQNBZR KBS VKOZ QW DQMG TZCCZN CGXBVW CY SXWMQWW CGKB CGZ CNKLLXM.",
+      "plain_to_cipher": {
+        "A": "K",
+        "B": "T",
+        "C": "M",
+        "D": "S",
+        "E": "Z",
+        "F": "L",
+        "G": "V",
+        "H": "G",
+        "I": "X",
+        "J": "I",
+        "K": "P",
+        "L": "J",
+        "M": "D",
+        "N": "B",
+        "O": "Y",
+        "P": "H",
+        "Q": "E",
+        "R": "N",
+        "S": "W",
+        "T": "C",
+        "U": "Q",
+        "V": "O",
+        "W": "A",
+        "X": "U",
+        "Y": "R",
+        "Z": "F"
+      },
+      "seed": 202612150045,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "K"
+        },
+        {
+          "plain": "THE",
+          "code": "CGZ"
+        },
+        {
+          "plain": "ROUTE",
+          "code": "NYQCZ"
+        }
+      ],
+      "printed_lines": [
+        "CGZ WMZBXM NYQCZ KSSZS K",
+        "LZA DXJZW CY CGZ IYQNBZR",
+        "KBS VKOZ QW DQMG TZCCZN",
+        "CGXBVW CY SXWMQWW CGKB CGZ",
+        "CNKLLXM."
+      ],
+      "puzzle_page": 49,
+      "hints_page": 120,
+      "answer_page": 185,
+      "approved_sample": false
+    },
+    {
+      "id": 46,
+      "title": "A useful map",
+      "collection": "Little days out",
+      "plaintext": "I FOLDED THE MAP THE WRONG WAY AND DISCOVERED A CORNER OF THE COUNTRYSIDE I HAD NOT PLANNED TO VISIT.",
+      "ciphertext": "C XDYHSH VOS JPQ VOS UZDIR UPA PIH HCMGDBSZSH P GDZISZ DX VOS GDKIVZAMCHS C OPH IDV QYPIISH VD BCMCV.",
+      "plain_to_cipher": {
+        "A": "P",
+        "B": "F",
+        "C": "G",
+        "D": "H",
+        "E": "S",
+        "F": "X",
+        "G": "R",
+        "H": "O",
+        "I": "C",
+        "J": "E",
+        "K": "T",
+        "L": "Y",
+        "M": "J",
+        "N": "I",
+        "O": "D",
+        "P": "Q",
+        "Q": "W",
+        "R": "Z",
+        "S": "M",
+        "T": "V",
+        "U": "K",
+        "V": "B",
+        "W": "U",
+        "X": "L",
+        "Y": "A",
+        "Z": "N"
+      },
+      "seed": 202612150046,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "C"
+        },
+        {
+          "plain": "THE",
+          "code": "VOS"
+        },
+        {
+          "plain": "MAP",
+          "code": "JPQ"
+        }
+      ],
+      "printed_lines": [
+        "C XDYHSH VOS JPQ VOS UZDIR",
+        "UPA PIH HCMGDBSZSH P GDZISZ",
+        "DX VOS GDKIVZAMCHS C OPH",
+        "IDV QYPIISH VD BCMCV."
+      ],
+      "puzzle_page": 50,
+      "hints_page": 121,
+      "answer_page": 186,
+      "approved_sample": false
+    },
+    {
+      "id": 47,
+      "title": "Station tea",
+      "collection": "Little days out",
+      "plaintext": "A CUP OF TEA ON THE PLATFORM TURNED A SHORT WAIT FOR THE TRAIN INTO A SMALL PART OF THE HOLIDAY.",
+      "ciphertext": "R IWN KB PDR KA PXD NORPBKEZ PWEADJ R FXKEP GRTP BKE PXD PERTA TAPK R FZROO NREP KB PXD XKOTJRM.",
+      "plain_to_cipher": {
+        "A": "R",
+        "B": "Y",
+        "C": "I",
+        "D": "J",
+        "E": "D",
+        "F": "B",
+        "G": "L",
+        "H": "X",
+        "I": "T",
+        "J": "S",
+        "K": "U",
+        "L": "O",
+        "M": "Z",
+        "N": "A",
+        "O": "K",
+        "P": "N",
+        "Q": "V",
+        "R": "E",
+        "S": "F",
+        "T": "P",
+        "U": "W",
+        "V": "C",
+        "W": "G",
+        "X": "H",
+        "Y": "M",
+        "Z": "Q"
+      },
+      "seed": 202612150047,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "R"
+        },
+        {
+          "plain": "THE",
+          "code": "PXD"
+        },
+        {
+          "plain": "TRAIN",
+          "code": "PERTA"
+        }
+      ],
+      "printed_lines": [
+        "R IWN KB PDR KA PXD",
+        "NORPBKEZ PWEADJ R FXKEP",
+        "GRTP BKE PXD PERTA TAPK R",
+        "FZROO NREP KB PXD XKOTJRM."
+      ],
+      "puzzle_page": 51,
+      "hints_page": 121,
+      "answer_page": 187,
+      "approved_sample": false
+    },
+    {
+      "id": 48,
+      "title": "The charity shop",
+      "collection": "Little days out",
+      "plaintext": "I POPPED INTO THE CHARITY SHOP FOR A LOOK AND FOUND A BOOK THAT SEEMED TO HAVE BEEN WAITING FOR ME.",
+      "ciphertext": "A FNFFKC AZMN MEK DETPAMS VENF YNP T BNNQ TZC YNOZC T RNNQ METM VKKJKC MN ETLK RKKZ XTAMAZW YNP JK.",
+      "plain_to_cipher": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "C",
+        "E": "K",
+        "F": "Y",
+        "G": "W",
+        "H": "E",
+        "I": "A",
+        "J": "H",
+        "K": "Q",
+        "L": "B",
+        "M": "J",
+        "N": "Z",
+        "O": "N",
+        "P": "F",
+        "Q": "G",
+        "R": "P",
+        "S": "V",
+        "T": "M",
+        "U": "O",
+        "V": "L",
+        "W": "X",
+        "X": "I",
+        "Y": "S",
+        "Z": "U"
+      },
+      "seed": 202612150048,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "A"
+        },
+        {
+          "plain": "THE",
+          "code": "MEK"
+        },
+        {
+          "plain": "BOOK",
+          "code": "RNNQ"
+        }
+      ],
+      "printed_lines": [
+        "A FNFFKC AZMN MEK DETPAMS",
+        "VENF YNP T BNNQ TZC YNOZC T",
+        "RNNQ METM VKKJKC MN ETLK",
+        "RKKZ XTAMAZW YNP JK."
+      ],
+      "puzzle_page": 52,
+      "hints_page": 121,
+      "answer_page": 188,
+      "approved_sample": false
+    },
+    {
+      "id": 49,
+      "title": "Park bench view",
+      "collection": "Little days out",
+      "plaintext": "THE PARK BENCH HAD A BETTER VIEW THAN MY PLANNED WALK SO I GAVE IT A FEW MINUTES TO MAKE ITS CASE.",
+      "ciphertext": "MSD TBUZ EDPIS SBG B EDMMDU KNDA MSBP JC TFBPPDG ABFZ XY N HBKD NM B ODA JNPQMDX MY JBZD NMX IBXD.",
+      "plain_to_cipher": {
+        "A": "B",
+        "B": "E",
+        "C": "I",
+        "D": "G",
+        "E": "D",
+        "F": "O",
+        "G": "H",
+        "H": "S",
+        "I": "N",
+        "J": "R",
+        "K": "Z",
+        "L": "F",
+        "M": "J",
+        "N": "P",
+        "O": "Y",
+        "P": "T",
+        "Q": "W",
+        "R": "U",
+        "S": "X",
+        "T": "M",
+        "U": "Q",
+        "V": "K",
+        "W": "A",
+        "X": "L",
+        "Y": "C",
+        "Z": "V"
+      },
+      "seed": 202612150049,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "N"
+        },
+        {
+          "plain": "THE",
+          "code": "MSD"
+        },
+        {
+          "plain": "PARK",
+          "code": "TBUZ"
+        }
+      ],
+      "printed_lines": [
+        "MSD TBUZ EDPIS SBG B EDMMDU",
+        "KNDA MSBP JC TFBPPDG ABFZ",
+        "XY N HBKD NM B ODA JNPQMDX",
+        "MY JBZD NMX IBXD."
+      ],
+      "puzzle_page": 53,
+      "hints_page": 122,
+      "answer_page": 189,
+      "approved_sample": false
+    },
+    {
+      "id": 50,
+      "title": "The last photograph",
+      "collection": "Little days out",
+      "plaintext": "I TOOK ONE LAST PHOTOGRAPH BEFORE LEAVING AND THEN PUT THE CAMERA AWAY TO KEEP A LITTLE OF THE VIEW FOR MYSELF.",
+      "ciphertext": "M SIIJ IPG TEDS VNISIWOEVN QGXIOG TGECMPW EPA SNGP VLS SNG YEFGOE EKEZ SI JGGV E TMSSTG IX SNG CMGK XIO FZDGTX.",
+      "plain_to_cipher": {
+        "A": "E",
+        "B": "Q",
+        "C": "Y",
+        "D": "A",
+        "E": "G",
+        "F": "X",
+        "G": "W",
+        "H": "N",
+        "I": "M",
+        "J": "H",
+        "K": "J",
+        "L": "T",
+        "M": "F",
+        "N": "P",
+        "O": "I",
+        "P": "V",
+        "Q": "R",
+        "R": "O",
+        "S": "D",
+        "T": "S",
+        "U": "L",
+        "V": "C",
+        "W": "K",
+        "X": "U",
+        "Y": "Z",
+        "Z": "B"
+      },
+      "seed": 202612150050,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "M"
+        },
+        {
+          "plain": "THE",
+          "code": "SNG"
+        },
+        {
+          "plain": "CAMERA",
+          "code": "YEFGOE"
+        }
+      ],
+      "printed_lines": [
+        "M SIIJ IPG TEDS VNISIWOEVN",
+        "QGXIOG TGECMPW EPA SNGP VLS",
+        "SNG YEFGOE EKEZ SI JGGV E",
+        "TMSSTG IX SNG CMGK XIO",
+        "FZDGTX."
+      ],
+      "puzzle_page": 54,
+      "hints_page": 122,
+      "answer_page": 190,
+      "approved_sample": false
+    },
+    {
+      "id": 51,
+      "title": "The wool basket",
+      "collection": "Creative afternoons",
+      "plaintext": "I BOUGHT A BALL OF WOOL FOR ONE SMALL PROJECT AND NOW THE BASKET APPEARS TO BE PLANNING A LARGER ONE.",
+      "ciphertext": "C TUVYEW G TGSS UR LUUS RUA UXQ POGSS IAUBQHW GXK XUL WEQ TGPMQW GIIQGAP WU TQ ISGXXCXY G SGAYQA UXQ.",
+      "plain_to_cipher": {
+        "A": "G",
+        "B": "T",
+        "C": "H",
+        "D": "K",
+        "E": "Q",
+        "F": "R",
+        "G": "Y",
+        "H": "E",
+        "I": "C",
+        "J": "B",
+        "K": "M",
+        "L": "S",
+        "M": "O",
+        "N": "X",
+        "O": "U",
+        "P": "I",
+        "Q": "F",
+        "R": "A",
+        "S": "P",
+        "T": "W",
+        "U": "V",
+        "V": "Z",
+        "W": "L",
+        "X": "D",
+        "Y": "N",
+        "Z": "J"
+      },
+      "seed": 202612150051,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "C"
+        },
+        {
+          "plain": "THE",
+          "code": "WEQ"
+        },
+        {
+          "plain": "WOOL",
+          "code": "LUUS"
+        }
+      ],
+      "printed_lines": [
+        "C TUVYEW G TGSS UR LUUS RUA",
+        "UXQ POGSS IAUBQHW GXK XUL",
+        "WEQ TGPMQW GIIQGAP WU TQ",
+        "ISGXXCXY G SGAYQA UXQ."
+      ],
+      "puzzle_page": 55,
+      "hints_page": 122,
+      "answer_page": 191,
+      "approved_sample": false
+    },
+    {
+      "id": 52,
+      "title": "A promising pencil",
+      "collection": "Creative afternoons",
+      "plaintext": "A NEW PENCIL MAKES ME FEEL AS IF I MIGHT DRAW SOMETHING WONDERFUL BEFORE I HAVE EVEN FOUND THE PAPER.",
+      "ciphertext": "K HYD XYHIBU RKLYQ RY EYYU KQ BE B RBMZO TGKD QNRYOZBHM DNHTYGEPU WYENGY B ZKFY YFYH ENPHT OZY XKXYG.",
+      "plain_to_cipher": {
+        "A": "K",
+        "B": "W",
+        "C": "I",
+        "D": "T",
+        "E": "Y",
+        "F": "E",
+        "G": "M",
+        "H": "Z",
+        "I": "B",
+        "J": "C",
+        "K": "L",
+        "L": "U",
+        "M": "R",
+        "N": "H",
+        "O": "N",
+        "P": "X",
+        "Q": "V",
+        "R": "G",
+        "S": "Q",
+        "T": "O",
+        "U": "P",
+        "V": "F",
+        "W": "D",
+        "X": "A",
+        "Y": "S",
+        "Z": "J"
+      },
+      "seed": 202612150052,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "B"
+        },
+        {
+          "plain": "THE",
+          "code": "OZY"
+        },
+        {
+          "plain": "PENCIL",
+          "code": "XYHIBU"
+        }
+      ],
+      "printed_lines": [
+        "K HYD XYHIBU RKLYQ RY EYYU",
+        "KQ BE B RBMZO TGKD",
+        "QNRYOZBHM DNHTYGEPU WYENGY",
+        "B ZKFY YFYH ENPHT OZY",
+        "XKXYG."
+      ],
+      "puzzle_page": 56,
+      "hints_page": 123,
+      "answer_page": 192,
+      "approved_sample": false
+    },
+    {
+      "id": 53,
+      "title": "The wonky bowl",
+      "collection": "Creative afternoons",
+      "plaintext": "I MADE A BOWL THAT LEANS A LITTLE TO THE LEFT AND DECIDED IT HAS A VERY DISTINCTIVE PERSONALITY.",
+      "ciphertext": "E PXJG X MTDK ASXA KGXRU X KEAAKG AT ASG KGHA XRJ JGFEJGJ EA SXU X WGZC JEUAERFAEWG IGZUTRXKEAC.",
+      "plain_to_cipher": {
+        "A": "X",
+        "B": "M",
+        "C": "F",
+        "D": "J",
+        "E": "G",
+        "F": "H",
+        "G": "V",
+        "H": "S",
+        "I": "E",
+        "J": "O",
+        "K": "Y",
+        "L": "K",
+        "M": "P",
+        "N": "R",
+        "O": "T",
+        "P": "I",
+        "Q": "B",
+        "R": "Z",
+        "S": "U",
+        "T": "A",
+        "U": "N",
+        "V": "W",
+        "W": "D",
+        "X": "Q",
+        "Y": "C",
+        "Z": "L"
+      },
+      "seed": 202612150053,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "E"
+        },
+        {
+          "plain": "THE",
+          "code": "ASG"
+        },
+        {
+          "plain": "BOWL",
+          "code": "MTDK"
+        }
+      ],
+      "printed_lines": [
+        "E PXJG X MTDK ASXA KGXRU X",
+        "KEAAKG AT ASG KGHA XRJ",
+        "JGFEJGJ EA SXU X WGZC",
+        "JEUAERFAEWG IGZUTRXKEAC."
+      ],
+      "puzzle_page": 57,
+      "hints_page": 123,
+      "answer_page": 193,
+      "approved_sample": false
+    },
+    {
+      "id": 54,
+      "title": "Paint on the sleeve",
+      "collection": "Creative afternoons",
+      "plaintext": "THE PAINTING IS STILL A WORK IN PROGRESS BUT I HAVE ALREADY FINISHED A VERY COLOURFUL PATCH ON MY SLEEVE.",
+      "ciphertext": "ISY QDJXIJXL JT TIJOO D FVBW JX QBVLBYTT EHI J SDKY DOBYDNZ RJXJTSYN D KYBZ PVOVHBRHO QDIPS VX AZ TOYYKY.",
+      "plain_to_cipher": {
+        "A": "D",
+        "B": "E",
+        "C": "P",
+        "D": "N",
+        "E": "Y",
+        "F": "R",
+        "G": "L",
+        "H": "S",
+        "I": "J",
+        "J": "C",
+        "K": "W",
+        "L": "O",
+        "M": "A",
+        "N": "X",
+        "O": "V",
+        "P": "Q",
+        "Q": "U",
+        "R": "B",
+        "S": "T",
+        "T": "I",
+        "U": "H",
+        "V": "K",
+        "W": "F",
+        "X": "G",
+        "Y": "Z",
+        "Z": "M"
+      },
+      "seed": 202612150054,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "J"
+        },
+        {
+          "plain": "THE",
+          "code": "ISY"
+        },
+        {
+          "plain": "PAINTING",
+          "code": "QDJXIJXL"
+        }
+      ],
+      "printed_lines": [
+        "ISY QDJXIJXL JT TIJOO D",
+        "FVBW JX QBVLBYTT EHI J SDKY",
+        "DOBYDNZ RJXJTSYN D KYBZ",
+        "PVOVHBRHO QDIPS VX AZ",
+        "TOYYKY."
+      ],
+      "puzzle_page": 58,
+      "hints_page": 123,
+      "answer_page": 194,
+      "approved_sample": false
+    },
+    {
+      "id": 55,
+      "title": "The sewing box",
+      "collection": "Creative afternoons",
+      "plaintext": "I OPENED THE SEWING BOX TO MEND A HEM AND SPENT HALF AN HOUR REMEMBERING WHERE ALL THE FABRIC CAME FROM.",
+      "ciphertext": "T NCSBSI LRS JSFTBY ZNM LN ASBI V RSA VBI JCSBL RVHU VB RNED DSASAZSDTBY FRSDS VHH LRS UVZDTO OVAS UDNA.",
+      "plain_to_cipher": {
+        "A": "V",
+        "B": "Z",
+        "C": "O",
+        "D": "I",
+        "E": "S",
+        "F": "U",
+        "G": "Y",
+        "H": "R",
+        "I": "T",
+        "J": "Q",
+        "K": "X",
+        "L": "H",
+        "M": "A",
+        "N": "B",
+        "O": "N",
+        "P": "C",
+        "Q": "W",
+        "R": "D",
+        "S": "J",
+        "T": "L",
+        "U": "E",
+        "V": "G",
+        "W": "F",
+        "X": "M",
+        "Y": "K",
+        "Z": "P"
+      },
+      "seed": 202612150055,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "T"
+        },
+        {
+          "plain": "THE",
+          "code": "LRS"
+        },
+        {
+          "plain": "SEWING",
+          "code": "JSFTBY"
+        }
+      ],
+      "printed_lines": [
+        "T NCSBSI LRS JSFTBY ZNM LN",
+        "ASBI V RSA VBI JCSBL RVHU",
+        "VB RNED DSASAZSDTBY FRSDS",
+        "VHH LRS UVZDTO OVAS UDNA."
+      ],
+      "puzzle_page": 59,
+      "hints_page": 124,
+      "answer_page": 195,
+      "approved_sample": false
+    },
+    {
+      "id": 56,
+      "title": "One more row",
+      "collection": "Creative afternoons",
+      "plaintext": "I SAID I WOULD KNIT JUST ONE MORE ROW AND THE CLOCK KEPT A DIFFERENT RECORD OF WHAT HAPPENED NEXT.",
+      "ciphertext": "S ZESG S NJCPG RFSW HCZW JFY BJDY DJN EFG WQY XPJXR RYMW E GSVVYDYFW DYXJDG JV NQEW QEMMYFYG FYUW.",
+      "plain_to_cipher": {
+        "A": "E",
+        "B": "I",
+        "C": "X",
+        "D": "G",
+        "E": "Y",
+        "F": "V",
+        "G": "O",
+        "H": "Q",
+        "I": "S",
+        "J": "H",
+        "K": "R",
+        "L": "P",
+        "M": "B",
+        "N": "F",
+        "O": "J",
+        "P": "M",
+        "Q": "K",
+        "R": "D",
+        "S": "Z",
+        "T": "W",
+        "U": "C",
+        "V": "T",
+        "W": "N",
+        "X": "U",
+        "Y": "A",
+        "Z": "L"
+      },
+      "seed": 202612150056,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "S"
+        },
+        {
+          "plain": "THE",
+          "code": "WQY"
+        },
+        {
+          "plain": "KNIT",
+          "code": "RFSW"
+        }
+      ],
+      "printed_lines": [
+        "S ZESG S NJCPG RFSW HCZW",
+        "JFY BJDY DJN EFG WQY XPJXR",
+        "RYMW E GSVVYDYFW DYXJDG JV",
+        "NQEW QEMMYFYG FYUW."
+      ],
+      "puzzle_page": 60,
+      "hints_page": 124,
+      "answer_page": 196,
+      "approved_sample": false
+    },
+    {
+      "id": 57,
+      "title": "The paper bird",
+      "collection": "Creative afternoons",
+      "plaintext": "A SQUARE OF PAPER BECAME A BIRD AFTER SEVERAL FOLDS AND A SMALL DISAGREEMENT WITH THE INSTRUCTIONS.",
+      "ciphertext": "T YABTIG CD LTLGI HGNTJG T HFIV TDQGI YGMGITP DCPVY TKV T YJTPP VFYTRIGGJGKQ XFQZ QZG FKYQIBNQFCKY.",
+      "plain_to_cipher": {
+        "A": "T",
+        "B": "H",
+        "C": "N",
+        "D": "V",
+        "E": "G",
+        "F": "D",
+        "G": "R",
+        "H": "Z",
+        "I": "F",
+        "J": "W",
+        "K": "O",
+        "L": "P",
+        "M": "J",
+        "N": "K",
+        "O": "C",
+        "P": "L",
+        "Q": "A",
+        "R": "I",
+        "S": "Y",
+        "T": "Q",
+        "U": "B",
+        "V": "M",
+        "W": "X",
+        "X": "U",
+        "Y": "E",
+        "Z": "S"
+      },
+      "seed": 202612150057,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "T"
+        },
+        {
+          "plain": "THE",
+          "code": "QZG"
+        },
+        {
+          "plain": "BIRD",
+          "code": "HFIV"
+        }
+      ],
+      "printed_lines": [
+        "T YABTIG CD LTLGI HGNTJG T",
+        "HFIV TDQGI YGMGITP DCPVY",
+        "TKV T YJTPP VFYTRIGGJGKQ",
+        "XFQZ QZG FKYQIBNQFCKY."
+      ],
+      "puzzle_page": 61,
+      "hints_page": 124,
+      "answer_page": 197,
+      "approved_sample": false
+    },
+    {
+      "id": 58,
+      "title": "Colour choices",
+      "collection": "Creative afternoons",
+      "plaintext": "I LAID OUT ALL THE COLOURED PENCILS AND ENJOYED THAT PART SO MUCH THAT THE PICTURE HAD TO WAIT.",
+      "ciphertext": "D QBDR YKV BQQ VCX EYQYKAXR ZXMEDQL BMR XMTYNXR VCBV ZBAV LY GKEC VCBV VCX ZDEVKAX CBR VY HBDV.",
+      "plain_to_cipher": {
+        "A": "B",
+        "B": "S",
+        "C": "E",
+        "D": "R",
+        "E": "X",
+        "F": "O",
+        "G": "P",
+        "H": "C",
+        "I": "D",
+        "J": "T",
+        "K": "F",
+        "L": "Q",
+        "M": "G",
+        "N": "M",
+        "O": "Y",
+        "P": "Z",
+        "Q": "I",
+        "R": "A",
+        "S": "L",
+        "T": "V",
+        "U": "K",
+        "V": "J",
+        "W": "H",
+        "X": "U",
+        "Y": "N",
+        "Z": "W"
+      },
+      "seed": 202612150058,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "D"
+        },
+        {
+          "plain": "THE",
+          "code": "VCX"
+        },
+        {
+          "plain": "PENCILS",
+          "code": "ZXMEDQL"
+        }
+      ],
+      "printed_lines": [
+        "D QBDR YKV BQQ VCX EYQYKAXR",
+        "ZXMEDQL BMR XMTYNXR VCBV",
+        "ZBAV LY GKEC VCBV VCX",
+        "ZDEVKAX CBR VY HBDV."
+      ],
+      "puzzle_page": 62,
+      "hints_page": 125,
+      "answer_page": 198,
+      "approved_sample": false
+    },
+    {
+      "id": 59,
+      "title": "A handmade card",
+      "collection": "Creative afternoons",
+      "plaintext": "THE CARD WAS A LITTLE CROOKED BUT I KNEW THE PERSON OPENING IT WOULD NOTICE THE THOUGHT BEFORE THE EDGES.",
+      "ciphertext": "ATN YOGE POJ O BWAABN YGXXDNE VZA W DUNP ATN QNGJXU XQNUWUM WA PXZBE UXAWYN ATN ATXZMTA VNHXGN ATN NEMNJ.",
+      "plain_to_cipher": {
+        "A": "O",
+        "B": "V",
+        "C": "Y",
+        "D": "E",
+        "E": "N",
+        "F": "H",
+        "G": "M",
+        "H": "T",
+        "I": "W",
+        "J": "F",
+        "K": "D",
+        "L": "B",
+        "M": "K",
+        "N": "U",
+        "O": "X",
+        "P": "Q",
+        "Q": "R",
+        "R": "G",
+        "S": "J",
+        "T": "A",
+        "U": "Z",
+        "V": "S",
+        "W": "P",
+        "X": "C",
+        "Y": "I",
+        "Z": "L"
+      },
+      "seed": 202612150059,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "W"
+        },
+        {
+          "plain": "THE",
+          "code": "ATN"
+        },
+        {
+          "plain": "CARD",
+          "code": "YOGE"
+        }
+      ],
+      "printed_lines": [
+        "ATN YOGE POJ O BWAABN",
+        "YGXXDNE VZA W DUNP ATN",
+        "QNGJXU XQNUWUM WA PXZBE",
+        "UXAWYN ATN ATXZMTA VNHXGN",
+        "ATN NEMNJ."
+      ],
+      "puzzle_page": 63,
+      "hints_page": 125,
+      "answer_page": 199,
+      "approved_sample": false
+    },
+    {
+      "id": 60,
+      "title": "The unfinished shelf",
+      "collection": "Creative afternoons",
+      "plaintext": "I PUT MY UNFINISHED PROJECT ON A SHELF WHERE IT CAN REST WHILE I CALL THE NEXT ONE A FRESH START.",
+      "ciphertext": "N HMX YK MCINCNTDLS HVFRLQX FC J TDLGI ADLVL NX QJC VLTX ADNGL N QJGG XDL CLPX FCL J IVLTD TXJVX.",
+      "plain_to_cipher": {
+        "A": "J",
+        "B": "W",
+        "C": "Q",
+        "D": "S",
+        "E": "L",
+        "F": "I",
+        "G": "Z",
+        "H": "D",
+        "I": "N",
+        "J": "R",
+        "K": "B",
+        "L": "G",
+        "M": "Y",
+        "N": "C",
+        "O": "F",
+        "P": "H",
+        "Q": "O",
+        "R": "V",
+        "S": "T",
+        "T": "X",
+        "U": "M",
+        "V": "E",
+        "W": "A",
+        "X": "P",
+        "Y": "K",
+        "Z": "U"
+      },
+      "seed": 202612150060,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "N"
+        },
+        {
+          "plain": "THE",
+          "code": "XDL"
+        },
+        {
+          "plain": "PROJECT",
+          "code": "HVFRLQX"
+        }
+      ],
+      "printed_lines": [
+        "N HMX YK MCINCNTDLS HVFRLQX",
+        "FC J TDLGI ADLVL NX QJC",
+        "VLTX ADNGL N QJGG XDL CLPX",
+        "FCL J IVLTD TXJVX."
+      ],
+      "puzzle_page": 64,
+      "hints_page": 125,
+      "answer_page": 200,
+      "approved_sample": false
+    },
+    {
+      "id": 61,
+      "title": "The library bag",
+      "collection": "Books and quiet company",
+      "plaintext": "I TOOK A SMALL BAG TO THE LIBRARY AND CAME HOME WISHING I HAD BROUGHT A MUCH LARGER ONE.",
+      "ciphertext": "N UEEQ G CLGYY VGP UE UXS YNVFGFB GTM ZGLS XELS ANCXNTP N XGM VFEJPXU G LJZX YGFPSF ETS.",
+      "plain_to_cipher": {
+        "A": "G",
+        "B": "V",
+        "C": "Z",
+        "D": "M",
+        "E": "S",
+        "F": "K",
+        "G": "P",
+        "H": "X",
+        "I": "N",
+        "J": "W",
+        "K": "Q",
+        "L": "Y",
+        "M": "L",
+        "N": "T",
+        "O": "E",
+        "P": "O",
+        "Q": "I",
+        "R": "F",
+        "S": "C",
+        "T": "U",
+        "U": "J",
+        "V": "H",
+        "W": "A",
+        "X": "R",
+        "Y": "B",
+        "Z": "D"
+      },
+      "seed": 202612150061,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "N"
+        },
+        {
+          "plain": "THE",
+          "code": "UXS"
+        },
+        {
+          "plain": "LIBRARY",
+          "code": "YNVFGFB"
+        }
+      ],
+      "printed_lines": [
+        "N UEEQ G CLGYY VGP UE UXS",
+        "YNVFGFB GTM ZGLS XELS",
+        "ANCXNTP N XGM VFEJPXU G",
+        "LJZX YGFPSF ETS."
+      ],
+      "puzzle_page": 65,
+      "hints_page": 126,
+      "answer_page": 201,
+      "approved_sample": false
+    },
+    {
+      "id": 62,
+      "title": "Chapter bargaining",
+      "collection": "Books and quiet company",
+      "plaintext": "THE CHAPTER ENDED JUST AS I WAS READY TO PUT THE BOOK DOWN WHICH SEEMED A VERY UNFAIR TIME TO REVEAL A SECRET.",
+      "ciphertext": "BVJ MVUYBJS JKPJP OHNB UN Z DUN SJUPR BC YHB BVJ LCCE PCDK DVZMV NJJXJP U AJSR HKGUZS BZXJ BC SJAJUW U NJMSJB.",
+      "plain_to_cipher": {
+        "A": "U",
+        "B": "L",
+        "C": "M",
+        "D": "P",
+        "E": "J",
+        "F": "G",
+        "G": "Q",
+        "H": "V",
+        "I": "Z",
+        "J": "O",
+        "K": "E",
+        "L": "W",
+        "M": "X",
+        "N": "K",
+        "O": "C",
+        "P": "Y",
+        "Q": "I",
+        "R": "S",
+        "S": "N",
+        "T": "B",
+        "U": "H",
+        "V": "A",
+        "W": "D",
+        "X": "T",
+        "Y": "R",
+        "Z": "F"
+      },
+      "seed": 202612150062,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "Z"
+        },
+        {
+          "plain": "THE",
+          "code": "BVJ"
+        },
+        {
+          "plain": "CHAPTER",
+          "code": "MVUYBJS"
+        }
+      ],
+      "printed_lines": [
+        "BVJ MVUYBJS JKPJP OHNB UN Z",
+        "DUN SJUPR BC YHB BVJ LCCE",
+        "PCDK DVZMV NJJXJP U AJSR",
+        "HKGUZS BZXJ BC SJAJUW U",
+        "NJMSJB."
+      ],
+      "puzzle_page": 66,
+      "hints_page": 126,
+      "answer_page": 202,
+      "approved_sample": false
+    },
+    {
+      "id": 63,
+      "title": "The missing bookmark",
+      "collection": "Books and quiet company",
+      "plaintext": "I FOUND MY BOOKMARK IN A BOOK I FINISHED MONTHS AGO AND DECIDED IT HAD BEEN ENJOYING A LONG HOLIDAY.",
+      "ciphertext": "F XVHLJ GN OVVZGCUZ FL C OVVZ F XFLFKTIJ GVLQTK CEV CLJ JIWFJIJ FQ TCJ OIIL ILMVNFLE C BVLE TVBFJCN.",
+      "plain_to_cipher": {
+        "A": "C",
+        "B": "O",
+        "C": "W",
+        "D": "J",
+        "E": "I",
+        "F": "X",
+        "G": "E",
+        "H": "T",
+        "I": "F",
+        "J": "M",
+        "K": "Z",
+        "L": "B",
+        "M": "G",
+        "N": "L",
+        "O": "V",
+        "P": "D",
+        "Q": "Y",
+        "R": "U",
+        "S": "K",
+        "T": "Q",
+        "U": "H",
+        "V": "A",
+        "W": "R",
+        "X": "S",
+        "Y": "N",
+        "Z": "P"
+      },
+      "seed": 202612150063,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "F"
+        },
+        {
+          "plain": "AND",
+          "code": "CLJ"
+        },
+        {
+          "plain": "BOOKMARK",
+          "code": "OVVZGCUZ"
+        }
+      ],
+      "printed_lines": [
+        "F XVHLJ GN OVVZGCUZ FL C",
+        "OVVZ F XFLFKTIJ GVLQTK CEV",
+        "CLJ JIWFJIJ FQ TCJ OIIL",
+        "ILMVNFLE C BVLE TVBFJCN."
+      ],
+      "puzzle_page": 67,
+      "hints_page": 126,
+      "answer_page": 203,
+      "approved_sample": false
+    },
+    {
+      "id": 64,
+      "title": "Rain on the roof",
+      "collection": "Books and quiet company",
+      "plaintext": "A LITTLE RAIN ON THE ROOF AND A GOOD STORY IN MY LAP MADE THE AFTERNOON SOUND EXACTLY RIGHT.",
+      "ciphertext": "F NUOONM LFUP KP OSM LKKQ FPH F DKKH COKLT UP WT NFR WFHM OSM FQOMLPKKP CKVPH MZFIONT LUDSO.",
+      "plain_to_cipher": {
+        "A": "F",
+        "B": "Y",
+        "C": "I",
+        "D": "H",
+        "E": "M",
+        "F": "Q",
+        "G": "D",
+        "H": "S",
+        "I": "U",
+        "J": "X",
+        "K": "B",
+        "L": "N",
+        "M": "W",
+        "N": "P",
+        "O": "K",
+        "P": "R",
+        "Q": "G",
+        "R": "L",
+        "S": "C",
+        "T": "O",
+        "U": "V",
+        "V": "E",
+        "W": "J",
+        "X": "Z",
+        "Y": "T",
+        "Z": "A"
+      },
+      "seed": 202612150064,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "F"
+        },
+        {
+          "plain": "THE",
+          "code": "OSM"
+        },
+        {
+          "plain": "STORY",
+          "code": "COKLT"
+        }
+      ],
+      "printed_lines": [
+        "F NUOONM LFUP KP OSM LKKQ",
+        "FPH F DKKH COKLT UP WT NFR",
+        "WFHM OSM FQOMLPKKP CKVPH",
+        "MZFIONT LUDSO."
+      ],
+      "puzzle_page": 68,
+      "hints_page": 127,
+      "answer_page": 204,
+      "approved_sample": false
+    },
+    {
+      "id": 65,
+      "title": "The bookshop cat",
+      "collection": "Books and quiet company",
+      "plaintext": "I ASKED THE BOOKSHOP CAT FOR A RECOMMENDATION AND RECEIVED A SLOW BLINK FROM THE CRIME SECTION.",
+      "ciphertext": "W EKYLU GAL DFFYKAFJ SEG OFM E MLSFRRLPUEGWFP EPU MLSLWZLU E KXFV DXWPY OMFR GAL SMWRL KLSGWFP.",
+      "plain_to_cipher": {
+        "A": "E",
+        "B": "D",
+        "C": "S",
+        "D": "U",
+        "E": "L",
+        "F": "O",
+        "G": "H",
+        "H": "A",
+        "I": "W",
+        "J": "C",
+        "K": "Y",
+        "L": "X",
+        "M": "R",
+        "N": "P",
+        "O": "F",
+        "P": "J",
+        "Q": "T",
+        "R": "M",
+        "S": "K",
+        "T": "G",
+        "U": "N",
+        "V": "Z",
+        "W": "V",
+        "X": "I",
+        "Y": "Q",
+        "Z": "B"
+      },
+      "seed": 202612150065,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "W"
+        },
+        {
+          "plain": "THE",
+          "code": "GAL"
+        },
+        {
+          "plain": "CAT",
+          "code": "SEG"
+        }
+      ],
+      "printed_lines": [
+        "W EKYLU GAL DFFYKAFJ SEG",
+        "OFM E MLSFRRLPUEGWFP EPU",
+        "MLSLWZLU E KXFV DXWPY OMFR",
+        "GAL SMWRL KLSGWFP."
+      ],
+      "puzzle_page": 69,
+      "hints_page": 127,
+      "answer_page": 205,
+      "approved_sample": false
+    },
+    {
+      "id": 66,
+      "title": "A familiar voice",
+      "collection": "Books and quiet company",
+      "plaintext": "THE RADIO PLAYED A SONG I HAD NOT HEARD IN YEARS AND SUDDENLY THE KITCHEN HAD A MUCH YOUNGER VERSION OF ME IN IT.",
+      "ciphertext": "MAU HJIXZ QEJOUI J TZFL X AJI FZM AUJHI XF OUJHT JFI TCIIUFEO MAU YXMWAUF AJI J SCWA OZCFLUH GUHTXZF ZR SU XF XM.",
+      "plain_to_cipher": {
+        "A": "J",
+        "B": "D",
+        "C": "W",
+        "D": "I",
+        "E": "U",
+        "F": "R",
+        "G": "L",
+        "H": "A",
+        "I": "X",
+        "J": "N",
+        "K": "Y",
+        "L": "E",
+        "M": "S",
+        "N": "F",
+        "O": "Z",
+        "P": "Q",
+        "Q": "V",
+        "R": "H",
+        "S": "T",
+        "T": "M",
+        "U": "C",
+        "V": "G",
+        "W": "B",
+        "X": "P",
+        "Y": "O",
+        "Z": "K"
+      },
+      "seed": 202612150066,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "X"
+        },
+        {
+          "plain": "THE",
+          "code": "MAU"
+        },
+        {
+          "plain": "RADIO",
+          "code": "HJIXZ"
+        }
+      ],
+      "printed_lines": [
+        "MAU HJIXZ QEJOUI J TZFL X",
+        "AJI FZM AUJHI XF OUJHT JFI",
+        "TCIIUFEO MAU YXMWAUF AJI J",
+        "SCWA OZCFLUH GUHTXZF ZR SU",
+        "XF XM."
+      ],
+      "puzzle_page": 70,
+      "hints_page": 127,
+      "answer_page": 206,
+      "approved_sample": false
+    },
+    {
+      "id": 67,
+      "title": "The borrowed book",
+      "collection": "Books and quiet company",
+      "plaintext": "I OPENED A BORROWED BOOK AND FOUND A TRAIN TICKET THAT HAD BEEN KEEPING A PLACE IN SOMEBODY ELSE'S JOURNEY.",
+      "ciphertext": "X SRKAKP I ESTTSBKP ESSU IAP OSCAP I FTIXA FXZUKF FQIF QIP EKKA UKKRXAN I RVIZK XA WSGKESPD KVWK'W LSCTAKD.",
+      "plain_to_cipher": {
+        "A": "I",
+        "B": "E",
+        "C": "Z",
+        "D": "P",
+        "E": "K",
+        "F": "O",
+        "G": "N",
+        "H": "Q",
+        "I": "X",
+        "J": "L",
+        "K": "U",
+        "L": "V",
+        "M": "G",
+        "N": "A",
+        "O": "S",
+        "P": "R",
+        "Q": "H",
+        "R": "T",
+        "S": "W",
+        "T": "F",
+        "U": "C",
+        "V": "M",
+        "W": "B",
+        "X": "J",
+        "Y": "D",
+        "Z": "Y"
+      },
+      "seed": 202612150067,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "X"
+        },
+        {
+          "plain": "A",
+          "code": "I"
+        },
+        {
+          "plain": "TICKET",
+          "code": "FXZUKF"
+        }
+      ],
+      "printed_lines": [
+        "X SRKAKP I ESTTSBKP ESSU",
+        "IAP OSCAP I FTIXA FXZUKF",
+        "FQIF QIP EKKA UKKRXAN I",
+        "RVIZK XA WSGKESPD KVWK'W",
+        "LSCTAKD."
+      ],
+      "puzzle_page": 71,
+      "hints_page": 128,
+      "answer_page": 207,
+      "approved_sample": false
+    },
+    {
+      "id": 68,
+      "title": "Reading glasses",
+      "collection": "Books and quiet company",
+      "plaintext": "I LOOKED FOR MY READING GLASSES IN THREE ROOMS BEFORE THE MIRROR QUIETLY SOLVED THE MYSTERY.",
+      "ciphertext": "E SJJTWA HJY FI YWNAERP PSNXXWX ER CQYWW YJJFX ZWHJYW CQW FEYYJY OVEWCSI XJSLWA CQW FIXCWYI.",
+      "plain_to_cipher": {
+        "A": "N",
+        "B": "Z",
+        "C": "M",
+        "D": "A",
+        "E": "W",
+        "F": "H",
+        "G": "P",
+        "H": "Q",
+        "I": "E",
+        "J": "G",
+        "K": "T",
+        "L": "S",
+        "M": "F",
+        "N": "R",
+        "O": "J",
+        "P": "D",
+        "Q": "O",
+        "R": "Y",
+        "S": "X",
+        "T": "C",
+        "U": "V",
+        "V": "L",
+        "W": "B",
+        "X": "U",
+        "Y": "I",
+        "Z": "K"
+      },
+      "seed": 202612150068,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "E"
+        },
+        {
+          "plain": "THE",
+          "code": "CQW"
+        },
+        {
+          "plain": "GLASSES",
+          "code": "PSNXXWX"
+        }
+      ],
+      "printed_lines": [
+        "E SJJTWA HJY FI YWNAERP",
+        "PSNXXWX ER CQYWW YJJFX",
+        "ZWHJYW CQW FEYYJY OVEWCSI",
+        "XJSLWA CQW FIXCWYI."
+      ],
+      "puzzle_page": 72,
+      "hints_page": 128,
+      "answer_page": 208,
+      "approved_sample": false
+    },
+    {
+      "id": 69,
+      "title": "A well worn cover",
+      "collection": "Books and quiet company",
+      "plaintext": "THE COVER OF MY FAVOURITE BOOK IS A LITTLE WORN BUT I LIKE TO THINK THAT MEANS IT HAS BEEN DOING ITS JOB.",
+      "ciphertext": "AYI WQGIX QN DT NJGQMXBAI FQQV BE J OBAAOI HQXS FMA B OBVI AQ AYBSV AYJA DIJSE BA YJE FIIS RQBSK BAE CQF.",
+      "plain_to_cipher": {
+        "A": "J",
+        "B": "F",
+        "C": "W",
+        "D": "R",
+        "E": "I",
+        "F": "N",
+        "G": "K",
+        "H": "Y",
+        "I": "B",
+        "J": "C",
+        "K": "V",
+        "L": "O",
+        "M": "D",
+        "N": "S",
+        "O": "Q",
+        "P": "U",
+        "Q": "P",
+        "R": "X",
+        "S": "E",
+        "T": "A",
+        "U": "M",
+        "V": "G",
+        "W": "H",
+        "X": "Z",
+        "Y": "T",
+        "Z": "L"
+      },
+      "seed": 202612150069,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "B"
+        },
+        {
+          "plain": "THE",
+          "code": "AYI"
+        },
+        {
+          "plain": "COVER",
+          "code": "WQGIX"
+        }
+      ],
+      "printed_lines": [
+        "AYI WQGIX QN DT NJGQMXBAI",
+        "FQQV BE J OBAAOI HQXS FMA B",
+        "OBVI AQ AYBSV AYJA DIJSE BA",
+        "YJE FIIS RQBSK BAE CQF."
+      ],
+      "puzzle_page": 73,
+      "hints_page": 128,
+      "answer_page": 209,
+      "approved_sample": false
+    },
+    {
+      "id": 70,
+      "title": "The final page",
+      "collection": "Books and quiet company",
+      "plaintext": "I FINISHED THE BOOK AND SAT FOR A MOMENT BEFORE LETTING THE ORDINARY ROOM BECOME THE WHOLE WORLD AGAIN.",
+      "ciphertext": "O DOKOQBFC HBF GRRE IKC QIH DRN I WRWFKH GFDRNF SFHHOKP HBF RNCOKINJ NRRW GFZRWF HBF XBRSF XRNSC IPIOK.",
+      "plain_to_cipher": {
+        "A": "I",
+        "B": "G",
+        "C": "Z",
+        "D": "C",
+        "E": "F",
+        "F": "D",
+        "G": "P",
+        "H": "B",
+        "I": "O",
+        "J": "U",
+        "K": "E",
+        "L": "S",
+        "M": "W",
+        "N": "K",
+        "O": "R",
+        "P": "V",
+        "Q": "L",
+        "R": "N",
+        "S": "Q",
+        "T": "H",
+        "U": "A",
+        "V": "M",
+        "W": "X",
+        "X": "T",
+        "Y": "J",
+        "Z": "Y"
+      },
+      "seed": 202612150070,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "O"
+        },
+        {
+          "plain": "THE",
+          "code": "HBF"
+        },
+        {
+          "plain": "BOOK",
+          "code": "GRRE"
+        }
+      ],
+      "printed_lines": [
+        "O DOKOQBFC HBF GRRE IKC QIH",
+        "DRN I WRWFKH GFDRNF SFHHOKP",
+        "HBF RNCOKINJ NRRW GFZRWF",
+        "HBF XBRSF XRNSC IPIOK."
+      ],
+      "puzzle_page": 74,
+      "hints_page": 129,
+      "answer_page": 210,
+      "approved_sample": false
+    },
+    {
+      "id": 71,
+      "title": "First frost",
+      "collection": "Through the seasons",
+      "plaintext": "A THIN FROST ON THE LAWN MADE EVERY BLADE OF GRASS LOOK AS IF IT HAD DRESSED UP FOR THE MORNING.",
+      "ciphertext": "C GBDJ VYTUG TJ GBI XCQJ OCMI IZIYK RXCMI TV AYCUU XTTL CU DV DG BCM MYIUUIM FS VTY GBI OTYJDJA.",
+      "plain_to_cipher": {
+        "A": "C",
+        "B": "R",
+        "C": "N",
+        "D": "M",
+        "E": "I",
+        "F": "V",
+        "G": "A",
+        "H": "B",
+        "I": "D",
+        "J": "E",
+        "K": "L",
+        "L": "X",
+        "M": "O",
+        "N": "J",
+        "O": "T",
+        "P": "S",
+        "Q": "P",
+        "R": "Y",
+        "S": "U",
+        "T": "G",
+        "U": "F",
+        "V": "Z",
+        "W": "Q",
+        "X": "W",
+        "Y": "K",
+        "Z": "H"
+      },
+      "seed": 202612150071,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "C"
+        },
+        {
+          "plain": "THE",
+          "code": "GBI"
+        },
+        {
+          "plain": "FROST",
+          "code": "VYTUG"
+        }
+      ],
+      "printed_lines": [
+        "C GBDJ VYTUG TJ GBI XCQJ",
+        "OCMI IZIYK RXCMI TV AYCUU",
+        "XTTL CU DV DG BCM MYIUUIM",
+        "FS VTY GBI OTYJDJA."
+      ],
+      "puzzle_page": 75,
+      "hints_page": 129,
+      "answer_page": 211,
+      "approved_sample": false
+    },
+    {
+      "id": 72,
+      "title": "Spring coat",
+      "collection": "Through the seasons",
+      "plaintext": "I PUT AWAY MY WINTER COAT TO WELCOME THE SPRING AND THE WEATHER PROMPTLY ASKED FOR A SECOND OPINION.",
+      "ciphertext": "X HAQ JGJF YF GXZQWD KLJQ QL GWMKLYW QVW BHDXZS JZU QVW GWJQVWD HDLYHQMF JBEWU NLD J BWKLZU LHXZXLZ.",
+      "plain_to_cipher": {
+        "A": "J",
+        "B": "P",
+        "C": "K",
+        "D": "U",
+        "E": "W",
+        "F": "N",
+        "G": "S",
+        "H": "V",
+        "I": "X",
+        "J": "C",
+        "K": "E",
+        "L": "M",
+        "M": "Y",
+        "N": "Z",
+        "O": "L",
+        "P": "H",
+        "Q": "R",
+        "R": "D",
+        "S": "B",
+        "T": "Q",
+        "U": "A",
+        "V": "I",
+        "W": "G",
+        "X": "T",
+        "Y": "F",
+        "Z": "O"
+      },
+      "seed": 202612150072,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "X"
+        },
+        {
+          "plain": "THE",
+          "code": "QVW"
+        },
+        {
+          "plain": "COAT",
+          "code": "KLJQ"
+        }
+      ],
+      "printed_lines": [
+        "X HAQ JGJF YF GXZQWD KLJQ",
+        "QL GWMKLYW QVW BHDXZS JZU",
+        "QVW GWJQVWD HDLYHQMF JBEWU",
+        "NLD J BWKLZU LHXZXLZ."
+      ],
+      "puzzle_page": 76,
+      "hints_page": 129,
+      "answer_page": 212,
+      "approved_sample": false
+    },
+    {
+      "id": 73,
+      "title": "Blossom on the path",
+      "collection": "Through the seasons",
+      "plaintext": "THE BLOSSOM FELL ACROSS THE PATH AND I TOOK THE LONG WAY ROUND RATHER THAN DISTURB THE DISPLAY.",
+      "ciphertext": "DSP UXKOOKV GPXX MTNKOO DSP AMDS MJH Z DKKB DSP XKJC RMI NKWJH NMDSPN DSMJ HZODWNU DSP HZOAXMI.",
+      "plain_to_cipher": {
+        "A": "M",
+        "B": "U",
+        "C": "T",
+        "D": "H",
+        "E": "P",
+        "F": "G",
+        "G": "C",
+        "H": "S",
+        "I": "Z",
+        "J": "F",
+        "K": "B",
+        "L": "X",
+        "M": "V",
+        "N": "J",
+        "O": "K",
+        "P": "A",
+        "Q": "Y",
+        "R": "N",
+        "S": "O",
+        "T": "D",
+        "U": "W",
+        "V": "L",
+        "W": "R",
+        "X": "E",
+        "Y": "I",
+        "Z": "Q"
+      },
+      "seed": 202612150073,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "Z"
+        },
+        {
+          "plain": "THE",
+          "code": "DSP"
+        },
+        {
+          "plain": "BLOSSOM",
+          "code": "UXKOOKV"
+        }
+      ],
+      "printed_lines": [
+        "DSP UXKOOKV GPXX MTNKOO DSP",
+        "AMDS MJH Z DKKB DSP XKJC",
+        "RMI NKWJH NMDSPN DSMJ",
+        "HZODWNU DSP HZOAXMI."
+      ],
+      "puzzle_page": 77,
+      "hints_page": 130,
+      "answer_page": 213,
+      "approved_sample": false
+    },
+    {
+      "id": 74,
+      "title": "The picnic plan",
+      "collection": "Through the seasons",
+      "plaintext": "I PACKED A PICNIC WITH GREAT CARE AND THE CLOUDS STARTED A SEPARATE DISCUSSION ABOUT THE AFTERNOON.",
+      "ciphertext": "T HOALVC O HTAUTA KTYF IXVOY AOXV OUC YFV AZMJCN NYOXYVC O NVHOXOYV CTNAJNNTMU OEMJY YFV OWYVXUMMU.",
+      "plain_to_cipher": {
+        "A": "O",
+        "B": "E",
+        "C": "A",
+        "D": "C",
+        "E": "V",
+        "F": "W",
+        "G": "I",
+        "H": "F",
+        "I": "T",
+        "J": "B",
+        "K": "L",
+        "L": "Z",
+        "M": "R",
+        "N": "U",
+        "O": "M",
+        "P": "H",
+        "Q": "S",
+        "R": "X",
+        "S": "N",
+        "T": "Y",
+        "U": "J",
+        "V": "P",
+        "W": "K",
+        "X": "D",
+        "Y": "Q",
+        "Z": "G"
+      },
+      "seed": 202612150074,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "T"
+        },
+        {
+          "plain": "THE",
+          "code": "YFV"
+        },
+        {
+          "plain": "PICNIC",
+          "code": "HTAUTA"
+        }
+      ],
+      "printed_lines": [
+        "T HOALVC O HTAUTA KTYF",
+        "IXVOY AOXV OUC YFV AZMJCN",
+        "NYOXYVC O NVHOXOYV",
+        "CTNAJNNTMU OEMJY YFV",
+        "OWYVXUMMU."
+      ],
+      "puzzle_page": 78,
+      "hints_page": 130,
+      "answer_page": 214,
+      "approved_sample": false
+    },
+    {
+      "id": 75,
+      "title": "A summer evening",
+      "collection": "Through the seasons",
+      "plaintext": "THE EVENING STAYED LIGHT SO LONG THAT I FORGOT TO LOOK AT THE CLOCK AND THE CLOCK DID NOT SEEM TO MIND.",
+      "ciphertext": "ULO OKOMNMD WUJTOV INDLU WE IEMD ULJU N CEZDEU UE IEEB JU ULO HIEHB JMV ULO HIEHB VNV MEU WOOP UE PNMV.",
+      "plain_to_cipher": {
+        "A": "J",
+        "B": "X",
+        "C": "H",
+        "D": "V",
+        "E": "O",
+        "F": "C",
+        "G": "D",
+        "H": "L",
+        "I": "N",
+        "J": "Q",
+        "K": "B",
+        "L": "I",
+        "M": "P",
+        "N": "M",
+        "O": "E",
+        "P": "F",
+        "Q": "Y",
+        "R": "Z",
+        "S": "W",
+        "T": "U",
+        "U": "A",
+        "V": "K",
+        "W": "S",
+        "X": "R",
+        "Y": "T",
+        "Z": "G"
+      },
+      "seed": 202612150075,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "N"
+        },
+        {
+          "plain": "THE",
+          "code": "ULO"
+        },
+        {
+          "plain": "EVENING",
+          "code": "OKOMNMD"
+        }
+      ],
+      "printed_lines": [
+        "ULO OKOMNMD WUJTOV INDLU WE",
+        "IEMD ULJU N CEZDEU UE IEEB",
+        "JU ULO HIEHB JMV ULO HIEHB",
+        "VNV MEU WOOP UE PNMV."
+      ],
+      "puzzle_page": 79,
+      "hints_page": 130,
+      "answer_page": 215,
+      "approved_sample": false
+    },
+    {
+      "id": 76,
+      "title": "Blackberry fingers",
+      "collection": "Through the seasons",
+      "plaintext": "I CAME HOME WITH A SMALL TUB OF BLACKBERRIES AND ENOUGH PURPLE ON MY FINGERS TO EXPLAIN WHERE THE REST HAD GONE.",
+      "ciphertext": "E UHVA OPVA DEQO H GVHCC QTW PY WCHUMWAIIEAG HFN AFPTLO BTIBCA PF VK YEFLAIG QP AZBCHEF DOAIA QOA IAGQ OHN LPFA.",
+      "plain_to_cipher": {
+        "A": "H",
+        "B": "W",
+        "C": "U",
+        "D": "N",
+        "E": "A",
+        "F": "Y",
+        "G": "L",
+        "H": "O",
+        "I": "E",
+        "J": "S",
+        "K": "M",
+        "L": "C",
+        "M": "V",
+        "N": "F",
+        "O": "P",
+        "P": "B",
+        "Q": "X",
+        "R": "I",
+        "S": "G",
+        "T": "Q",
+        "U": "T",
+        "V": "R",
+        "W": "D",
+        "X": "Z",
+        "Y": "K",
+        "Z": "J"
+      },
+      "seed": 202612150076,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "E"
+        },
+        {
+          "plain": "THE",
+          "code": "QOA"
+        },
+        {
+          "plain": "BLACKBERRIES",
+          "code": "WCHUMWAIIEAG"
+        }
+      ],
+      "printed_lines": [
+        "E UHVA OPVA DEQO H GVHCC",
+        "QTW PY WCHUMWAIIEAG HFN",
+        "AFPTLO BTIBCA PF VK YEFLAIG",
+        "QP AZBCHEF DOAIA QOA IAGQ",
+        "OHN LPFA."
+      ],
+      "puzzle_page": 80,
+      "hints_page": 131,
+      "answer_page": 216,
+      "approved_sample": false
+    },
+    {
+      "id": 77,
+      "title": "Leaf collecting",
+      "collection": "Through the seasons",
+      "plaintext": "A LEAF BLEW INTO THE HALL WITH ME AND I LEFT IT ON THE TABLE BECAUSE THE COLOUR DESERVED A SECOND LOOK.",
+      "ciphertext": "Q DUQZ MDUP BXLN LEU EQDD PBLE SU QXC B DUZL BL NX LEU LQMDU MUOQGRU LEU ONDNGT CURUTJUC Q RUONXC DNNW.",
+      "plain_to_cipher": {
+        "A": "Q",
+        "B": "M",
+        "C": "O",
+        "D": "C",
+        "E": "U",
+        "F": "Z",
+        "G": "K",
+        "H": "E",
+        "I": "B",
+        "J": "A",
+        "K": "W",
+        "L": "D",
+        "M": "S",
+        "N": "X",
+        "O": "N",
+        "P": "V",
+        "Q": "Y",
+        "R": "T",
+        "S": "R",
+        "T": "L",
+        "U": "G",
+        "V": "J",
+        "W": "P",
+        "X": "F",
+        "Y": "H",
+        "Z": "I"
+      },
+      "seed": 202612150077,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "B"
+        },
+        {
+          "plain": "THE",
+          "code": "LEU"
+        },
+        {
+          "plain": "LEAF",
+          "code": "DUQZ"
+        }
+      ],
+      "printed_lines": [
+        "Q DUQZ MDUP BXLN LEU EQDD",
+        "PBLE SU QXC B DUZL BL NX",
+        "LEU LQMDU MUOQGRU LEU",
+        "ONDNGT CURUTJUC Q RUONXC",
+        "DNNW."
+      ],
+      "puzzle_page": 81,
+      "hints_page": 131,
+      "answer_page": 217,
+      "approved_sample": false
+    },
+    {
+      "id": 78,
+      "title": "The scarf drawer",
+      "collection": "Through the seasons",
+      "plaintext": "I OPENED THE SCARF DRAWER ON THE FIRST COLD MORNING AND FOUND A WHOLE WINTER OF OLD FAVOURITES WAITING.",
+      "ciphertext": "V NHOYOU ERO IZFXK UXFJOX NY ERO KVXIE ZNGU CNXYVYQ FYU KNBYU F JRNGO JVYEOX NK NGU KFWNBXVEOI JFVEVYQ.",
+      "plain_to_cipher": {
+        "A": "F",
+        "B": "A",
+        "C": "Z",
+        "D": "U",
+        "E": "O",
+        "F": "K",
+        "G": "Q",
+        "H": "R",
+        "I": "V",
+        "J": "T",
+        "K": "D",
+        "L": "G",
+        "M": "C",
+        "N": "Y",
+        "O": "N",
+        "P": "H",
+        "Q": "S",
+        "R": "X",
+        "S": "I",
+        "T": "E",
+        "U": "B",
+        "V": "W",
+        "W": "J",
+        "X": "M",
+        "Y": "P",
+        "Z": "L"
+      },
+      "seed": 202612150078,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "V"
+        },
+        {
+          "plain": "THE",
+          "code": "ERO"
+        },
+        {
+          "plain": "SCARF",
+          "code": "IZFXK"
+        }
+      ],
+      "printed_lines": [
+        "V NHOYOU ERO IZFXK UXFJOX",
+        "NY ERO KVXIE ZNGU CNXYVYQ",
+        "FYU KNBYU F JRNGO JVYEOX NK",
+        "NGU KFWNBXVEOI JFVEVYQ."
+      ],
+      "puzzle_page": 82,
+      "hints_page": 131,
+      "answer_page": 218,
+      "approved_sample": false
+    },
+    {
+      "id": 79,
+      "title": "Early dusk",
+      "collection": "Through the seasons",
+      "plaintext": "THE LIGHT FADED EARLY SO I DREW THE CURTAINS AND LET A SMALL LAMP TAKE CHARGE OF THE EVENING.",
+      "ciphertext": "NMO VLCMN SQFOF OQXVZ IU L FXOH NMO PGXNQLKI QKF VON Q ITQVV VQTB NQAO PMQXCO US NMO OYOKLKC.",
+      "plain_to_cipher": {
+        "A": "Q",
+        "B": "W",
+        "C": "P",
+        "D": "F",
+        "E": "O",
+        "F": "S",
+        "G": "C",
+        "H": "M",
+        "I": "L",
+        "J": "E",
+        "K": "A",
+        "L": "V",
+        "M": "T",
+        "N": "K",
+        "O": "U",
+        "P": "B",
+        "Q": "J",
+        "R": "X",
+        "S": "I",
+        "T": "N",
+        "U": "G",
+        "V": "Y",
+        "W": "H",
+        "X": "D",
+        "Y": "Z",
+        "Z": "R"
+      },
+      "seed": 202612150079,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "L"
+        },
+        {
+          "plain": "THE",
+          "code": "NMO"
+        },
+        {
+          "plain": "LAMP",
+          "code": "VQTB"
+        }
+      ],
+      "printed_lines": [
+        "NMO VLCMN SQFOF OQXVZ IU L",
+        "FXOH NMO PGXNQLKI QKF VON Q",
+        "ITQVV VQTB NQAO PMQXCO US",
+        "NMO OYOKLKC."
+      ],
+      "puzzle_page": 83,
+      "hints_page": 132,
+      "answer_page": 219,
+      "approved_sample": false
+    },
+    {
+      "id": 80,
+      "title": "The year turns",
+      "collection": "Through the seasons",
+      "plaintext": "I HUNG A NEW CALENDAR IN THE KITCHEN AND ENJOYED THE QUIET POSSIBILITY OF ALL THOSE EMPTY SQUARES.",
+      "ciphertext": "M EDTO G TQC UGFQTIGB MT VEQ RMVUEQT GTI QTSZJQI VEQ LDMQV WZAAMPMFMVJ ZN GFF VEZAQ QXWVJ ALDGBQA.",
+      "plain_to_cipher": {
+        "A": "G",
+        "B": "P",
+        "C": "U",
+        "D": "I",
+        "E": "Q",
+        "F": "N",
+        "G": "O",
+        "H": "E",
+        "I": "M",
+        "J": "S",
+        "K": "R",
+        "L": "F",
+        "M": "X",
+        "N": "T",
+        "O": "Z",
+        "P": "W",
+        "Q": "L",
+        "R": "B",
+        "S": "A",
+        "T": "V",
+        "U": "D",
+        "V": "Y",
+        "W": "C",
+        "X": "H",
+        "Y": "J",
+        "Z": "K"
+      },
+      "seed": 202612150080,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "M"
+        },
+        {
+          "plain": "THE",
+          "code": "VEQ"
+        },
+        {
+          "plain": "CALENDAR",
+          "code": "UGFQTIGB"
+        }
+      ],
+      "printed_lines": [
+        "M EDTO G TQC UGFQTIGB MT",
+        "VEQ RMVUEQT GTI QTSZJQI VEQ",
+        "LDMQV WZAAMPMFMVJ ZN GFF",
+        "VEZAQ QXWVJ ALDGBQA."
+      ],
+      "puzzle_page": 84,
+      "hints_page": 132,
+      "answer_page": 220,
+      "approved_sample": false
+    },
+    {
+      "id": 81,
+      "title": "The friendly dog",
+      "collection": "Small surprises",
+      "plaintext": "A DOG BROUGHT ME A STICK IN THE PARK AND SEEMED QUITE CERTAIN THAT MY AFTERNOON HAD ROOM FOR A NEW JOB.",
+      "ciphertext": "K GVJ ULVQJTW BA K CWXID XR WTA MKLD KRG CAABAG FQXWA IALWKXR WTKW BP KEWALRVVR TKG LVVB EVL K RAH SVU.",
+      "plain_to_cipher": {
+        "A": "K",
+        "B": "U",
+        "C": "I",
+        "D": "G",
+        "E": "A",
+        "F": "E",
+        "G": "J",
+        "H": "T",
+        "I": "X",
+        "J": "S",
+        "K": "D",
+        "L": "Y",
+        "M": "B",
+        "N": "R",
+        "O": "V",
+        "P": "M",
+        "Q": "F",
+        "R": "L",
+        "S": "C",
+        "T": "W",
+        "U": "Q",
+        "V": "Z",
+        "W": "H",
+        "X": "O",
+        "Y": "P",
+        "Z": "N"
+      },
+      "seed": 202612150081,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "K"
+        },
+        {
+          "plain": "THE",
+          "code": "WTA"
+        },
+        {
+          "plain": "DOG",
+          "code": "GVJ"
+        }
+      ],
+      "printed_lines": [
+        "K GVJ ULVQJTW BA K CWXID XR",
+        "WTA MKLD KRG CAABAG FQXWA",
+        "IALWKXR WTKW BP KEWALRVVR",
+        "TKG LVVB EVL K RAH SVU."
+      ],
+      "puzzle_page": 85,
+      "hints_page": 132,
+      "answer_page": 221,
+      "approved_sample": false
+    },
+    {
+      "id": 82,
+      "title": "A familiar doorstep",
+      "collection": "Small surprises",
+      "plaintext": "I FOUND A PARCEL ON THE DOORSTEP AND SPENT A PLEASANT MINUTE TRYING TO REMEMBER WHAT I HAD ORDERED.",
+      "ciphertext": "K REWJT O ZOUFQH EJ SCQ TEEUNSQZ OJT NZQJS O ZHQONOJS LKJWSQ SUMKJP SE UQLQLYQU GCOS K COT EUTQUQT.",
+      "plain_to_cipher": {
+        "A": "O",
+        "B": "Y",
+        "C": "F",
+        "D": "T",
+        "E": "Q",
+        "F": "R",
+        "G": "P",
+        "H": "C",
+        "I": "K",
+        "J": "V",
+        "K": "D",
+        "L": "H",
+        "M": "L",
+        "N": "J",
+        "O": "E",
+        "P": "Z",
+        "Q": "B",
+        "R": "U",
+        "S": "N",
+        "T": "S",
+        "U": "W",
+        "V": "X",
+        "W": "G",
+        "X": "I",
+        "Y": "M",
+        "Z": "A"
+      },
+      "seed": 202612150082,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "K"
+        },
+        {
+          "plain": "THE",
+          "code": "SCQ"
+        },
+        {
+          "plain": "PARCEL",
+          "code": "ZOUFQH"
+        }
+      ],
+      "printed_lines": [
+        "K REWJT O ZOUFQH EJ SCQ",
+        "TEEUNSQZ OJT NZQJS O",
+        "ZHQONOJS LKJWSQ SUMKJP SE",
+        "UQLQLYQU GCOS K COT",
+        "EUTQUQT."
+      ],
+      "puzzle_page": 86,
+      "hints_page": 133,
+      "answer_page": 222,
+      "approved_sample": false
+    },
+    {
+      "id": 83,
+      "title": "The pocket discovery",
+      "collection": "Small surprises",
+      "plaintext": "A COIN IN AN OLD COAT POCKET MADE ME FEEL AS IF THE PAST HAD LEFT A SMALL TIP FOR FINDING IT.",
+      "ciphertext": "C ZJOT OT CT JMW ZJCB IJZGYB VCWY VY DYYM CN OD BFY ICNB FCW MYDB C NVCMM BOI DJH DOTWOTA OB.",
+      "plain_to_cipher": {
+        "A": "C",
+        "B": "R",
+        "C": "Z",
+        "D": "W",
+        "E": "Y",
+        "F": "D",
+        "G": "A",
+        "H": "F",
+        "I": "O",
+        "J": "L",
+        "K": "G",
+        "L": "M",
+        "M": "V",
+        "N": "T",
+        "O": "J",
+        "P": "I",
+        "Q": "P",
+        "R": "H",
+        "S": "N",
+        "T": "B",
+        "U": "S",
+        "V": "K",
+        "W": "U",
+        "X": "E",
+        "Y": "Q",
+        "Z": "X"
+      },
+      "seed": 202612150083,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "C"
+        },
+        {
+          "plain": "THE",
+          "code": "BFY"
+        },
+        {
+          "plain": "COIN",
+          "code": "ZJOT"
+        }
+      ],
+      "printed_lines": [
+        "C ZJOT OT CT JMW ZJCB",
+        "IJZGYB VCWY VY DYYM CN OD",
+        "BFY ICNB FCW MYDB C NVCMM",
+        "BOI DJH DOTWOTA OB."
+      ],
+      "puzzle_page": 87,
+      "hints_page": 133,
+      "answer_page": 223,
+      "approved_sample": false
+    },
+    {
+      "id": 84,
+      "title": "Neighbourly tomatoes",
+      "collection": "Small surprises",
+      "plaintext": "THE NEIGHBOUR LEFT A BAG OF TOMATOES AT THE DOOR AND I RETURNED THE BAG WITH A SLICE OF CAKE.",
+      "ciphertext": "ADT HTSFDYUWM RTXA B YBF UX AUPBAUTE BA ADT GUUM BHG S MTAWMHTG ADT YBF KSAD B ERSJT UX JBLT.",
+      "plain_to_cipher": {
+        "A": "B",
+        "B": "Y",
+        "C": "J",
+        "D": "G",
+        "E": "T",
+        "F": "X",
+        "G": "F",
+        "H": "D",
+        "I": "S",
+        "J": "I",
+        "K": "L",
+        "L": "R",
+        "M": "P",
+        "N": "H",
+        "O": "U",
+        "P": "N",
+        "Q": "O",
+        "R": "M",
+        "S": "E",
+        "T": "A",
+        "U": "W",
+        "V": "C",
+        "W": "K",
+        "X": "Q",
+        "Y": "Z",
+        "Z": "V"
+      },
+      "seed": 202612150084,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "S"
+        },
+        {
+          "plain": "THE",
+          "code": "ADT"
+        },
+        {
+          "plain": "TOMATOES",
+          "code": "AUPBAUTE"
+        }
+      ],
+      "printed_lines": [
+        "ADT HTSFDYUWM RTXA B YBF UX",
+        "AUPBAUTE BA ADT GUUM BHG S",
+        "MTAWMHTG ADT YBF KSAD B",
+        "ERSJT UX JBLT."
+      ],
+      "puzzle_page": 88,
+      "hints_page": 133,
+      "answer_page": 224,
+      "approved_sample": false
+    },
+    {
+      "id": 85,
+      "title": "An unexpected rainbow",
+      "collection": "Small surprises",
+      "plaintext": "I WENT TO CLOSE THE WINDOW AND FOUND A RAINBOW THAT MADE ME LEAVE IT OPEN A LITTLE LONGER.",
+      "ciphertext": "M OUZE EH BIHAU ENU OMZPHO XZP CHDZP X JXMZVHO ENXE KXPU KU IUXQU ME HYUZ X IMEEIU IHZWUJ.",
+      "plain_to_cipher": {
+        "A": "X",
+        "B": "V",
+        "C": "B",
+        "D": "P",
+        "E": "U",
+        "F": "C",
+        "G": "W",
+        "H": "N",
+        "I": "M",
+        "J": "G",
+        "K": "L",
+        "L": "I",
+        "M": "K",
+        "N": "Z",
+        "O": "H",
+        "P": "Y",
+        "Q": "T",
+        "R": "J",
+        "S": "A",
+        "T": "E",
+        "U": "D",
+        "V": "Q",
+        "W": "O",
+        "X": "F",
+        "Y": "S",
+        "Z": "R"
+      },
+      "seed": 202612150085,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "M"
+        },
+        {
+          "plain": "THE",
+          "code": "ENU"
+        },
+        {
+          "plain": "RAINBOW",
+          "code": "JXMZVHO"
+        }
+      ],
+      "printed_lines": [
+        "M OUZE EH BIHAU ENU OMZPHO",
+        "XZP CHDZP X JXMZVHO ENXE",
+        "KXPU KU IUXQU ME HYUZ X",
+        "IMEEIU IHZWUJ."
+      ],
+      "puzzle_page": 89,
+      "hints_page": 134,
+      "answer_page": 225,
+      "approved_sample": false
+    },
+    {
+      "id": 86,
+      "title": "The good pen",
+      "collection": "Small surprises",
+      "plaintext": "A PEN I THOUGHT WAS LOST TURNED UP IN THE SHOPPING BAG AND WROTE AS IF IT HAD NEVER BEEN AWAY.",
+      "ciphertext": "R SYF L IUNAQUI TRH WNHI IAOFYM AS LF IUY HUNSSLFQ ZRQ RFM TONIY RH LJ LI URM FYKYO ZYYF RTRD.",
+      "plain_to_cipher": {
+        "A": "R",
+        "B": "Z",
+        "C": "B",
+        "D": "M",
+        "E": "Y",
+        "F": "J",
+        "G": "Q",
+        "H": "U",
+        "I": "L",
+        "J": "G",
+        "K": "E",
+        "L": "W",
+        "M": "X",
+        "N": "F",
+        "O": "N",
+        "P": "S",
+        "Q": "C",
+        "R": "O",
+        "S": "H",
+        "T": "I",
+        "U": "A",
+        "V": "K",
+        "W": "T",
+        "X": "P",
+        "Y": "D",
+        "Z": "V"
+      },
+      "seed": 202612150086,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "L"
+        },
+        {
+          "plain": "THE",
+          "code": "IUY"
+        },
+        {
+          "plain": "PEN",
+          "code": "SYF"
+        }
+      ],
+      "printed_lines": [
+        "R SYF L IUNAQUI TRH WNHI",
+        "IAOFYM AS LF IUY HUNSSLFQ",
+        "ZRQ RFM TONIY RH LJ LI URM",
+        "FYKYO ZYYF RTRD."
+      ],
+      "puzzle_page": 90,
+      "hints_page": 134,
+      "answer_page": 226,
+      "approved_sample": false
+    },
+    {
+      "id": 87,
+      "title": "The cat's timetable",
+      "collection": "Small surprises",
+      "plaintext": "I SET AN ALARM FOR THE MORNING BUT THE CAT HAD ALREADY ARRANGED A MUCH EARLIER APPOINTMENT.",
+      "ciphertext": "H GXC MQ MJMVO STV CEX OTVQHQI ZPC CEX DMC EMF MJVXMFL MVVMQIXF M OPDE XMVJHXV MUUTHQCOXQC.",
+      "plain_to_cipher": {
+        "A": "M",
+        "B": "Z",
+        "C": "D",
+        "D": "F",
+        "E": "X",
+        "F": "S",
+        "G": "I",
+        "H": "E",
+        "I": "H",
+        "J": "A",
+        "K": "Y",
+        "L": "J",
+        "M": "O",
+        "N": "Q",
+        "O": "T",
+        "P": "U",
+        "Q": "R",
+        "R": "V",
+        "S": "G",
+        "T": "C",
+        "U": "P",
+        "V": "N",
+        "W": "B",
+        "X": "K",
+        "Y": "L",
+        "Z": "W"
+      },
+      "seed": 202612150087,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "H"
+        },
+        {
+          "plain": "THE",
+          "code": "CEX"
+        },
+        {
+          "plain": "CAT",
+          "code": "DMC"
+        }
+      ],
+      "printed_lines": [
+        "H GXC MQ MJMVO STV CEX",
+        "OTVQHQI ZPC CEX DMC EMF",
+        "MJVXMFL MVVMQIXF M OPDE",
+        "XMVJHXV MUUTHQCOXQC."
+      ],
+      "puzzle_page": 91,
+      "hints_page": 134,
+      "answer_page": 227,
+      "approved_sample": false
+    },
+    {
+      "id": 88,
+      "title": "Postcard weather",
+      "collection": "Small surprises",
+      "plaintext": "A POSTCARD FROM A FRIEND BROUGHT A LITTLE SUNSHINE TO THE HALL WITHOUT MAKING ANY CHANGES TO THE WEATHER.",
+      "ciphertext": "H JXMOWHZQ UZXT H UZKIRQ NZXACFO H DKOODI MARMFKRI OX OFI FHDD SKOFXAO THLKRC HRG WFHRCIM OX OFI SIHOFIZ.",
+      "plain_to_cipher": {
+        "A": "H",
+        "B": "N",
+        "C": "W",
+        "D": "Q",
+        "E": "I",
+        "F": "U",
+        "G": "C",
+        "H": "F",
+        "I": "K",
+        "J": "P",
+        "K": "L",
+        "L": "D",
+        "M": "T",
+        "N": "R",
+        "O": "X",
+        "P": "J",
+        "Q": "E",
+        "R": "Z",
+        "S": "M",
+        "T": "O",
+        "U": "A",
+        "V": "B",
+        "W": "S",
+        "X": "Y",
+        "Y": "G",
+        "Z": "V"
+      },
+      "seed": 202612150088,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "H"
+        },
+        {
+          "plain": "THE",
+          "code": "OFI"
+        },
+        {
+          "plain": "POSTCARD",
+          "code": "JXMOWHZQ"
+        }
+      ],
+      "printed_lines": [
+        "H JXMOWHZQ UZXT H UZKIRQ",
+        "NZXACFO H DKOODI MARMFKRI",
+        "OX OFI FHDD SKOFXAO THLKRC",
+        "HRG WFHRCIM OX OFI SIHOFIZ."
+      ],
+      "puzzle_page": 92,
+      "hints_page": 135,
+      "answer_page": 228,
+      "approved_sample": false
+    },
+    {
+      "id": 89,
+      "title": "The right tune",
+      "collection": "Small surprises",
+      "plaintext": "I HUMMED A TUNE WHILE WASHING UP AND THE PLATES SEEMED TO TAKE A LITTLE LESS TIME THAN USUAL.",
+      "ciphertext": "E ORTTPW S HRAP LOEKP LSUOEAQ RZ SAW HOP ZKSHPU UPPTPW HB HSGP S KEHHKP KPUU HETP HOSA RURSK.",
+      "plain_to_cipher": {
+        "A": "S",
+        "B": "D",
+        "C": "X",
+        "D": "W",
+        "E": "P",
+        "F": "J",
+        "G": "Q",
+        "H": "O",
+        "I": "E",
+        "J": "C",
+        "K": "G",
+        "L": "K",
+        "M": "T",
+        "N": "A",
+        "O": "B",
+        "P": "Z",
+        "Q": "N",
+        "R": "V",
+        "S": "U",
+        "T": "H",
+        "U": "R",
+        "V": "Y",
+        "W": "L",
+        "X": "M",
+        "Y": "F",
+        "Z": "I"
+      },
+      "seed": 202612150089,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "E"
+        },
+        {
+          "plain": "THE",
+          "code": "HOP"
+        },
+        {
+          "plain": "TUNE",
+          "code": "HRAP"
+        }
+      ],
+      "printed_lines": [
+        "E ORTTPW S HRAP LOEKP",
+        "LSUOEAQ RZ SAW HOP ZKSHPU",
+        "UPPTPW HB HSGP S KEHHKP",
+        "KPUU HETP HOSA RURSK."
+      ],
+      "puzzle_page": 93,
+      "hints_page": 135,
+      "answer_page": 229,
+      "approved_sample": false
+    },
+    {
+      "id": 90,
+      "title": "The spare seat",
+      "collection": "Small surprises",
+      "plaintext": "A FRIEND PULLED UP A SPARE CHAIR AND THE KITCHEN TABLE BECAME THE BEST PLACE IN THE HOUSE.",
+      "ciphertext": "K BOGCJP XFAACP FX K MXKOC TQKGO KJP DQC SGDTQCJ DKNAC NCTKLC DQC NCMD XAKTC GJ DQC QHFMC.",
+      "plain_to_cipher": {
+        "A": "K",
+        "B": "N",
+        "C": "T",
+        "D": "P",
+        "E": "C",
+        "F": "B",
+        "G": "Z",
+        "H": "Q",
+        "I": "G",
+        "J": "V",
+        "K": "S",
+        "L": "A",
+        "M": "L",
+        "N": "J",
+        "O": "H",
+        "P": "X",
+        "Q": "U",
+        "R": "O",
+        "S": "M",
+        "T": "D",
+        "U": "F",
+        "V": "W",
+        "W": "R",
+        "X": "Y",
+        "Y": "I",
+        "Z": "E"
+      },
+      "seed": 202612150090,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "K"
+        },
+        {
+          "plain": "THE",
+          "code": "DQC"
+        },
+        {
+          "plain": "FRIEND",
+          "code": "BOGCJP"
+        }
+      ],
+      "printed_lines": [
+        "K BOGCJP XFAACP FX K MXKOC",
+        "TQKGO KJP DQC SGDTQCJ DKNAC",
+        "NCTKLC DQC NCMD XAKTC GJ",
+        "DQC QHFMC."
+      ],
+      "puzzle_page": 94,
+      "hints_page": 135,
+      "answer_page": 230,
+      "approved_sample": false
+    },
+    {
+      "id": 91,
+      "title": "The unscheduled hour",
+      "collection": "A slower pace",
+      "plaintext": "I LEFT A SMALL GAP IN MY DIARY AND IT TURNED OUT TO BE THE PART OF THE DAY I MOST WANTED TO KEEP.",
+      "ciphertext": "S MALB J HUJMM KJG SZ UX PSJNX JZP SB BONZAP ROB BR EA BCA GJNB RL BCA PJX S URHB VJZBAP BR WAAG.",
+      "plain_to_cipher": {
+        "A": "J",
+        "B": "E",
+        "C": "Q",
+        "D": "P",
+        "E": "A",
+        "F": "L",
+        "G": "K",
+        "H": "C",
+        "I": "S",
+        "J": "D",
+        "K": "W",
+        "L": "M",
+        "M": "U",
+        "N": "Z",
+        "O": "R",
+        "P": "G",
+        "Q": "T",
+        "R": "N",
+        "S": "H",
+        "T": "B",
+        "U": "O",
+        "V": "Y",
+        "W": "V",
+        "X": "I",
+        "Y": "X",
+        "Z": "F"
+      },
+      "seed": 202612150091,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "S"
+        },
+        {
+          "plain": "THE",
+          "code": "BCA"
+        },
+        {
+          "plain": "DIARY",
+          "code": "PSJNX"
+        }
+      ],
+      "printed_lines": [
+        "S MALB J HUJMM KJG SZ UX",
+        "PSJNX JZP SB BONZAP ROB BR",
+        "EA BCA GJNB RL BCA PJX S",
+        "URHB VJZBAP BR WAAG."
+      ],
+      "puzzle_page": 95,
+      "hints_page": 136,
+      "answer_page": 231,
+      "approved_sample": false
+    },
+    {
+      "id": 92,
+      "title": "Looking up",
+      "collection": "A slower pace",
+      "plaintext": "A CLOUD SHAPED LIKE A BOAT KEPT ME LOOKING UP UNTIL I REALISED I HAD MISSED THE ONE SHAPED LIKE A DOG.",
+      "ciphertext": "B MWJFA RVBLXA WUZX B NJBE ZXLE YX WJJZUCK FL FCEUW U IXBWURXA U VBA YURRXA EVX JCX RVBLXA WUZX B AJK.",
+      "plain_to_cipher": {
+        "A": "B",
+        "B": "N",
+        "C": "M",
+        "D": "A",
+        "E": "X",
+        "F": "P",
+        "G": "K",
+        "H": "V",
+        "I": "U",
+        "J": "Q",
+        "K": "Z",
+        "L": "W",
+        "M": "Y",
+        "N": "C",
+        "O": "J",
+        "P": "L",
+        "Q": "S",
+        "R": "I",
+        "S": "R",
+        "T": "E",
+        "U": "F",
+        "V": "D",
+        "W": "H",
+        "X": "T",
+        "Y": "O",
+        "Z": "G"
+      },
+      "seed": 202612150092,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "U"
+        },
+        {
+          "plain": "THE",
+          "code": "EVX"
+        },
+        {
+          "plain": "CLOUD",
+          "code": "MWJFA"
+        }
+      ],
+      "printed_lines": [
+        "B MWJFA RVBLXA WUZX B NJBE",
+        "ZXLE YX WJJZUCK FL FCEUW U",
+        "IXBWURXA U VBA YURRXA EVX",
+        "JCX RVBLXA WUZX B AJK."
+      ],
+      "puzzle_page": 96,
+      "hints_page": 136,
+      "answer_page": 232,
+      "approved_sample": false
+    },
+    {
+      "id": 93,
+      "title": "The long cup of tea",
+      "collection": "A slower pace",
+      "plaintext": "I LET MY TEA GO COOL WHILE WATCHING THE BIRDS AND DECIDED THE MORNING HAD STILL BEEN WELL SPENT.",
+      "ciphertext": "H MPN RA NPI SW VWWM GKHMP GINVKHTS NKP JHZOC ITO OPVHOPO NKP RWZTHTS KIO CNHMM JPPT GPMM CEPTN.",
+      "plain_to_cipher": {
+        "A": "I",
+        "B": "J",
+        "C": "V",
+        "D": "O",
+        "E": "P",
+        "F": "B",
+        "G": "S",
+        "H": "K",
+        "I": "H",
+        "J": "F",
+        "K": "U",
+        "L": "M",
+        "M": "R",
+        "N": "T",
+        "O": "W",
+        "P": "E",
+        "Q": "L",
+        "R": "Z",
+        "S": "C",
+        "T": "N",
+        "U": "Y",
+        "V": "D",
+        "W": "G",
+        "X": "Q",
+        "Y": "A",
+        "Z": "X"
+      },
+      "seed": 202612150093,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "H"
+        },
+        {
+          "plain": "THE",
+          "code": "NKP"
+        },
+        {
+          "plain": "TEA",
+          "code": "NPI"
+        }
+      ],
+      "printed_lines": [
+        "H MPN RA NPI SW VWWM GKHMP",
+        "GINVKHTS NKP JHZOC ITO",
+        "OPVHOPO NKP RWZTHTS KIO",
+        "CNHMM JPPT GPMM CEPTN."
+      ],
+      "puzzle_page": 97,
+      "hints_page": 136,
+      "answer_page": 233,
+      "approved_sample": false
+    },
+    {
+      "id": 94,
+      "title": "Phone in the drawer",
+      "collection": "A slower pace",
+      "plaintext": "I PUT THE PHONE IN A DRAWER FOR AN HOUR AND FOUND THE WINDOW HAD PLENTY OF NEWS OF ITS OWN.",
+      "ciphertext": "V CRJ JWG CWHLG VL E MPEDGP KHP EL WHRP ELM KHRLM JWG DVLMHD WEM CZGLJI HK LGDY HK VJY HDL.",
+      "plain_to_cipher": {
+        "A": "E",
+        "B": "Q",
+        "C": "X",
+        "D": "M",
+        "E": "G",
+        "F": "K",
+        "G": "N",
+        "H": "W",
+        "I": "V",
+        "J": "A",
+        "K": "T",
+        "L": "Z",
+        "M": "B",
+        "N": "L",
+        "O": "H",
+        "P": "C",
+        "Q": "U",
+        "R": "P",
+        "S": "Y",
+        "T": "J",
+        "U": "R",
+        "V": "F",
+        "W": "D",
+        "X": "O",
+        "Y": "I",
+        "Z": "S"
+      },
+      "seed": 202612150094,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "V"
+        },
+        {
+          "plain": "THE",
+          "code": "JWG"
+        },
+        {
+          "plain": "PHONE",
+          "code": "CWHLG"
+        }
+      ],
+      "printed_lines": [
+        "V CRJ JWG CWHLG VL E MPEDGP",
+        "KHP EL WHRP ELM KHRLM JWG",
+        "DVLMHD WEM CZGLJI HK LGDY",
+        "HK VJY HDL."
+      ],
+      "puzzle_page": 98,
+      "hints_page": 137,
+      "answer_page": 234,
+      "approved_sample": false
+    },
+    {
+      "id": 95,
+      "title": "A short list",
+      "collection": "A slower pace",
+      "plaintext": "THE LIST HAD ONLY THREE THINGS ON IT AND I TOOK A SMALL AMOUNT OF PRIDE IN LEAVING ROOM FOR SOMETHING NICE.",
+      "ciphertext": "SEH YJTS EIU KBYN SEDHH SEJBFT KB JS IBU J SKKG I TCIYY ICKQBS KR LDJUH JB YHIPJBF DKKC RKD TKCHSEJBF BJOH.",
+      "plain_to_cipher": {
+        "A": "I",
+        "B": "A",
+        "C": "O",
+        "D": "U",
+        "E": "H",
+        "F": "R",
+        "G": "F",
+        "H": "E",
+        "I": "J",
+        "J": "Z",
+        "K": "G",
+        "L": "Y",
+        "M": "C",
+        "N": "B",
+        "O": "K",
+        "P": "L",
+        "Q": "V",
+        "R": "D",
+        "S": "T",
+        "T": "S",
+        "U": "Q",
+        "V": "P",
+        "W": "X",
+        "X": "M",
+        "Y": "N",
+        "Z": "W"
+      },
+      "seed": 202612150095,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "J"
+        },
+        {
+          "plain": "THE",
+          "code": "SEH"
+        },
+        {
+          "plain": "LIST",
+          "code": "YJTS"
+        }
+      ],
+      "printed_lines": [
+        "SEH YJTS EIU KBYN SEDHH",
+        "SEJBFT KB JS IBU J SKKG I",
+        "TCIYY ICKQBS KR LDJUH JB",
+        "YHIPJBF DKKC RKD TKCHSEJBF",
+        "BJOH."
+      ],
+      "puzzle_page": 99,
+      "hints_page": 137,
+      "answer_page": 235,
+      "approved_sample": false
+    },
+    {
+      "id": 96,
+      "title": "The open gate",
+      "collection": "A slower pace",
+      "plaintext": "I WALKED THROUGH A GATE WITH NO PARTICULAR PLAN AND FOUND A PATH THAT WAS HAPPY TO MAKE THE DECISIONS.",
+      "ciphertext": "X JTCNFM OVARSZV T ZTOF JXOV ER YTAOXISCTA YCTE TEM LRSEM T YTOV OVTO JTP VTYYK OR QTNF OVF MFIXPXREP.",
+      "plain_to_cipher": {
+        "A": "T",
+        "B": "D",
+        "C": "I",
+        "D": "M",
+        "E": "F",
+        "F": "L",
+        "G": "Z",
+        "H": "V",
+        "I": "X",
+        "J": "B",
+        "K": "N",
+        "L": "C",
+        "M": "Q",
+        "N": "E",
+        "O": "R",
+        "P": "Y",
+        "Q": "W",
+        "R": "A",
+        "S": "P",
+        "T": "O",
+        "U": "S",
+        "V": "G",
+        "W": "J",
+        "X": "U",
+        "Y": "K",
+        "Z": "H"
+      },
+      "seed": 202612150096,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "X"
+        },
+        {
+          "plain": "A",
+          "code": "T"
+        },
+        {
+          "plain": "PATH",
+          "code": "YTOV"
+        }
+      ],
+      "printed_lines": [
+        "X JTCNFM OVARSZV T ZTOF",
+        "JXOV ER YTAOXISCTA YCTE TEM",
+        "LRSEM T YTOV OVTO JTP VTYYK",
+        "OR QTNF OVF MFIXPXREP."
+      ],
+      "puzzle_page": 100,
+      "hints_page": 137,
+      "answer_page": 236,
+      "approved_sample": false
+    },
+    {
+      "id": 97,
+      "title": "An ordinary Tuesday",
+      "collection": "A slower pace",
+      "plaintext": "A VERY ORDINARY TUESDAY BECAME A DAY TO REMEMBER WHEN AN OLD FRIEND CALLED JUST TO SAY HELLO.",
+      "ciphertext": "X NKGC PGAMLXGC DTKOAXC JKSXZK X AXC DP GKZKZJKG YIKL XL PUA BGMKLA SXUUKA QTOD DP OXC IKUUP.",
+      "plain_to_cipher": {
+        "A": "X",
+        "B": "J",
+        "C": "S",
+        "D": "A",
+        "E": "K",
+        "F": "B",
+        "G": "V",
+        "H": "I",
+        "I": "M",
+        "J": "Q",
+        "K": "R",
+        "L": "U",
+        "M": "Z",
+        "N": "L",
+        "O": "P",
+        "P": "W",
+        "Q": "H",
+        "R": "G",
+        "S": "O",
+        "T": "D",
+        "U": "T",
+        "V": "N",
+        "W": "Y",
+        "X": "F",
+        "Y": "C",
+        "Z": "E"
+      },
+      "seed": 202612150097,
+      "hints": [
+        {
+          "plain": "A",
+          "code": "X"
+        },
+        {
+          "plain": "TO",
+          "code": "DP"
+        },
+        {
+          "plain": "FRIEND",
+          "code": "BGMKLA"
+        }
+      ],
+      "printed_lines": [
+        "X NKGC PGAMLXGC DTKOAXC",
+        "JKSXZK X AXC DP GKZKZJKG",
+        "YIKL XL PUA BGMKLA SXUUKA",
+        "QTOD DP OXC IKUUP."
+      ],
+      "puzzle_page": 101,
+      "hints_page": 138,
+      "answer_page": 237,
+      "approved_sample": false
+    },
+    {
+      "id": 98,
+      "title": "The quiet corner",
+      "collection": "A slower pace",
+      "plaintext": "I FOUND A QUIET CORNER OF THE CAFE WHERE A SMALL TABLE AND A WARM CUP SEEMED TO BE ALL THE COMPANY I NEEDED.",
+      "ciphertext": "O LJCFE Q DCOAS HJGFAG JL SNA HQLA INAGA Q WTQPP SQYPA QFE Q IQGT HCK WAATAE SJ YA QPP SNA HJTKQFR O FAAEAE.",
+      "plain_to_cipher": {
+        "A": "Q",
+        "B": "Y",
+        "C": "H",
+        "D": "E",
+        "E": "A",
+        "F": "L",
+        "G": "X",
+        "H": "N",
+        "I": "O",
+        "J": "V",
+        "K": "U",
+        "L": "P",
+        "M": "T",
+        "N": "F",
+        "O": "J",
+        "P": "K",
+        "Q": "D",
+        "R": "G",
+        "S": "W",
+        "T": "S",
+        "U": "C",
+        "V": "B",
+        "W": "I",
+        "X": "Z",
+        "Y": "R",
+        "Z": "M"
+      },
+      "seed": 202612150098,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "O"
+        },
+        {
+          "plain": "THE",
+          "code": "SNA"
+        },
+        {
+          "plain": "CAFE",
+          "code": "HQLA"
+        }
+      ],
+      "printed_lines": [
+        "O LJCFE Q DCOAS HJGFAG JL",
+        "SNA HQLA INAGA Q WTQPP",
+        "SQYPA QFE Q IQGT HCK WAATAE",
+        "SJ YA QPP SNA HJTKQFR O",
+        "FAAEAE."
+      ],
+      "puzzle_page": 102,
+      "hints_page": 138,
+      "answer_page": 238,
+      "approved_sample": false
+    },
+    {
+      "id": 99,
+      "title": "No hurry home",
+      "collection": "A slower pace",
+      "plaintext": "THE WALK HOME TOOK A LITTLE LONGER BECAUSE I STOPPED TO NOTICE A GARDEN I HAD PASSED A HUNDRED TIMES BEFORE.",
+      "ciphertext": "LCQ ESNT CPAQ LPPT S NVLLNQ NPJFQG OQUSMXQ V XLPBBQZ LP JPLVUQ S FSGZQJ V CSZ BSXXQZ S CMJZGQZ LVAQX OQKPGQ.",
+      "plain_to_cipher": {
+        "A": "S",
+        "B": "O",
+        "C": "U",
+        "D": "Z",
+        "E": "Q",
+        "F": "K",
+        "G": "F",
+        "H": "C",
+        "I": "V",
+        "J": "D",
+        "K": "T",
+        "L": "N",
+        "M": "A",
+        "N": "J",
+        "O": "P",
+        "P": "B",
+        "Q": "Y",
+        "R": "G",
+        "S": "X",
+        "T": "L",
+        "U": "M",
+        "V": "W",
+        "W": "E",
+        "X": "H",
+        "Y": "I",
+        "Z": "R"
+      },
+      "seed": 202612150099,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "V"
+        },
+        {
+          "plain": "THE",
+          "code": "LCQ"
+        },
+        {
+          "plain": "GARDEN",
+          "code": "FSGZQJ"
+        }
+      ],
+      "printed_lines": [
+        "LCQ ESNT CPAQ LPPT S NVLLNQ",
+        "NPJFQG OQUSMXQ V XLPBBQZ LP",
+        "JPLVUQ S FSGZQJ V CSZ",
+        "BSXXQZ S CMJZGQZ LVAQX",
+        "OQKPGQ."
+      ],
+      "puzzle_page": 103,
+      "hints_page": 138,
+      "answer_page": 239,
+      "approved_sample": false
+    },
+    {
+      "id": 100,
+      "title": "The last little puzzle",
+      "collection": "A slower pace",
+      "plaintext": "I FINISHED THE LAST PUZZLE AND LEFT THE PENCIL ON THE TABLE IN CASE THE AFTERNOON HAD ANOTHER IDEA.",
+      "ciphertext": "W DWOWFJQH ZJQ ULFZ RAEEUQ LOH UQDZ ZJQ RQOKWU PO ZJQ ZLGUQ WO KLFQ ZJQ LDZQIOPPO JLH LOPZJQI WHQL.",
+      "plain_to_cipher": {
+        "A": "L",
+        "B": "G",
+        "C": "K",
+        "D": "H",
+        "E": "Q",
+        "F": "D",
+        "G": "S",
+        "H": "J",
+        "I": "W",
+        "J": "X",
+        "K": "N",
+        "L": "U",
+        "M": "B",
+        "N": "O",
+        "O": "P",
+        "P": "R",
+        "Q": "T",
+        "R": "I",
+        "S": "F",
+        "T": "Z",
+        "U": "A",
+        "V": "C",
+        "W": "Y",
+        "X": "V",
+        "Y": "M",
+        "Z": "E"
+      },
+      "seed": 202612150100,
+      "hints": [
+        {
+          "plain": "I",
+          "code": "W"
+        },
+        {
+          "plain": "THE",
+          "code": "ZJQ"
+        },
+        {
+          "plain": "PENCIL",
+          "code": "RQOKWU"
+        }
+      ],
+      "printed_lines": [
+        "W DWOWFJQH ZJQ ULFZ RAEEUQ",
+        "LOH UQDZ ZJQ RQOKWU PO ZJQ",
+        "ZLGUQ WO KLFQ ZJQ LDZQIOPPO",
+        "JLH LOPZJQI WHQL."
+      ],
+      "puzzle_page": 104,
+      "hints_page": 139,
+      "answer_page": 240,
+      "approved_sample": false
+    }
+  ]
+}
