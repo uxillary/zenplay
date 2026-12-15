@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-15T00:23:19.152Z",
+  "candidateSha256": "cee8b61f3ec68c49ae081cda4b5b256372e3650906f0b2b415e91e70df254087",
+  "checks": [
+    "Shared navigation, mobile layout, configured account form, flat profile studio and opt-in showcases render; full live contract is unchanged"
+  ],
+  "checkoutRequests": 0,
+  "passed": true,
+  "screenshots": 1
+}

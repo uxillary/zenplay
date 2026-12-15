@@ -1,0 +1,8 @@
+{
+  "unitTests": 435,
+  "unit": true,
+  "lint": true,
+  "typecheck": true,
+  "build": true,
+  "seo": true
+}

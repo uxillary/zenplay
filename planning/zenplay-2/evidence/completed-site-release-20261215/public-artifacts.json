@@ -1,0 +1,138 @@
+{
+  "at": "2026-12-15T00:24:45.535Z",
+  "deploymentId": "a15b28ec-02c7-4b04-9549-f4e88807566c",
+  "pages": [
+    {
+      "path": "/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/settings/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/profile/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/achievements/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/profile-stars/terms/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/privacy/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/support/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/sw.js",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/games/freecell/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/guides/freecell/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/offline-games-no-ads/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/install-games-phone-computer/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/solitaire-draw-1-vs-draw-3/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/solitaire-no-more-moves/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/word-search-tips/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/fifteen-puzzle-last-two-tiles/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/tic-tac-toe-strategy/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/learn-country-flags/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/daily-puzzle-games/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/freecell-moving-stacks/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/freecell-vs-solitaire/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/pairs-memory-game-strategy/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/solitaire-rules-cheat-sheet/",
+      "matchesCandidate": true,
+      "status": 200
+    },
+    {
+      "path": "/discover/mahjong-vs-mahjong-solitaire/",
+      "matchesCandidate": true,
+      "status": 200
+    }
+  ],
+  "analyticsOff": true,
+  "sitemapUrls": 39
+}
