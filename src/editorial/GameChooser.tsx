@@ -22,6 +22,7 @@ const choices: { id: GameId; kinds: Kind[]; title: string; text: string }[] = [
   { id: 'fifteen', kinds: ['logic'], title: 'Move through space', text: 'Fifteen turns a gap into a route for arranging numbered tiles. You work with one shared empty square.' },
   { id: 'noughts-crosses', kinds: ['shared'], title: 'Share a short round', text: 'Two players can share one device. Noughts & Crosses is also called Tic-Tac-Toe.' },
   { id: 'flags', kinds: ['geography'], title: 'Notice a detail', text: 'Flags Practice lets you compare designs and revisit missed answers. Begin with a region you want to learn.' },
+  { id: 'nonograms', kinds: ['logic'], title: 'Reveal a hidden picture', text: 'Nonograms turns row and column clues into little pixel pictures. Start with a small five-square grid.' },
   { id: 'freecell', kinds: ['cards', 'logic'], title: 'Plan with every card in view', text: 'FreeCell shows the whole deck. Empty cells and columns give you temporary space for releasing the next card.' },
 ]
 

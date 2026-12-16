@@ -1,0 +1,64 @@
+{
+  "selectable": true,
+  "errors": [],
+  "cardBytes": 652764,
+  "revision": "90b45746753d81cc",
+  "assets": {
+    "back-red": {
+      "file": "back-red.webp",
+      "bytes": 57128
+    },
+    "back-blue": {
+      "file": "back-blue.webp",
+      "bytes": 59606
+    },
+    "king_of_spades": {
+      "file": "king_of_spades.webp",
+      "bytes": 52248
+    },
+    "queen_of_spades": {
+      "file": "queen_of_spades.webp",
+      "bytes": 43120
+    },
+    "jack_of_spades": {
+      "file": "jack_of_spades.webp",
+      "bytes": 33810
+    },
+    "king_of_hearts": {
+      "file": "king_of_hearts.webp",
+      "bytes": 44324
+    },
+    "queen_of_hearts": {
+      "file": "queen_of_hearts.webp",
+      "bytes": 41660
+    },
+    "jack_of_hearts": {
+      "file": "jack_of_hearts.webp",
+      "bytes": 39902
+    },
+    "king_of_diamonds": {
+      "file": "king_of_diamonds.webp",
+      "bytes": 48620
+    },
+    "queen_of_diamonds": {
+      "file": "queen_of_diamonds.webp",
+      "bytes": 44254
+    },
+    "jack_of_diamonds": {
+      "file": "jack_of_diamonds.webp",
+      "bytes": 45390
+    },
+    "jack_of_clubs": {
+      "file": "jack_of_clubs.webp",
+      "bytes": 49486
+    },
+    "queen_of_clubs": {
+      "file": "queen_of_clubs.webp",
+      "bytes": 49466
+    },
+    "king_of_clubs": {
+      "file": "king_of_clubs.webp",
+      "bytes": 43750
+    }
+  }
+}

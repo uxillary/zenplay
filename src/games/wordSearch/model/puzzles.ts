@@ -8,6 +8,9 @@ const themes = [
   { theme: 'Seaside', words: ['BEACH', 'SHELL', 'WAVES', 'BOAT', 'SAND', 'FISH'] },
   { theme: 'Home', words: ['KITCHEN', 'WINDOW', 'CHAIR', 'TABLE', 'DOOR', 'LAMP'] },
   { theme: 'Nature', words: ['FOREST', 'RIVER', 'CLOUD', 'TREE', 'STONE', 'LEAF'] },
+  { theme: 'Orchard', words: ['APPLE', 'PEAR', 'PLUM', 'CHERRY', 'FRUIT', 'BLOSSOM'] },
+  { theme: 'Riverside', words: ['RIVER', 'BRIDGE', 'REEDS', 'OTTER', 'CANOE', 'PEBBLE'] },
+  { theme: 'Starlight', words: ['STAR', 'MOON', 'COMET', 'ORBIT', 'PLANET', 'NIGHT'] },
 ] as const
 const directions = [[0, 1], [1, 0], [1, 1], [1, -1], [0, -1], [-1, 0], [-1, -1], [-1, 1]] as const
 
@@ -45,8 +48,10 @@ export const createBundledWordSearchPuzzle = (themeIndex: number, variant: numbe
   return { id: `${source.theme.toLowerCase()}-${variant}`, theme: source.theme, grid, words: placements }
 }
 
-export const WORD_SEARCH_PUZZLES: readonly WordSearchPuzzle[] = themes.flatMap((_, themeIndex) => [createBundledWordSearchPuzzle(themeIndex, 1), createBundledWordSearchPuzzle(themeIndex, 2)])
-export const findWordSearchPuzzle = (id: string): WordSearchPuzzle | undefined => WORD_SEARCH_PUZZLES.find((puzzle) => puzzle.id === id)
+// Preserve the original twelve puzzles and free-play rotation; route content is additive.
+export const WORD_SEARCH_PUZZLES: readonly WordSearchPuzzle[] = themes.slice(0, 6).flatMap((_, themeIndex) => [createBundledWordSearchPuzzle(themeIndex, 1), createBundledWordSearchPuzzle(themeIndex, 2)])
+export const JOURNEY_WORD_SEARCH_PUZZLES: readonly WordSearchPuzzle[] = themes.slice(6).flatMap((_, index) => [createBundledWordSearchPuzzle(index + 6, 1), createBundledWordSearchPuzzle(index + 6, 2)])
+export const findWordSearchPuzzle = (id: string): WordSearchPuzzle | undefined => WORD_SEARCH_PUZZLES.find((puzzle) => puzzle.id === id) ?? JOURNEY_WORD_SEARCH_PUZZLES.find(puzzle => puzzle.id === id)
 
 export const validateWordSearchPuzzle = (puzzle: unknown): puzzle is WordSearchPuzzle => {
   if (!puzzle || typeof puzzle !== 'object') return false

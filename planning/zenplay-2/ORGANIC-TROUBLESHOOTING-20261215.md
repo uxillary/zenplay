@@ -1,5 +1,7 @@
 # Search questions and visual references — 15 December 2026
 
+**Publication update — 15 December, 20:57 UTC:** the owner approved publication and these updates are now live. See [verified release and scope](SEO-PUBLISHED-20261215.md). The implementation-stage status below is historical.
+
 The owner requested useful organic-search pages that can lead to games and installations while preserving the current site layout. This batch adds two distinct answers and improves an existing resource. It builds on the existing rules, offline, install, comparison and save guides rather than producing another generic introduction to each game.
 
 ## Search intent and implementation

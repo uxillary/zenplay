@@ -12,6 +12,7 @@ export type AppNavigation = {
   showcaseId?: string
   journeyWeek?: string
   journeyStep?: string
+  journeyTrail?: string
 }
 
 const NAVIGATION_KEY = 'zenplayNavigation'
@@ -56,6 +57,7 @@ export const appPathForNavigation = (navigation: AppNavigation): string => {
     const query = new URLSearchParams()
     if (navigation.journeyWeek !== undefined) query.set('week', navigation.journeyWeek)
     if (navigation.journeyStep !== undefined) query.set('step', navigation.journeyStep)
+    if (navigation.journeyTrail !== undefined) query.set('trail', navigation.journeyTrail)
     return `/journeys/${query.size ? `?${query}` : ''}`
   }
   if (navigation.screen === 'profile' && navigation.showcaseId !== undefined) return `/profile/?${new URLSearchParams({ showcase: navigation.showcaseId })}`
@@ -111,7 +113,7 @@ export const resolveAppNavigation = (pathname: string, historyState: unknown, kn
   if (!route) return notFoundNavigation
   if (route.screen === 'journeys') {
     const query = new URLSearchParams(search)
-    return { ...route, ...(query.has('week') ? { journeyWeek: query.get('week')! } : {}), ...(query.has('step') ? { journeyStep: query.get('step')! } : {}) }
+    return { ...route, ...(query.has('week') ? { journeyWeek: query.get('week')! } : {}), ...(query.has('step') ? { journeyStep: query.get('step')! } : {}), ...(query.has('trail') ? { journeyTrail: query.get('trail')! } : {}) }
   }
   if (route.screen === 'profile') {
     const query = new URLSearchParams(search)

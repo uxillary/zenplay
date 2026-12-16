@@ -1,0 +1,22 @@
+.zp-privacy { max-width: 68rem; margin-inline: auto; color: var(--zp-brand-ink); line-height: 1.65; overflow-wrap: anywhere; }
+.zp-privacy-header, .zp-privacy-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--zp-brand-rule); }
+.zp-privacy-intro { max-width: 48rem; padding-block: clamp(2rem, 5vw, 4rem) 1.5rem; }
+.zp-privacy h1, .zp-privacy h2 { font-family: var(--zp-font-display); font-weight: 400; line-height: 1.2; }
+.zp-privacy h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); margin-block: .75rem; }
+.zp-privacy h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+.zp-privacy-lead { font-size: 1.2rem; margin-bottom: 1rem; }
+.zp-privacy a:not(.zp-brand) { text-decoration: underline; text-underline-offset: .2em; }
+.zp-privacy a:focus-visible { outline: 3px solid var(--zp-brand-focus); outline-offset: 4px; }
+.zp-privacy-summary { background: var(--zp-brand-paper); border: 1px solid var(--zp-brand-rule); padding: clamp(1rem, 3vw, 2rem); }
+.zp-privacy ul { list-style: disc; padding-left: 1.25rem; }
+.zp-privacy li + li { margin-top: .5rem; }
+.zp-privacy-contents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--zp-brand-rule); }
+.zp-privacy-contents a { padding-block: .4rem; }
+.zp-privacy-body { max-width: 48rem; }
+.zp-privacy-body section { padding-block: 2rem; border-bottom: 1px solid var(--zp-brand-rule); scroll-margin-top: 1rem; }
+.zp-privacy-body p + p, .zp-privacy-body ul, .zp-privacy-body address { margin-top: 1rem; }
+.zp-privacy address { font-style: normal; }
+.zp-privacy-retention { display: grid; gap: 1.25rem; }
+.zp-privacy-retention dt { font-weight: 700; margin-bottom: .25rem; }
+.zp-privacy-footer { border-bottom: 0; padding-block: 2rem 1rem; }
+@media (max-width: 40rem) { .zp-privacy-contents { grid-template-columns: 1fr; gap: .15rem; } }

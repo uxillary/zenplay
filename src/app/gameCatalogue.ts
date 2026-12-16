@@ -2,7 +2,7 @@ import { FLAGS_GAME } from '../games/flags/game.ts'
 import { createGameIdentity, type ApplicationIdentity } from './applicationIdentity.ts'
 
 // Public, deterministic game information. Keep persistence and browser imports out.
-export type GameId = 'solitaire' | 'freecell' | 'sudoku' | 'pairs' | 'word-search' | 'noughts-crosses' | 'fifteen' | 'mahjong' | 'flags'
+export type GameId = 'solitaire' | 'freecell' | 'sudoku' | 'pairs' | 'word-search' | 'noughts-crosses' | 'fifteen' | 'mahjong' | 'flags' | 'nonograms'
 
 type GameDetails = {
   id: GameId
@@ -27,4 +27,5 @@ export const gameCatalogue: readonly GameSummary[] = ([
   { id: 'fifteen', name: 'Fifteen Puzzle', description: 'Slide numbered tiles into the empty space to put them in order.', status: 'available', target: '/games/fifteen/', supportsContinue: true },
   { id: 'mahjong', name: 'Mahjong Solitaire', shortName: 'Mahjong', description: 'Match free tiles and clear the board.', status: 'available', target: '/games/mahjong/', supportsContinue: true },
   { ...FLAGS_GAME, status: 'available', target: '/games/flags/' },
+  { id: 'nonograms', name: 'Nonograms', description: 'Follow the number clues and reveal a little pixel picture.', status: 'available', target: '/games/nonograms/', supportsContinue: true, supportsAccountFavourite: false },
 ] satisfies GameDetails[]).map(game => ({ ...game, identity: createGameIdentity(game.id, game.name, 'shortName' in game ? game.shortName : game.name) }))

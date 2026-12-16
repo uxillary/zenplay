@@ -1,0 +1,65 @@
+{
+  "pack": "quiet-places",
+  "creator": "Codex for ZenPlay",
+  "date": "2026-12-11",
+  "rights": "Original deterministic procedural synthesis for ZenPlay; no third-party recordings or samples",
+  "recipeSha256": "a8c7116b48b36f3eb09b5fcdf1491bfc674deb71732e459458b139a1f25f528d",
+  "method": "Seeded filtered stereo noise, irregular rainfall patters / distant sparse insect chorus; 3-second equal-power circular seam",
+  "reviewStatus": "ZP08B owner listening acceptance pending",
+  "entries": [
+    {
+      "id": "rainy-afternoon",
+      "master": "rainy-afternoon-v1.wav",
+      "duration": 30,
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 2,
+      "bytes": 8640044,
+      "sha256": "a5c49f3a028620851c67b0a07e6b58ca12fec7c6d585204847aa5d3b9e69633a",
+      "peakDbfs": -8.662574922550856,
+      "rmsDbfs": -22.348301735301558,
+      "seamDelta": 0.05794623587280512,
+      "deliveries": [
+        {
+          "file": "/audio/ambient/quiet-places/rainy-afternoon-v1.opus",
+          "bytes": 210682,
+          "sha256": "aeacc053912c5c31333daba8983867d24b6726a4169d2a28736969d91ac79578",
+          "command": "ffmpeg -y -hide_banner -loglevel error -i C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\assets\\source\\audio\\quiet-places\\rainy-afternoon-v1.wav -map_metadata -1 -ac 2 -ar 48000 -c:a libopus -b:a 64k -vbr on -application audio C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\public\\audio\\ambient\\quiet-places\\rainy-afternoon-v1.opus"
+        },
+        {
+          "file": "/audio/ambient/quiet-places/rainy-afternoon-v1.mp3",
+          "bytes": 360620,
+          "sha256": "26d700607b599c72abc17732a8c12e44d4f49d9a97943caf4d506858c09a8419",
+          "command": "ffmpeg -y -hide_banner -loglevel error -i C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\assets\\source\\audio\\quiet-places\\rainy-afternoon-v1.wav -map_metadata -1 -ac 2 -ar 48000 -c:a libmp3lame -b:a 96k C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\public\\audio\\ambient\\quiet-places\\rainy-afternoon-v1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "master": "midnight-v1.wav",
+      "duration": 30,
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 2,
+      "bytes": 8640044,
+      "sha256": "73d06fe85668849846e3e2ca638f4a21794092a377b19c1e20dc09934ff41d78",
+      "peakDbfs": -17.467167817799208,
+      "rmsDbfs": -31.4038894857638,
+      "seamDelta": 0.0009030764922499657,
+      "deliveries": [
+        {
+          "file": "/audio/ambient/quiet-places/midnight-v1.opus",
+          "bytes": 212003,
+          "sha256": "d40da88386f82ff18eb5f47baedda77d0c0b44e292bae0cb1da1e4b38cc4d83f",
+          "command": "ffmpeg -y -hide_banner -loglevel error -i C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\assets\\source\\audio\\quiet-places\\midnight-v1.wav -map_metadata -1 -ac 2 -ar 48000 -c:a libopus -b:a 64k -vbr on -application audio C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\public\\audio\\ambient\\quiet-places\\midnight-v1.opus"
+        },
+        {
+          "file": "/audio/ambient/quiet-places/midnight-v1.mp3",
+          "bytes": 360620,
+          "sha256": "6b6fbfb0b8414ff233cbe504e3442f583f712b15262aa48679e4e43ae8228214",
+          "command": "ffmpeg -y -hide_banner -loglevel error -i C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\assets\\source\\audio\\quiet-places\\midnight-v1.wav -map_metadata -1 -ac 2 -ar 48000 -c:a libmp3lame -b:a 96k C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\public\\audio\\ambient\\quiet-places\\midnight-v1.mp3"
+        }
+      ]
+    }
+  ]
+}

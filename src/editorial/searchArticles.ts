@@ -4,10 +4,11 @@ import { cardGameArticles } from './cardGameArticles.ts'
 import { resourceArticles } from './resourceArticles.ts'
 import { choiceAndSaveArticles } from './choiceAndSaveArticles.ts'
 import { troubleshootingArticles } from './troubleshootingArticles.ts'
+import { printableArticles } from './printableArticles.ts'
 
 export type SearchArticle = {
   id: string; title: string; summary: string; game: GameId; answer: string
-  sections: { title: string; paragraphs?: string[]; steps?: string[]; example?: string; flags?: string[]; lesson?: 'freecell-capacity' | 'solitaire-rules' | 'fifteen-check'; diagram?: { columns: 3 | 4; cells: string[]; label: string; caption: string; highlight?: number[] } }[]
+  sections: { title: string; paragraphs?: string[]; steps?: string[]; example?: string; flags?: string[]; lesson?: 'freecell-capacity' | 'solitaire-rules' | 'fifteen-check' | 'word-search-print'; diagram?: { columns: 3 | 4; cells: string[]; label: string; caption: string; highlight?: number[] } }[]
   related: string[]; games?: GameId[]
   destination?: { path: '/daily/'; label: string }
   references?: { title: string; url: string }[]
@@ -19,7 +20,7 @@ export const searchArticles: SearchArticle[] = [
   {
     id: 'offline-games-no-ads', title: 'Free offline puzzle games with no ads', game: 'pairs',
     summary: 'Choose a quiet card, number or word game. Learn what works without Wi-Fi, how to prepare before a trip and where your progress is saved.',
-    answer: 'ZenPlay offers nine free browser games without adverts. Open it online first and wait for “ZenPlay is ready to play offline.” Then check your chosen game without a connection before you leave.',
+    answer: 'ZenPlay offers ten free browser games without adverts. Open it online first and wait for “ZenPlay is ready to play offline.” Then check your chosen game without a connection before you leave.',
     games: ['pairs', 'sudoku', 'solitaire', 'word-search'],
     sections: [
       { title: 'Which game suits the time you have?', paragraphs: ['For a small matching board, try Pairs with six pairs. For number deduction, choose an Easy Sudoku and use Notes. If you enjoy cards, Solitaire offers Draw 1 and Draw 3. Word Search gives you a themed list to find, including diagonal and backwards words.', 'Mahjong Solitaire and the Fifteen Puzzle suit a longer sequence of moves. For a shared device, Noughts & Crosses supports two players. Flags Quiz offers a Practice mode for learning and revisiting missed flags. These are different kinds of play, rather than promises about health or intelligence.'] },
@@ -89,4 +90,5 @@ export const searchArticles: SearchArticle[] = [
   ...resourceArticles,
   ...choiceAndSaveArticles,
   ...troubleshootingArticles,
+  ...printableArticles,
 ]

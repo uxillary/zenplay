@@ -1,0 +1,5 @@
+.zp-nonogram-help__diagram rect { fill:var(--zp-brand-panel); stroke:var(--zp-brand-muted); stroke-width:1; }
+.zp-nonogram-help__diagram rect.is-filled { fill:var(--zp-brand-accent); }
+.zp-nonogram-help__diagram text { fill:var(--zp-brand-ink); font:bold 17px var(--zp-font-body); }
+.zp-nonogram-help__diagram path { fill:none; stroke:var(--zp-brand-ink); stroke-width:2; }
+@media(forced-colors:active) { .zp-nonogram-help__diagram rect.is-filled { fill:Highlight; }.zp-nonogram-help__diagram rect { stroke:CanvasText; }.zp-nonogram-help__diagram text { fill:CanvasText; }.zp-nonogram-help__diagram path { stroke:CanvasText; } }

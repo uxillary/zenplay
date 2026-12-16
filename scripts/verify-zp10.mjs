@@ -5,6 +5,11 @@ import { preview } from 'vite'
 import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 import { editorialCases, gameCases } from './seoCases.mjs'
 
+// Keep the complete suite as the default; allow a focused set of existing routes.
+const requestedPaths = process.env.ZENPLAY_EDITORIAL_PATHS?.split(',').filter(Boolean)
+const selectedPages = requestedPaths ? editorialCases.filter(page => requestedPaths.includes(page.path)) : editorialCases
+if (requestedPaths) assert.deepEqual(new Set(selectedPages.map(page => page.path)), new Set(requestedPaths), 'Every requested editorial route must exist')
+
 const output = new URL(process.env.ZENPLAY_EVIDENCE_DIR || '../planning/zenplay-2/evidence/zp10/', import.meta.url)
 const captures = process.env.ZENPLAY_TEST_CAPTURES !== '0'
 await mkdir(output, { recursive: true })
@@ -30,7 +35,7 @@ const layout = async (path, width, scale = 1) => {
 try {
   // Controlled browser language, followed by an explicit English override.
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(navigator,'language',{get:()=> 'de-DE'});Object.defineProperty(navigator,'languages',{get:()=> ['de-DE']})` })
-  for (const page of editorialCases) {
+  for (const page of selectedPages) {
     await open(page.path)
     assert.equal(await evaluate(`document.querySelector('h1').textContent`), page.heading)
     assert.equal(await evaluate(`document.documentElement.lang`), 'en')
@@ -98,10 +103,10 @@ try {
   await evaluate(`navigator.serviceWorker.ready`)
   await waitFor(`!!navigator.serviceWorker.controller`)
   await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 })
-  for (const page of editorialCases) { await open(page.path); assert.equal(await evaluate(`document.querySelector('h1').textContent`), page.heading) }
+  for (const page of selectedPages) { await open(page.path); assert.equal(await evaluate(`document.querySelector('h1').textContent`), page.heading) }
   await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
   const errors = browser.events.filter(event => event.method === 'Runtime.exceptionThrown' || event.method === 'Runtime.consoleAPICalled' && event.params.type === 'error')
   assert.deepEqual(errors, [])
-  await writeFile(new URL('browser-checks.json', output), JSON.stringify({ results, checks: ['all editorial routes', 'canonical and English alternates', 'internal links', '320–1440 and enlarged text', 'browser language fallback and persistent override', 'interactive lesson and disclosures', 'guide-to-game-to-guide and Back', 'all editorial pages offline'], screenshots: captures ? 4 : 0, errors }, null, 2))
-  console.log(`PASS ZP10: ${editorialCases.length} editorial routes, ${results.length} layouts, lesson, language, links and offline; ${captures ? 4 : 0} captures`)
+  await writeFile(new URL('browser-checks.json', output), JSON.stringify({ routes: selectedPages.map(page => page.path), scope: requestedPaths ? 'selected' : 'all', results, checks: [requestedPaths ? 'selected editorial routes' : 'all editorial routes', 'canonical and English alternates', 'internal links', '320–1440 and enlarged text', 'browser language fallback and persistent override', 'interactive lesson and disclosures', 'guide-to-game-to-guide and Back', requestedPaths ? 'selected editorial pages offline' : 'all editorial pages offline'], screenshots: captures ? 4 : 0, errors }, null, 2))
+  console.log(`PASS ZP10: ${selectedPages.length} editorial routes, ${results.length} layouts, lesson, language, links and offline; ${captures ? 4 : 0} captures`)
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)) }

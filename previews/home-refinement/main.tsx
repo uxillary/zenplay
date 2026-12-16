@@ -1,0 +1,18 @@
+import { createRoot } from 'react-dom/client'
+import '../../src/styles/tailwind.css'
+import '../../src/styles/brand.css'
+import '../../src/styles/games-room.css'
+import '../../src/styles/progression.css'
+import '../../src/styles/daily.css'
+import '../../src/styles/collection.css'
+import '../../src/styles/gameplay.css'
+import '../../src/styles/rewards.css'
+import '../../src/styles/visual-first.css'
+import '../../src/styles/home-refresh.css'
+import '../../src/styles/navigation.css'
+import '../../src/journeys/journeys.css'
+import '../../src/games/freecell/freecell.css'
+import { HomepageComparison } from './HomepageComparison'
+import './comparison.css'
+
+createRoot(document.getElementById('root')!).render(<HomepageComparison />)

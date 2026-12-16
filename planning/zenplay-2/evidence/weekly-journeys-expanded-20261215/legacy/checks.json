@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 1440,
+      "scroll": 1425,
+      "small": []
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "small": []
+    },
+    {
+      "width": 430,
+      "scroll": 430,
+      "small": []
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "small": []
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "small": []
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "small": []
+    }
+  ],
+  "checks": [
+    "all four stops open in any order; 320–1440 and enlarged text",
+    "exact separate save/resume and identical replay",
+    "four real engine completions earn one dated keepsake",
+    "real SVG download and Collections visibility",
+    "no Daily milestone/personal-best contamination or ordinary-save changes",
+    "production offline journey/replay reopening",
+    "future blocked; old completed journey retained after week rollover",
+    "unknown saved format preserved; no runtime exceptions",
+    "confirmed challenge-save clearing discloses both kinds and retains earned keepsakes/ordinary saves"
+  ]
+}

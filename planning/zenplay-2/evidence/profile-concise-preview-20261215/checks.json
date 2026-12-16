@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-15T21:19:11.805Z",
+  "layouts": [
+    {
+      "width": 320,
+      "tab": "collection",
+      "height": 882
+    },
+    {
+      "width": 320,
+      "tab": "showcase",
+      "height": 853
+    },
+    {
+      "width": 320,
+      "tab": "account",
+      "height": 845
+    },
+    {
+      "width": 390,
+      "tab": "collection",
+      "height": 845
+    },
+    {
+      "width": 390,
+      "tab": "showcase",
+      "height": 845
+    },
+    {
+      "width": 390,
+      "tab": "account",
+      "height": 845
+    },
+    {
+      "width": 1280,
+      "tab": "collection",
+      "height": 884
+    },
+    {
+      "width": 1280,
+      "tab": "showcase",
+      "height": 844
+    },
+    {
+      "width": 1280,
+      "tab": "account",
+      "height": 844
+    }
+  ],
+  "checks": [
+    "Single active view; no overflow at 320/390/1280",
+    "20 star forms and exact total cost",
+    "Dialog Escape and focus return",
+    "Sample wear interaction",
+    "Unchecked consent and disabled publish preview",
+    "Light theme phone reflow",
+    "No persistent storage, external requests, service worker or runtime exceptions"
+  ]
+}

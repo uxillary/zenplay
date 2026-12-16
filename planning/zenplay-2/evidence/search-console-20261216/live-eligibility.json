@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-16T00:39:50.695Z",
+  "sitemap": {
+    "status": 200,
+    "contentType": "application/xml",
+    "urls": 44
+  },
+  "robots": {
+    "status": 200,
+    "text": "User-agent: *\nAllow: /\n\nSitemap: https://playadfree.games/sitemap.xml\n"
+  },
+  "pages": [
+    {
+      "path": "/discover/sudoku-vs-word-search/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "xRobotsTag": null,
+      "robots": "index,follow",
+      "canonical": "https://playadfree.games/discover/sudoku-vs-word-search/",
+      "inSitemap": true,
+      "title": "Sudoku vs Word Search: which puzzle should you try? — ZenPlay"
+    },
+    {
+      "path": "/discover/browser-game-saves/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "xRobotsTag": null,
+      "robots": "index,follow",
+      "canonical": "https://playadfree.games/discover/browser-game-saves/",
+      "inSitemap": true,
+      "title": "Do browser games save progress without an account? — ZenPlay"
+    },
+    {
+      "path": "/discover/sudoku-mistakes-no-duplicates/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "xRobotsTag": null,
+      "robots": "index,follow",
+      "canonical": "https://playadfree.games/discover/sudoku-mistakes-no-duplicates/",
+      "inSitemap": true,
+      "title": "Why is my Sudoku number wrong with no duplicates? — ZenPlay"
+    },
+    {
+      "path": "/discover/similar-country-flags/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "xRobotsTag": null,
+      "robots": "index,follow",
+      "canonical": "https://playadfree.games/discover/similar-country-flags/",
+      "inSitemap": true,
+      "title": "Similar country flags: how to tell them apart — ZenPlay"
+    },
+    {
+      "path": "/discover/printable-word-searches/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "xRobotsTag": null,
+      "robots": "index,follow",
+      "canonical": "https://playadfree.games/discover/printable-word-searches/",
+      "inSitemap": true,
+      "title": "Free printable word searches with answers — ZenPlay"
+    }
+  ]
+}

@@ -4,7 +4,8 @@ import type { AppNavigation } from '../app/navigation'
 import { createChallengePort, resetChallengeSave } from '../daily/session'
 import { generateDailyState } from '../daily/generation'
 import { dailyDifficulty, formatDailyDate } from '../daily/catalogue'
-import { sceneForWeek, weekLabel } from '../journeys/catalogue'
+import { sceneForWeek, trailForDefinition, weekLabel } from '../journeys/catalogue'
+import { journeyHref } from '../journeys/navigation'
 import { isSudokuState } from '../games/sudoku/model/persistence'
 import { isPairsState } from '../games/pairs/model/persistence'
 import { isWordSearchState } from '../games/wordSearch/model/persistence'
@@ -36,8 +37,9 @@ const sessionFor = (definition: ChallengeDefinition) => {
 
 export const DailyPlay = ({ definition, onBack, onNavigate }: { definition: ChallengeDefinition; onBack: () => void; onNavigate: (navigation: AppNavigation) => void }) => {
   const { settings, effectiveSettings, setSetting } = useAccessibility()
-  const journey = definition.journeyWeek ? sceneForWeek(definition.journeyWeek) : null
-  const backHref = journey ? `/journeys/?week=${definition.journeyWeek}` : `/daily/?date=${definition.calendarDate}`
+  const trail = trailForDefinition(definition) ?? 'classic'
+  const journey = definition.journeyWeek ? sceneForWeek(definition.journeyWeek, trail) : null
+  const backHref = journey ? journeyHref(definition.journeyWeek, undefined, trail) : `/daily/?date=${definition.calendarDate}`
   const [session] = useState(() => sessionFor(definition))
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)

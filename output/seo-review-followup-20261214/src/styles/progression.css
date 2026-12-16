@@ -1,0 +1,13 @@
+.zp-achievement-layer { position: fixed; z-index: 45; top: max(12px,env(safe-area-inset-top)); right: max(12px,env(safe-area-inset-right)); width: min(360px,calc(100vw - 24px)); pointer-events: none; }
+.zp-achievement { display: flex; align-items: flex-start; gap: 12px; padding: 14px 10px 14px 16px; border: 1px solid var(--zp-brand-rule); border-left: 3px solid var(--zp-brand-gold); border-radius: var(--zp-brand-radius); background: var(--zp-brand-panel); color: var(--zp-brand-ink); box-shadow: 0 5px 22px #0002; pointer-events: auto; font: .875rem/1.45 var(--zp-font-body); }
+.zp-achievement p { margin: 0; }
+.zp-achievement__copy { flex: 1; min-width: 0; }
+.zp-achievement__mark { color: var(--zp-brand-accent); font-size: 1.4rem; padding-top: 4px; }
+.zp-achievement .zp-achievement__eyebrow { font-size: .625rem; text-transform: uppercase; letter-spacing: .12em; color: var(--zp-brand-muted); }
+.zp-achievement .zp-achievement__title { font: 1.3rem/1.25 var(--zp-font-display); margin: 4px 0 6px; }
+.zp-achievement button { min-width: 44px; min-height: 44px; flex-shrink: 0; font-size: 1.4rem; cursor: pointer; border-radius: 4px; }
+.zp-achievement button:hover { background: color-mix(in srgb,var(--zp-brand-accent) 10%,transparent); }
+.zp-achievement button:focus-visible { outline: 3px solid var(--zp-brand-focus); outline-offset: 2px; }
+.zp-achievement--notice { margin-top: 8px; }
+/* No movement, confetti or sound, including with reduced motion. */
+@media (forced-colors: active) { .zp-achievement { border: 2px solid CanvasText; } }

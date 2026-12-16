@@ -2,6 +2,13 @@ import type { GameId } from '../app/gameCatalogue.ts'
 
 // Original editorial copy. Mechanics are checked against the local game rules.
 export const strategies: Record<GameId, { answer: string; steps: string[]; example: string; mistake: string; deeper: string }> = {
+  nonograms: {
+    answer: 'Fill squares to match the numbered runs in every row and column. Separate runs with at least one empty square. The finished grid reveals a picture.',
+    steps: ['Look for a line that fills its entire length. A 5 in a five-square line fills all five.', 'Mark known empty squares with crosses. Separate neighbouring runs before moving on.', 'Use each new mark to revisit the crossing row or column. Start with a 5 × 5 picture, then try 10 × 10.'],
+    example: 'In five squares, the clue 3 1 needs three filled squares, one empty square and one filled square. There is no spare space, so the whole row is determined. A lone 3 in five squares always fills the centre square because every possible position overlaps there.',
+    mistake: 'Reading 1 1 as two touching filled squares changes it into a run of 2. Leave at least one empty square between the groups. An undecided square is different from a square you have marked empty.',
+    deeper: 'Overlap reveals squares shared by every possible placement of a run. Once a run reaches its required length, the squares directly before and after it must be empty. ZenPlay’s ten included pictures can be solved through row and column deductions. Hint reveals a square from the answer; Check only identifies contradictions with the clues.',
+  },
   freecell: {
     answer: 'Build the four foundations from Ace to King. Arrange columns in descending alternating colours, using four single-card free cells to make room.',
     steps: ['Find the Aces and the cards covering them before making your first move.', 'Move an exposed card into a free cell only when you know what that space will uncover.', 'Open a column when possible. Any card can fill it, and leaving it empty temporarily makes longer transfers possible.'],

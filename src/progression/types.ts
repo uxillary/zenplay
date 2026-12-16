@@ -18,6 +18,7 @@ export type GameResult =
   | { gameId: 'freecell'; outcome: 'won'; moves: number }
   | { gameId: 'mahjong'; outcome: 'won'; moves: number; layout: 'turtle' }
   | { gameId: 'fifteen'; outcome: 'solved'; moves: number }
+  | { gameId: 'nonograms'; outcome: 'solved'; puzzleId: string; size: 5 | 10; moves: number; hintsUsed: number }
   | { gameId: 'sudoku'; outcome: 'solved'; puzzleId: string; difficulty: 'easy' | 'medium' | 'hard' }
   | { gameId: 'word-search'; outcome: 'solved'; puzzleId: string; theme: string; wordsFound: number }
   | { gameId: 'pairs'; outcome: 'won'; boardSize: 'easy' | 'standard' | 'more'; turns: number }

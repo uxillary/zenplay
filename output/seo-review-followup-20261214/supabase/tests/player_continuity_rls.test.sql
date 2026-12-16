@@ -1,0 +1,21 @@
+begin;
+select plan(9);
+insert into auth.users(id,email) values ('90000000-0000-4000-8000-000000000001','zp09-a@example.test'),('90000000-0000-4000-8000-000000000002','zp09-b@example.test');
+set local role authenticated;
+select set_config('request.jwt.claims','{"sub":"90000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
+select ok(public.sync_player_continuity(0,'{"version":1,"values":{},"archive":{}}'), 'A creates own document');
+select ok(not public.sync_player_continuity(0,'{"version":1,"values":{},"archive":{}}'), 'stale create rejected');
+select ok(public.sync_player_continuity(1,'{"version":1,"values":{},"archive":{}}'), 'matching revision updates');
+select ok(not public.sync_player_continuity(1,'{"version":1,"values":{},"archive":{}}'), 'stale update rejected');
+select set_config('request.jwt.claims','{"sub":"90000000-0000-4000-8000-000000000002","role":"authenticated"}',true);
+select is((select count(*)::integer from public.player_continuity),0,'B cannot read A');
+with changed as (update public.player_continuity set revision=99 returning revision)
+select is(count(*)::integer,0,'B cannot update A') from changed;
+select ok(not public.sync_player_continuity(2,'{"version":1,"values":{},"archive":{}}'), 'B cannot CAS A revision');
+reset role;
+delete from auth.users where id='90000000-0000-4000-8000-000000000001';
+select is((select count(*)::integer from public.player_continuity),0,'account deletion cascades private sync');
+set local role anon;
+select throws_ok($$select public.sync_player_continuity(0,'{"version":1,"values":{},"archive":{}}')$$,'42501',null,'guests cannot invoke sync');
+select * from finish();
+rollback;

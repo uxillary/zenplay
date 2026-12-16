@@ -39,7 +39,7 @@ const rgbPixels = (data: Buffer) => {
 }
 
 test('all registered game identities have stable unique IDs, real launch routes and complete manifests', () => {
-  const stableIds = ['solitaire', 'freecell', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags'].map(id => `/games/${id}/`)
+  const stableIds = ['solitaire', 'freecell', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags', 'nonograms'].map(id => `/games/${id}/`)
   assert.deepEqual(gameCatalogue.map(game => game.identity.id), stableIds)
   assert.equal(new Set(stableIds).size, gameCatalogue.length)
   for (const game of gameCatalogue) {
@@ -71,7 +71,8 @@ test('every favicon, touch icon, web image and native master exists at its speci
     assert.equal(ico.readUInt16LE(4), 3)
     assert.deepEqual([ico[6], ico[22], ico[38]], [16,32,48])
     const [width, height] = pngSize(asset(`/assets/generated/game-icons/${id}.png`))
-    assert.ok(width >= 400 && width <= 411 && height >= 400 && height <= 410, 'Masters keep native resolution')
+    if (id === 'nonograms') assert.deepEqual([width, height], [512, 512], 'Original vector master keeps native resolution')
+    else assert.ok(width >= 400 && width <= 411 && height >= 400 && height <= 410, 'Masters keep native resolution')
   }
 })
 

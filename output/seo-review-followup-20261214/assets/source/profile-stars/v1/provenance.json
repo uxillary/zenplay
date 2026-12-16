@@ -1,0 +1,31 @@
+{
+  "created": "2026-12-12",
+  "source": "OpenAI built-in image generation",
+  "purpose": "ZenPlay original cosmetic profile badges",
+  "direction": "Owner-selected Jewelled Celestial / Prestige Enamel, no fan, cute compact profile scale",
+  "reference": "planning/zenplay-2/evidence/profile-stars-selected-20261212/backing-comparison.png",
+  "brief": "Reconstruct one centred five-point gemstone star in a champagne-gold bezel with teal enamel on real transparency. Broad crystal facets readable at 28px. Amber: honey-gold, no orbit. Emerald: green with small inset top diamond, no orbit. Nova: sapphire-violet with one delicate gold orbit and three satellite gems, no backing or fan. No text or ground shadow.",
+  "assets": [
+    {
+      "name": "amber",
+      "generatedFile": "exec-eddc99d5-cb49-4950-9065-dbcfa846b934.png",
+      "original": "amber.png",
+      "output": "src/stars/artwork/amber.webp",
+      "derivation": "Proportional 320px resize, WebP quality 90, alpha quality 100; original preserved"
+    },
+    {
+      "name": "emerald",
+      "generatedFile": "exec-1bd5a14a-f7dc-4aff-acb9-9be71064af3a.png",
+      "original": "emerald.png",
+      "output": "src/stars/artwork/emerald.webp",
+      "derivation": "Proportional 320px resize, WebP quality 90, alpha quality 100; original preserved"
+    },
+    {
+      "name": "nova",
+      "generatedFile": "exec-94127be2-5a49-4cf5-a400-590fe627c0a1.png",
+      "original": "nova.png",
+      "output": "src/stars/artwork/nova.webp",
+      "derivation": "Proportional 320px resize, WebP quality 90, alpha quality 100; original preserved"
+    }
+  ]
+}

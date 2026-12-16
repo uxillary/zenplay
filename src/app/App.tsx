@@ -43,6 +43,7 @@ const PersonalCollection = lazy(() => import('../components/PersonalCollection')
 const RewardCollections = lazy(() => import('../components/RewardCollections').then(module => ({ default: module.RewardCollections })))
 const SolitaireScreen = lazy(() => import('../games/solitaire/ui/SolitaireScreen').then(({ SolitaireScreen }) => ({ default: SolitaireScreen })))
 const FreeCellScreen = lazy(() => import('../games/freecell/FreeCellScreen').then(module => ({ default: module.FreeCellScreen })))
+const NonogramsScreen = lazy(() => import('../games/nonograms/NonogramsScreen').then(module => ({ default: module.NonogramsScreen })))
 const SudokuScreen = lazy(() => import('../games/sudoku/ui/SudokuScreen').then(({ SudokuScreen }) => ({ default: SudokuScreen })))
 const PairsScreen = lazy(() => import('../games/pairs/ui/PairsScreen').then(({ PairsScreen }) => ({ default: PairsScreen })))
 const WordSearchScreen = lazy(() => import('../games/wordSearch/ui/WordSearchScreen').then(({ WordSearchScreen }) => ({ default: WordSearchScreen })))
@@ -214,6 +215,9 @@ const Application = () => {
   const updateSolitaireSaveAvailability = useCallback((hasSave: boolean) => {
     setContinueAvailability((current) => ({ ...current, solitaire: hasSave }))
   }, [])
+  const updateNonogramSaveAvailability = useCallback((hasSave: boolean) => {
+    setContinueAvailability(current => ({ ...current, nonograms: hasSave }))
+  }, [])
   const updateFreeCellSaveAvailability = useCallback((hasSave: boolean) => {
     setContinueAvailability(current => ({ ...current, freecell: hasSave }))
   }, [])
@@ -303,6 +307,7 @@ const Application = () => {
               <Suspense fallback={<p className="my-3 text-lg" role="status" aria-live="polite">Loading game…</p>}>
                 {selectedGame.id === 'solitaire' ? <SolitaireScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateSolitaireSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} onSettingChange={setSetting} /> : null}
                 {selectedGame.id === 'freecell' ? <FreeCellScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateFreeCellSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
+                {selectedGame.id === 'nonograms' ? <NonogramsScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateNonogramSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
                 {selectedGame.id === 'sudoku' ? <SudokuScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateSudokuSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
                 {selectedGame.id === 'pairs' ? <PairsScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updatePairsSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}
                 {selectedGame.id === 'word-search' ? <WordSearchScreen settings={effectiveSettings} onBack={returnHome} onSaveAvailabilityChange={updateWordSearchSaveAvailability} onSaveFailure={reportSaveFailure} onSaveRecovery={reportSaveRecovery} /> : null}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-15T21:01:07.156Z",
+  "deploymentId": "a2c85c9c-16ee-416b-b945-d79c2cf3627b",
+  "passed": true,
+  "pages": [
+    "/discover/sudoku-vs-word-search/",
+    "/discover/browser-game-saves/",
+    "/discover/sudoku-mistakes-no-duplicates/",
+    "/discover/similar-country-flags/",
+    "/discover/printable-word-searches/"
+  ],
+  "printPages": 4,
+  "gameAndInstallNavigation": true,
+  "offlinePrintResource": true,
+  "checkoutRequests": 0,
+  "errors": [],
+  "screenshots": 1
+}

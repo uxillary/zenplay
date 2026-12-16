@@ -1,0 +1,51 @@
+{
+  "layouts": [
+    {
+      "width": 320,
+      "scale": 1
+    },
+    {
+      "width": 320,
+      "scale": 2
+    },
+    {
+      "width": 390,
+      "scale": 1
+    },
+    {
+      "width": 390,
+      "scale": 2
+    },
+    {
+      "width": 1440,
+      "scale": 1
+    },
+    {
+      "width": 1440,
+      "scale": 2
+    }
+  ],
+  "pdfs": [
+    {
+      "name": "a4",
+      "pages": 4,
+      "printFont": "29.3333px"
+    },
+    {
+      "name": "letter",
+      "pages": 4,
+      "printFont": "29.3333px"
+    }
+  ],
+  "screenshot": "printable-word-search-phone.png",
+  "checks": [
+    "both puzzles and answers in initial HTML",
+    "all 256 grid letters match source data",
+    "answer toggles, native print and keyboard",
+    "other one-page print reference preserved",
+    "Discover, guide and tips links",
+    "actual game and install navigation",
+    "offline reopening and answer interaction"
+  ],
+  "errors": []
+}

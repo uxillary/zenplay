@@ -1,7 +1,7 @@
 import { gameCatalogue, type GameId } from '../app/gameCatalogue.ts'
 import { achievements, isAchievementEarned } from './catalogue.ts'
 import type { GameResult, ProgressionRecord } from './types.ts'
-import { collectedJourneyWeeks, journeyDefinitions, sceneForWeek } from '../journeys/catalogue.ts'
+import { collectedJourneyRoutes, journeyRouteDefinitions, sceneForWeek } from '../journeys/catalogue.ts'
 
 export const gameName = (id: GameId): string => gameCatalogue.find(game => game.id === id)!.name
 export const recordedDate = (timestamp: string): string => new Date(timestamp).toISOString().slice(0, 10)
@@ -13,6 +13,7 @@ export const resultDescription = (result: GameResult): string => {
   switch (result.gameId) {
     case 'solitaire': return `Hand won · ${result.moves} recorded moves`
     case 'freecell': return `FreeCell won · ${result.moves} recorded moves`
+    case 'nonograms': return `${result.size} × ${result.size} picture solved · ${result.moves} moves · ${result.hintsUsed} hints`
     case 'mahjong': return `Turtle cleared · ${result.moves} pairs removed`
     case 'sudoku': return `${titleCase(result.difficulty)} puzzle solved`
     case 'word-search': return `${result.theme} · ${result.wordsFound} words found`
@@ -57,9 +58,9 @@ export const journalEntries = (record: ProgressionRecord | null): JournalEntry[]
     entries.set(`challenge:${id}`, { id: `challenge:${id}`, occurredAt: challenge.completedAt, kind: journeyWeek ? 'game' : 'daily', gameId: challenge.definition.gameId, title: `${gameName(challenge.definition.gameId)} ${journeyWeek ? 'journey stop' : 'daily challenge'}`, detail: `${challenge.definition.calendarDate} edition · First recorded completion`, ...(journeyWeek ? { journeyWeek } : { dailyDate: challenge.definition.calendarDate }) })
   }
   for (const [date, table] of Object.entries(record.tables)) entries.set(`table:${date}`, { id: `table:${date}`, occurredAt: table.completedAt, kind: 'table', title: 'A table well spent', detail: `All three challenges completed · ${date} edition`, dailyDate: date })
-  for (const week of collectedJourneyWeeks(record)) {
-    const occurredAt = journeyDefinitions(week).map(definition => record.challenges[definition.id].completedAt).sort((a,b) => Date.parse(a) - Date.parse(b)).at(-1)!
-    entries.set(`journey:${week}`, { id: `journey:${week}`, occurredAt, kind: 'game', journeyWeek: week, title: 'A journey to keep', detail: `${sceneForWeek(week).name} · Four stops complete · Keepsake collected` })
+  for (const { week, trail } of collectedJourneyRoutes(record)) {
+    const occurredAt = journeyRouteDefinitions(week, trail).map(definition => record.challenges[definition.id].completedAt).sort((a,b) => Date.parse(a) - Date.parse(b)).at(-1)!
+    entries.set(`journey:${week}${trail === 'classic' ? '' : `:${trail}`}`, { id: `journey:${week}${trail === 'classic' ? '' : `:${trail}`}`, occurredAt, kind: 'game', journeyWeek: week, title: 'A journey to keep', detail: `${sceneForWeek(week, trail).name} · Four stops complete · Keepsake collected` })
   }
   for (const [metric, best] of Object.entries(record.bests)) {
     const key = `best:${metric}:${best.sessionId}`

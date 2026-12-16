@@ -10,6 +10,7 @@ export const gameCases = [
   { id: 'fifteen', heading: 'Fifteen Puzzle', selector: '.fifteen-board button[aria-disabled="false"]', resume: true },
   { id: 'mahjong', heading: 'Mahjong Solitaire', selector: '.mahjong-board', resume: true },
   { id: 'flags', heading: 'Flags Quiz', selector: '.flags-setup', resume: false },
+  { id: 'nonograms', heading: 'Nonograms', selector: '.np-board', resume: true },
 ].map(game => ({ ...game, path: `/games/${game.id}/` }))
 
 export const utilityCases = [
@@ -50,5 +51,6 @@ export const editorialCases = [
   { path: '/discover/browser-game-saves/', heading: 'Do browser games save progress without an account?' },
   { path: '/discover/sudoku-mistakes-no-duplicates/', heading: 'Why is my Sudoku number wrong with no duplicates?' },
   { path: '/discover/similar-country-flags/', heading: 'Similar country flags: how to tell them apart.' },
+  { path: '/discover/printable-word-searches/', heading: 'Free printable word searches with answers.' },
 ]
 export const pageCases = [{ path: '/', heading: 'Your games room.' }, ...gameCases, ...editorialCases, ...utilityCases]

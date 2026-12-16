@@ -1,5 +1,7 @@
 # Game choice and account-free saves — 15 December 2026
 
+**Publication update — 15 December, 20:57 UTC:** the owner approved publication and these updates are now live. See [verified release and scope](SEO-PUBLISHED-20261215.md). The implementation-stage status below is historical.
+
 This batch improves the existing game-choice article and adds two distinct search answers. Homepage, shared navigation, game layouts, engines, preferences and persistence code are unchanged. Earlier search cards retain their order.
 
 ## Useful additions

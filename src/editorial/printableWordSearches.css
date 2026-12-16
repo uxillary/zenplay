@@ -1,0 +1,38 @@
+.zp-editorial .zp-word-sheets { margin: 1.5rem 0; }
+.zp-editorial .zp-word-sheet-tools { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; }
+.zp-editorial .zp-word-sheet-tools button, .zp-editorial .zp-word-sheet-answer-toggle { min-height: 44px; white-space: normal; }
+.zp-editorial .zp-word-sheet-tools span { font-size: .9em; }
+.zp-editorial .zp-word-sheet-page { margin: 1.5rem 0 .7rem; padding: 1.2rem; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; background: var(--zp-brand-panel); }
+.zp-editorial .zp-word-sheet-page h3 { font-size: 1.8em; margin: .3rem 0; }
+.zp-editorial .zp-word-sheet-answer[data-revealed="false"] { display: none; }
+.zp-editorial .zp-word-sheet-grid { width: 100%; max-width: 26rem; table-layout: fixed; border-collapse: collapse; margin: 1.3rem auto; font: 700 clamp(1rem, 3.6vw, 1.65rem)/1.3 Arial, sans-serif; }
+.zp-editorial .zp-word-sheet-grid td { text-align: center; width: 12.5%; padding: .35em 0; }
+.zp-editorial .zp-word-sheet-grid td span { display: inline-block; min-width: 1.1em; border: 1px solid transparent; }
+.zp-editorial .zp-word-sheet-grid [data-answer] span { border-color: currentColor; border-radius: .2em; }
+.zp-editorial .zp-word-sheet-words { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem 1rem; padding: 0; list-style: none; font-weight: 700; }
+.zp-editorial .zp-word-sheet-coordinates { display: grid; gap: .6rem; padding: 0; list-style: none; }
+.zp-editorial .zp-word-sheet-coordinates span { display: block; }
+.zp-editorial .zp-word-sheet-footer { border-top: 1px solid var(--zp-brand-rule); padding-top: .8rem; margin-top: 1rem; font-size: .8em; }
+.zp-editorial .zp-word-sheet-footer > * { display: block; overflow-wrap: anywhere; }
+.zp-editorial .zp-word-sheet-footer a { min-height: 44px; }
+@media (max-width: 400px) { .zp-editorial .zp-word-sheet-page { padding: .7rem; } }
+@page zenplay-word-search { size: auto; margin: 12mm; }
+@media print {
+  body:has(.zp-word-sheets), body:has(.zp-word-sheets) #root, body:has(.zp-word-sheets) .zen-app-frame, body:has(.zp-word-sheets) .zen-app-panel, body:has(.zp-word-sheets) .zp-editorial, body:has(.zp-word-sheets) article, body:has(.zp-word-sheets) .zp-lesson-body, body:has(.zp-word-sheets) [data-word-search-print] { margin: 0 !important; padding: 0 !important; min-height: 0 !important; max-width: none !important; width: auto; overflow: visible; border: 0; box-shadow: none; border-radius: 0; background: white; }
+  body:has(.zp-word-sheets) .zp-site-header, body:has(.zp-word-sheets) .zen-pwa-notice, body:has(.zp-word-sheets) .sr-only,
+  .zp-editorial:has(.zp-word-sheets) > :not(article), .zp-editorial:has(.zp-word-sheets) article > :not(.zp-lesson-body),
+  .zp-editorial:has(.zp-word-sheets) .zp-lesson-body > :not([data-word-search-print]),
+  .zp-editorial:has(.zp-word-sheets) [data-word-search-print] > :not(.zp-word-sheets),
+  .zp-editorial .zp-word-sheet-tools, .zp-editorial .zp-word-sheet-answer-toggle { display: none !important; }
+  .zp-editorial .zp-word-sheets, .zp-editorial .zp-word-sheet-pair { margin: 0; }
+  .zp-editorial .zp-word-sheet-page { display: block !important; page: zenplay-word-search; break-after: page; break-inside: avoid; margin: 0; padding: 0; border: 0; border-radius: 0; background: white; color: #111; font: 12pt/1.3 Arial, sans-serif; }
+  .zp-editorial .zp-word-sheet-pair:last-child .zp-word-sheet-page:last-child { break-after: auto; }
+  .zp-editorial .zp-word-sheet-page h3 { color: #111; font: 700 26pt/1.2 Arial, sans-serif; margin: 3mm 0; }
+  .zp-editorial .zp-word-sheet-page header p { margin: 2mm 0; }
+  .zp-editorial .zp-word-sheet-grid { width: 120mm; max-width: 100%; margin: 5mm auto; font: 700 22pt/1 Arial, sans-serif; }
+  .zp-editorial .zp-word-sheet-grid td { height: 15mm; padding: 0; color: #111; }
+  .zp-editorial .zp-word-sheet-words { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3mm; margin: 5mm 0; font: 700 16pt/1.3 Arial, sans-serif; }
+  .zp-editorial .zp-word-sheet-coordinates { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3mm; margin: 4mm 0; font-size: 11pt; }
+  .zp-editorial .zp-word-sheet-footer { margin-top: 5mm; padding-top: 3mm; border-color: #777; color: #111; font-size: 10pt; }
+  .zp-editorial .zp-word-sheet-footer a { min-height: 0; color: #111; }
+}

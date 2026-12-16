@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { startCommercePreview } from './commerce-preview-server.mjs'
+import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
+const output = new URL(process.env.ZENPLAY_PROFILE_EVIDENCE || '../planning/zenplay-2/evidence/profile-live-readiness-20261212/', import.meta.url)
+await mkdir(output, { recursive: true })
+const fixture = await startCommercePreview(), browser = await openBrowser(), other = await openBrowser(), checks = []
+const login = async (b,email) => {
+  await b.navigate(fixture.origin+'/profile/'); await b.waitFor(`!!document.querySelector('#account-email')`)
+  await b.click('#account-email'); await b.send('Input.insertText',{text:email}); await b.clickText('Email me a sign-in code')
+  await b.waitFor(`!!document.querySelector('#account-code')`); await b.click('#account-code'); await b.send('Input.insertText',{text:'123456'}); await b.clickText('Verify code and sign in')
+  await b.waitFor(`[...document.querySelectorAll('button')].some(e=>e.textContent==='Sign out')`)
+}
+const framed = `document.querySelector('[data-profile-avatar]').classList.contains('zp-profile-avatar--meadow')`
+try {
+  await browser.viewport(1440,1100); await browser.navigate(fixture.origin+'/profile/?checkout=success&session_id=forged')
+  await browser.send('Browser.setDownloadBehavior',{behavior:'deny'})
+  await browser.waitFor(`!!document.querySelector('.zp-profile-customisation')`)
+  assert.equal(await browser.evaluate(framed),false)
+  await login(browser,'frame@example.test')
+  await browser.waitFor(`document.body.textContent.includes('No Meadow frame purchase confirmed')`)
+  const account=fixture.controls.users.get('frame@example.test')
+  assert(account)
+  await browser.evaluate(`localStorage.setItem('zenplay-profile-appearance/${account.id}','profile-meadow')`)
+  await browser.navigate(fixture.origin+'/profile/')
+  await browser.waitFor(`document.body.textContent.includes('No Meadow frame purchase confirmed')`)
+  assert.equal(await browser.evaluate(framed),false)
+  await browser.evaluate(`localStorage.removeItem('zenplay-profile-appearance/${account.id}')`)
+  await browser.screenshot(new URL('frame-preview-desktop.png',output),true)
+  checks.push('Forged checkout return and local equip preference cannot unlock frame')
+  await browser.evaluate(`localStorage.setItem('zenplay-frame-game-canary','keep')`)
+  // Labels each contain one input; use label selectors to avoid coupling to text.
+  await browser.click('.zp-profile-payer label:nth-of-type(1) input')
+  assert.equal(await browser.evaluate(`[...document.querySelectorAll('button')].find(b=>b.textContent.startsWith('Buy Meadow')).disabled`),true)
+  await browser.click('.zp-profile-payer label:nth-of-type(2) input')
+  await browser.click('#profile-purchase-terms'); await browser.clickText('Buy Meadow frame · £2 test')
+  await browser.waitFor(`document.body.textContent.includes('Local checkout simulation')`)
+  await browser.clickText('Leave checkout'); await browser.waitFor(`document.body.textContent.includes('Checkout cancelled')`)
+  assert.equal(await browser.evaluate(framed),false)
+  checks.push('UK/adult declarations required; cancellation grants nothing')
+  await browser.click('.zp-profile-payer label:nth-of-type(1) input'); await browser.click('.zp-profile-payer label:nth-of-type(2) input')
+  await browser.click('#profile-purchase-terms'); await browser.clickText('Buy Meadow frame · £2 test'); await browser.waitFor(`document.body.textContent.includes('Local checkout simulation')`)
+  await browser.clickText('Simulate payment success'); await browser.waitFor(`document.body.textContent.includes('Meadow frame verified')`)
+  await browser.clickText('Equip Meadow frame'); await browser.waitFor(framed)
+  await browser.navigate(fixture.origin+'/profile/'); await browser.waitFor(framed)
+  await browser.evaluate(`(()=>{const create=URL.createObjectURL.bind(URL);URL.createObjectURL=blob=>{window.__profileOrder=blob;return create(blob)}})()`)
+  await browser.clickText('Save order record');await browser.waitFor(`window.__profileOrder instanceof Blob`)
+  const confirmation=await browser.evaluate(`window.__profileOrder.text()`)
+  assert(confirmation.includes('Verified account status: paid'));assert(confirmation.includes('GBP 2.00'));assert(confirmation.includes('meadow-gbp2-20261212-v1'));assert(confirmation.includes('Immediate delivery does not waive'))
+  assert.doesNotMatch(confirmation,/access_token|refresh_token|service_role/)
+  checks.push('Saveable verified order record includes the exact GBP 2 contract/version, with no cancellation waiver or credentials')
+  await browser.viewport(390,1000); await browser.screenshot(new URL('frame-equipped-phone.png',output),true)
+  assert.equal(await browser.evaluate(`localStorage.getItem('zenplay-frame-game-canary')`),'keep')
+  checks.push('Signed webhook grants ownership; equip survives reload without changing local game canary')
+  await browser.clickText('Use standard appearance'); await browser.waitFor(`!(${framed})`)
+  await browser.clickText('Equip Meadow frame'); await browser.waitFor(framed)
+  await browser.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0}); await browser.waitFor(`!(${framed})`)
+  await browser.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1}); await browser.waitFor(framed)
+  checks.push('Unequip preserves ownership; offline hides frame and reconnect verifies it again')
+  await login(other,'different@example.test'); await other.waitFor(`document.body.textContent.includes('No Meadow frame purchase confirmed')`)
+  assert.equal(await other.evaluate(framed),false)
+  await other.clickText('Sign out'); await login(other,'frame@example.test'); await other.waitFor(`document.body.textContent.includes('Meadow frame verified')`)
+  assert.equal(await other.evaluate(framed),false)
+  await other.clickText('Equip Meadow frame'); await other.waitFor(framed)
+  checks.push('Different account isolated; same account restores in independent browser and equips per device')
+  const payment=[...fixture.payments.values()].find(p=>p.offer_id==='profile_meadow_2_gbp'&&p.status==='paid')
+  assert(payment)
+  const response=await fixture.deliver({id:'evt_profile_refund',type:'charge.refunded',created:Math.floor(Date.now()/1000),livemode:false,data:{object:{id:'ch_frame',payment_intent:payment.payment_intent_id,amount:200,amount_refunded:200,currency:'gbp'}}})
+  assert.equal(response.status,200)
+  for(const b of [browser,other]) {await b.clickText('Check frame / restore purchase'); await b.waitFor(`!(${framed})`); await b.waitFor(`document.body.textContent.includes('No Meadow frame purchase confirmed')`)}
+  await browser.screenshot(new URL('frame-refunded-phone.png',output),true)
+  checks.push('Signed refund removes equipping permission in both browsers, despite stored selection')
+  for(const width of [320,390,768,1440]) {await browser.viewport(width,1000); assert(await browser.evaluate(`document.documentElement.scrollWidth<=innerWidth+1`))}
+  await browser.clickText('Sign out'); await browser.waitFor(`!(${framed})`)
+  checks.push('Responsive layout fits; sign-out removes verified ownership')
+  assert.deepEqual(browser.events.filter(e=>e.method==='Runtime.exceptionThrown'),[])
+  await writeFile(new URL('browser-checks.json',output),JSON.stringify({mode:'Loopback real handlers; separate hosted Stripe verification recorded independently',checks,screenshots:3},null,2)+'\n')
+  console.log(`PASS profile purchase: ${checks.length} browser scenarios, 3 screenshots`)
+} catch(error) {
+  console.error(JSON.stringify({ui:await browser.evaluate(`({path:location.pathname,appearance:document.querySelector('.zp-profile-customisation')?.innerText,avatar:document.querySelector('[data-profile-avatar]')?.className,checks:[...document.querySelectorAll('.zp-profile-payer input')].map(e=>e.checked),buyDisabled:[...document.querySelectorAll('button')].find(e=>e.textContent.startsWith('Buy Meadow'))?.disabled})`),calls:fixture.calls.map(c=>({url:c.url,body:c.body.slice(0,100)})),payments:[...fixture.payments.values()].map(p=>({id:p.id,status:p.status,session:p.checkout_session_id}))}))
+  throw error
+} finally {await browser.close();await other.close();await fixture.close()}

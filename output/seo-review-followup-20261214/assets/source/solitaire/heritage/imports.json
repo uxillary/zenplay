@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "browserWidth": 360,
+  "quality": 78,
+  "selectableWhenComplete": true,
+  "reviewStatus": "owner-visual-acceptance-pending",
+  "assets": {
+    "king_of_spades": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_56_51 PM.png",
+      "inset": 0,
+      "fit": "contain",
+      "identification": "Spade-shaped ermine marks; blue/red sword king.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "queen_of_spades": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_02 PM.png",
+      "inset": 36,
+      "fit": "contain",
+      "identification": "Spade-shaped veil marks and sceptre.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "jack_of_spades": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_06 PM.png",
+      "inset": 72,
+      "fit": "contain",
+      "identification": "Blue feathered cap and spear; matches supplied spade-family styling.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "king_of_hearts": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_09 PM.png",
+      "inset": 24,
+      "fit": "contain",
+      "identification": "Explicit central heart emblem.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "queen_of_hearts": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_14 PM.png",
+      "inset": 24,
+      "fit": "contain",
+      "identification": "Central heart and rose.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "jack_of_hearts": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_18 PM.png",
+      "inset": 36,
+      "fit": "contain",
+      "identification": "Red cap, staff and floral waist; matches the supplied hearts court.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "king_of_diamonds": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_20 PM.png",
+      "inset": 24,
+      "fit": "contain",
+      "identification": "Diamond costume and ceremonial axe.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "queen_of_diamonds": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_23 PM.png",
+      "inset": 12,
+      "fit": "contain",
+      "identification": "Diamond-pattern robes and flower.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "jack_of_diamonds": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_26 PM.png",
+      "inset": 0,
+      "fit": "contain",
+      "identification": "Diamond costume, red cap and spear.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "jack_of_clubs": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_29 PM.png",
+      "inset": 0,
+      "fit": "contain",
+      "identification": "Blue feathered cap and halberd; botanical costume.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "queen_of_clubs": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_31 PM.png",
+      "inset": 0,
+      "fit": "contain",
+      "identification": "White botanical sprig and club-like costume ornament.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "king_of_clubs": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_57_37 PM.png",
+      "inset": 24,
+      "fit": "contain",
+      "identification": "Repeated club-shaped ermine marks and sword.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "back-blue": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_56_48 PM.png",
+      "inset": 0,
+      "fit": "contain",
+      "identification": "Blue ornamental reverse.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    },
+    "back-red": {
+      "source": "ChatGPT Image Dec 9, 2026, 11_56_42 PM.png",
+      "inset": 0,
+      "fit": "contain",
+      "identification": "Red ornamental reverse.",
+      "reviewed": true,
+      "doubleEndedFrom": "top"
+    }
+  },
+  "ignored": {
+    "ChatGPT Image Dec 9, 2026, 11_57_11 PM.png": "Byte-identical duplicate of 11_57_09 (King of Hearts); preserved.",
+    "ChatGPT Image Dec 9, 2026, 11_56_59 PM.png": "Alternative sword king with club ermine and diamond ornaments; identity/variant requires owner review. Not used.",
+    "ChatGPT Image Dec 9, 2026, 11_57_34 PM.png": "Alternative sword king with mixed suit-shaped ermine and floral waist; identity/variant requires owner review. Not used."
+  }
+}

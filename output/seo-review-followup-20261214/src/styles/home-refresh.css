@@ -1,0 +1,155 @@
+/* Homepage art direction only. Game tables and accessibility tokens stay independent. */
+.zen-home .zp-room-icon { display: inline-block; width: 20px; height: 20px; flex: 0 0 20px; vertical-align: middle; }
+.zen-home .zp-home-header { max-width: 1220px; min-height: 88px; gap: 24px; }
+.zen-home .zp-brand { font-size: 2rem; }
+.zen-home .zp-brand>span { display: grid; place-items: center; width: 36px; height: 40px; border: 1px solid var(--zp-brand-gold); border-radius: 12px 12px 4px 4px; font-size: 1.5rem; }
+.zen-home .zp-home-options a { gap: 8px; font-size: .8125rem; padding-inline: 10px; }
+.zen-home .zp-room-nav a { color: var(--zp-brand-muted); }
+.zen-home .zp-room-nav a:first-child { color: var(--zp-brand-ink); font-weight: 600; }
+.zen-home .zp-home-content { width: min(88%,1160px); }
+.zen-home .zp-room-welcome { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-block: 36px 28px; }
+.zen-home .zp-room-intro { min-width: 0; padding-block: 12px; }
+.zen-home .zp-room-intro>.zp-eyebrow { display: flex; align-items: center; gap: 8px; color: var(--zp-brand-gold); font-size: .625rem; }
+.zen-home .zp-room-intro>.zp-eyebrow svg { width: 17px; height: 17px; flex-basis: 17px; }
+.zen-home .zp-room-welcome h1 { max-width: 9ch; font-size: clamp(2.8rem,5vw,4.6rem); line-height: 1.03; margin-block: 16px; letter-spacing: -.055em; }
+.zen-home .zp-room-welcome .zp-room-intro>p:not(.zp-eyebrow) { font-size: 1rem; line-height: 1.8; }
+.zen-home .zp-hero-actions { margin-top: 22px; gap: 12px 20px; }
+.zen-home .zp-hero-actions .zp-primary-link { border-radius: 8px; box-shadow: none; min-height: 50px; }
+.zen-home .zp-hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; font-size: .8125rem; font-weight: 600; }
+.zen-home .zp-room-promises { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 24px 0 0; padding: 0; list-style: none; }
+.zen-home .zp-room-promises li { display: flex; align-items: center; gap: 6px; font-size: .6875rem; color: var(--zp-brand-muted); }
+.zen-home .zp-room-promises svg { width: 16px; height: 16px; flex-basis: 16px; color: var(--zp-brand-accent); }
+.zen-home .zp-offline-note { display: block; margin-top: 9px; color: var(--zp-brand-muted); font-size: .625rem; }
+.zen-home .zp-offline-note a { display: inline-flex; align-items: center; min-height: 24px; text-decoration: underline; text-underline-offset: 3px; }
+.zen-home .zp-room-scene { position: relative; min-height: 370px; align-self: stretch; overflow: hidden; border: 1px solid #547960; border-radius: 18px; background: radial-gradient(ellipse at 35% 20%,#456d53,transparent 70%),#193f32; isolation: isolate; box-shadow: inset 0 0 80px #0a201b55; }
+.zen-home .zp-room-scene::after { content: ''; position: absolute; inset: 12px; border: 1px solid #e1d2a22b; border-radius: 10px; z-index: -1; }
+.zen-home .zp-scene-orbit { position: absolute; width: 390px; height: 390px; border: 1px solid #e1d2a22b; border-radius: 50%; top: -80px; right: -65px; box-shadow: 0 0 0 40px #e1d2a209,0 0 0 80px #e1d2a207; }
+.zen-home .zp-room-scene .zp-art-card { position: absolute; width: 120px; height: auto; box-shadow: 8px 17px 22px #071d2866; border-radius: 8px; }
+.zen-home .zp-scene-ace { left: 36%; top: 21%; transform: rotate(-17deg); }
+.zen-home .zp-scene-king { left: 54%; top: 18%; transform: rotate(13deg); }
+.zen-home .zp-scene-sudoku { position: absolute; top: 14%; left: 10%; width: 138px; aspect-ratio: 1; display: grid; grid-template-columns: repeat(3,1fr); border: 4px solid #b8ac8d; border-radius: 4px; background: #faf5e5; box-shadow: 7px 12px 15px #071d2855; transform: rotate(-12deg); }
+.zen-home .zp-scene-sudoku span { display: grid; place-items: center; border: .5px solid #bbc0ac; font: 26px var(--zp-font-display); color: #354b3f; }
+.zen-home .zp-scene-sudoku span:nth-child(5) { background: #e0e6c6; }
+.zen-home .zp-scene-tile { position: absolute; top: 55%; left: 24%; width: 76px; height: 100px; display: grid; place-items: center; border-radius: 9px; border: 1px solid #c4c29e; border-bottom: 9px solid #b7a471; background: #fff3d6; color: #2b6c52; font: 48px Georgia,serif; transform: rotate(10deg); box-shadow: 5px 10px 12px #071d2855; }
+.zen-home .zp-scene-flower { position: absolute; right: 12%; bottom: 12%; font: 72px/1 Georgia,serif; color: #ddc392; transform: rotate(12deg); text-shadow: 2px 4px 8px #071d2855; }
+.zen-home .zp-scene-caption { position: absolute; bottom: 24px; left: 24px; right: 24px; text-align: center; font: italic 13px Georgia,serif; color: #ecdfc1; }
+.zen-home .zp-home-activity { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 20px; margin: 8px 0 36px; }
+.zen-home .zp-personal-shelf { grid-template-columns: minmax(0,1fr); margin: 0; padding: 22px; gap: 16px; border: 1px solid var(--zp-brand-rule); border-radius: 12px; background: color-mix(in srgb,var(--zp-brand-panel) 55%,transparent); }
+.zen-home .zp-personal-shelf h2 { font-size: 1.3rem; }
+.zen-home .zp-personal-shelf--empty { display: grid; align-content: center; margin: 0; }
+.zen-home .zp-personal-shelf--empty p { display: flex; align-items: start; gap: 10px; margin-top: 12px; font-size: .8125rem; }
+.zen-home .zp-personal-shelf--empty p svg { color: var(--zp-brand-gold); }
+.zen-home .zp-shelf-start { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 8px; font-size: .8125rem; font-weight: 600; }
+.zen-home .zp-shelf-links { margin-top: 8px; gap: 6px; }
+.zen-home .zp-shelf-links a { border: 1px solid var(--zp-brand-rule); border-radius: 6px; padding-inline: 10px; }
+.zen-home .zp-daily-entry { display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: center; margin: 0; padding: 22px; border: 1px solid var(--zp-brand-rule); border-radius: 12px; background: var(--zp-brand-panel); gap: 14px; }
+.zen-home .zp-daily-entry>.zp-daily-miniatures { grid-column: 1/-1; display: flex; gap: 8px; }
+.zen-home .zp-daily-miniatures>span { position: relative; display: block; width: 56px; height: 62px; overflow: hidden; border: 1px solid var(--zp-brand-rule); border-radius: 7px; transform: none; }
+.zen-home .zp-daily-miniatures .zp-game-art { width: 168px; height: 186px; border-radius: 0; transform: scale(.333333); transform-origin: top left; }
+.zen-home .zp-daily-miniatures b { position: absolute; right: 2px; bottom: 2px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); font-size: .75rem; }
+.zen-home .zp-daily-entry h2 { font-size: 1.5rem; }
+.zen-home .zp-daily-entry p { font-size: .75rem; }
+.zen-home .zp-daily-entry__link { border-radius: 7px; padding: 10px 16px; background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); font-size: .8125rem; }
+.zen-home .zp-library { border: 0; padding-top: 0; }
+.zen-home .zp-section-title h2 { margin-top: 7px; font-size: 2.2rem; }
+.zen-home .zen-game-library { gap: 20px; }
+.zen-home .zen-game-card { border-radius: 12px; border-color: color-mix(in srgb,var(--zp-brand-rule) 65%,transparent); box-shadow: 0 3px 8px #40321905; }
+.zen-home .zen-game-card__open { border-radius: 12px; }
+.zen-home .zen-game-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px #40321914; }
+.zen-home .zp-game-art { position: relative; height: 174px; border-radius: 11px 11px 0 0; background-image: radial-gradient(ellipse at 30% 20%,#ffffff60,transparent 75%); }
+.zen-home .zp-game-art::before { content: ''; position: absolute; width: 148px; height: 148px; border: 1px solid #ffffff55; border-radius: 50%; background: #ffffff18; }
+.zen-home .zp-game-art>div { position: relative; }
+.zen-home .zp-game-caption { padding: 18px; }
+.zen-home .zp-game-caption h3 { font-size: 1.5rem; }
+.zen-home .zp-tile-action { display: flex; justify-content: space-between; align-items: center; color: var(--zp-brand-muted); font-size: .75rem; margin-top: 12px; }
+.zen-home .zp-tile-action svg { width: 18px; height: 18px; flex-basis: 18px; color: var(--zp-brand-accent); }
+.zen-home .zp-favourite { top: 10px; right: 10px; background: var(--zp-brand-panel); box-shadow: none; }
+.zen-home .zp-favourite svg { width: 19px; height: 19px; }
+.zen-home .zp-favourite[aria-pressed=true] svg { fill: currentColor; }
+.zen-home .zp-journey { margin-top: 32px; }
+.zen-home .zp-home-footer { width: min(88%,1160px); margin-inline: auto; padding-inline: 0; }
+.zen-home--returning .zp-room-welcome { grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); gap: 32px; padding-block: 26px; }
+.zen-home--returning .zp-room-welcome h1 { max-width: none; font-size: clamp(2.5rem,4vw,3.6rem); }
+.zen-home--returning .zp-room-scene { min-height: 280px; }
+.zen-home--returning .zp-room-scene .zp-art-card { width: 86px; }
+.zen-home--returning .zp-scene-sudoku { width: 95px; }
+.zen-home--returning .zp-scene-sudoku span { font-size: 20px; }
+.zen-home--returning .zp-scene-tile { width: 54px; height: 74px; font-size: 36px; }
+.zen-home--returning .zp-scene-flower { font-size: 50px; right: 8%; }
+@media (max-width: 1000px) {
+  .zen-home .zp-home-header { margin-inline: 6%; gap: 8px 16px; flex-wrap: wrap; padding-block: 14px; }
+  .zen-home .zp-home-options { margin-left: auto; }
+  .zen-home .zp-room-welcome { gap: 24px; }
+  .zen-home .zp-room-scene { min-height: 340px; }
+  .zen-home .zp-room-scene .zp-art-card { width: 100px; }
+  .zen-home .zp-scene-sudoku { width: 110px; }
+  .zen-home .zp-scene-flower { right: 8%; }
+  .zen-home .zp-home-footer { margin-inline: 6%; }
+}
+@media (max-width: 700px) {
+  .zen-home .zp-room-nav { order: 3; width: 100%; margin: 0 -12px; }
+  .zen-home .zp-home-header { padding-bottom: 6px; gap: 4px 12px; }
+  .zen-home .zp-home-options { gap: 0; }
+  .zen-home .zp-home-options a { padding-inline: 7px; font-size: .75rem; }
+  .zen-home .zp-home-options svg { display: none; }
+  .zen-home .zp-room-welcome { grid-template-columns: minmax(0,1fr); gap: 14px; padding-block: 20px 16px; }
+  .zen-home .zp-room-intro { padding: 0; }
+  .zen-home .zp-room-welcome h1 { font-size: clamp(2.7rem,10vw,4rem); max-width: none; margin-block: 12px; }
+  .zen-home .zp-room-welcome .zp-room-intro>p:not(.zp-eyebrow) { font-size: .875rem; line-height: 1.7; }
+  .zen-home .zp-hero-actions { margin-top: 18px; }
+  .zen-home .zp-room-promises { margin-top: 18px; gap: 8px 14px; }
+  .zen-home .zp-room-scene { min-height: 145px; border-radius: 12px; }
+  .zen-home .zp-room-scene .zp-art-card { width: 73px; top: 10%; }
+  .zen-home .zp-scene-ace { left: 40%; }
+  .zen-home .zp-scene-king { left: 60%; }
+  .zen-home .zp-scene-sudoku { width: 92px; left: 8%; top: 16%; }
+  .zen-home .zp-scene-sudoku span { font-size: 18px; }
+  .zen-home .zp-scene-tile { top: 50%; left: 28%; width: 45px; height: 60px; font-size: 29px; border-bottom-width: 5px; }
+  .zen-home .zp-scene-flower { font-size: 40px; bottom: 23%; right: 7%; }
+  .zen-home .zp-scene-caption { display: none; }
+  .zen-home .zp-home-activity { grid-template-columns: minmax(0,1fr); gap: 12px; margin-bottom: 28px; }
+  .zen-home .zp-personal-shelf { padding: 18px; }
+  .zen-home .zp-daily-entry { padding: 18px; gap: 12px; }
+  .zen-home .zp-daily-entry h2 { font-size: 1.25rem; }
+  .zen-home .zp-daily-entry>.zp-daily-miniatures { display: flex; }
+  .zen-home .zp-daily-entry__link { margin-left: auto; padding-inline: 12px; }
+  .zen-home .zp-section-title>span { display: none; }
+  .zen-home .zp-section-title h2 { font-size: 1.9rem; }
+  .zen-home .zen-game-library { gap: 14px 12px; }
+  .zen-home .zp-game-art { height: 140px; }
+  .zen-home .zp-game-art::before { width: 105px; height: 105px; }
+  .zen-home .zp-game-caption { padding: 14px 12px; }
+  .zen-home .zp-game-caption h3 { font-size: 1.25rem; }
+  .zen-home .zp-favourite { top: 6px; right: 6px; }
+  .zen-home .zp-home-footer { flex-wrap: wrap; font-size: .6875rem; }
+  .zen-home--returning .zp-room-welcome { grid-template-columns: minmax(0,1fr); gap: 16px; padding-block: 20px; }
+  .zen-home--returning .zp-room-scene { min-height: 125px; }
+  .zen-home--returning .zp-room-scene .zp-art-card { width: 64px; }
+  .zen-home--returning .zp-scene-sudoku { width: 80px; }
+  .zen-home--returning .zp-scene-sudoku span { font-size: 16px; }
+  .zen-home--returning .zp-scene-tile { width: 40px; height: 54px; font-size: 26px; }
+  .zen-home--returning .zp-scene-flower { font-size: 35px; }
+}
+@media (max-width: 359px) {
+  .zen-home .zp-home-content { width: 90%; }
+  .zen-home .zp-brand { font-size: 1.65rem; }
+  .zen-home .zp-home-options { margin-left: 0; }
+  .zen-home .zp-room-welcome h1 { font-size: 2.5rem; }
+  .zen-home .zp-game-art { height: 128px; }
+}
+/* Keep decorative surfaces from competing with requested contrast and simplicity. */
+.high-contrast .zen-home .zp-room-scene { background: #fff; border: 2px solid #000; box-shadow: none; }
+.high-contrast .zen-home .zp-scene-caption { color: #000; }
+.high-contrast .zen-home .zp-game-art { background: #fff; }
+.high-contrast .zen-home .zen-game-card,.high-contrast .zen-home .zp-daily-entry { border: 1px solid #000; }
+.simple-mode .zen-home .zp-room-scene { display: none; }
+.simple-mode .zen-home .zp-room-welcome { grid-template-columns: 1fr; }
+@media (prefers-reduced-motion: reduce) {
+  .zen-home .zen-game-card,.zen-home .zp-primary-link { transition: none; }
+  .zen-home .zen-game-card:hover,.zen-home .zp-primary-link:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .zen-home .zp-room-scene { border: 1px solid CanvasText; }
+  .zen-home .zp-scene-caption { color: CanvasText; }
+  .zen-home .zp-primary-link,.zen-home .zp-daily-entry__link { border: 1px solid ButtonText; }
+}

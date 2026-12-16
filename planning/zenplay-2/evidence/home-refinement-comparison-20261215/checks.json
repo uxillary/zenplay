@@ -1,0 +1,494 @@
+{
+  "at": "2026-12-15T20:26:49.751Z",
+  "sourceHashesUnchanged": true,
+  "measurements": [
+    {
+      "proposed": false,
+      "width": 1280,
+      "page": 1265,
+      "rows": [
+        4,
+        4,
+        1
+      ],
+      "cards": [
+        {
+          "name": "Solitaire",
+          "x": 75.90625,
+          "right": 339.203125
+        },
+        {
+          "name": "FreeCell",
+          "x": 359.203125,
+          "right": 622.5
+        },
+        {
+          "name": "Sudoku",
+          "x": 642.5,
+          "right": 905.796875
+        },
+        {
+          "name": "Mahjong",
+          "x": 925.796875,
+          "right": 1189.09375
+        },
+        {
+          "name": "Pairs",
+          "x": 75.90625,
+          "right": 339.203125
+        },
+        {
+          "name": "Word Search",
+          "x": 359.203125,
+          "right": 622.5
+        },
+        {
+          "name": "Fifteen Puzzle",
+          "x": 642.5,
+          "right": 905.796875
+        },
+        {
+          "name": "Noughts & Crosses",
+          "x": 925.796875,
+          "right": 1189.09375
+        },
+        {
+          "name": "Flags",
+          "x": 75.90625,
+          "right": 339.203125
+        }
+      ],
+      "starters": false
+    },
+    {
+      "proposed": true,
+      "width": 1280,
+      "page": 1265,
+      "rows": [
+        3,
+        3,
+        3
+      ],
+      "cards": [
+        {
+          "name": "Solitaire",
+          "x": 75.90625,
+          "right": 434.96875
+        },
+        {
+          "name": "FreeCell",
+          "x": 452.96875,
+          "right": 812.03125
+        },
+        {
+          "name": "Sudoku",
+          "x": 830.03125,
+          "right": 1189.09375
+        },
+        {
+          "name": "Mahjong",
+          "x": 75.90625,
+          "right": 434.96875
+        },
+        {
+          "name": "Pairs",
+          "x": 452.96875,
+          "right": 812.03125
+        },
+        {
+          "name": "Word Search",
+          "x": 830.03125,
+          "right": 1189.09375
+        },
+        {
+          "name": "Fifteen Puzzle",
+          "x": 75.90625,
+          "right": 434.96875
+        },
+        {
+          "name": "Noughts & Crosses",
+          "x": 452.96875,
+          "right": 812.03125
+        },
+        {
+          "name": "Flags",
+          "x": 830.03125,
+          "right": 1189.09375
+        }
+      ],
+      "starters": true
+    },
+    {
+      "proposed": false,
+      "width": 768,
+      "page": 753,
+      "rows": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "cards": [
+        {
+          "name": "Solitaire",
+          "x": 45.1875,
+          "right": 366.5
+        },
+        {
+          "name": "FreeCell",
+          "x": 386.5,
+          "right": 707.8125
+        },
+        {
+          "name": "Sudoku",
+          "x": 45.1875,
+          "right": 366.5
+        },
+        {
+          "name": "Mahjong",
+          "x": 386.5,
+          "right": 707.8125
+        },
+        {
+          "name": "Pairs",
+          "x": 45.1875,
+          "right": 366.5
+        },
+        {
+          "name": "Word Search",
+          "x": 386.5,
+          "right": 707.8125
+        },
+        {
+          "name": "Fifteen Puzzle",
+          "x": 45.1875,
+          "right": 366.5
+        },
+        {
+          "name": "Noughts & Crosses",
+          "x": 386.5,
+          "right": 707.8125
+        },
+        {
+          "name": "Flags",
+          "x": 45.1875,
+          "right": 366.5
+        }
+      ],
+      "starters": false
+    },
+    {
+      "proposed": true,
+      "width": 768,
+      "page": 753,
+      "rows": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "cards": [
+        {
+          "name": "Solitaire",
+          "x": 45.1875,
+          "right": 367.5
+        },
+        {
+          "name": "FreeCell",
+          "x": 385.5,
+          "right": 707.8125
+        },
+        {
+          "name": "Sudoku",
+          "x": 45.1875,
+          "right": 367.5
+        },
+        {
+          "name": "Mahjong",
+          "x": 385.5,
+          "right": 707.8125
+        },
+        {
+          "name": "Pairs",
+          "x": 45.1875,
+          "right": 367.5
+        },
+        {
+          "name": "Word Search",
+          "x": 385.5,
+          "right": 707.8125
+        },
+        {
+          "name": "Fifteen Puzzle",
+          "x": 45.1875,
+          "right": 367.5
+        },
+        {
+          "name": "Noughts & Crosses",
+          "x": 385.5,
+          "right": 707.8125
+        },
+        {
+          "name": "Flags",
+          "x": 45.1875,
+          "right": 367.5
+        }
+      ],
+      "starters": true
+    },
+    {
+      "proposed": false,
+      "width": 390,
+      "page": 390,
+      "rows": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "cards": [
+        {
+          "name": "Solitaire",
+          "x": 23.40625,
+          "right": 189
+        },
+        {
+          "name": "FreeCell",
+          "x": 201,
+          "right": 366.59375
+        },
+        {
+          "name": "Sudoku",
+          "x": 23.40625,
+          "right": 189
+        },
+        {
+          "name": "Mahjong",
+          "x": 201,
+          "right": 366.59375
+        },
+        {
+          "name": "Pairs",
+          "x": 23.40625,
+          "right": 189
+        },
+        {
+          "name": "Word Search",
+          "x": 201,
+          "right": 366.59375
+        },
+        {
+          "name": "Fifteen Puzzle",
+          "x": 23.40625,
+          "right": 189
+        },
+        {
+          "name": "Noughts & Crosses",
+          "x": 201,
+          "right": 366.59375
+        },
+        {
+          "name": "Flags",
+          "x": 23.40625,
+          "right": 189
+        }
+      ],
+      "starters": false
+    },
+    {
+      "proposed": true,
+      "width": 390,
+      "page": 390,
+      "rows": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "cards": [
+        {
+          "name": "Solitaire",
+          "x": 23.40625,
+          "right": 189
+        },
+        {
+          "name": "FreeCell",
+          "x": 201,
+          "right": 366.59375
+        },
+        {
+          "name": "Sudoku",
+          "x": 23.40625,
+          "right": 189
+        },
+        {
+          "name": "Mahjong",
+          "x": 201,
+          "right": 366.59375
+        },
+        {
+          "name": "Pairs",
+          "x": 23.40625,
+          "right": 189
+        },
+        {
+          "name": "Word Search",
+          "x": 201,
+          "right": 366.59375
+        },
+        {
+          "name": "Fifteen Puzzle",
+          "x": 23.40625,
+          "right": 189
+        },
+        {
+          "name": "Noughts & Crosses",
+          "x": 201,
+          "right": 366.59375
+        },
+        {
+          "name": "Flags",
+          "x": 23.40625,
+          "right": 366.59375
+        }
+      ],
+      "starters": true
+    },
+    {
+      "proposed": false,
+      "width": 320,
+      "page": 320,
+      "rows": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "cards": [
+        {
+          "name": "Solitaire",
+          "x": 16,
+          "right": 154
+        },
+        {
+          "name": "FreeCell",
+          "x": 166,
+          "right": 304
+        },
+        {
+          "name": "Sudoku",
+          "x": 16,
+          "right": 154
+        },
+        {
+          "name": "Mahjong",
+          "x": 166,
+          "right": 304
+        },
+        {
+          "name": "Pairs",
+          "x": 16,
+          "right": 154
+        },
+        {
+          "name": "Word Search",
+          "x": 166,
+          "right": 304
+        },
+        {
+          "name": "Fifteen Puzzle",
+          "x": 16,
+          "right": 154
+        },
+        {
+          "name": "Noughts & Crosses",
+          "x": 166,
+          "right": 304
+        },
+        {
+          "name": "Flags",
+          "x": 16,
+          "right": 154
+        }
+      ],
+      "starters": false
+    },
+    {
+      "proposed": true,
+      "width": 320,
+      "page": 320,
+      "rows": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "cards": [
+        {
+          "name": "Solitaire",
+          "x": 16,
+          "right": 304
+        },
+        {
+          "name": "FreeCell",
+          "x": 16,
+          "right": 304
+        },
+        {
+          "name": "Sudoku",
+          "x": 16,
+          "right": 304
+        },
+        {
+          "name": "Mahjong",
+          "x": 16,
+          "right": 304
+        },
+        {
+          "name": "Pairs",
+          "x": 16,
+          "right": 304
+        },
+        {
+          "name": "Word Search",
+          "x": 16,
+          "right": 304
+        },
+        {
+          "name": "Fifteen Puzzle",
+          "x": 16,
+          "right": 304
+        },
+        {
+          "name": "Noughts & Crosses",
+          "x": 16,
+          "right": 304
+        },
+        {
+          "name": "Flags",
+          "x": 16,
+          "right": 304
+        }
+      ],
+      "starters": true
+    }
+  ],
+  "checks": [
+    "Both versions retain all nine games in the same order",
+    "Desktop current 4/4/1 versus proposed 3/3/3",
+    "Responsive 320/390/768/1280 and dark theme",
+    "Sample favourites persist between comparison views, reset on refresh",
+    "Returning player has two sample saves and correct primary Continue",
+    "No local/session storage, IndexedDB, service worker or runtime exceptions"
+  ]
+}

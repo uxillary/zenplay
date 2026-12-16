@@ -7,6 +7,7 @@
     "test:journeys": "node --experimental-strip-types scripts/verify-journeys.mjs",
     "generate:brand-icons": "node scripts/generate-brand-icons.mjs",
     "test:branding": "node --experimental-strip-types scripts/verify-branding.mjs",
+    "test:nonograms": "node --experimental-strip-types scripts/verify-nonograms.mjs",
     "test:freecell": "node --experimental-strip-types scripts/verify-freecell.mjs",
     "preview:profile-stars": "node --experimental-strip-types scripts/preview-profile-stars.mjs",
     "test:profile-stars": "node --experimental-strip-types scripts/verify-star-shelf.mjs",

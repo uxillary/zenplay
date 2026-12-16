@@ -40,6 +40,7 @@ export const solitaireContent = {
 }
 
 export const gameTips: Record<GameId, string> = {
+  nonograms: 'Start with a full row or column. Runs need at least one empty square between them. Cross off known empty squares to narrow the remaining spaces.',
   freecell: 'Keep free cells open when you can. Empty cells and columns give you room to rearrange cards. Hint suggests a legal move, not a guaranteed solution.',
   solitaire: 'Look for moves that uncover face-down cards. Empty suit symbols show suits still needed; any Ace may start any empty foundation. Use Hint when you would like a suggestion.',
   sudoku: 'Start with rows, columns or boxes that have only a few gaps. Use Notes to keep track of possible numbers.',
@@ -52,6 +53,18 @@ export const gameTips: Record<GameId, string> = {
 }
 
 export const gameContent = {
+  nonograms: {
+    heading: 'Nonograms', title: 'Free Nonograms Picture Puzzles — ZenPlay',
+    description: 'Reveal ten pixel pictures in free 5 × 5 and 10 × 10 Nonograms. Illustrated rules, Undo, hints and local saves. No adverts or account required.',
+    introduction: 'A little picture hidden in a grid. Follow the row and column clues, one square at a time.',
+    rules: [
+      { heading: 'Read the clues', text: 'Each number describes a group of consecutive filled squares. Read row clues left to right and column clues top to bottom. Leave at least one empty square between separate groups. A zero means the whole line is empty.' },
+      { heading: 'Fill, mark empty or erase', text: 'Choose Fill to colour a square, Mark empty to place a cross, or Erase to clear it. Tap an existing mark with the same tool to remove it. Use arrows to move, Enter or Space for the selected tool, X to mark empty and Delete or Backspace to clear.' },
+      { heading: 'Clue ticks and Check', text: 'A tick means the filled groups in that line match its clues. Check adds an exclamation mark to lines that cannot fit your current marks. It checks the clues, not the hidden answer. No conflicts does not prove that unfinished squares are correct.' },
+      { heading: 'Undo and Hint', text: 'Undo reverses a mark, including a hinted square. Hint reveals one square from the answer and records a hint. Hints remain counted after Undo. There is no timer or penalty for taking your time.' },
+      { heading: 'Reveal and save', text: 'Finish by filling exactly the picture squares; crosses on empty squares are optional. Ten pictures are included: six 5 × 5 and four 10 × 10. Your current picture saves on this device separately from other games. New picture asks before replacing unfinished work. Larger grids can be scrolled across on a phone.' },
+    ], related: ['sudoku', 'word-search', 'fifteen'],
+  },
   freecell: {
     heading: 'FreeCell', title: 'Free FreeCell Solitaire, No Adverts — ZenPlay',
     description: 'Play FreeCell with every card face up, four free cells, Undo, hints and separate local saves. Free, with no adverts or account required.',
@@ -141,7 +154,7 @@ export const gameContent = {
 export const metadataForNavigation = (navigation: AppNavigation): PageMetadata => {
   if (navigation.screen === 'profile' && navigation.showcaseId !== undefined) return { title: 'Player collection — ZenPlay', description: 'An optional player-selected collection showcase. Private account and purchase records are never included.', canonical: null, noindex: true }
   if (navigation.screen === 'home') return publicPages.home
-  if (navigation.screen === 'discover') return { title: 'The Games Library: Rules, Ideas & Strategy — ZenPlay', description: 'Learn nine classic games with illustrated rules, worked examples and practical strategies. Find your next game and make play more comfortable.', canonical: `${canonicalOrigin}/discover/`, noindex: false }
+  if (navigation.screen === 'discover') return { title: 'The Games Library: Rules, Ideas & Strategy — ZenPlay', description: 'Learn ten classic games with illustrated rules, worked examples and practical strategies. Find your next game and make play more comfortable.', canonical: `${canonicalOrigin}/discover/`, noindex: false }
   if (navigation.screen === 'guide' && navigation.gameId && navigation.gameId in gameContent) {
     const content = gameContent[navigation.gameId as GameId]
     const searchName = navigation.gameId === 'fifteen' ? '15 Puzzle' : navigation.gameId === 'pairs' ? 'Pairs (Memory & Concentration)' : navigation.gameId === 'noughts-crosses' ? 'Tic-Tac-Toe (Noughts & Crosses)' : content.heading

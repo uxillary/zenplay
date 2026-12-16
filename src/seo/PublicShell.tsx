@@ -2,6 +2,7 @@ import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { gameCatalogue, type GameSummary, type GameId } from '../app/gameCatalogue'
 import { shouldHandleLinkClick, utilityRoutes, type AppNavigation } from '../app/navigation'
 import { GameCard } from '../components/GameCard'
+import { HomeStartingChoices } from '../components/HomeStartingChoices'
 import { GameShell } from '../components/GameShell'
 import { InstallHelp } from '../components/InstallHelp'
 import { PlayingJourney } from '../components/PlayingJourney'
@@ -20,8 +21,9 @@ import { UtilityNavigation, SiteMenuLinks } from '../components/UtilityNavigatio
 import { SolitaireHelp } from '../components/help/SolitaireHelp'
 import { FreeCellHelp } from '../components/help/FreeCellHelp'
 import { SudokuHelp } from '../components/help/SudokuHelp'
+import { NonogramHelp } from '../components/help/NonogramHelp'
 
-const homeGameOrder: readonly GameId[] = ['solitaire', 'freecell', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags']
+const homeGameOrder: readonly GameId[] = ['solitaire', 'freecell', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags', 'nonograms']
 
 export const AppFrame = ({ navigation, onNavigate, profileEntry, solitaire = false, workspace = false, solitaireTableTheme = 'classic-green', children, rewardAppearance }: { navigation?: AppNavigation; onNavigate?: (navigation: AppNavigation) => void; profileEntry?: ReactNode; solitaire?: boolean; workspace?: boolean; solitaireTableTheme?: string; children: ReactNode; rewardAppearance?: { attributes: Record<string, string>; style: CSSProperties } }) => <>
   <a href="#main-content" onClick={(event) => {
@@ -62,12 +64,12 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
   const returning = Boolean(recent.length || resumable.length || favourites.length)
   const nextGame = resumable[0]
   const launch = (game: GameSummary) => onSelect ? (event: MouseEvent<HTMLElement>) => onSelect(game, event) : undefined
-  return <div className={`zen-home${returning ? ' zen-home--returning' : ''}`} data-brand-theme="classic">
+  return <div className={`zen-home zen-home--refined${returning ? ' zen-home--returning' : ''}`} data-brand-theme="classic">
     <div className="zp-home-content">
       <section className="zp-room-welcome" aria-labelledby="home-title">
         <div className="zp-room-intro"><p className="zp-eyebrow"><RoomIcon name="leaf" />{returning ? 'Welcome back' : 'A good place to play'}</p>
           <h1 id="home-title" data-screen-heading tabIndex={-1}>Your games room.</h1>
-          <p>{nextGame ? 'Pick up where you left off. Take your time.' : <>Familiar favourites. A quieter moment.<br />Nine free games, at your own pace.</>}</p>
+          <p>{nextGame ? 'Pick up where you left off. Take your time.' : <>Familiar favourites. A quieter moment.<br />{available.length} free games, at your own pace.</>}</p>
           <div className="zp-hero-actions"><a className="zp-primary-link" href={nextGame?.target ?? '#games'} onClick={nextGame ? launch(nextGame) : undefined}><RoomIcon name="play" />{nextGame ? `Continue ${nextGame.name}` : 'Find your game'}</a><a className="zp-hero-secondary" href={nextGame ? '#games' : '/discover/'}>{nextGame ? 'All games' : 'Learn to play'}<RoomIcon name="arrow" /></a></div>
           <ul className="zp-room-promises" aria-label="The ZenPlay experience"><li><RoomIcon name="shield" />No adverts</li><li><RoomIcon name="offline" />Offline ready*</li><li><RoomIcon name="leaf" />No rush</li></ul>
           <small className="zp-offline-note">*Once saved for offline use. <a href="/install/">How it works</a></small>
@@ -83,7 +85,7 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
       </section> : null}
       <div className="zp-home-activity">
       {dailyEntry ?? <aside className="zp-daily-entry"><div><p className="zp-eyebrow">A little each day</p><h2>The Daily Table</h2><p>Three puzzles, at your own pace.</p></div><a className="zp-daily-entry__link" href="/daily/">Take a seat <RoomIcon name="arrow" /></a></aside>}
-      <div className={`zp-personal-shelf${!favourites.length && !recent.length ? ' zp-personal-shelf--empty' : ''}`}>
+      {!favourites.length && !recent.length ? <HomeStartingChoices onSelect={onSelect} /> : <div className="zp-personal-shelf">
         <section aria-labelledby="favourites-heading"><h2 id="favourites-heading">Your favourites</h2>
           {favourites.length ? <div className="zp-shelf-links">{favourites.map(game => <a key={game.id} href={game.target} onClick={launch(game)}><span aria-hidden="true">★</span> {game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
             : <><p><RoomIcon name="star" /> Star the games you love for a shortcut here.</p><a className="zp-shelf-start" href="#games">Choose a favourite <RoomIcon name="arrow" /></a></>}
@@ -92,7 +94,7 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
           {recent.length ? <div className="zp-shelf-links">{recent.slice(0, 3).map(game => <a key={game.id} href={game.target} onClick={launch(game)}>{game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
             : <p>Your recently opened games will appear here.</p>}
         </section> : null}
-      </div>
+      </div>}
       </div>
       {weeklyEntry ?? <aside className="zp-weekly-entry zp-weekly-entry--shell"><RoomIcon name="leaf" /><div><p className="zp-eyebrow">Weekly puzzle journeys</p><h2>A little further, at your pace.</h2><p>Four puzzles. One keepsake. No deadline.</p></div><a href="/journeys/">Explore <RoomIcon name="arrow" /></a></aside>}
       <section id="games" className="zp-library" aria-labelledby="games-heading" tabIndex={-1}>
@@ -111,7 +113,7 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
       <PlayingJourney statistics={statistics}>{personalEntry}</PlayingJourney>
       <aside className="zp-room-help" aria-label="Playing help"><details><summary>New to ZenPlay?</summary><p>Each game has Help &amp; rules. Unfinished supported games appear in Continue playing.</p></details><a href="/install/">Install &amp; offline play <span aria-hidden="true">↗</span></a></aside>
     </div>
-    <footer className="zp-home-footer"><span className="zp-footer-signature"><BrandLogo /><span>· A good place to play.</span></span><a href="/privacy/" className="underline">Privacy notice</a><span>Nine games. No adverts.</span></footer>
+    <footer className="zp-home-footer"><span className="zp-footer-signature"><BrandLogo /><span>· A good place to play.</span></span><a href="/privacy/" className="underline">Privacy notice</a><span>{available.length} games. No adverts.</span></footer>
   </div>
 }
 
@@ -133,7 +135,7 @@ export const PublicGamePage = ({ gameId, onBack, onGameNavigate, onNavigate, onP
   const content = gameContent[gameId]
   const game = gameCatalogue.find(entry => entry.id === gameId)!
   return <GameShell title={content.heading} onBack={onBack} onPreferences={onPreferences} backLabel={backLabel} backHref={backHref} help={<>
-      {gameId === 'solitaire' ? <SolitaireHelp /> : gameId === 'freecell' ? <FreeCellHelp /> : gameId === 'sudoku' ? <SudokuHelp /> : <>
+      {gameId === 'solitaire' ? <SolitaireHelp /> : gameId === 'freecell' ? <FreeCellHelp /> : gameId === 'sudoku' ? <SudokuHelp /> : gameId === 'nonograms' ? <NonogramHelp /> : <>
       <h2 id="game-rules-title" className="text-xl font-semibold">How to play {content.heading}</h2>
       <p>{content.introduction}</p>
       {content.rules.map(({ heading, text }) => <section key={heading}><h3 className="font-bold">{heading}</h3><p>{text}</p></section>)}

@@ -1,0 +1,26 @@
+const shapes = {
+  menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+  close: <path d="m6 6 12 12M6 18 18 6" />,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2" /></>,
+  book: <><path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-2-1-6-2-10 1Zm0 0v15" /></>,
+  play: <path d="m9 5 10 7-10 7V5Z" />,
+  arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
+  leaf: <><path d="M20 4C9 2 3 7 5 14c2 7 14 7 15-10Z" /><path d="M4 21 16 9M9 16v-5m0 5h5" /></>,
+  shield: <><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /><path d="m8 12 3 3 5-6" /></>,
+  offline: <><path d="M5 16a5 5 0 0 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1 0 8" /><path d="m9 17 3 3 5-6" /></>,
+  star: <path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9L12 3Z" />,
+  profile: <><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></>,
+  settings: <><path d="M3 7h18M3 17h18" /><circle cx="8" cy="7" r="3" /><circle cx="16" cy="17" r="3" /></>,
+  download: <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />,
+  display: <><rect x="3" y="3" width="18" height="14" rx="2" /><path d="M8 21h8m-4-4v4M7 12l3-6 3 6m-5-2h4m4-3v5" /></>,
+  hand: <><path d="M8 12V5a2 2 0 0 1 4 0v7-9a2 2 0 0 1 4 0v9-6a2 2 0 0 1 4 0v10c0 4-3 6-7 6h-1c-2 0-3-1-4-3l-5-6a2 2 0 0 1 3-3l2 2Z" /></>,
+  sound: <><path d="m10 4-5 5H2v6h3l5 5V4Zm5 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /></>,
+  cards: <><rect x="7" y="3" width="13" height="18" rx="2" /><path d="m5 6-3 1 3 14 3-1m4-12 2-2 2 2-2 2-2-2Zm0 8h4" /></>,
+  data: <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" /></>,
+  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6m0-10v.1" /></>,
+  phone: <><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M10 5h4m-3 14h2" /></>,
+  back: <path d="M20 12H4m6-6-6 6 6 6" />,
+  check: <path d="m5 12 4 4L19 6" />,
+}
+
+export const RoomIcon = ({ name }: { name: keyof typeof shapes }) => <svg className="zp-room-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{shapes[name]}</svg>

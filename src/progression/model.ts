@@ -1,10 +1,11 @@
 import { evaluateAchievements } from './catalogue.ts'
+import { findNonogramPuzzle } from '../games/nonograms/model.ts'
 import { evaluateRewards, rewardSlots } from '../rewards/catalogue.ts'
 import { isChallengeDefinition } from './challenges.ts'
 import { dailyDefinitions, DAILY_VERSION, supportedChallenge, supportedDailyChallenge, validDate } from '../daily/catalogue.ts'
 import type { GameplayEvent, GameResult, ProgressionRecord } from './types.ts'
 
-const gameIds = ['solitaire', 'freecell', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags']
+const gameIds = ['solitaire', 'freecell', 'sudoku', 'pairs', 'word-search', 'noughts-crosses', 'fifteen', 'mahjong', 'flags', 'nonograms']
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0
 const timestamp = (value: unknown): value is string => typeof value === 'string' && Number.isFinite(Date.parse(value))
@@ -34,6 +35,7 @@ export const isGameplayEvent = (raw: unknown): raw is GameplayEvent => {
     case 'freecell': return event.outcome === 'won' && count(event.moves)
     case 'mahjong': return event.outcome === 'won' && count(event.moves) && event.layout === 'turtle'
     case 'fifteen': return event.outcome === 'solved' && count(event.moves)
+    case 'nonograms': return event.outcome === 'solved' && typeof event.puzzleId === 'string' && !!findNonogramPuzzle(event.puzzleId) && findNonogramPuzzle(event.puzzleId)?.size === event.size && count(event.moves) && count(event.hintsUsed)
     case 'sudoku': return event.outcome === 'solved' && nonempty(event.puzzleId) && ['easy', 'medium', 'hard'].includes(event.difficulty)
     case 'word-search': return event.outcome === 'solved' && nonempty(event.puzzleId) && nonempty(event.theme) && count(event.wordsFound)
     case 'pairs': return event.outcome === 'won' && count(event.turns) && ['easy', 'standard', 'more'].includes(event.boardSize)

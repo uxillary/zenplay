@@ -1,0 +1,6 @@
+.zp-game-art--nonograms { background:linear-gradient(145deg,var(--zp-green-soft),var(--zp-brand-panel)); }
+.zp-mini-nonogram { display:grid; justify-items:center; gap:7px; transform:rotate(-6deg); padding:10px 14px; border:1px solid var(--zp-brand-rule); border-radius:7px; background:var(--zp-brand-panel); box-shadow:3px 6px 0 #214f3c14; }
+.zp-mini-nonogram>div { display:grid; grid-template-columns:repeat(5,19px); border:1px solid var(--zp-brand-muted); }
+.zp-mini-nonogram i { width:19px; height:19px; border:.5px solid var(--zp-brand-rule); }.zp-mini-nonogram i.is-filled { background:var(--zp-brand-accent); }
+.zp-mini-nonogram small { font:bold .75rem var(--zp-font-body); letter-spacing:.2em; }.zp-mini-nonogram>span { font-size:.5rem; letter-spacing:.14em; color:var(--zp-brand-muted); }
+@media(forced-colors:active) { .zp-mini-nonogram i.is-filled { background:Highlight; }.zp-mini-nonogram i { border-color:CanvasText; } }

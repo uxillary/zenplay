@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originals": {
+    "laurel-back.svg": { "creator": "Codex for ZenPlay ZP07D", "origin": "Original SVG paths and repeating leaf/diamond ornament, authored in this repository", "rights": "Created for this project; no external imagery or brand marks", "source": "source/laurel-back.svg", "delivery": "public/rewards/laurel-back.svg", "ownerVisualApproval": "pending" },
+    "compass-back.svg": { "creator": "Codex for ZenPlay ZP07D", "origin": "Original SVG compass and geometric lattice, authored in this repository", "rights": "Created for this project; no external imagery or brand marks", "source": "source/compass-back.svg", "delivery": "public/rewards/compass-back.svg", "ownerVisualApproval": "pending" },
+    "materials": { "creator": "Codex for ZenPlay ZP07D", "origin": "Six original colour/material recipes and CSS gradients in src/styles/rewards.css, using existing game typography and tile/card renderers", "rights": "Created for this project; no external raster textures", "ownerVisualApproval": "pending" }
+  }
+}

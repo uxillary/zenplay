@@ -1,0 +1,56 @@
+/* All candidate changes are confined to this standalone preview. */
+.hp-comparison-bar { position:sticky; top:0; z-index:50; display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; padding:12px max(16px,calc((100% - 1160px)/2)); border-bottom:1px dashed var(--zp-brand-rule); background:var(--zp-brand-panel); color:var(--zp-brand-ink); font-size:13px; }
+.hp-comparison-intro { display:grid; gap:3px; margin-right:auto; }
+.hp-comparison-intro small { color:var(--zp-brand-muted); font-size:11px; }
+.hp-version-controls { display:flex; gap:3px; padding:3px; border:1px solid var(--zp-brand-rule); border-radius:8px; }
+.hp-comparison-bar button,.hp-comparison-bar select { min-height:44px; padding:8px 14px; border:1px solid var(--zp-brand-rule); border-radius:6px; cursor:pointer; background:var(--zp-brand-panel); color:var(--zp-brand-ink); }
+.hp-version-controls button { border-color:transparent; }
+.hp-version-controls button[aria-pressed='true'] { background:var(--zp-brand-accent); color:var(--zp-brand-on-accent); }
+.hp-comparison-bar label { display:flex; align-items:center; gap:8px; }
+.hp-comparison-bar :is(button,select):focus-visible { outline:3px solid var(--zp-brand-accent); outline-offset:3px; }
+.hp-preview-notice { flex-basis:100%; color:var(--zp-brand-muted); font-size:12px; }
+.hp-preview-notice:empty { display:none; }
+.home-refinement .zen-home .zp-room-welcome { padding-block:28px 24px; }
+.home-refinement .zen-home .zp-room-scene { min-height:330px; }
+.home-refinement .zen-home .zp-room-welcome h1 { font-size:clamp(2.8rem,4.6vw,4.2rem); }
+.home-refinement .zen-home .zp-home-activity { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:8px 0 20px; align-items:stretch; }
+.home-refinement .zp-personal-shelf--empty { display:none; }
+.home-refinement .hp-starting-choices { display:grid; align-content:center; gap:16px; padding:22px; border:1px solid var(--zp-brand-rule); border-radius:12px; background:var(--zp-brand-panel); }
+.home-refinement .hp-starting-choices h2 { margin-top:5px; font:1.5rem var(--zp-font-display); }
+.home-refinement .hp-starting-choices .zp-eyebrow { font-size:.625rem; color:var(--zp-brand-gold); }
+.home-refinement .hp-start-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr)); gap:10px; }
+.home-refinement .hp-start-grid a { display:grid; justify-items:center; gap:5px; min-width:0; min-height:44px; padding:8px 3px; border-radius:8px; text-align:center; overflow-wrap:anywhere; }
+.home-refinement .hp-start-grid a:hover { background:var(--zp-green-soft); }
+.home-refinement .hp-starter-art { display:block; width:62px; height:68px; border:1px solid var(--zp-brand-rule); border-radius:8px; overflow:hidden; }
+.home-refinement .zen-home .hp-starter-art .zp-game-art { width:168px; height:186px; transform:scale(.37); transform-origin:top left; }
+.home-refinement .hp-start-grid strong { font:1rem var(--zp-font-display); }
+.home-refinement .hp-start-grid small { font-size:.6875rem; color:var(--zp-brand-muted); }
+.home-refinement .zen-home .zp-daily-entry { background:linear-gradient(125deg,var(--zp-green-soft),var(--zp-brand-panel) 70%); align-content:center; }
+.home-refinement .zen-home .zp-daily-miniatures>span { width:62px; height:68px; }
+.home-refinement .zen-home .zp-daily-miniatures .zp-game-art { transform:scale(.37); }
+.home-refinement .zen-home .zp-weekly-entry { margin-block:0 28px; padding:18px 22px; border-left:3px solid var(--zp-brand-gold); }
+.home-refinement .zen-home .zp-weekly-entry>svg { width:128px; }
+.home-refinement .zen-home .zen-game-library { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.home-refinement .zen-home .zen-game-card .zp-game-art { height:156px; }
+.home-refinement .zen-home .zp-game-caption { padding:16px 20px; }
+.home-refinement .zen-home .zp-game-caption h3 { overflow-wrap:anywhere; }
+.home-refinement .zen-home .zp-resume { margin-block:0 24px; padding:18px 22px; border:1px solid var(--zp-brand-rule); border-radius:12px; background:var(--zp-brand-panel); }
+.home-refinement .zen-home .zp-resume .zp-section-title { margin-bottom:12px; }
+.home-refinement .zen-home .zp-resume h2 { font-size:1.5rem; }
+.home-refinement .zen-home .zp-resume-list { gap:10px; }
+.home-refinement .zen-home--returning .zp-room-scene { min-height:255px; }
+.home-refinement .zen-home .zp-journey { margin-top:28px; }
+@media(max-width:899px) { .home-refinement .zen-home .zen-game-library { grid-template-columns:repeat(2,minmax(0,1fr)); }.home-refinement .zen-home .zp-home-activity { gap:14px; } }
+@media(max-width:700px) {
+  .hp-comparison-bar { gap:10px; padding:12px 16px; }.hp-comparison-intro { flex-basis:100%; }.hp-comparison-bar label { font-size:12px; }.hp-comparison-bar button,.hp-comparison-bar select { padding-inline:10px; }
+  .home-refinement .zen-home .zp-room-welcome { padding-block:18px 16px; }.home-refinement .zen-home .zp-room-scene { min-height:145px; }.home-refinement .zen-home--returning .zp-room-scene { min-height:125px; }
+  .home-refinement .zen-home .zp-home-activity { grid-template-columns:1fr; margin-bottom:16px; }.home-refinement .hp-starting-choices { padding:18px; gap:10px; }.home-refinement .hp-starting-choices h2 { font-size:1.25rem; }
+  .home-refinement .zen-home .zp-weekly-entry { padding:16px; margin-bottom:24px; }.home-refinement .zen-home .zp-weekly-entry>svg { width:90px; }
+  .home-refinement .zen-home .zen-game-library { gap:12px; }.home-refinement .zen-home .zen-game-card .zp-game-art { height:130px; }.home-refinement .zen-home .zp-game-caption { padding:14px 12px; }
+  .home-refinement .zen-game-library>article:last-child { grid-column:1/-1; }.home-refinement .zen-game-library>article:last-child .zen-game-card__open { display:grid; grid-template-columns:142px minmax(0,1fr); align-items:center; }.home-refinement .zen-game-library>article:last-child .zp-game-art { height:120px; }.home-refinement .zen-game-library>article:last-child .zp-game-caption { padding-right:52px; }
+  .home-refinement .zen-game-library>article:last-child .zp-mini-flags { transform:scale(.75); }
+  .home-refinement .zen-home .zp-resume { padding:16px; }.home-refinement .zen-home .zp-resume-list { grid-template-columns:1fr; }
+}
+@media(min-width:360px) and (max-width:700px) { .home-refinement .zen-game-library .zp-mini-freecell { transform:scale(.86); } }
+@media(max-width:359px) { .home-refinement .zen-home .zen-game-library { grid-template-columns:1fr; }.home-refinement .zen-game-library>article .zen-game-card__open { display:grid; grid-template-columns:88px minmax(0,1fr); align-items:center; }.home-refinement .zen-home .zen-game-card .zp-game-art { height:120px; }.home-refinement .zen-game-library>article .zp-game-art>div { transform:scale(.6); }.home-refinement .zen-home .zp-game-caption { padding-right:48px; }.home-refinement .zen-game-library>article:last-child .zen-game-card__open { grid-template-columns:88px minmax(0,1fr); } }
+@media(max-width:359px) { .home-refinement .zen-game-library>article:last-child .zp-mini-flags { transform:scale(.45); } }

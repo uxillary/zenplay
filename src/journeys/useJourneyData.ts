@@ -3,7 +3,7 @@ import { challengeDatabase } from '../persistence/database'
 import { waitForGameWrites } from '../persistence/pendingWrites'
 import { readProgression, subscribeProgression } from '../progression/service'
 import type { DailyData } from '../daily/useDailyData'
-import { journeyDefinitions, supportedJourneyChallenge } from './catalogue'
+import { journeyRouteDefinitions, journeyTrails, supportedJourneyChallenge } from './catalogue'
 
 export const useJourneyData = (week: string): DailyData => {
   const [data, setData] = useState<DailyData>({ loading: true, unavailable: false, record: null, saved: [] })
@@ -11,7 +11,7 @@ export const useJourneyData = (week: string): DailyData => {
     let active = true, serial = 0
     const refresh = async () => {
       const request = ++serial
-      const definitions = journeyDefinitions(week)
+      const definitions = journeyTrails.flatMap(trail => journeyRouteDefinitions(week, trail))
       await Promise.all(definitions.map(definition => waitForGameWrites(`challenge:${definition.id}`)))
       const progression = await readProgression()
       let unavailable = progression.status === 'unavailable'

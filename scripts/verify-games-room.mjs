@@ -1,11 +1,12 @@
 // ZP06: focused production acceptance; exactly three final captures.
 import assert from 'node:assert/strict'
+import { gameCatalogue } from '../src/app/gameCatalogue.ts'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { preview } from 'vite'
 import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const server = await preview({ build: { outDir: process.env.ZENPLAY_TEST_BUILD_DIR || 'dist' }, preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const output = new URL(process.env.ZENPLAY_ROOM_EVIDENCE || '../planning/zenplay-2/evidence/zp06/', import.meta.url)
 await mkdir(output, { recursive: true })
@@ -16,7 +17,7 @@ const click = async (...args) => {
   await browser.click(...args)
 }
 const results = []
-const ready = () => waitFor(`document.querySelectorAll('.zp-favourite').length===9`)
+const ready = () => waitFor(`document.querySelectorAll('.zp-favourite').length===${gameCatalogue.length}`)
 const key = async key => {
   const windowsVirtualKeyCode = { Tab: 9, Enter: 13, ' ': 32 }[key]
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key, windowsVirtualKeyCode })
@@ -30,7 +31,7 @@ const layout = async (width, scale = 1) => {
     clipped:[...document.querySelectorAll('.zp-home-header a,.zp-game-caption,.zp-resume-game,.zp-record summary')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent)})`)
   if (actual.scroll > width + 1) console.error('Overflow', await evaluate(`JSON.stringify([...document.querySelectorAll('.zen-home *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>${width}+1&&r.width>0}).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.slice(0,80),right:e.getBoundingClientRect().right})).slice(-15))`))
   assert.ok(actual.scroll <= width + 1, JSON.stringify({ scale, ...actual }))
-  assert.equal(actual.cards, 9)
+  assert.equal(actual.cards, gameCatalogue.length)
   assert.ok(actual.favourites.every(b => b.name && b.width >= 44 && b.height >= 44))
   assert.deepEqual(actual.clipped, [])
   results.push({ width, scale, ...actual })
@@ -44,6 +45,7 @@ try {
   await evaluate(`[...document.querySelectorAll('.zen-pwa-notice button')].find(button=>button.textContent==='Dismiss')?.click()`)
   assert.equal(await evaluate(`document.querySelectorAll('.zp-resume-game').length`), 0)
   assert.equal(await evaluate(`!!document.querySelector('.zp-resume-list')`), false)
+  assert.equal(await evaluate(`document.querySelectorAll('.zp-home-start-grid a').length`),3)
   assert.ok(await evaluate(`!!document.querySelector('a[href="/daily/"]') && !!document.querySelector('.zp-personal-entry')`))
   await viewport(1440, 1000)
   await evaluate(`document.querySelector('.zen-pwa-notice button')?.click()`)
@@ -53,6 +55,7 @@ try {
   await evaluate(`document.querySelector('.zen-game-card--sudoku .zp-favourite').focus()`)
   await key(' ')
   assert.equal(await evaluate(`document.activeElement.getAttribute('aria-pressed')`), 'true')
+  assert.equal(await evaluate(`!!document.querySelector('.zp-home-starting-choices')`),false)
   assert.notEqual(await evaluate(`getComputedStyle(document.activeElement).outlineStyle`), 'none')
   await navigate(origin); await ready()
   assert.equal(await evaluate(`document.querySelector('.zen-game-card--sudoku .zp-favourite').getAttribute('aria-pressed')`), 'true')

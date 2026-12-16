@@ -1,8 +1,10 @@
 import { gameCatalogue } from '../app/gameCatalogue'
+import { NONOGRAM_PUZZLES } from '../games/nonograms/model'
 import type { GameStatistics } from '../persistence/types'
 import type { ReactNode } from 'react'
 
 const categoryNames: Record<string, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard', standard: '8 pairs', more: '12 pairs',
+  ...Object.fromEntries(NONOGRAM_PUZZLES.map(puzzle => [puzzle.id, puzzle.name])),
   'crosses-win': 'Crosses wins', 'noughts-win': 'Noughts wins', 'player-win': 'Player wins', 'computer-win': 'Computer wins', draw: 'Draws' }
 
 export const PlayingJourney = ({ statistics, children }: { statistics?: GameStatistics[]; children?: ReactNode }) => {

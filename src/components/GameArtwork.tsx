@@ -1,4 +1,5 @@
 import type { GameId } from '../app/gameCatalogue'
+import './nonogram-artwork.css'
 
 // Adapted from the ZP01 Classic Premium study. These illustrations are decorative.
 export const IllustratedCard = ({ court, className = '' }: { court?: 'king' | 'queen'; className?: string }) => <div className={`zp-art-card ${className}`}>
@@ -13,6 +14,7 @@ export const CardFan = () => <div className="zp-card-fan" aria-hidden="true">
 
 export const GameArtwork = ({ id }: { id: GameId }) => <div className={`zp-game-art zp-game-art--${id}`} aria-hidden="true">
   {id === 'freecell' ? <div className="zp-mini-freecell"><div><i /><i /><i /><i /></div><IllustratedCard /><span>4</span></div>
+    : id === 'nonograms' ? <div className="zp-mini-nonogram"><small>1 · 3 · 5</small><div>{[0,0,0,1,0,0,0,1,1,0,0,1,1,1,1,1,1,1,0,0,0,1,0,0,0].map((cell,i) => <i key={i} className={cell ? 'is-filled' : ''} />)}</div><span>PICTURE LOGIC</span></div>
     : id === 'solitaire' ? <div className="zp-mini-cards"><IllustratedCard /><IllustratedCard court="king" /></div>
     : id === 'sudoku' ? <div className="zp-mini-sudoku">{[5, 3, '', 6, '', 7, '', 2, 8].map((n, i) => <span key={i}>{n}</span>)}</div>
     : id === 'mahjong' ? <div className="zp-mini-tiles"><span>發</span><span>中</span></div>

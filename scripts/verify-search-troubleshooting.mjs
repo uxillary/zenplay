@@ -20,7 +20,7 @@ let phase = 'Discover links'
 try {
   await navigate(origin + '/discover/')
   await waitFor(`history.state?.zenplayNavigationVersion===2`)
-  assert.equal(await evaluate(`document.querySelectorAll('#common-questions + div a').length || document.querySelectorAll('[aria-labelledby="common-questions"] .zp-reading-card').length`), 20)
+  assert.equal(await evaluate(`document.querySelectorAll('#common-questions + div a').length || document.querySelectorAll('[aria-labelledby="common-questions"] .zp-reading-card').length`), 21)
   for (const [id, game, selector] of pages) {
     phase = id
     const path = `/discover/${id}/`
@@ -101,7 +101,7 @@ try {
   await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
   const errors = browser.events.filter(event => event.method === 'Runtime.exceptionThrown' || event.method === 'Runtime.consoleAPICalled' && event.params.type === 'error')
   assert.deepEqual(errors, [])
-  await writeFile(new URL('search-checks.json', output), JSON.stringify({ results, checks: ['twenty Discover search links', 'strict checker input, both examples and keyboard editing', 'all six local flag images load offline', 'all three articles reopen offline; checker still works', 'no runtime errors'], screenshots: 2, errors }, null, 2))
+  await writeFile(new URL('search-checks.json', output), JSON.stringify({ results, checks: ['twenty-one Discover search links', 'strict checker input, both examples and keyboard editing', 'all six local flag images load offline', 'all three articles reopen offline; checker still works', 'no runtime errors'], screenshots: 2, errors }, null, 2))
   console.log('PASS three search resources, native checker interactions, 320–1440 enlarged-text reflow, play/install/guide links and offline; two captures')
 } catch (error) { console.error(`Search resource phase: ${phase}`); throw error }
 finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)) }

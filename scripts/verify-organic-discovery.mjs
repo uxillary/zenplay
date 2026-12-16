@@ -22,7 +22,7 @@ try {
   await waitFor(`!!document.querySelector('#common-questions') && history.state?.zenplayNavigationVersion===2`)
   assert.equal(await evaluate(`document.querySelectorAll('[aria-labelledby="fresh-ideas"] .zp-reading-card').length`), 3)
   const links = await evaluate(`Array.from(document.querySelectorAll('[aria-labelledby="common-questions"] a'),a=>a.getAttribute('href'))`)
-  assert.deepEqual(links, [...firstPaths, ...linkedPaths, 'sudoku-mistakes-no-duplicates', 'similar-country-flags'].map(path => `/discover/${path}/`))
+  assert.deepEqual(links, [...firstPaths, ...linkedPaths, 'sudoku-mistakes-no-duplicates', 'similar-country-flags', 'printable-word-searches'].map(path => `/discover/${path}/`))
   phase = 'Chooser filters and keyboard'
   await navigate(origin + '/discover/choosing-a-game/')
   await waitFor(`!!document.querySelector('.zp-game-chooser') && history.state?.zenplayNavigationVersion===2`)
@@ -137,8 +137,8 @@ try {
   await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
   const errors = browser.events.filter(event => event.method === 'Runtime.exceptionThrown' || event.method === 'Runtime.consoleAPICalled' && event.params.type === 'error')
   assert.deepEqual(errors, [])
-  await writeFile(new URL('acquisition-checks.json', output), JSON.stringify({ results, full, screenshots: 2, checks: ['eighteen search links, previous order preserved', 'chooser: nine initial games, Cards, local-resume empty state, Reset, keyboard Matching and actual Pairs/Back', 'substantive initial HTML', 'canonical and play/install paths', ...(full ? ['calculator interactions and enlarged-text reflow', 'print button, one-page A4 PDF, print chrome hidden only on resource'] : ['unchanged calculator/print evidence reused from earlier milestones']), 'article to playable Solitaire and Back', 'article to installation help', 'chooser and both new articles reopened offline'], errors }, null, 2))
-  console.log(`PASS eighteen search links, ${results.length} acquisition pages, chooser/keyboard/Pairs and Solitaire/install paths`)
+  await writeFile(new URL('acquisition-checks.json', output), JSON.stringify({ results, full, screenshots: 2, checks: ['twenty-one search links, previous order preserved', 'chooser: nine initial games, Cards, local-resume empty state, Reset, keyboard Matching and actual Pairs/Back', 'substantive initial HTML', 'canonical and play/install paths', ...(full ? ['calculator interactions and enlarged-text reflow', 'print button, one-page A4 PDF, print chrome hidden only on resource'] : ['unchanged calculator/print evidence reused from earlier milestones']), 'article to playable Solitaire and Back', 'article to installation help', 'chooser and both new articles reopened offline'], errors }, null, 2))
+  console.log(`PASS twenty-one search links, ${results.length} acquisition pages, chooser/keyboard/Pairs and Solitaire/install paths`)
 } catch (error) {
   console.error(`Acquisition phase: ${phase}`)
   throw error

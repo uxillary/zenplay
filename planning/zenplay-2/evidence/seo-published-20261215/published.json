@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-15T20:57:25.134Z",
+  "deploymentId": "a2c85c9c-16ee-416b-b945-d79c2cf3627b",
+  "deploymentUrl": "https://a2c85c9c.zenplay.pages.dev",
+  "previousDeployment": "a15b28ec-02c7-4b04-9549-f4e88807566c",
+  "candidateSha256": "4b4d1973e33a8b770c6277da2422051094ac7d5e03366a3dab7bed97c4f23713",
+  "productionConfigurationPreserved": true
+}
