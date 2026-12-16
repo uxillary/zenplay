@@ -1,0 +1,28 @@
+{
+  "passed": [
+    "root /favicon.ico returns 200 image bytes matching brand ICO",
+    "all ten direct game identities",
+    "native 16/32/48px image decoding",
+    "SVG sizes=any follows raster fallbacks",
+    "in-app Sudoku and history restore root identity in same document",
+    "generated worker precaches root ICO and all 48px icons",
+    "no runtime exceptions during identity checks",
+    "single browser-rendered review screenshot"
+  ],
+  "games": [
+    "solitaire",
+    "freecell",
+    "sudoku",
+    "pairs",
+    "word-search",
+    "noughts-crosses",
+    "fifteen",
+    "mahjong",
+    "flags",
+    "nonograms"
+  ],
+  "unverified": [
+    "offline browser fetch: service-worker controller/ready wait timed out in two fresh profiles"
+  ],
+  "solitaire": "all eight permanent design groups passed, captures disabled"
+}

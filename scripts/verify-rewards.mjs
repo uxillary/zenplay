@@ -11,7 +11,8 @@ import { createSudokuState } from '../src/games/sudoku/model/engine.ts'
 import { defaultSettings, serializeSettings } from '../src/lib/settings.ts'
 import { rewards } from '../src/rewards/catalogue.ts'
 
-const server=await preview({preview:{host:'127.0.0.1',port:0}}),origin=`http://127.0.0.1:${server.httpServer.address().port}`
+const buildDir=process.env.ZENPLAY_TEST_BUILD_DIR || 'dist'
+const server=await preview({build:{outDir:buildDir},preview:{host:'127.0.0.1',port:0}}),origin=`http://127.0.0.1:${server.httpServer.address().port}`
 const browser=await openBrowser(),{navigate,evaluate,waitFor,click,clickText,viewport,send}=browser
 const output=new URL(process.env.ZENPLAY_EVIDENCE_DIR ?? '../planning/zenplay-2/evidence/zp07d/',import.meta.url);await mkdir(output,{recursive:true})
 const checks=[],layouts=[],captures=[];let dev
@@ -22,7 +23,7 @@ const progress=()=>get('progression','local')
 const ready=()=>waitFor(`document.querySelector('.zp-personal-count') && !document.querySelector('.zp-personal-count').textContent.includes('Opening')`)
 const frame=()=>evaluate(`new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))`)
 const escape=async()=>{await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await frame()}
-const capture=async(name,full=false)=>{if(process.env.ZENPLAY_REWARD_CAPTURES==='0')return;await browser.screenshot(new URL(name,output),full);captures.push(name)}
+const capture=async(name,full=false)=>{const requested=process.env.ZENPLAY_REWARD_CAPTURES;if(requested==='0'||requested&&requested!=='all'&&!requested.split(',').includes(name))return;await browser.screenshot(new URL(name,output),full);captures.push(name)}
 const equipment=async(slot,id)=>waitFor(async()=>((await progress())?.equipment[slot]?.rewardId??null)===id)
 const layout=async(width,scale=1)=>{
   await viewport(width,1000);await evaluate(`document.documentElement.style.setProperty('--zen-ui-scale','${scale}')`);await frame()
@@ -32,9 +33,21 @@ const layout=async(width,scale=1)=>{
 }
 try {
   await viewport(1440,1000);await navigate(`${origin}/collections/?fixture=equipped`);await ready()
+  // Finish the first offline install before this suite deliberately blocks artwork.
+  // The production worker does not claim an already-open document.
+  await waitFor(`navigator.serviceWorker.getRegistration().then(registration=>!!registration?.active)`)
+  await navigate(`${origin}/collections/?fixture=equipped`);await ready()
+  await waitFor(`!!navigator.serviceWorker.controller`)
   assert.match(await evaluate(`document.querySelector('.zp-personal-count').textContent`),/0 of 8/)
   assert.equal(await progress(),undefined,'production query cannot seed rewards')
   assert.equal(await evaluate(`document.querySelectorAll('[data-equip-reward]:disabled').length`),8)
+  assert.equal(await evaluate(`document.querySelectorAll('.cg-current-item').length`),4)
+  assert.equal(await evaluate(`document.querySelectorAll('[data-collection-state="locked"]').length`),8)
+  await click('.zp-cabinet-tools button:nth-child(2)')
+  await waitFor(`!!document.querySelector('.cg-empty-art')`)
+  assert.equal(await evaluate(`document.querySelectorAll('[data-reward-object]').length`),0)
+  await click('.cg-empty button')
+  assert.equal(await evaluate(`document.querySelectorAll('[data-reward-object]').length`),8)
   assert.equal(await evaluate(`document.querySelector('meta[name="robots"]').content`),'noindex,follow')
   assert.equal(await evaluate(`!!document.querySelector('#zenplay-structured-data')`),false)
   checks.push('Fresh production collection: eight real accessories, locked equips, no fabricated player record, no query fixture bypass, private utility metadata')
@@ -65,7 +78,18 @@ try {
   await click('[data-equip-reward="botanical-paper"]',true);await equipment('puzzle-paper','botanical-paper')
   await navigate(`${origin}/collections/`);await ready();assert.equal((await progress()).equipment['solitaire-back'].rewardId,'laurel-back')
   await capture('collections-desktop.png',true)
+  const beforeFilters=await progress()
+  assert.equal(await evaluate(`document.querySelector('[data-reward-object="laurel-back"]').dataset.collectionState`),'equipped')
+  assert.equal(await evaluate(`!!document.querySelector('.cg-current-item [data-reward-id="laurel-back"]')`),true)
+  await click('.zp-cabinet-tools button:nth-child(4)')
+  assert.equal(await evaluate(`document.querySelectorAll('[data-reward-object]').length`),Object.keys(beforeFilters.equipment).length)
+  await click('.zp-cabinet-tools button:nth-child(3)')
+  assert.equal(await evaluate(`document.querySelectorAll('[data-collection-state="locked"]').length`),3)
+  await click('.zp-cabinet-tools button:nth-child(1)')
+  assert.deepEqual(await progress(),beforeFilters,'gallery filters and live appearance summary do not modify ownership or equipment')
+  checks.push('Visual gallery: eight real status seals, four honest current appearances, illustrated empty collection, equipped/discover filters and exact records while browsing')
   for(const width of [320,390,768,1440])await layout(width)
+  await viewport(390,844);await capture('collections-phone.png',true)
   for(const scale of [1.25,2,4])await layout(320,scale)
   await evaluate(`document.documentElement.style.setProperty('--zen-ui-scale','1')`)
   await evaluate(`document.querySelector('[data-reward-object="laurel-back"] .zp-reward-inspect').focus()`)
@@ -191,7 +215,7 @@ try {
   assert.equal(await progress(),undefined)
   checks.push('Restore defaults retains ownership; explicit progression reset removes ownership/equipment and keeps receipt tombstones; full site-data deletion returns to an honest fresh collection')
 
-  for(const file of await readdir(new URL('../dist/assets/',import.meta.url)))if(file.endsWith('.js'))assert.doesNotMatch(await readFile(new URL(`../dist/assets/${file}`,import.meta.url),'utf8'),/development-only-memory|Development inspection · memory only|DevelopmentRewards/)
+  for(const file of await readdir(new URL(`../${buildDir}/assets/`,import.meta.url)))if(file.endsWith('.js'))assert.doesNotMatch(await readFile(new URL(`../${buildDir}/assets/${file}`,import.meta.url),'utf8'),/development-only-memory|Development inspection · memory only|DevelopmentRewards/)
   const blocked=await fetch(`${origin}/dev/rewards/`);assert.equal(blocked.status,404)
   // preview() sets this process's NODE_ENV to production. The separate DEV server
   // must have the same environment as `npm run dev`, rather than a production transform.

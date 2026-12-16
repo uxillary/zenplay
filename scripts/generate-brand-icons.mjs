@@ -33,5 +33,7 @@ pngs.forEach(({ size, png }, index) => {
   header.writeUInt32LE(png.length, at + 8); header.writeUInt32LE(offset, at + 12)
   offset += png.length
 })
-await writeFile(new URL('favicon.ico', target), Buffer.concat([header, ...pngs.map(({ png }) => png)]))
+const ico = Buffer.concat([header, ...pngs.map(({ png }) => png)])
+await writeFile(new URL('favicon.ico', target), ico)
+await writeFile(new URL('../favicon.ico', target), ico)
 console.log('Generated concept B: SVG logo, SVG/PNG/ICO favicons, touch and PWA icons. Game icons preserved.')

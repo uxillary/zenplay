@@ -1,0 +1,82 @@
+{
+  "capturedAt": "2026-12-16T02:09:22.855Z",
+  "property": "https://playadfree.games/",
+  "sitemap": {
+    "url": "https://playadfree.games/sitemap.xml",
+    "submitted": "16 Dec 2026",
+    "lastRead": "16 Dec 2026",
+    "status": "Success",
+    "googleDiscoveredPages": 46,
+    "liveStatus": 200,
+    "liveUrlCount": 46
+  },
+  "pages": [
+    {
+      "url": "https://playadfree.games/discover/printable-word-searches/",
+      "storedStatus": "URL is unknown to Google",
+      "liveStatus": "Page can be indexed",
+      "crawlAllowed": true,
+      "fetch": "Successful",
+      "indexingAllowed": true,
+      "userDeclaredCanonical": "https://playadfree.games/discover/printable-word-searches/",
+      "googleSelectedCanonical": "Only determined after indexing",
+      "crawler": "Google Inspection Tool smartphone",
+      "googleDisplayedTestTime": "16 Dec 2026, 02:06:00"
+    },
+    {
+      "url": "https://playadfree.games/discover/sudoku-vs-word-search/",
+      "storedStatus": "Discovered - currently not indexed",
+      "liveStatus": "Page can be indexed",
+      "crawlAllowed": true,
+      "fetch": "Successful",
+      "indexingAllowed": true,
+      "userDeclaredCanonical": "https://playadfree.games/discover/sudoku-vs-word-search/",
+      "googleSelectedCanonical": "Only determined after indexing",
+      "crawler": "Google Inspection Tool smartphone",
+      "googleDisplayedTestTime": "16 Dec 2026, 02:06:50"
+    },
+    {
+      "url": "https://playadfree.games/discover/browser-game-saves/",
+      "storedStatus": "URL is unknown to Google",
+      "liveStatus": "Page can be indexed",
+      "crawlAllowed": true,
+      "fetch": "Successful",
+      "indexingAllowed": true,
+      "userDeclaredCanonical": "https://playadfree.games/discover/browser-game-saves/",
+      "googleSelectedCanonical": "Only determined after indexing",
+      "crawler": "Google Inspection Tool smartphone",
+      "googleDisplayedTestTime": "16 Dec 2026, 02:07:25"
+    },
+    {
+      "url": "https://playadfree.games/discover/sudoku-mistakes-no-duplicates/",
+      "storedStatus": "Discovered - currently not indexed",
+      "liveStatus": "Page can be indexed",
+      "crawlAllowed": true,
+      "fetch": "Successful",
+      "indexingAllowed": true,
+      "userDeclaredCanonical": "https://playadfree.games/discover/sudoku-mistakes-no-duplicates/",
+      "googleSelectedCanonical": "Only determined after indexing",
+      "crawler": "Google Inspection Tool smartphone",
+      "googleDisplayedTestTime": "16 Dec 2026, 02:07:53"
+    },
+    {
+      "url": "https://playadfree.games/discover/similar-country-flags/",
+      "storedStatus": "URL is unknown to Google",
+      "liveStatus": "Page can be indexed",
+      "crawlAllowed": true,
+      "fetch": "Successful",
+      "indexingAllowed": true,
+      "userDeclaredCanonical": "https://playadfree.games/discover/similar-country-flags/",
+      "googleSelectedCanonical": "Only determined after indexing",
+      "crawler": "Google Inspection Tool smartphone",
+      "googleDisplayedTestTime": "16 Dec 2026, 02:08:24"
+    }
+  ],
+  "indexingRequestsSubmitted": false,
+  "notes": [
+    "Sitemap submission confirmed by success dialog and processed sitemap row.",
+    "Live eligibility is distinct from actual indexing.",
+    "Stored index reports were checked before each live test.",
+    "No website code, publication, account permissions or verification settings changed by this task."
+  ]
+}

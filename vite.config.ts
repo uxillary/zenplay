@@ -31,11 +31,13 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
       disable: isSsrBuild,
       registerType: 'prompt',
       includeAssets: [
+        'favicon.ico',
         'icons/brand-mark.svg',
         'icons/favicon.svg',
         'icons/favicon.ico',
         'icons/favicon-16.png',
         'icons/favicon-32.png',
+        'icons/favicon-48.png',
         'icons/icon-192.svg',
         'icons/icon-512.svg',
         'icons/icon-192.png',
@@ -79,7 +81,9 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
         globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,webmanifest}', 'cards/heritage/manifest.json'],
         // Installation-size artwork is fetched only when a browser needs it.
         // Smaller icons, manifests and all existing game assets stay precached.
-        globIgnores: ['icons/games/**/icon-512*.png'],
+        // Search ownership verification is an online-only document. The local
+        // preview rejects unknown HTML routes; it must never block game caching.
+        globIgnores: ['icons/games/**/icon-512*.png', 'google*.html'],
         navigateFallback: null,
         // These precached files are public static resources and never vary by
         // query. This does not cache unrelated API/account requests.
