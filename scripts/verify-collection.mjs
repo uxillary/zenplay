@@ -4,14 +4,15 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { preview } from 'vite'
 import { openBrowser } from '../planning/zenplay-2/tools/browser.mjs'
 import { applyGameplayEvent, emptyProgression } from '../src/progression/model.ts'
-import { achievements } from '../src/progression/catalogue.ts'
+import { achievements, isAchievementEarned } from '../src/progression/catalogue.ts'
 import { dailyDefinitions } from '../src/daily/catalogue.ts'
 import { generateDailyState } from '../src/daily/generation.ts'
 import { createInitialState } from '../src/games/solitaire/model/deal.ts'
 import { createSudokuState } from '../src/games/sudoku/model/engine.ts'
 import { defaultSettings, serializeSettings } from '../src/lib/settings.ts'
+import { journalEntries, recordedDate } from '../src/progression/journal.ts'
 
-const server=await preview({preview:{host:'127.0.0.1',port:0}})
+const server=await preview({build:{outDir:process.env.ZENPLAY_TEST_BUILD_DIR || 'dist'},preview:{host:'127.0.0.1',port:0}})
 const origin=`http://127.0.0.1:${server.httpServer.address().port}`
 const browser=await openBrowser()
 const {navigate,evaluate,waitFor,click,clickText,viewport,send}=browser
@@ -25,7 +26,7 @@ const progress=()=>get('progression','local')
 const ready=()=>waitFor(`document.querySelector('.zp-personal-count') && !document.querySelector('.zp-personal-count').textContent.includes('Opening')`)
 const key=async key=>{const code={Escape:27,Enter:13,Tab:9}[key];await send('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:code,...(key==='Enter'?{text:'\r'}:{})});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:code})}
 const frame=()=>evaluate(`new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))`)
-const capture=async(name,full=false)=>{if(process.env.ZENPLAY_COLLECTION_CAPTURES==='0')return;await browser.screenshot(new URL(name,output),full);captures.push(name)}
+const capture=async(name,full=false)=>{const requested=process.env.ZENPLAY_COLLECTION_CAPTURES;if(requested==='0'||requested&&requested!=='all'&&!requested.split(',').includes(name))return;await browser.screenshot(new URL(name,output),full);captures.push(name)}
 const layout=async(width,scale=1)=>{
   await viewport(width,1000);await evaluate(`document.documentElement.style.setProperty('--zen-ui-scale','${scale}')`);await frame()
   const result=await evaluate(`({width:innerWidth,scale:${scale},font:getComputedStyle(document.documentElement).fontSize,scroll:document.documentElement.scrollWidth,clipped:[...document.querySelectorAll('.zp-personal button,.zp-personal a,.zp-personal select,.zp-personal summary')].filter(e=>e.getClientRects().length&&!e.closest('dialog')&&e.scrollWidth>e.clientWidth+3).map(e=>({text:e.textContent.slice(0,80),width:e.clientWidth,scroll:e.scrollWidth}))})`)
@@ -37,8 +38,19 @@ try {
   assert.equal(await evaluate(`document.querySelectorAll('.zp-cabinet-emblem').length`),27)
   assert.match(await evaluate(`document.querySelector('.zp-personal-count').textContent`),/0 of 27/)
   assert.equal(await progress(),undefined,'a fresh cabinet does not fabricate a record')
+  assert.equal(await evaluate(`document.querySelectorAll('[data-cabinet-state="discover"]').length`),27)
+  await click('.zp-cabinet-tools button:nth-child(2)')
+  assert.equal(await evaluate(`!!document.querySelector('.cb-empty .zp-emblem')`),true)
+  await click('.cb-empty button')
+  assert.equal(await evaluate(`document.querySelectorAll('[data-achievement]').length`),27)
+  assert.equal(await progress(),undefined,'illustrated empty state and filtering do not create records')
   await navigate(`${origin}/journal/`);await ready()
   assert.equal(await evaluate(`document.querySelectorAll('.zp-journal-day').length`),0)
+  assert.equal(await evaluate(`document.querySelectorAll('.jp-first-games a').length`),3)
+  assert.equal(await evaluate(`!!document.querySelector('.jp-empty .jp-book-scene')`),true)
+  assert.equal(await evaluate(`document.querySelectorAll('.jp-bests-links a').length`),3)
+  assert.equal(await evaluate(`document.querySelectorAll('.zp-journal-records>[data-journal-game]').length`),0)
+  assert.equal(await evaluate(`!!document.querySelector('.jp-other-tables')`),true)
   assert.match(await evaluate(`document.querySelector('.zp-personal-empty').textContent`),/next chapter/)
   const oldStats={schemaVersion:1,gameId:'pairs',gamesStarted:14,gamesCompleted:7,totalMoves:80,bestMoves:8,lastCompletedSessionId:'legacy',completionBreakdown:{easy:7}}
   await put('statistics',null,oldStats)
@@ -79,6 +91,21 @@ try {
   assert.ok(migrated.achievements['solitaire-first'].recognizedAt);assert.equal(migrated.achievements['solitaire-first'].unlockedAt,undefined)
   assert.equal(await evaluate(`!!document.querySelector('.zp-achievement')`),false,'old recognition is silent')
   await capture('cabinet-desktop.png',true)
+  const earned=achievements.filter(achievement=>isAchievementEarned(migrated.achievements[achievement.id]))
+  assert.equal(await evaluate(`document.querySelectorAll('[data-cabinet-state="collected"]').length`),earned.length)
+  assert.equal(await evaluate(`document.querySelectorAll('[data-cabinet-find]').length`),Math.min(3,earned.length))
+  const kept=await evaluate(`document.querySelector('[data-cabinet-find]').dataset.cabinetFind`)
+  await click(`[data-cabinet-find="${kept}"]`)
+  await waitFor(`!!document.querySelector('dialog:modal')`)
+  await key('Escape')
+  assert.equal(await evaluate(`document.activeElement.dataset.cabinetFind`),kept)
+  await click('.zp-cabinet-tools button:nth-child(2)')
+  assert.equal(await evaluate(`document.querySelectorAll('[data-achievement]').length`),earned.length)
+  await click('.zp-cabinet-tools button:nth-child(3)')
+  assert.equal(await evaluate(`document.querySelectorAll('[data-achievement]').length`),27-earned.length)
+  await click('.zp-cabinet-tools button:nth-child(1)')
+  assert.deepEqual(await progress(),migrated,'showcase, category tallies, inspection and filters preserve the complete record')
+  checks.push('Display cabinet: genuine collected showcase, state seals, all/collected/discover filters, illustrated empty state and native showcase focus return; browsing leaves the entire record unchanged')
   const before=JSON.stringify(migrated.achievements)
   await navigate(`${origin}/achievements/`);await ready();assert.equal(JSON.stringify((await progress()).achievements),before)
   checks.push('V2→V3 migration and silent catalogue recognition preserve original unlock dates, receipts, history and entitlements; recognition dates are not invented unlock dates; reload is idempotent')
@@ -90,9 +117,10 @@ try {
   await key('Escape');await waitFor(`!document.querySelector('dialog:modal')`)
   assert.equal(await evaluate(`document.activeElement.dataset.achievement`),'solitaire-first')
   for(const width of [320,390,768,1440])await layout(width)
+  await viewport(390,844);await capture('cabinet-phone.png',true)
   for(const scale of [1.25,2,4])await layout(320,scale)
   await evaluate(`document.documentElement.style.setProperty('--zen-ui-scale','1')`)
-  await click('.zp-site-menu>summary',true);await click('.zp-site-menu a[href="/settings/"]',true);await waitFor(`location.pathname==='/settings/'`);await clickText('Dark',true)
+  await click('.zp-site-menu>summary',true);await click('.zp-site-menu a[href="/settings/"]',true);await waitFor(`location.pathname==='/settings/'`);await waitFor(`!!document.querySelector('[data-settings-topic="display"],#settings-display')`);if(await evaluate(`!!document.querySelector('[data-settings-topic="display"]')`))await click('[data-settings-topic="display"]',true);await clickText('Dark',true)
   await navigate(`${origin}/achievements/`);await ready();await viewport(390,844)
   await click('[data-achievement="personal-best-first"]',true);await waitFor(`!!document.querySelector('dialog:modal')`)
   await capture('cabinet-phone-detail.png')
@@ -105,14 +133,55 @@ try {
   checks.push('Cabinet details via keyboard, native modal isolation/Escape/focus return; both themes, 320–1440, text to 400%, high contrast/forced colours and reduced motion')
 
   await navigate(`${origin}/journal/`);await ready();await viewport(1440,1000)
+  const journalBefore=await progress()
   assert.match(await evaluate(`document.querySelector('.zp-journal-pages').textContent`),/Computer won/)
   assert.match(await evaluate(`document.querySelector('.zp-journal-pages').textContent`),/0 of 10 correct/)
   assert.match(await evaluate(`document.querySelector('.zp-journal-pages').textContent`),/10 flags learned/)
   assert.match(await evaluate(`document.querySelector('.zp-journal-recognized').textContent`),/original unlock dates weren’t recorded/)
+  await evaluate(`document.documentElement.classList.remove('dark')`)
   await capture('journal-desktop.png')
+  const flagsEntries=journalEntries(journalBefore).filter(entry=>entry.gameId==='flags')
+  await evaluate(`document.querySelector('[data-journal-browse="flags"]').focus()`);await key('Enter')
+  await waitFor(`document.querySelector('[data-journal-browse="flags"]').getAttribute('aria-pressed')==='true'`)
+  assert.equal(await evaluate(`document.querySelectorAll('[data-journal-kind]').length`),flagsEntries.length)
+  assert.equal(await evaluate(`document.querySelectorAll('.zp-journal-calendar button').length`),new Set(flagsEntries.map(entry=>recordedDate(entry.occurredAt))).size)
+  assert.equal(await evaluate(`[...document.querySelectorAll('[data-journal-kind]')].every(e=>e.dataset.journalEntryGame==='flags')`),true)
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('.zp-journal-controls select')].map(s=>s.value)`),['all',''])
+  await click('.jp-reset-view')
+  assert.ok(await evaluate(`(()=>{const a=document.querySelector('.jp-game-bookmarks').getBoundingClientRect(),b=document.querySelector('[data-journal-browse="all"]').getBoundingClientRect();return b.left>=a.left-1&&b.right<=a.right+1})()`),'Reset brings the All games shortcut fully into view')
+  assert.equal(await evaluate(`document.activeElement.id`),'journal-pages-heading')
+  assert.equal(await evaluate(`document.querySelector('[data-journal-browse="all"]').getAttribute('aria-pressed')`),'true')
+  assert.equal(await evaluate(`document.querySelector('.zp-journal-controls select').value`),'accomplishments')
+  assert.equal(await evaluate(`document.querySelector('[data-journal-game="freecell"]').closest('.jp-other-tables')!==null`),true)
+  assert.ok(await evaluate(`document.querySelectorAll('.jp-entry-art .zp-emblem,.jp-entry-art .zp-game-stamp').length>0`))
+  await click('.zp-journal-calendar button')
+  assert.equal(await evaluate(`document.querySelectorAll('.zp-journal-day').length`),1)
+  assert.equal(await evaluate(`document.querySelectorAll('.zp-journal-calendar button[aria-pressed="true"]').length`),1)
+  await click('.zp-journal-calendar button')
+  const noBestDate=[...new Set(journalEntries(journalBefore).map(entry=>recordedDate(entry.occurredAt)))].find(day=>!journalEntries(journalBefore).some(entry=>entry.kind==='best'&&recordedDate(entry.occurredAt)===day))
+  if(noBestDate){
+    await evaluate(`(()=>{const selects=document.querySelectorAll('.zp-journal-controls select');selects[0].value='best';selects[0].dispatchEvent(new Event('change',{bubbles:true}));selects[1].value=${JSON.stringify(noBestDate)};selects[1].dispatchEvent(new Event('change',{bubbles:true}))})()`)
+    await waitFor(`!!document.querySelector('.jp-clear-filters')`)
+    await click('.jp-clear-filters')
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('.zp-journal-controls select')].map(s=>s.value)`),['all',''])
+  }
+  await evaluate(`(()=>{const s=document.querySelector('.zp-journal-controls select');s.value='accomplishments';s.dispatchEvent(new Event('change',{bubbles:true}))})()`)
+  await evaluate(`document.querySelector('[data-journal-kind="achievement"] h4 button').focus()`);await key('Enter')
+  await waitFor(`!!document.querySelector('dialog:modal')`);await key('Escape')
+  assert.equal(await evaluate(`document.activeElement.closest('[data-journal-kind]')?.dataset.journalKind`),'achievement')
+  await click('[data-journal-game="pairs"] summary')
+  assert.match(await evaluate(`document.querySelector('[data-journal-game="pairs"]').textContent`),/Game totals \(undated\)/)
+  await click('[data-journal-game="pairs"] .jp-record-actions button')
+  assert.equal(await evaluate(`document.activeElement.id`),'journal-pages-heading')
+  assert.equal(await evaluate(`document.querySelector('[data-journal-browse="pairs"]').getAttribute('aria-pressed')`),'true')
+  assert.equal(await evaluate(`[...document.querySelectorAll('[data-journal-kind]')].every(e=>e.dataset.journalEntryGame==='pairs')`),true)
+  await click('.jp-reset-view')
+  assert.deepEqual(await progress(),journalBefore,'journal artwork, dates, empty-filter recovery, details and totals do not change any saved record')
+  checks.push('Journal game bookmarks filter genuine entries and retain keyboard access; reset restores the default view; played records lead, unused tables remain inspectable, best-setting games have real links, and record shortcuts focus the journal heading without writes')
+  for(const width of [320,390,768,1440])await layout(width)
+  await viewport(390,844);await evaluate(`document.documentElement.classList.add('dark')`);await capture('journal-phone.png')
   await evaluate(`(()=>{const select=document.querySelector('.zp-journal-controls select');select.value='best';select.dispatchEvent(new Event('change',{bubbles:true}))})()`)
   await waitFor(`document.querySelectorAll('[data-journal-kind]').length>0 && [...document.querySelectorAll('[data-journal-kind]')].every(entry=>entry.dataset.journalKind==='best')`)
-  for(const width of [320,390,768,1440])await layout(width)
   for(const scale of [2,4])await layout(320,scale)
   await evaluate(`document.documentElement.style.setProperty('--zen-ui-scale','1')`)
   checks.push('Journal shows distinct real results/units, persistent Daily Table receipts and bests; unknown original unlock dates stay out of dated pages; filters and responsive/reflow work')

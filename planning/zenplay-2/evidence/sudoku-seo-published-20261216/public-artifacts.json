@@ -1,0 +1,289 @@
+{
+  "at": "2026-12-16T14:34:33.045Z",
+  "deploymentId": "c6f7330a-6211-41fb-ba3f-c1d4121da300",
+  "pages": [
+    {
+      "path": "/games/pairs/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/solitaire/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/word-search/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/sudoku/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/freecell/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/nonograms/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/flags/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/fifteen/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/mahjong/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/games/noughts-crosses/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/noughts-crosses/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/word-search/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/pairs/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/freecell/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/solitaire/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/sudoku/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/nonograms/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/mahjong/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/choosing-a-game/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/fifteen/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/guides/flags/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/install-games-phone-computer/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/solitaire-no-more-moves/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/offline-games-no-ads/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/solitaire-draw-1-vs-draw-3/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/comfortable-play/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/word-search-tips/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/daily-puzzle-games/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/learn-country-flags/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/tic-tac-toe-strategy/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/fifteen-puzzle-last-two-tiles/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/freecell-vs-solitaire/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/solitaire-rules-cheat-sheet/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/sudoku-vs-word-search/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/mahjong-vs-mahjong-solitaire/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/pairs-memory-game-strategy/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/freecell-moving-stacks/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/sudoku-mistakes-no-duplicates/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/similar-country-flags/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/browser-game-saves/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/discover/printable-word-searches/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/settings/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/profile-stars/terms/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/privacy/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/install/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/profile/",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "matchesCandidate": true
+    },
+    {
+      "path": "/sw.js",
+      "status": 200,
+      "matchesCandidate": true
+    }
+  ],
+  "sitemapUrls": 48,
+  "productionConfigurationPreserved": true,
+  "analyticsOff": true
+}

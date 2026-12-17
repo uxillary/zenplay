@@ -1,0 +1,256 @@
+{
+  "routes": [
+    "/discover/",
+    "/guides/sudoku/",
+    "/discover/sudoku-notes-and-candidates/",
+    "/discover/printable-sudoku-large-print/",
+    "/discover/sudoku-pointing-pairs/"
+  ],
+  "scope": "selected",
+  "results": [
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/sudoku/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/solitaire/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1.25,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    }
+  ],
+  "checks": [
+    "selected editorial routes",
+    "canonical and English alternates",
+    "internal links",
+    "320–1440 and enlarged text",
+    "browser language fallback and persistent override",
+    "interactive lesson and disclosures",
+    "guide-to-game-to-guide and Back",
+    "selected editorial pages offline"
+  ],
+  "screenshots": 0,
+  "errors": []
+}

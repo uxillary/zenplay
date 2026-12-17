@@ -13,7 +13,7 @@ let renderDocument: typeof import('./render.tsx').renderDocument
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
 
 before(async () => {
-  server = await createServer({ configFile: false, plugins: [react()], optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
+  server = await createServer({ configFile: false, plugins: [react()], optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' })
   renderDocument = (await server.ssrLoadModule('/src/seo/render.tsx')).renderDocument
 })
 after(async () => { await server?.close() })
@@ -92,7 +92,7 @@ test('all eight game pages put real teaching and related links inside a closed n
     assert.ok(help, path)
     assert.doesNotMatch(help[0].slice(0, help[0].indexOf('>')), /\bopen\b/)
     assert.match(help[1], /<summary[^>]*aria-label="Help &amp; rules"/)
-    assert.match(help[1], /How to play|Controls/)
+    assert.match(help[1], /How to play|Controls|All rules &amp; keyboard controls/)
     assert.match(help[1], /Tips/)
     assert.match(help[1], /aria-label="Related games"/)
     assert.match(html, /aria-label="Display and accessibility preferences"/)

@@ -1,0 +1,13 @@
+{
+  "stage": "C:\\Users\\trigg\\Documents\\GitHub\\zenplay\\.star-studio-appearance-20261216.local",
+  "baseCommit": "ec03c0b",
+  "scope": "Star appearance and accepted alignment fixes only",
+  "unrelatedDraftsExcluded": true,
+  "published": false,
+  "sourceSha256": {
+    "src/stars/profile-stars.css": "b713d026772127e387ca61d1d6bd64c318450aa32392dd4ed273ac57f29e1f6a",
+    "src/stars/ProfileStars.tsx": "b0e61f34406fde83b35cf30c4337b0eee12667c4673058cfffb6103a04e139e3",
+    "src/stars/ChapterRewards.tsx": "78e80a353c5bcabfeb837946844f6bb5a4ec4858b56c180cf9af592e92fb8de0",
+    "src/stars/star-studio.css": "de6989490a0d84753ff457847d2a5862f1677d92df5016d35a83c1de062dbedc"
+  }
+}

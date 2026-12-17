@@ -29,7 +29,7 @@ export const closeBrowserConnection = async (socket, child) => {
 export async function openBrowser() {
   const profile = await mkdtemp(join(tmpdir(), 'zenplay-zp01-'))
   const process = spawn(globalThis.process.env.ZENPLAY_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-    ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-background-networking', 'about:blank'],
+    ['--headless=new', ...(globalThis.process.env.ZENPLAY_TEST_DISABLE_GPU==='1'?['--disable-gpu']:[]), '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-background-networking', 'about:blank'],
     { windowsHide: true, stdio: 'ignore' })
   let port
   for (let i=0; i<100; i++) { try { port=Number((await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]); break } catch { await pause(100) } }
@@ -87,7 +87,12 @@ export async function openBrowser() {
     await click('[data-zp01-target]',touch)
     await evaluate(`document.querySelector('[data-zp01-target]')?.removeAttribute('data-zp01-target')`)
   }
-  for(const method of ['Page.enable','Runtime.enable','Network.enable','Performance.enable'])await send(method)
-  await send('Page.setLifecycleEventsEnabled',{enabled:true})
+  try {
+    for(const method of ['Page.enable','Runtime.enable','Network.enable','Performance.enable'])await send(method)
+    await send('Page.setLifecycleEventsEnabled',{enabled:true})
+  } catch (error) {
+    await closeBrowserConnection(socket,process)
+    throw error
+  }
   return {send,evaluate,waitFor,navigate,viewport,screenshot,click,clickText,point,events,profile,version:await send('Browser.getVersion'),close(){return closeBrowserConnection(socket,process)}}
 }

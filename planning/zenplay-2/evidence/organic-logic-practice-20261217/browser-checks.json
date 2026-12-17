@@ -1,0 +1,83 @@
+{
+  "paths": [
+    "/discover/nonogram-overlap-technique/",
+    "/discover/mahjong-free-tiles/"
+  ],
+  "layouts": [
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "width": 320,
+      "scale": 1
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "width": 320,
+      "scale": 2
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "width": 390,
+      "scale": 1
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "width": 390,
+      "scale": 2
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "width": 1440,
+      "scale": 1
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "width": 1440,
+      "scale": 2
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "width": 320,
+      "scale": 1
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "width": 320,
+      "scale": 2
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "width": 390,
+      "scale": 1
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "width": 390,
+      "scale": 2
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "width": 1440,
+      "scale": 1
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "width": 1440,
+      "scale": 2
+    }
+  ],
+  "themes": [
+    "dark",
+    "high-contrast"
+  ],
+  "checks": [
+    "initial HTML/canonical",
+    "keyboard and Mahjong blockers",
+    "custom Nonogram clues, crosses, invalid clues and contradictions",
+    "inbound links and game/install navigation",
+    "offline reopening and interaction",
+    "exact IndexedDB saves/statistics/progression preservation with both real game saves present"
+  ],
+  "screenshots": 0,
+  "errors": [],
+  "checkoutRequests": 0
+}

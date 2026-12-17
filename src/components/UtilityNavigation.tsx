@@ -10,16 +10,18 @@ const primary = [
 ] as const
 
 const groups = [
-  { label: 'Your ZenPlay', links: [
+  { label: 'Your space', kind: 'personal', links: [
     { screen: 'journeys', href: '/journeys/', label: 'Weekly journeys', icon: 'leaf' },
     { screen: 'profile', href: '/profile/', label: 'Profile', icon: 'profile' },
     { screen: 'collections', href: '/collections/', label: 'Collections', icon: 'cards' },
     { screen: 'achievements', href: '/achievements/', label: 'Achievements', icon: 'star' },
     { screen: 'journal', href: '/journal/', label: 'Journal', icon: 'book' },
   ] },
-  { label: 'Settings & help', links: [
+  { label: 'Comfort & help', kind: 'comfort', links: [
     { screen: 'settings', href: '/settings/', label: 'Settings', icon: 'settings' },
     { screen: 'install', href: '/install/', label: 'Install & offline', icon: 'download' },
+  ] },
+  { label: 'Policies & support', kind: 'policies', links: [
     { screen: 'privacy', href: '/privacy/', label: 'Privacy notice', icon: 'shield' },
     { screen: 'star-policy', href: '/profile-stars/terms/', label: 'Payment policy', icon: 'info' },
     { screen: 'support', href: '/support/', label: 'Support ZenPlay', icon: 'leaf' },
@@ -33,9 +35,9 @@ const handleNavigation = (screen: AppScreen, onNavigate?: NavigationProps['onNav
 
 // Shared by the site menu and game Help, so destinations and labels cannot drift.
 export const SiteMenuLinks = ({ current, onNavigate, includePlay = false }: NavigationProps & { includePlay?: boolean }) => <nav className="zp-site-menu-links" aria-label="Explore ZenPlay">
-  {(includePlay ? [{ label: 'Play & discover', links: primary }, ...groups] : groups).map(group => <section key={group.label}>
+  {(includePlay ? [{ label: 'Play', kind: 'play', links: primary }, ...groups] : groups).map(group => <section key={group.label} className={`zp-menu-group zp-menu-group--${group.kind}`}>
     <h2>{group.label}</h2>
-    {group.links.map(link => <a key={link.screen} href={link.href} aria-current={current.screen === link.screen ? 'page' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span>{current.screen === link.screen ? <RoomIcon name="check" /> : null}</a>)}
+    <div className="zp-menu-tiles">{group.links.map(link => <a key={link.screen} href={link.href} aria-current={current.screen === link.screen ? 'page' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span>{current.screen === link.screen ? <RoomIcon name="check" /> : null}</a>)}</div>
   </section>)}
 </nav>
 
@@ -59,7 +61,7 @@ export const UtilityNavigation = ({ current, onNavigate, profileEntry }: Navigat
       <summary><RoomIcon name="menu" /><span>Menu</span></summary>
       <div className="zp-site-menu-panel" onClick={event => { const anchor = (event.target as Element).closest('a'); if (anchor && shouldHandleLinkClick(event)) close() }}>
         <div className="zp-site-menu-title"><span>Find your way</span><button type="button" onClick={() => close(true)} aria-label="Close menu"><RoomIcon name="close" /></button></div>
-        <SiteMenuLinks current={current} onNavigate={onNavigate} />
+        <SiteMenuLinks current={current} onNavigate={onNavigate} includePlay />
       </div>
     </details>
     {profileEntry ? <div className="zp-site-profile">{profileEntry}</div> : null}

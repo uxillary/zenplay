@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-16",
+  "status": "local-fix-verified",
+  "browserStates": 9,
+  "widths": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "squareArtworkAndCentredPortraits": true,
+  "captionsContained": true,
+  "transformationCircleCentresAligned": true,
+  "buildPassed": true,
+  "relevantLintPassed": true,
+  "seoDocuments": 60,
+  "solitaireChecks": 8,
+  "finalScreenshotsInspected": 2,
+  "productionPublished": false,
+  "paymentConfigurationChanged": false,
+  "physicalPhoneReviewPending": true
+}

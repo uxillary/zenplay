@@ -1,0 +1,214 @@
+{
+  "passed": true,
+  "routes": [
+    {
+      "path": "/",
+      "screen": "home"
+    },
+    {
+      "path": "/discover/",
+      "screen": "discover"
+    },
+    {
+      "path": "/guides/solitaire/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/freecell/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/sudoku/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/pairs/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/word-search/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/noughts-crosses/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/fifteen/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/mahjong/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/flags/",
+      "screen": "guide"
+    },
+    {
+      "path": "/guides/nonograms/",
+      "screen": "guide"
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/choosing-a-game/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/comfortable-play/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/offline-games-no-ads/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/install-games-phone-computer/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/solitaire-draw-1-vs-draw-3/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/solitaire-no-more-moves/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/sudoku-notes-and-candidates/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/word-search-tips/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/fifteen-puzzle-last-two-tiles/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/tic-tac-toe-strategy/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/learn-country-flags/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/daily-puzzle-games/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/freecell-moving-stacks/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/freecell-vs-solitaire/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/pairs-memory-game-strategy/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/solitaire-rules-cheat-sheet/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/mahjong-vs-mahjong-solitaire/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/sudoku-vs-word-search/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/browser-game-saves/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/sudoku-mistakes-no-duplicates/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/similar-country-flags/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/printable-word-searches/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "screen": "article"
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "screen": "article"
+    },
+    {
+      "path": "/journeys/",
+      "screen": "journeys"
+    },
+    {
+      "path": "/collections/",
+      "screen": "collections"
+    },
+    {
+      "path": "/achievements/",
+      "screen": "achievements"
+    },
+    {
+      "path": "/journal/",
+      "screen": "journal"
+    },
+    {
+      "path": "/daily/",
+      "screen": "daily"
+    },
+    {
+      "path": "/settings/",
+      "screen": "settings"
+    },
+    {
+      "path": "/profile/",
+      "screen": "profile"
+    },
+    {
+      "path": "/support/",
+      "screen": "support"
+    },
+    {
+      "path": "/install/",
+      "screen": "install"
+    },
+    {
+      "path": "/privacy/",
+      "screen": "privacy"
+    },
+    {
+      "path": "/profile-stars/terms/",
+      "screen": "star-policy"
+    }
+  ],
+  "checks": [
+    "shared labels, order and current-page state across every non-game route",
+    "320/390/768/1440 closed and open menu reflow",
+    "200%/400% text",
+    "44px touch controls",
+    "Enter/Escape/close focus return",
+    "modifier click",
+    "touch SPA navigation and browser history",
+    "record-section navigation",
+    "outside dismissal",
+    "compact game header with shared links in Help",
+    "no runtime exceptions"
+  ]
+}

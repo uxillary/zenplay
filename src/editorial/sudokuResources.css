@@ -1,0 +1,42 @@
+.zp-editorial .zp-sudoku-resource-grid { width: min(100%, 28rem); table-layout: fixed; border-collapse: collapse; margin: 1.4rem auto; border: 3px solid currentColor; font: 500 clamp(1rem, 4vw, 1.7rem)/1 Arial, sans-serif; }
+.zp-editorial .zp-sudoku-resource-grid td { width: 11.111%; padding: 0; text-align: center; border: 1px solid var(--zp-brand-rule); }
+.zp-editorial .zp-sudoku-resource-grid td > span { display: grid; place-items: center; aspect-ratio: 1; }
+.zp-editorial .zp-sudoku-resource-grid td:nth-child(3n) { border-right: 3px solid currentColor; }
+.zp-editorial .zp-sudoku-resource-grid tr:nth-child(3n) td { border-bottom: 3px solid currentColor; }
+.zp-editorial .zp-sudoku-resource-grid [data-given] { font-weight: 700; }
+.zp-editorial .zp-sudoku-sheets { margin: 1.5rem 0; }
+.zp-editorial .zp-sudoku-print-tools { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; }
+.zp-editorial .zp-sudoku-print-tools button, .zp-editorial .zp-sudoku-answer-toggle, .zp-editorial .zp-pointing-lesson button { min-height: 44px; white-space: normal; }
+.zp-editorial .zp-sudoku-print-tools span { font-size: .9em; }
+.zp-editorial .zp-sudoku-sheet-page, .zp-editorial .zp-pointing-lesson { margin: 1.5rem 0 .7rem; padding: 1rem; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; background: var(--zp-brand-panel); }
+.zp-editorial .zp-sudoku-sheet-page h3 { font-size: 1.8em; margin: .3rem 0; }
+.zp-editorial .zp-sudoku-sheet-answer[data-revealed="false"] { display: none; }
+.zp-editorial .zp-sudoku-sheet-page footer { border-top: 1px solid var(--zp-brand-rule); padding-top: .8rem; margin-top: 1rem; font-size: .8em; }
+.zp-editorial .zp-sudoku-sheet-page footer > * { display: block; overflow-wrap: anywhere; }
+.zp-editorial .zp-sudoku-sheet-page footer a { min-height: 44px; }
+.zp-editorial .zp-pointing-lesson [data-pointing-pair] > span { outline: 3px double currentColor; outline-offset: -4px; background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); }
+.zp-editorial .zp-pointing-lesson small { font-size: .7em; font-weight: 700; }
+.zp-editorial .zp-pointing-lesson [data-removed] small { text-decoration: line-through; text-decoration-thickness: 2px; }
+.zp-editorial .zp-pointing-lesson [data-pointing-row] { background: color-mix(in srgb, var(--zp-brand-accent) 9%, transparent); }
+@media (max-width: 400px) { .zp-editorial .zp-sudoku-sheet-page, .zp-editorial .zp-pointing-lesson { padding: .65rem; } }
+@page zenplay-sudoku { size: auto; margin: 12mm; }
+@media print {
+  body:has(.zp-sudoku-sheets), body:has(.zp-sudoku-sheets) #root, body:has(.zp-sudoku-sheets) .zen-app-frame, body:has(.zp-sudoku-sheets) .zen-app-panel, body:has(.zp-sudoku-sheets) .zp-editorial, body:has(.zp-sudoku-sheets) article, body:has(.zp-sudoku-sheets) .zp-lesson-body, body:has(.zp-sudoku-sheets) [data-sudoku-print] { margin: 0 !important; padding: 0 !important; min-height: 0 !important; max-width: none !important; width: auto; overflow: visible; border: 0; box-shadow: none; border-radius: 0; background: white; }
+  body:has(.zp-sudoku-sheets) .zp-site-header, body:has(.zp-sudoku-sheets) .zen-pwa-notice, body:has(.zp-sudoku-sheets) .sr-only,
+  .zp-editorial:has(.zp-sudoku-sheets) > :not(article), .zp-editorial:has(.zp-sudoku-sheets) article > :not(.zp-lesson-body),
+  .zp-editorial:has(.zp-sudoku-sheets) .zp-lesson-body > :not([data-sudoku-print]),
+  .zp-editorial:has(.zp-sudoku-sheets) [data-sudoku-print] > :not(.zp-sudoku-sheets),
+  .zp-editorial .zp-sudoku-print-tools, .zp-editorial .zp-sudoku-answer-toggle { display: none !important; }
+  .zp-editorial .zp-sudoku-sheets, .zp-editorial .zp-sudoku-sheet-pair, .zp-editorial .zp-sudoku-sheet-answer { display: block !important; margin: 0; }
+  .zp-editorial .zp-sudoku-sheet-page { display: block !important; page: zenplay-sudoku; break-after: page; break-inside: avoid; margin: 0; padding: 0; border: 0; border-radius: 0; background: white; color: #111; font: 12pt/1.3 Arial, sans-serif; }
+  .zp-editorial .zp-sudoku-sheet-pair:last-child .zp-sudoku-sheet-answer .zp-sudoku-sheet-page { break-after: auto; }
+  .zp-editorial .zp-sudoku-sheet-page h3 { color: #111; font: 700 26pt/1.2 Arial, sans-serif; margin: 3mm 0; }
+  .zp-editorial .zp-sudoku-sheet-page header p { margin: 2mm 0; }
+  .zp-editorial .zp-sudoku-sheet-page .zp-sudoku-resource-grid { width: 144mm; max-width: 100%; margin: 7mm auto; color: #111; font: 400 26pt/1 Arial, sans-serif; }
+  .zp-editorial .zp-sudoku-sheet-page .zp-sudoku-resource-grid td { height: 16mm; border-color: #888; }
+  .zp-editorial .zp-sudoku-sheet-page .zp-sudoku-resource-grid td:nth-child(3n), .zp-editorial .zp-sudoku-sheet-page .zp-sudoku-resource-grid tr:nth-child(3n) td { border-color: #111; }
+  .zp-editorial .zp-sudoku-sheet-page .zp-sudoku-resource-grid td > span { height: 16mm; aspect-ratio: auto; }
+  .zp-editorial .zp-sudoku-sheet-page .zp-sudoku-resource-grid [data-given] { font-weight: 700; }
+  .zp-editorial .zp-sudoku-sheet-page footer { margin-top: 5mm; padding-top: 3mm; border-color: #777; color: #111; font-size: 10pt; }
+  .zp-editorial .zp-sudoku-sheet-page footer a { min-height: 0; color: #111; }
+}

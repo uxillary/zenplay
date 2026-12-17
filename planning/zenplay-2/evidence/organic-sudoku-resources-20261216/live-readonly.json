@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-16T14:12:52.599Z",
+  "results": [
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "urlCount": 46
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "status": 404
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "status": 404
+    }
+  ]
+}

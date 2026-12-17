@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-16T14:12:21.846Z",
+  "baseline": {
+    "height": 4286,
+    "words": 249,
+    "sections": 8,
+    "headings": [
+      "Display",
+      "Sound",
+      "Interaction",
+      "Simplicity",
+      "Solitaire",
+      "Your data",
+      "About ZenPlay"
+    ]
+  },
+  "layouts": [
+    {
+      "label": "overview",
+      "width": 320,
+      "page": 320,
+      "height": 847,
+      "mainBottom": 779,
+      "words": 32
+    },
+    {
+      "label": "display",
+      "width": 320,
+      "page": 320,
+      "height": 844,
+      "mainBottom": 742,
+      "words": 44
+    },
+    {
+      "label": "overview",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 755,
+      "words": 32
+    },
+    {
+      "label": "display",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 742,
+      "words": 44
+    },
+    {
+      "label": "overview",
+      "width": 1280,
+      "page": 1265,
+      "height": 845,
+      "mainBottom": 602,
+      "words": 32
+    },
+    {
+      "label": "display",
+      "width": 1280,
+      "page": 1265,
+      "height": 932,
+      "mainBottom": 845,
+      "words": 54
+    },
+    {
+      "label": "sound",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 636,
+      "words": 27
+    },
+    {
+      "label": "interaction",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 568,
+      "words": 22
+    },
+    {
+      "label": "simplicity",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 559,
+      "words": 38
+    },
+    {
+      "label": "solitaire",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 594,
+      "words": 33
+    },
+    {
+      "label": "accessories",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 466,
+      "words": 33
+    },
+    {
+      "label": "data",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 701,
+      "words": 56
+    },
+    {
+      "label": "about",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 627,
+      "words": 22
+    },
+    {
+      "label": "light display",
+      "width": 390,
+      "page": 390,
+      "height": 844,
+      "mainBottom": 742,
+      "words": 44
+    }
+  ],
+  "menu": {
+    "height": 564,
+    "viewport": 844,
+    "links": 13
+  },
+  "protectedFilesUnchanged": true,
+  "checks": [
+    "Eight topics and all 13 menu destinations retained",
+    "No horizontal overflow at 320/390/1280",
+    "Simple Mode overrides and individual choices restored",
+    "Live text preview and light theme",
+    "Five separate destructive confirmations; cancellation and focus",
+    "Menu Escape/focus return and Settings destination",
+    "No persistence, service worker, audio or external requests",
+    "No runtime exceptions"
+  ]
+}

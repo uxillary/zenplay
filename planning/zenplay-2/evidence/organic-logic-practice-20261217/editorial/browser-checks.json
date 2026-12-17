@@ -1,0 +1,256 @@
+{
+  "routes": [
+    "/discover/",
+    "/guides/mahjong/",
+    "/guides/nonograms/",
+    "/discover/mahjong-free-tiles/",
+    "/discover/nonogram-overlap-technique/"
+  ],
+  "scope": "selected",
+  "results": [
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/mahjong/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/nonograms/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/nonograms/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/nonograms/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/nonograms/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/nonograms/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "scale": 1,
+      "width": 768,
+      "scroll": 753,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/",
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/guides/solitaire/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "main": 1
+    },
+    {
+      "path": "/discover/sudoku-first-move/",
+      "scale": 1.25,
+      "width": 320,
+      "scroll": 320,
+      "h1": 1,
+      "main": 1
+    }
+  ],
+  "checks": [
+    "selected editorial routes",
+    "canonical and English alternates",
+    "internal links",
+    "320–1440 and enlarged text",
+    "browser language fallback and persistent override",
+    "interactive lesson and disclosures",
+    "guide-to-game-to-guide and Back",
+    "selected editorial pages offline"
+  ],
+  "screenshots": 0,
+  "errors": []
+}

@@ -31,7 +31,7 @@ try {
       await navigate(origin + path)
       await waitFor(`!!document.querySelector('.zp-site-header')`)
       assert.deepEqual(await evaluate(`[...document.querySelectorAll('.zp-site-primary a')].map(e=>e.textContent)`), primary, path)
-      assert.deepEqual(await evaluate(`[...document.querySelectorAll('.zp-site-menu-links a')].map(e=>e.querySelector('span').textContent)`), menu, path)
+      assert.deepEqual(await evaluate(`[...document.querySelectorAll('.zp-site-menu-links a')].map(e=>e.querySelector('span').textContent)`), [...primary,...menu], path)
       const current = await evaluate(`document.querySelector('.zp-site-header a[aria-current="page"]')?.getAttribute('href')`)
       if (['guide', 'article'].includes(navigation.screen)) {
         assert.equal(current, undefined, path)

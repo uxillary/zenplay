@@ -5,10 +5,12 @@ import { resourceArticles } from './resourceArticles.ts'
 import { choiceAndSaveArticles } from './choiceAndSaveArticles.ts'
 import { troubleshootingArticles } from './troubleshootingArticles.ts'
 import { printableArticles } from './printableArticles.ts'
+import { sudokuResourceArticles } from './sudokuResourceArticles.ts'
+import { nonogramArticles } from './nonogramArticles.ts'
 
 export type SearchArticle = {
   id: string; title: string; summary: string; game: GameId; answer: string
-  sections: { title: string; paragraphs?: string[]; steps?: string[]; example?: string; flags?: string[]; lesson?: 'freecell-capacity' | 'solitaire-rules' | 'fifteen-check' | 'word-search-print'; diagram?: { columns: 3 | 4; cells: string[]; label: string; caption: string; highlight?: number[] } }[]
+  sections: { title: string; paragraphs?: string[]; steps?: string[]; example?: string; flags?: string[]; lesson?: 'freecell-capacity' | 'solitaire-rules' | 'fifteen-check' | 'word-search-print' | 'sudoku-print' | 'pointing-pair' | 'nonogram-line' | 'mahjong-free'; diagram?: { columns: 3 | 4; cells: string[]; label: string; caption: string; highlight?: number[] } }[]
   related: string[]; games?: GameId[]
   destination?: { path: '/daily/'; label: string }
   references?: { title: string; url: string }[]
@@ -68,6 +70,7 @@ export const searchArticles: SearchArticle[] = [
     summary: 'Learn the two checks for a free tile in Mahjong Solitaire, why visible pairs may not match and how flowers and seasons work.',
     answer: 'A Mahjong Solitaire tile is free only when nothing covers it and at least one of its left or right sides is open. Both tiles in a matching pair must be free. Seeing the picture is not enough.',
     sections: [
+      { title: 'Try the free-tile checks', lesson: 'mahjong-free', paragraphs: ['Untick either side neighbour to open a side. Then add a tile above: even with a clear side, the Target becomes blocked. The result uses the same free-tile rules as ZenPlay’s game.', 'A top or bottom gap is not one of the required side openings. This schematic tests whether one tile is free; you still need a second free matching tile before a pair can be removed.'] },
       { title: 'Two checks before selecting a tile', steps: ['Check above: another tile must not cover or overlap it from a higher layer.', 'Check the sides: the left or right side must be open. Both sides do not need to be open.', 'Repeat those checks for its partner. You need two free matching tiles, not just one.'], example: 'A tile with a neighbour on its left but an open right side can be free if nothing covers it. A tile open at its top and bottom is still blocked when both left and right sides are occupied.', paragraphs: ['A gap above or below a tile is not the same as an open left or right side. In a layered board, a partially visible face can also have a higher tile overlapping it. Look at the layer and the side together.'] },
       { title: 'Which tiles can match?', paragraphs: ['Suited tiles must match their exact suit and number: a three of bamboo does not match a three of circles. Winds and dragons also need identical partners.', 'Flowers and seasons are exceptions in ZenPlay: any flower can match another flower, and any season can match another season. A flower does not match a season. Use tile labels if you are still learning the designs.'] },
       { title: 'Choose a pair that opens the board', paragraphs: ['Before removing an available pair, look at what sits below it and beside it. A pair on a high layer may uncover new faces. A pair at the end of a long row may free a neighbouring tile’s side.', 'When several copies of a tile are available, removing the first two you notice can close off a later choice. Compare what each possible pair releases. You cannot remove two matching tiles stacked directly on each other while the lower one is covered.'] },
@@ -83,7 +86,7 @@ export const searchArticles: SearchArticle[] = [
       { title: 'A hidden single can have several notes', paragraphs: ['Now inspect one complete row, column or box. If a missing number occurs in the notes of only one square in that unit, it must go in that square, even if the square has other candidates.', 'For example, three empty squares in a row allow {2, 7}, {2, 5} and {2, 5}. Only the first square permits 7. It must be 7. This conclusion requires checking every remaining square in the row; a partial set of notes cannot prove it.'] },
       { title: 'What a naked pair lets you remove', paragraphs: ['If exactly two squares in one unit each have precisely the candidates {3, 8}, those squares reserve 3 and 8 between them. Remove 3 and 8 from every other square in that same unit.', 'The rule does not apply just because two squares both include 3 and 8. If either also allows 6, they are not a naked pair. Keep the conclusion within the shared row, column or box; it does not remove candidates elsewhere in the grid.'] },
       { title: 'Keep notes useful in ZenPlay', steps: ['Select a square and switch Notes on. Choose a number to toggle its small candidate mark.', 'Switch Notes off before entering a confirmed value.', 'After a confirmed entry, recheck notes in its row, column and box; remove candidates that no longer fit.', 'Use Erase for an unwanted entry or notes, or Undo to revisit the previous change.'], paragraphs: ['Start with one nearly complete unit rather than filling the whole grid with marks at once. If you are stuck, move to another unit and return later. Hint can fill an unsolved square, and Show mistakes is optional. For a first worked decision, try the interactive first-move lesson.'] },
-    ], related: ['sudoku-first-move', 'sudoku-mistakes-no-duplicates', 'offline-games-no-ads', 'daily-puzzle-games'],
+    ], related: ['sudoku-first-move', 'sudoku-pointing-pairs', 'printable-sudoku-large-print', 'sudoku-mistakes-no-duplicates', 'offline-games-no-ads', 'daily-puzzle-games'],
   },
   ...followupArticles,
   ...cardGameArticles,
@@ -91,4 +94,6 @@ export const searchArticles: SearchArticle[] = [
   ...choiceAndSaveArticles,
   ...troubleshootingArticles,
   ...printableArticles,
+  ...sudokuResourceArticles,
+  ...nonogramArticles,
 ]

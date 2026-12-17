@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-16T14:05:57.016Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "settings": {
+    "height": 4286,
+    "words": 249,
+    "sections": 8,
+    "headings": [
+      "Display",
+      "Sound",
+      "Interaction",
+      "Simplicity",
+      "Solitaire",
+      "Your data",
+      "About ZenPlay"
+    ]
+  },
+  "menu": {
+    "height": 632,
+    "links": [
+      "Weekly journeys",
+      "Profile",
+      "Collections",
+      "Achievements",
+      "Journal",
+      "Settings",
+      "Install & offline",
+      "Privacy notice",
+      "Payment policy",
+      "Support ZenPlay"
+    ]
+  },
+  "protectedFiles": {
+    "src/components/SettingsPanel.tsx": "66bedcb059a60cd8eebce701f07cf36e62146c6c620661ae8d00d6ef00bdf4c1",
+    "src/components/UtilityNavigation.tsx": "a0e7c2de34a93e709107cf2035e088d7b5303806f38614d023629da22cc2c9de",
+    "src/components/LocalDataPanel.tsx": "4d16a5872a1f9f77c87cbc4b327204eb4c00667c7c80cdc4dbf6d17516011169",
+    "src/components/AudioControls.tsx": "40d4d7e5f6c4fb97a9395facf12f87534a91e8c08f28dd34b61948761039367c",
+    "src/lib/settings.ts": "9b6bce8575f8ff1fafde9baf16a4f293bd84dcd2b6a8555e567136beeca4d1b7",
+    "src/main.tsx": "9b8f3e566614f2227b86596aa74ff656c14ac140fb4aeb0835c9ce084600e5dd",
+    "src/styles/settings-refresh.css": "0b730742f4acb18b5d0a7034758997508a9ef5a629d86772dedc983ea13f780c",
+    "src/styles/navigation.css": "9c1bb0e3b65978ab3436482faa7c0d701b8ff1c1066dba461d5eea2173f8cbf3",
+    "src/styles/solitaire.css": "220d246c6bc6714b5cc6d0aca7fa244300e96fb2471b66618b5da1bc680c5733",
+    "src/components/InstallHelp.tsx": "9cc8be1a7f700161e1c578271c98d222d2eedacd56b2dac820d5419d59118a89"
+  }
+}

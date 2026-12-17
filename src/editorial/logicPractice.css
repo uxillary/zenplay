@@ -1,0 +1,21 @@
+.zp-editorial .zp-logic-practice { min-width: 0; max-width: 100%; margin: 1.4rem 0; padding: 1rem; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; background: var(--zp-brand-panel); }
+.zp-editorial .zp-logic-controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 1rem 0; }
+.zp-editorial .zp-logic-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; max-width: 100%; min-height: 44px; }
+.zp-editorial .zp-logic-controls select, .zp-editorial .zp-logic-controls input[type=text] { min-height: 44px; min-width: 0; max-width: 100%; width: 9rem; padding: .35rem; background: var(--zp-brand-panel); color: inherit; border: 1px solid currentColor; border-radius: .3rem; font: inherit; }
+.zp-editorial .zp-logic-controls input[type=checkbox] { width: 1.4rem; height: 1.4rem; accent-color: var(--zp-brand-accent); }
+.zp-editorial .zp-line-example { min-width: 0; margin: 1rem 0; }
+.zp-editorial .zp-line-example > span { display: block; margin-bottom: .3rem; font-weight: 700; }
+.zp-editorial .zp-line-scroll { max-width: 100%; overflow-x: auto; padding: .25rem .1rem .6rem; }
+.zp-editorial .zp-practice-line { display: grid; width: max-content; border: 1px solid currentColor; }
+.zp-editorial .zp-practice-line > * { display: grid; place-items: center; width: 2.75rem; min-height: 2.75rem; padding: 0; border: 1px solid currentColor; border-radius: 0; background: var(--zp-brand-panel); color: inherit; font: 700 1.5rem/1 sans-serif; }
+.zp-editorial .zp-practice-line [data-mark="1"] { background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); }
+.zp-editorial .zp-practice-line--read { width: 100%; max-width: 30rem; margin: .4rem 0; }
+.zp-editorial .zp-practice-line--read > * { width: auto; min-width: 0; min-height: 2rem; font-size: clamp(.65rem,3vw,1.25rem); }
+.zp-editorial .zp-line-status { padding: .75rem; border-inline-start: 4px solid currentColor; font-weight: 600; }
+.zp-editorial .zp-mahjong-schematic { position: relative; width: 100%; max-width: 26rem; aspect-ratio: 3.4 / 1.8; margin: 1rem auto; }
+.zp-editorial .zp-mahjong-schematic > span { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(100% / 3.4); height: calc(100% / 1.8); border: 2px solid currentColor; border-bottom-width: 7px; border-radius: .35rem; background: var(--zp-brand-panel); color: inherit; font-size: .85em; }
+.zp-editorial .zp-mahjong-schematic > [data-target] { outline: 3px double currentColor; outline-offset: -6px; }
+.zp-editorial .zp-mahjong-schematic > [data-free] { background: var(--zp-brand-accent); color: var(--zp-brand-on-accent); }
+.zp-editorial .zp-mahjong-practice figure { margin: 0; }
+.zp-editorial .zp-logic-practice button:focus-visible, .zp-editorial .zp-logic-practice input:focus-visible, .zp-editorial .zp-logic-practice select:focus-visible, .zp-editorial .zp-line-scroll:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (max-width: 400px) { .zp-editorial .zp-logic-practice { padding: .65rem; } }

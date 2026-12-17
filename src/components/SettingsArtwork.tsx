@@ -1,0 +1,6 @@
+import type { AppSettings } from '../lib/settings'
+import { RoomIcon } from './RoomIcon'
+export const SettingsPuzzle = ({ large = false, contrast = false }: { large?: boolean; contrast?: boolean }) => <div className={`zp-settings-puzzle${large ? ' is-large' : ''}${contrast ? ' is-contrast' : ''}`} aria-hidden="true">{[5, 3, '', 6, '', 7, '', 2, 8].map((value, index) => <span key={index}>{value}</span>)}</div>
+export const DisplayExample = ({ settings }: { settings: AppSettings }) => <div className="zp-settings-example" aria-label="Example of your display choices"><div><small>Live example</small><strong data-example-size={settings.uiScale}>A clearer view.</strong><span>Find your next move.</span></div><SettingsPuzzle large={settings.gamePieceScale === 'large'} contrast={settings.highContrast} /></div>
+export const ControlExample = ({ left }: { left: boolean }) => <div className={`zp-settings-control-example${left ? ' is-left' : ''}`} aria-hidden="true"><SettingsPuzzle /><div><i /><i /><i /></div></div>
+export const DrawExample = ({ mode }: { mode: AppSettings['drawMode'] }) => <div className="zp-settings-draw-example" aria-hidden="true"><span className="zp-settings-stock" /><RoomIcon name="arrow" /><span className="zp-settings-draw-result">{(mode === 'one' ? ['A'] : ['A', '2', '3']).map(rank => <i key={rank}>{rank}<small>♠</small></i>)}</span></div>

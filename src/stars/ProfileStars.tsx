@@ -27,6 +27,7 @@ import { AppearanceFeedback } from './AppearanceFeedback'
 import { appearanceAvailable, sameAppearance, type StarAppearance } from './appearance'
 import {StarPortrait} from './StarPortrait'
 import {CollectionCardButton} from '../profile/CollectionCardButton'
+import './star-studio.css'
 
 type Props = { stars: ReturnType<typeof useProfileStars>; name?: string; keepsake?: Achievement | null }
 export const ProfileStars = ({ stars, name, keepsake }: Props) => {
@@ -122,7 +123,7 @@ export const ProfileStars = ({ stars, name, keepsake }: Props) => {
       <div><p className="zp-stars-eyebrow">Make it yours</p><h2 id="profile-stars-title">Your signature star.</h2><p>A small jewel. A little more you.</p></div>
       {!starLive ? <span className="zp-stars-local">{starSimulation ? 'Local purchase test' : 'Test checkout · no real money'}</span> : null}
     </div>
-    <div className="zp-stars-showcase">
+    <div className="zp-stars-showcase" data-star-display={shownSetting.id} style={{'--display-paper':shownSetting.paper,'--display-trim':shownSetting.trim} as CSSProperties}>
       <StarDisplay key={stage.id + shownSetting.id} stage={stage} count={displayCount} setting={shownSetting} label={sample ? 'Appearance preview' : 'Your current form'} />
       <div className="zp-stars-description">
         <p className="zp-stars-eyebrow">{sample ? 'Meet your star' : 'Your collection'}</p><h3 id="signature-star-name" tabIndex={-1}>{stage.name}</h3>
@@ -139,9 +140,9 @@ export const ProfileStars = ({ stars, name, keepsake }: Props) => {
     {!inGallery ? feedback : null}
     <StarWorkspaceNav view={view} onChange={setView} />
     <section id="star-panel-jewels" role="tabpanel" aria-labelledby="star-view-jewels" data-star-workspace-panel="jewels" hidden={view !== 'jewels'} tabIndex={0}>
-    <ChapterRewards count={stars.checked ? stars.count : null} onPreview={id => {setSettingPreview(id);setView('style');requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('[data-stars-view=style]')?.focus({preventScroll:true}))}} />
     {stars.checked ? <NextTransformation count={stars.count} goal={goal} pinned={stars.preferences.goal===goal?.id} onPreview={id=>{previewForm(id);requestAnimationFrame(()=>{const heading=document.getElementById('signature-star-name');heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'center'})})}} onUnpin={()=>stars.savePreferences({goal:null})}/> : null}
     <StarGallery key={'gallery/' + (stars.account ?? 'guest')} stars={stars} expanded={expanded} selected={stage.id} preview={purchasePreview ? null : preview} name={name} keepsake={keepsake} onToggle={toggleGallery} onPreview={previewForm} onWear={wearForm} onClose={clearPreview} onSignIn={signIn} feedback={inGallery ? feedback : null} feedbackAnchor={feedbackAnchor} />
+    <ChapterRewards count={stars.checked ? stars.count : null} onPreview={id => {setSettingPreview(id);setView('style');requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('[data-stars-view=style]')?.focus({preventScroll:true}))}} />
     </section>
     <section id="star-panel-style" role="tabpanel" aria-labelledby="star-view-style" data-star-workspace-panel="style" hidden={view !== 'style'} tabIndex={0}>
     <section className="zp-stars-comparison" ref={comparisonRef} tabIndex={-1} aria-label="Compare your profile appearances" data-star-comparison>

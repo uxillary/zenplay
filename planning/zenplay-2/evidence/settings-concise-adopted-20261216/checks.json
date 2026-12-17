@@ -1,0 +1,140 @@
+{
+  "results": [
+    {
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1440,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 768,
+      "scroll": 768,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 4,
+      "width": 320,
+      "scroll": 320,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 2,
+      "width": 320,
+      "scroll": 320,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 4,
+      "width": 320,
+      "scroll": 320,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 1440,
+      "scroll": 1425,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "scroll": 390,
+      "clipped": [],
+      "small": []
+    },
+    {
+      "scale": 1,
+      "width": 320,
+      "scroll": 320,
+      "clipped": [],
+      "small": []
+    }
+  ],
+  "checks": [
+    "settings/install reflow and 44px controls",
+    "200%/400% text",
+    "theme persistence",
+    "high contrast and Simple Mode",
+    "data confirmation and focus return",
+    "install save-separation notice",
+    "in-game preferences Escape/focus return",
+    "no runtime errors"
+  ]
+}

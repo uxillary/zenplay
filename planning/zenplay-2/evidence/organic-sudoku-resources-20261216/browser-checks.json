@@ -1,0 +1,84 @@
+{
+  "layouts": [
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "width": 320,
+      "scale": 1
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "width": 320,
+      "scale": 2
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "width": 390,
+      "scale": 1
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "width": 390,
+      "scale": 2
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "width": 1440,
+      "scale": 1
+    },
+    {
+      "path": "/discover/printable-sudoku-large-print/",
+      "width": 1440,
+      "scale": 2
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "width": 320,
+      "scale": 1
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "width": 320,
+      "scale": 2
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "width": 390,
+      "scale": 1
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "width": 390,
+      "scale": 2
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "width": 1440,
+      "scale": 1
+    },
+    {
+      "path": "/discover/sudoku-pointing-pairs/",
+      "width": 1440,
+      "scale": 2
+    }
+  ],
+  "pdfs": [
+    {
+      "name": "a4",
+      "pages": 4
+    },
+    {
+      "name": "letter",
+      "pages": 4
+    }
+  ],
+  "checks": [
+    "complete puzzle/solution data match",
+    "pointing example keyboard, elimination and reset",
+    "answer toggles and native print",
+    "previous four-page Word Search and one-page Solitaire references",
+    "initial HTML, canonical, inbound links, actual Sudoku/install navigation",
+    "offline reopening and both interactions"
+  ],
+  "screenshots": 1,
+  "errors": []
+}

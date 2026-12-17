@@ -1,0 +1,619 @@
+{
+  "results": [
+    {
+      "view": "guest",
+      "viewport": 320,
+      "page": 320,
+      "portraits": [
+        {
+          "stage": "amber",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 38,
+            "y": 48.953125,
+            "width": 88,
+            "height": 88
+          },
+          "image": {
+            "x": 45.046875,
+            "y": 56,
+            "width": 73.90625,
+            "height": 73.90625
+          },
+          "parent": {
+            "x": 33,
+            "y": 31.953125,
+            "width": 90,
+            "height": 156.40625
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        }
+      ]
+    },
+    {
+      "view": "guest",
+      "viewport": 390,
+      "page": 390,
+      "portraits": [
+        {
+          "stage": "amber",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 43.59375,
+            "y": 30.78125,
+            "width": 104,
+            "height": 104
+          },
+          "image": {
+            "x": 51.90625,
+            "y": 39.09375,
+            "width": 87.359375,
+            "height": 87.359375
+          },
+          "parent": {
+            "x": 33,
+            "y": 13.78125,
+            "width": 112,
+            "height": 156.796875
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        }
+      ]
+    },
+    {
+      "view": "guest",
+      "viewport": 768,
+      "page": 753,
+      "portraits": [
+        {
+          "stage": "amber",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 76,
+            "y": -398.546875,
+            "width": 128,
+            "height": 128
+          },
+          "image": {
+            "x": 86.234375,
+            "y": -388.3125,
+            "width": 107.515625,
+            "height": 107.515625
+          },
+          "parent": {
+            "x": 65,
+            "y": -415.546875,
+            "width": 150,
+            "height": 181.984375
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        }
+      ]
+    },
+    {
+      "view": "guest",
+      "viewport": 1280,
+      "page": 1265,
+      "portraits": [
+        {
+          "stage": "amber",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 112.5,
+            "y": -398.703125,
+            "width": 128,
+            "height": 128
+          },
+          "image": {
+            "x": 122.734375,
+            "y": -388.46875,
+            "width": 107.515625,
+            "height": 107.515625
+          },
+          "parent": {
+            "x": 101.5,
+            "y": -415.703125,
+            "width": 150,
+            "height": 181.984375
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        }
+      ]
+    },
+    {
+      "view": "celestial-preview",
+      "viewport": 390,
+      "page": 390,
+      "portraits": [
+        {
+          "stage": "celestial",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 43.59375,
+            "y": -2210.21875,
+            "width": 104,
+            "height": 104
+          },
+          "image": {
+            "x": 51.90625,
+            "y": -2201.90625,
+            "width": 87.359375,
+            "height": 87.359375
+          },
+          "parent": {
+            "x": 33,
+            "y": -2227.21875,
+            "width": 112,
+            "height": 156.796875
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        },
+        {
+          "stage": "celestial",
+          "context": "zp-stars-inspector-lead",
+          "portrait": {
+            "x": 58.984375,
+            "y": 621.21875,
+            "width": 68,
+            "height": 68
+          },
+          "image": {
+            "x": 64.421875,
+            "y": 626.65625,
+            "width": 57.109375,
+            "height": 57.109375
+          },
+          "parent": {
+            "x": 58.984375,
+            "y": 599.640625,
+            "width": 272.03125,
+            "height": 111.15625
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        }
+      ]
+    },
+    {
+      "view": "owned",
+      "viewport": 320,
+      "page": 320,
+      "portraits": [
+        {
+          "stage": "emerald",
+          "context": "zp-hub-avatar zp-hub-avatar--jewel",
+          "portrait": {
+            "x": 33,
+            "y": 404.453125,
+            "width": 64,
+            "height": 64
+          },
+          "image": {
+            "x": 38.125,
+            "y": 409.578125,
+            "width": 53.75,
+            "height": 53.75
+          },
+          "parent": {
+            "x": 33,
+            "y": 404.453125,
+            "width": 64,
+            "height": 64
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        },
+        {
+          "stage": "emerald",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 38,
+            "y": 3520.515625,
+            "width": 88,
+            "height": 88
+          },
+          "image": {
+            "x": 45.046875,
+            "y": 3527.5625,
+            "width": 73.90625,
+            "height": 73.90625
+          },
+          "parent": {
+            "x": 33,
+            "y": 3503.515625,
+            "width": 90,
+            "height": 140.796875
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        },
+        {
+          "stage": "emerald",
+          "context": "",
+          "portrait": {
+            "x": 58.140625,
+            "y": 4381.359375,
+            "width": 64,
+            "height": 64
+          },
+          "image": {
+            "x": 63.265625,
+            "y": 4386.484375,
+            "width": 53.75,
+            "height": 53.75
+          },
+          "parent": {
+            "x": 45.1875,
+            "y": 4381.359375,
+            "width": 89.921875,
+            "height": 83.984375
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        },
+        {
+          "stage": "garnet",
+          "context": "",
+          "portrait": {
+            "x": 188.84375,
+            "y": 4352.875,
+            "width": 82,
+            "height": 82
+          },
+          "image": {
+            "x": 195.40625,
+            "y": 4359.4375,
+            "width": 68.875,
+            "height": 68.875
+          },
+          "parent": {
+            "x": 184.890625,
+            "y": 4352.875,
+            "width": 89.921875,
+            "height": 140.96875
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        }
+      ]
+    },
+    {
+      "view": "owned",
+      "viewport": 390,
+      "page": 390,
+      "portraits": [
+        {
+          "stage": "emerald",
+          "context": "zp-hub-avatar zp-hub-avatar--jewel",
+          "portrait": {
+            "x": 33,
+            "y": 404.453125,
+            "width": 64,
+            "height": 64
+          },
+          "image": {
+            "x": 38.125,
+            "y": 409.578125,
+            "width": 53.75,
+            "height": 53.75
+          },
+          "parent": {
+            "x": 33,
+            "y": 404.453125,
+            "width": 64,
+            "height": 64
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        },
+        {
+          "stage": "emerald",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 43.59375,
+            "y": 3233.25,
+            "width": 104,
+            "height": 104
+          },
+          "image": {
+            "x": 51.90625,
+            "y": 3241.5625,
+            "width": 87.359375,
+            "height": 87.359375
+          },
+          "parent": {
+            "x": 33,
+            "y": 3216.25,
+            "width": 112,
+            "height": 156.796875
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        },
+        {
+          "stage": "emerald",
+          "context": "",
+          "portrait": {
+            "x": 75.640625,
+            "y": 4061.28125,
+            "width": 64,
+            "height": 64
+          },
+          "image": {
+            "x": 80.765625,
+            "y": 4066.40625,
+            "width": 53.75,
+            "height": 53.75
+          },
+          "parent": {
+            "x": 45.1875,
+            "y": 4061.28125,
+            "width": 124.921875,
+            "height": 83.984375
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        },
+        {
+          "stage": "garnet",
+          "context": "",
+          "portrait": {
+            "x": 241.34375,
+            "y": 4041.1875,
+            "width": 82,
+            "height": 82
+          },
+          "image": {
+            "x": 247.90625,
+            "y": 4047.75,
+            "width": 68.875,
+            "height": 68.875
+          },
+          "parent": {
+            "x": 219.890625,
+            "y": 4041.1875,
+            "width": 124.921875,
+            "height": 124.171875
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        }
+      ]
+    },
+    {
+      "view": "owned",
+      "viewport": 768,
+      "page": 753,
+      "portraits": [
+        {
+          "stage": "emerald",
+          "context": "zp-hub-avatar zp-hub-avatar--jewel",
+          "portrait": {
+            "x": 63,
+            "y": 371.265625,
+            "width": 84,
+            "height": 84
+          },
+          "image": {
+            "x": 69.71875,
+            "y": 377.984375,
+            "width": 70.546875,
+            "height": 70.546875
+          },
+          "parent": {
+            "x": 63,
+            "y": 371.265625,
+            "width": 84,
+            "height": 84
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        },
+        {
+          "stage": "emerald",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 76,
+            "y": 2558.84375,
+            "width": 128,
+            "height": 128
+          },
+          "image": {
+            "x": 86.234375,
+            "y": 2569.078125,
+            "width": 107.515625,
+            "height": 107.515625
+          },
+          "parent": {
+            "x": 65,
+            "y": 2541.84375,
+            "width": 150,
+            "height": 181.984375
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        },
+        {
+          "stage": "emerald",
+          "context": "",
+          "portrait": {
+            "x": 134.03125,
+            "y": 3192.09375,
+            "width": 88,
+            "height": 88
+          },
+          "image": {
+            "x": 141.078125,
+            "y": 3199.140625,
+            "width": 73.90625,
+            "height": 73.90625
+          },
+          "parent": {
+            "x": 82,
+            "y": 3192.09375,
+            "width": 192.0625,
+            "height": 107.984375
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        },
+        {
+          "stage": "garnet",
+          "context": "",
+          "portrait": {
+            "x": 510.953125,
+            "y": 3160,
+            "width": 128,
+            "height": 128
+          },
+          "image": {
+            "x": 521.1875,
+            "y": 3170.234375,
+            "width": 107.515625,
+            "height": 107.515625
+          },
+          "parent": {
+            "x": 478.921875,
+            "y": 3160,
+            "width": 192.078125,
+            "height": 172.171875
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        }
+      ]
+    },
+    {
+      "view": "owned",
+      "viewport": 1280,
+      "page": 1265,
+      "portraits": [
+        {
+          "stage": "emerald",
+          "context": "zp-hub-avatar zp-hub-avatar--jewel",
+          "portrait": {
+            "x": 99.5,
+            "y": 337.109375,
+            "width": 84,
+            "height": 84
+          },
+          "image": {
+            "x": 106.21875,
+            "y": 343.828125,
+            "width": 70.546875,
+            "height": 70.546875
+          },
+          "parent": {
+            "x": 99.5,
+            "y": 337.109375,
+            "width": 84,
+            "height": 84
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        },
+        {
+          "stage": "emerald",
+          "context": "zp-stars-jewel zp-stars-mounted",
+          "portrait": {
+            "x": 112.5,
+            "y": 2338.296875,
+            "width": 128,
+            "height": 128
+          },
+          "image": {
+            "x": 122.734375,
+            "y": 2348.53125,
+            "width": 107.515625,
+            "height": 107.515625
+          },
+          "parent": {
+            "x": 101.5,
+            "y": 2321.296875,
+            "width": 150,
+            "height": 181.984375
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        },
+        {
+          "stage": "emerald",
+          "context": "",
+          "portrait": {
+            "x": 178.359375,
+            "y": 2971.546875,
+            "width": 88,
+            "height": 88
+          },
+          "image": {
+            "x": 185.40625,
+            "y": 2978.59375,
+            "width": 73.90625,
+            "height": 73.90625
+          },
+          "parent": {
+            "x": 118.5,
+            "y": 2971.546875,
+            "width": 207.734375,
+            "height": 107.984375
+          },
+          "dx": 0,
+          "dy": 0,
+          "display": "grid"
+        },
+        {
+          "stage": "garnet",
+          "context": "",
+          "portrait": {
+            "x": 586.609375,
+            "y": 2939.453125,
+            "width": 128,
+            "height": 128
+          },
+          "image": {
+            "x": 596.84375,
+            "y": 2949.6875,
+            "width": 107.515625,
+            "height": 107.515625
+          },
+          "parent": {
+            "x": 546.75,
+            "y": 2939.453125,
+            "width": 207.734375,
+            "height": 172.171875
+          },
+          "dx": -0.0078125,
+          "dy": -0.0078125,
+          "display": "grid"
+        }
+      ]
+    }
+  ],
+  "providerCalls": 0,
+  "hostedChanges": 0
+}

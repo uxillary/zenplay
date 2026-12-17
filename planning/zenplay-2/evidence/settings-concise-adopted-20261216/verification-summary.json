@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-16",
+  "ownerApprovedDesignAndImplementation": true,
+  "localImplementationOnly": true,
+  "productionBuildAndTypecheck": "passed",
+  "lintSrcScriptsPreviewsAndRootConfigs": "passed",
+  "unitTests": {"passed": 458, "failed": 0},
+  "seoDocuments": 60,
+  "settingsBrowser": {"passed": true, "layouts": 18, "allFiveDataCancellationsAndFocus": true},
+  "navigationBrowser": {"passed": true, "routes": 49},
+  "solitaireDesign": {"passed": true, "groups": 8},
+  "broadBrowser": {
+    "wholeSuitePassed": false,
+    "gameplaySaveResumeAndPreferences": "all ten games passed",
+    "offlineHomeGamesUtilitiesQueriesAndAliases": "passed",
+    "runtimeErrors": [],
+    "consoleWarnings": [],
+    "remainingFailure": "accepted update reload timed out in scripts/verify-seo-browser.mjs"
+  },
+  "publication": "not performed"
+}

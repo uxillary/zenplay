@@ -1,0 +1,69 @@
+/* Discover index only; game boards and individual lessons keep their own styles. */
+.zp-discover-index .zp-guide-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: .75rem; }
+.zp-discover-guide-icon { display: none; }
+#common-questions { scroll-margin-top: 1rem; }
+.zp-discover-index .zp-guide-card > .zp-game-art { height: 105px; }
+.zp-discover-index .zp-guide-card > .zp-game-art > div { scale: .66; }
+.zp-discover-index .zp-guide-card > div:last-child { padding: .8rem; }
+.zp-discover-index .zp-guide-card h3 { font-size: 1.1em; margin-bottom: .4rem; }
+.zp-discover-index .zp-guide-card span { font-size: .75em; }
+.zp-discover-index .zp-reading-card { padding: 0; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; overflow: hidden; }
+.zp-discover-index .zp-reading-card > .zp-game-art { height: 125px; border-radius: 0; }
+.zp-discover-index .zp-reading-card > div:last-child { padding: 1.2rem; }
+.zp-discover-index .zp-reading-card h3 { margin: 0 0 .6rem; }
+.zp-discover-index .zp-reading-card p { font-size: .9em; }
+.zp-discover-index .zp-reading-card > div > span { font-size: .85em; font-weight: 600; }
+.zp-discover-topics { margin-top: 3rem; }
+.zp-discover-shelves { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; align-items: start; }
+.zp-discover-shelf { min-width: 0; border: 1px solid var(--zp-brand-rule); border-radius: 1rem; overflow: hidden; background: var(--zp-brand-panel); }
+.zp-discover-shelf > header { display: grid; grid-template-columns: minmax(0,1fr) 145px; align-items: center; min-height: 160px; padding: 1.2rem 0 1.2rem 1.3rem; background: color-mix(in srgb,var(--zp-brand-rule) 15%,var(--zp-brand-panel)); }
+.zp-discover-shelf h3 { margin: .4rem 0; font-size: 1.65em; }
+.zp-discover-shelf header p:last-child { font-size: .85em; line-height: 1.6; }
+.zp-discover-shelf header > .zp-game-art { background: transparent; border-radius: 0; height: 135px; }
+.zp-discover-shelf header > .zp-game-art > div { scale: .85; flex-shrink: 0; }
+.zp-discover-drawing { width: 100%; height: auto; color: var(--zp-brand-ink); }
+.zp-discover-stories { padding: .3rem 1.3rem; }
+.zp-discover-story { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: .8rem 0; line-height: 1.5; text-decoration: none; border-bottom: 1px solid var(--zp-brand-rule); }
+.zp-discover-story:hover > span:first-child { text-decoration: underline; }
+.zp-discover-story > span:last-child { color: var(--zp-brand-muted); }
+.zp-discover-stories > .zp-discover-story:last-child, .zp-discover-stories details .zp-discover-story:last-child { border: 0; }
+.zp-discover-stories summary { font-size: .85em; padding: .8rem 0; }
+.zp-discover-stories summary > span { float: right; font-weight: 400; }
+.zp-discover-stories details[open] summary { border-bottom: 1px solid var(--zp-brand-rule); }
+.zp-discover-index a:focus-visible, .zp-discover-index summary:focus-visible { outline: 3px solid var(--zp-brand-focus); outline-offset: 3px; }
+.high-contrast .zp-discover-shelf > header { background: var(--zp-brand-panel); }
+@media (max-width: 900px) {
+  .zp-discover-index .zp-guide-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .zp-discover-shelf > header { grid-template-columns: minmax(0,1fr) 100px; }
+  .zp-discover-shelf header > .zp-game-art > div { scale: .65; }
+}
+@media (max-width: 600px) {
+  .zp-discover-index .zp-discovery-hero { grid-template-columns: minmax(0,1fr) 100px; gap: .7rem; margin-bottom: 2rem; }
+  .zp-discover-index .zp-discovery-hero h1 { font-size: 2em; }
+  .zp-discover-index .zp-discovery-hero p:not(.zp-eyebrow) { font-size: .85em; }
+  .zp-discover-index .zp-feature-art > span { display: none; }
+  .zp-discover-index .zp-feature-art .zp-game-art { height: 150px; }
+  .zp-discover-index .zp-feature-art .zp-game-art > div { scale: .7; }
+  .zp-discover-index .zp-guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .zp-discover-index .zp-guide-card { display: grid; grid-template-columns: 50px minmax(0,1fr); align-items: center; min-height: 66px; }
+  .zp-discover-index .zp-guide-card > .zp-game-art { display: none; }
+  .zp-discover-index .zp-discover-guide-icon { display: block; width: 40px; height: 40px; margin-left: .5rem; border-radius: .4rem; }
+  .zp-discover-index .zp-guide-card > div:last-child { padding: .6rem .5rem; }
+  .zp-discover-index .zp-guide-card h3 { font-size: .9em; margin: 0; overflow-wrap: anywhere; }
+  .zp-discover-index .zp-guide-card span { display: none; }
+  .zp-discover-index .zp-reading-grid { grid-template-columns: minmax(0,1fr); gap: .7rem; }
+  .zp-discover-index .zp-reading-card { display: grid; grid-template-columns: 85px minmax(0,1fr); }
+  .zp-discover-index .zp-reading-card > .zp-game-art { height: 100%; min-height: 110px; }
+  .zp-discover-index .zp-reading-card > .zp-game-art > div { scale: .5; }
+  .zp-discover-index .zp-reading-card > div:last-child { padding: .9rem; }
+  .zp-discover-index .zp-reading-card h3 { font-size: 1.15em; }
+  .zp-discover-index .zp-reading-card p { display: none; }
+  .zp-discover-shelves { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .zp-discover-shelf > header { min-height: 135px; padding-left: 1rem; }
+  .zp-discover-shelf h3 { font-size: 1.45em; }
+  .zp-discover-stories { padding-inline: 1rem; }
+}
+@media (max-width: 360px) {
+  .zp-discover-index .zp-discovery-hero { grid-template-columns: minmax(0,1fr); }
+  .zp-discover-index .zp-discovery-hero .zp-feature-art { display: none; }
+}

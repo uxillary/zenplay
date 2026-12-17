@@ -133,6 +133,7 @@ try {
   assert.equal(await evaluate(`document.querySelector('.zen-game-help').open`), false)
   await click('.zen-game-help summary')
   assert.ok(await evaluate(`document.querySelector('.zen-game-help').open && document.querySelector('#game-rules-title').getBoundingClientRect().height > 0`))
+  await click('.zp-solitaire-help__rules>summary')
   assert.ok(await evaluate(`document.body.innerText.includes('Only a King may start an empty column')`))
   console.log(`PASS JS disabled: all ${pageCases.length} page shells, useful rules, no fake board, one H1/main`)
 
@@ -260,6 +261,7 @@ try {
       })()`)
     }
     if (game.id === 'solitaire') await click('button[aria-label^="Stock,"]')
+    if (game.id === 'nonograms') await click('[data-nonogram-cell="1"]')
     if (game.id === 'freecell') {
       await waitFor(`!!document.querySelector('.fc-actions button') && !document.querySelector('.fc-actions button').disabled`)
       await click('[data-freecell-column="0"] .fc-card:last-child button')
@@ -342,6 +344,7 @@ try {
     await click('button[aria-label="Display and accessibility preferences"]')
     await waitFor(`!!document.querySelector('[role="dialog"]')`)
     assert.equal(await evaluate(`document.querySelectorAll('h1').length`), 1)
+    await click('dialog[open] [data-settings-topic="simplicity"]')
     await evaluate(`[...document.querySelectorAll('label')].find(x=>x.textContent==='Simple Mode').querySelector('input').click()`)
     await waitFor(`document.documentElement.classList.contains('simple-mode')`)
     for (const width of [320, 390, 768, 1440]) {

@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-17T03:42:01.136Z",
+  "checks": [
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "sitemapUrls": 48,
+      "practicePresent": false
+    },
+    {
+      "path": "/discover/nonogram-overlap-technique/",
+      "status": 404,
+      "practicePresent": false
+    },
+    {
+      "path": "/discover/mahjong-free-tiles/",
+      "status": 200,
+      "practicePresent": false
+    }
+  ]
+}

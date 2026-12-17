@@ -52,5 +52,8 @@ export const editorialCases = [
   { path: '/discover/sudoku-mistakes-no-duplicates/', heading: 'Why is my Sudoku number wrong with no duplicates?' },
   { path: '/discover/similar-country-flags/', heading: 'Similar country flags: how to tell them apart.' },
   { path: '/discover/printable-word-searches/', heading: 'Free printable word searches with answers.' },
+  { path: '/discover/printable-sudoku-large-print/', heading: 'Free printable Sudoku with answers.' },
+  { path: '/discover/sudoku-pointing-pairs/', heading: 'Sudoku pointing pairs: locked candidates explained.' },
+  { path: '/discover/nonogram-overlap-technique/', heading: 'Nonogram overlap technique: find a move without guessing.' },
 ]
 export const pageCases = [{ path: '/', heading: 'Your games room.' }, ...gameCases, ...editorialCases, ...utilityCases]

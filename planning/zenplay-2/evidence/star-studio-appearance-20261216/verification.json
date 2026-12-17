@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-16",
+  "status": "local-owner-review",
+  "browserStates": 9,
+  "widths": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "studioReview": {
+    "allTwentyForms": true,
+    "workspaceTabs": true,
+    "settingPreviewPreservesOwnership": true,
+    "darkMode": true,
+    "highContrast": true
+  },
+  "isolatedBuildAndTypecheckPassed": true,
+  "relevantLintPassed": true,
+  "seoDocuments": 58,
+  "solitaireChecks": 8,
+  "screenshots": 4,
+  "representativeRendersInspected": 3,
+  "sourceMatchesVerifiedCandidate": true,
+  "fullWorkingTreeIntegrationVerified": false,
+  "providerCalls": 0,
+  "hostedChanges": 0,
+  "published": false
+}

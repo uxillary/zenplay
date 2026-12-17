@@ -1,0 +1,29 @@
+{
+  "layouts": [
+    {
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "articles": 24,
+  "checks": [
+    "all article links present once in initial HTML",
+    "collapsed shelves",
+    "keyboard expansion and article/Back",
+    "dark and high contrast tokens",
+    "200% text with all shelves expanded"
+  ],
+  "errors": []
+}

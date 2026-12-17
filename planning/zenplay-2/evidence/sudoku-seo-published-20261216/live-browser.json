@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-16T14:35:04.792Z",
+  "deploymentId": "c6f7330a-6211-41fb-ba3f-c1d4121da300",
+  "passed": true,
+  "pages": [
+    "/discover/printable-sudoku-large-print/",
+    "/discover/sudoku-pointing-pairs/"
+  ],
+  "printPages": 4,
+  "gameAndInstallNavigation": true,
+  "offlineResources": true,
+  "checkoutRequests": 0,
+  "errors": [],
+  "screenshots": 1
+}

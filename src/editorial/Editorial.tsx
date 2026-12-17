@@ -9,6 +9,7 @@ import { strategies } from './strategies'
 import { searchArticles } from './searchArticles'
 import { SearchArticleBody } from './SearchArticleBody'
 import { GameChooser } from './GameChooser'
+import { DiscoveryTopics } from './DiscoveryTopics'
 
 const Heading = ({ children }: { children: ReactNode }) => <h1 data-screen-heading tabIndex={-1}>{children}</h1>
 const LibraryFrame = ({ title, children }: { title?: string; children: ReactNode }) => <div className="zp-editorial">
@@ -17,14 +18,14 @@ const LibraryFrame = ({ title, children }: { title?: string; children: ReactNode
   <footer className="zp-editorial-footer"><a href="/">Back to Games →</a><a href="/privacy/">Privacy notice</a><LanguageSelector /></footer>
 </div>
 
-export const DiscoveryPage = () => <LibraryFrame>
-  <section className="zp-discovery-hero"><div><p className="zp-eyebrow">The games library</p><Heading>A little know-how.<br />A new way to play.</Heading><p>Learn the rules. Notice a better move. Find something you’ll enjoy.</p><a className="zp-primary-link" href={articlePath('sudoku-first-move')}>Try a Sudoku idea <span aria-hidden="true">→</span></a></div><a className="zp-feature-art" href={articlePath('sudoku-first-move')} aria-label="One square. Three checks. Find your first Sudoku move"><GameArtwork id="sudoku" /><span>One square. Three checks.<span aria-hidden="true"> ↗</span></span></a></section>
+export const DiscoveryPage = () => <LibraryFrame><div className="zp-discover-index">
+  <section className="zp-discovery-hero"><div><p className="zp-eyebrow">The games library</p><Heading>A little know-how.<br />A new way to play.</Heading><p>Learn the rules. Notice a better move. Find something you’ll enjoy.</p><a className="zp-primary-link" href="#common-questions">Browse by topic <span aria-hidden="true">↓</span></a></div><a className="zp-feature-art" href={articlePath('sudoku-first-move')} aria-label="One square. Three checks. Find your first Sudoku move"><GameArtwork id="sudoku" /><span>One square. Three checks.<span aria-hidden="true"> ↗</span></span></a></section>
   <section aria-labelledby="learn-games"><div className="zp-section-title"><h2 id="learn-games">Pick a game. Learn by playing.</h2><span>{gameCatalogue.length} concise field guides</span></div>
-    <div className="zp-guide-grid">{gameCatalogue.map(game => <a className="zp-guide-card" key={game.id} href={guidePath(game.id)}><GameArtwork id={game.id} /><div><h3>{gameContent[game.id].heading}</h3><span>Rules · examples · strategy <span aria-hidden="true">↗</span></span></div></a>)}</div>
+    <div className="zp-guide-grid">{gameCatalogue.map(game => <a className="zp-guide-card" key={game.id} href={guidePath(game.id)}><GameArtwork id={game.id} /><img className="zp-discover-guide-icon" src={game.identity.icons.apple} alt="" width="48" height="48" loading="lazy" /><div><h3>{gameContent[game.id].heading}</h3><span>Rules · examples · strategy <span aria-hidden="true">↗</span></span></div></a>)}</div>
   </section>
-  <section aria-labelledby="fresh-ideas"><div className="zp-section-title"><h2 id="fresh-ideas">A fresh perspective</h2></div><div className="zp-reading-grid">{supportingArticles.slice(0, 3).map((article, index) => <a href={articlePath(article.id)} key={article.id} className="zp-reading-card"><span className="zp-reading-number" aria-hidden="true">0{index + 1}</span><h3>{article.title}</h3><p>{article.summary}</p><span>Explore <span aria-hidden="true">→</span></span></a>)}</div></section>
-  <section aria-labelledby="common-questions"><div className="zp-section-title"><h2 id="common-questions">A question before you play?</h2></div><div className="zp-reading-grid">{searchArticles.map(article => <a href={articlePath(article.id)} key={article.id} className="zp-reading-card"><h3>{article.title}</h3><p>{article.summary}</p><span>Find your answer <span aria-hidden="true">→</span></span></a>)}</div></section>
-</LibraryFrame>
+  <section aria-labelledby="fresh-ideas"><div className="zp-section-title"><h2 id="fresh-ideas">A fresh perspective</h2></div><div className="zp-reading-grid">{supportingArticles.slice(0, 3).map(article => <a href={articlePath(article.id)} key={article.id} className="zp-reading-card"><GameArtwork id={article.game} /><div><h3>{article.title}</h3><p>{article.summary}</p><span>Explore <span aria-hidden="true">→</span></span></div></a>)}</div></section>
+  <DiscoveryTopics />
+</div></LibraryFrame>
 
 export const AnswerCard = ({ children }: { children: ReactNode }) => <aside className="zp-answer"><p className="zp-eyebrow">The short answer</p><p>{children}</p></aside>
 export const LessonSection = ({ title, children }: { title: string; children: ReactNode }) => <section className="zp-lesson-section"><h2>{title}</h2>{children}</section>
