@@ -71,3 +71,19 @@
 @media(forced-colors:active) { .jp-journal { --jp-edge:CanvasText; }.jp-journal .zp-journal-calendar button[aria-pressed=true] { outline:3px solid Highlight; background:Canvas; color:CanvasText; }.jp-journal .jp-date-marks>i { background:CanvasText; }.jp-journal .zp-journal-day>h3 { background:Canvas; color:CanvasText; border:1px solid CanvasText; }.jp-book-scene { forced-color-adjust:none; } }
 
 .jp-game-bookmarks { scrollbar-color:var(--zp-brand-rule) transparent; }
+
+/* Owner-requested compact browsing layout: all game choices stay visible. */
+.jp-journal .jp-game-bookmarks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; padding:0; overflow:visible; scroll-snap-type:none; margin-bottom:18px; }
+.jp-journal .jp-game-bookmarks button { width:100%; max-width:100%; min-height:66px; padding:9px; }
+.jp-browse-tools { display:flex; align-items:flex-end; flex-wrap:wrap; gap:12px 18px; padding:14px; margin-bottom:14px; border:1px solid var(--jp-edge); border-radius:7px; background:color-mix(in srgb,var(--zp-brand-paper) 60%,transparent); }
+.jp-journal .jp-browse-tools .zp-journal-calendar { display:flex; flex:1 1 min(100%,12rem); gap:6px; margin:0; }
+.jp-journal .jp-browse-tools .zp-journal-calendar button { display:grid; grid-template-columns:auto auto; align-items:center; justify-content:center; column-gap:7px; row-gap:2px; width:auto; min-width:57px; min-height:47px; padding:6px 10px; border-top-width:1px; border-radius:5px; box-shadow:none; }
+.jp-journal .jp-browse-tools .zp-journal-calendar button>small { font-size:.625rem; }.jp-journal .jp-browse-tools .zp-journal-calendar button>strong { font-size:1.3rem; }.jp-journal .jp-browse-tools .jp-date-marks { grid-column:1/-1; padding:0; }
+.jp-journal .jp-browse-tools .zp-journal-controls { flex:1 1 min(100%,15rem); display:flex; align-items:flex-end; flex-wrap:wrap; gap:9px; padding:0; margin:0; border:0; }
+.jp-journal .jp-browse-tools .zp-journal-controls label { flex:1 1 min(100%,8rem); }.jp-journal .jp-browse-tools .zp-journal-controls select { padding:8px; font-size:.75rem; }
+.jp-journal .jp-view-status { margin:0 0 5px; padding:0 1px; min-height:44px; }
+.jp-journal .jp-reset-view { min-height:44px; padding:8px 10px; border:1px solid var(--jp-edge); border-radius:5px; font-size:.6875rem; text-decoration:none; background:var(--zp-brand-paper); }
+.jp-journal .zp-journal-day { padding-top:10px; }.jp-journal .zp-journal-day>h3 { background:transparent; color:var(--zp-brand-muted); padding:0; margin-bottom:10px; font-size:.75rem; }
+.jp-journal .zp-journal-day li[data-journal-kind=visit] { padding:12px; border-style:solid; background:color-mix(in srgb,var(--zp-brand-paper) 35%,var(--zp-brand-panel)); }
+.jp-journal .zp-journal-day li[data-journal-kind=visit]>.jp-entry-art { flex-basis:58px; width:58px; height:66px; }.jp-journal [data-journal-kind=visit] .jp-entry-art .zp-game-stamp { width:44px; }.jp-journal .zp-journal-day li[data-journal-kind=visit] h4 { font-size:1.2rem; }
+@media(max-width:620px) { .jp-journal .jp-game-bookmarks { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }.jp-journal .jp-game-bookmarks button { padding:8px; min-height:62px; }.jp-browse-tools { padding:10px; gap:10px; }.jp-journal .jp-browse-tools .zp-journal-calendar { flex-basis:100%; }.jp-journal .jp-browse-tools .zp-journal-controls { flex-basis:100%; }.jp-journal .jp-browse-tools .zp-journal-calendar button { min-height:44px; }.jp-journal .zp-journal-day li[data-journal-kind=visit]>.jp-entry-art { flex-basis:44px; width:44px; height:55px; }.jp-journal [data-journal-kind=visit] .jp-entry-art .zp-game-stamp { width:35px; } }

@@ -1,3 +1,5 @@
+import { LocaleLink } from '../i18n/LocaleLink'
+import { useLocale } from '../i18n/localeContext'
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react'
 import { shouldHandleLinkClick, type AppNavigation, type AppScreen } from '../app/navigation'
 import { RoomIcon } from './RoomIcon'
@@ -34,14 +36,16 @@ const handleNavigation = (screen: AppScreen, onNavigate?: NavigationProps['onNav
 }
 
 // Shared by the site menu and game Help, so destinations and labels cannot drift.
-export const SiteMenuLinks = ({ current, onNavigate, includePlay = false }: NavigationProps & { includePlay?: boolean }) => <nav className="zp-site-menu-links" aria-label="Explore ZenPlay">
-  {(includePlay ? [{ label: 'Play', kind: 'play', links: primary }, ...groups] : groups).map(group => <section key={group.label} className={`zp-menu-group zp-menu-group--${group.kind}`}>
+export const SiteMenuLinks = ({ current, onNavigate, includePlay = false }: NavigationProps & { includePlay?: boolean }) => { const { t } = useLocale(); return <nav className="zp-site-menu-links" aria-label={t("Explore ZenPlay")}>
+  {(includePlay ? [{ label: 'Play', kind: 'play', links: primary }, ...groups] : groups).map(group => <section key={t(group.label)} className={`zp-menu-group zp-menu-group--${group.kind}`}>
     <h2>{group.label}</h2>
-    <div className="zp-menu-tiles">{group.links.map(link => <a key={link.screen} href={link.href} aria-current={current.screen === link.screen ? 'page' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span>{current.screen === link.screen ? <RoomIcon name="check" /> : null}</a>)}</div>
+    <div className="zp-menu-tiles">{group.links.map(link => <LocaleLink key={link.screen} href={link.href} aria-current={current.screen === link.screen ? 'page' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{t(link.label)}</span>{current.screen === link.screen ? <RoomIcon name="check" /> : null}</LocaleLink>)}</div>
   </section>)}
 </nav>
+}
 
 export const UtilityNavigation = ({ current, onNavigate, profileEntry }: NavigationProps & { profileEntry?: ReactNode }) => {
+  const { t } = useLocale()
   const menu = useRef<HTMLDetailsElement>(null)
   const close = (focus = false) => {
     if (!menu.current?.open) return
@@ -55,12 +59,12 @@ export const UtilityNavigation = ({ current, onNavigate, profileEntry }: Navigat
   }, [])
   const activePrimary = ['guide', 'article'].includes(current.screen) ? 'discover' : current.screen
   return <header className="zp-site-header">
-    <a className="zp-site-brand" href="/" aria-label="ZenPlay home" onClick={handleNavigation('home', onNavigate)}><BrandLogo /></a>
-    <nav className="zp-site-primary" aria-label="Main navigation">{primary.map(link => <a key={link.screen} href={link.href} aria-label={link.screen === 'home' && current.screen !== 'home' ? 'Back to Games' : undefined} aria-current={activePrimary === link.screen ? activePrimary === current.screen ? 'page' : 'location' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{link.label}</span></a>)}</nav>
+    <LocaleLink className="zp-site-brand" href="/" aria-label={t("ZenPlay home")} onClick={handleNavigation('home', onNavigate)}><BrandLogo /></LocaleLink>
+    <nav className="zp-site-primary" aria-label={t("Main navigation")}>{primary.map(link => <LocaleLink key={link.screen} href={link.href} aria-label={link.screen === 'home' && current.screen !== 'home' ? t('Back to Games') : undefined} aria-current={activePrimary === link.screen ? activePrimary === current.screen ? 'page' : 'location' : undefined} onClick={handleNavigation(link.screen, onNavigate)}><RoomIcon name={link.icon} /><span>{t(link.label)}</span></LocaleLink>)}</nav>
     <details className="zp-site-menu" ref={menu} onKeyDown={event => { if (event.key === 'Escape' && menu.current?.open) { event.preventDefault(); event.stopPropagation(); close(true) } }}>
-      <summary><RoomIcon name="menu" /><span>Menu</span></summary>
+      <summary><RoomIcon name="menu" /><span>{t("Menu")}</span></summary>
       <div className="zp-site-menu-panel" onClick={event => { const anchor = (event.target as Element).closest('a'); if (anchor && shouldHandleLinkClick(event)) close() }}>
-        <div className="zp-site-menu-title"><span>Find your way</span><button type="button" onClick={() => close(true)} aria-label="Close menu"><RoomIcon name="close" /></button></div>
+        <div className="zp-site-menu-title"><span>{t("Find your way")}</span><button type="button" onClick={() => close(true)} aria-label={t("Close menu")}><RoomIcon name="close" /></button></div>
         <SiteMenuLinks current={current} onNavigate={onNavigate} includePlay />
       </div>
     </details>

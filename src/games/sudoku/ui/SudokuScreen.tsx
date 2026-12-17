@@ -1,3 +1,4 @@
+import { useLocale } from '../../../i18n/localeContext'
 import { audio } from '../../../audio/service'
 import { useCompletionSound } from '../../../audio/useCompletionSound'
 import type { ChallengePort } from '../../../daily/session'
@@ -60,20 +61,22 @@ const cellDescription = (
   cell: number,
   conflicting: Set<number>,
   hintCell: number | null,
+  t: ReturnType<typeof useLocale>['t'],
 ): string => {
   const puzzle = findSudokuPuzzle(state.puzzleId)
   const row = Math.floor(cell / 9) + 1
   const column = cell % 9 + 1
   const value = state.values[cell]
   const given = puzzle?.givens[cell] !== 0
-  const parts = [`Row ${row}`, `column ${column}`, value === 0 ? 'empty' : String(value), given ? 'given' : value === 0 ? 'editable' : 'entered']
-  if (state.notes[cell].length > 0) parts.push(`notes ${state.notes[cell].join(', ')}`)
-  if (state.showMistakes && value !== 0 && (conflicting.has(cell) || value !== puzzle?.solution[cell])) parts.push('mistake')
-  if (hintCell === cell) parts.push('hint')
+  const parts = [t('Row {row}', { row }), t('column {column}', { column }), value === 0 ? t('empty') : String(value), t(given ? 'given' : value === 0 ? 'editable' : 'entered')]
+  if (state.notes[cell].length > 0) parts.push(t('notes {notes}', { notes: state.notes[cell].join(', ') }))
+  if (state.showMistakes && value !== 0 && (conflicting.has(cell) || value !== puzzle?.solution[cell])) parts.push(t('mistake'))
+  if (hintCell === cell) parts.push(t('hint'))
   return parts.join(', ')
 }
 
 export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSaveFailure, onSaveRecovery, challenge }: Props) => {
+  const { t, language } = useLocale()
   const [state, dispatch] = useReducer(reducer, undefined, () => challenge?.initial() ?? createSudokuState('easy-1'))
   const [ready, setReady] = useState(false)
   const [selectedCell, setSelectedCell] = useState(() => Math.max(0, findSudokuPuzzle('easy-1')?.givens.findIndex((value) => value === 0) ?? 0))
@@ -165,36 +168,36 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
 
   const updateCell = (value: number) => {
     if (!puzzle || puzzle.givens[selectedCell] !== 0) {
-      setMessage('This is a given number. Choose an editable cell to add your own.')
+      setMessage(t('This is a given number. Choose an editable cell to add your own.'))
       return
     }
     if (notesMode) {
-      if (state.values[selectedCell] !== 0) { setMessage('Erase this entry before adding pencil notes.'); return }
+      if (state.values[selectedCell] !== 0) { setMessage(t('Erase this entry before adding pencil notes.')); return }
       audio.play('number-place')
       dispatch({ type: 'note', cell: selectedCell, value })
-      setMessage(`Note ${value} ${state.notes[selectedCell].includes(value) ? 'removed' : 'added'}.`)
+      setMessage(t(state.notes[selectedCell].includes(value) ? 'Note {value} removed.' : 'Note {value} added.', { value }))
     } else {
       if (state.values[selectedCell] !== value) audio.play('number-place')
       dispatch({ type: 'value', cell: selectedCell, value })
-      setMessage(sudokuEntryFeedback(state, puzzle, selectedCell, value))
+      setMessage(sudokuEntryFeedback(state, puzzle, selectedCell, value, language))
     }
     setHintCell(null)
   }
 
   const eraseSelected = () => {
     if (!puzzle || puzzle.givens[selectedCell] !== 0) {
-      setMessage('Given numbers cannot be changed.')
+      setMessage(t('Given numbers cannot be changed.'))
       return
     }
     dispatch({ type: 'erase', cell: selectedCell })
     setHintCell(null)
-    setMessage(`Cleared row ${Math.floor(selectedCell / 9) + 1}, column ${selectedCell % 9 + 1}.`)
+    setMessage(t('Cleared row {row}, column {column}.', { row: Math.floor(selectedCell / 9) + 1, column: selectedCell % 9 + 1 }))
   }
 
   const requestHint = () => {
     const next = fillHint(state)
     if (next === state) {
-      setMessage('Every entry already matches the puzzle.')
+      setMessage(t('Every entry already matches the puzzle.'))
       return
     }
     const hinted = next.lastHintedCell
@@ -202,7 +205,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     setNotesMode(false)
     setHintCell(hinted)
     if (hinted !== null) setSelectedCell(hinted)
-    if (hinted !== null) setMessage(`A hint was filled in row ${Math.floor(hinted / 9) + 1}, column ${hinted % 9 + 1}.`)
+    if (hinted !== null) setMessage(t('A hint was filled in row {row}, column {column}.', { row: Math.floor(hinted / 9) + 1, column: hinted % 9 + 1 }))
   }
 
   const startNewPuzzle = (difficulty = newDifficulty) => {
@@ -231,7 +234,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     }
     if (event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey)) {
       event.preventDefault()
-      dispatch({ type: 'undo' }); setHintCell(null); setMessage('Undid the last change.')
+      dispatch({ type: 'undo' }); setHintCell(null); setMessage(t('Undid the last change.'))
       return
     }
     if (event.ctrlKey || event.metaKey || event.altKey) return
@@ -261,7 +264,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
     }
   }
 
-  if (!ready || !puzzle) return <div role="status" aria-live="polite" className="zen-game-message">Loading Sudoku…</div>
+  if (!ready || !puzzle) return <div role="status" aria-live="polite" className="zen-game-message">{t("Loading Sudoku…")}</div>
 
   const selectedRow = Math.floor(selectedCell / 9)
   const selectedColumn = selectedCell % 9
@@ -275,18 +278,18 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
   return (
     <div className={`sudoku-screen puzzle-workspace ${settings.reducedMotion ? 'motion-reduce' : ''}`} data-entry-mode={notesMode ? 'notes' : 'numbers'}>
       <GameToolbar className="sudoku-toolbar">
-        <button type="button" onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }} className="zen-game-button zen-game-button--primary"><GameIcon name="new" />{challenge ? 'Replay challenge' : 'New Puzzle'}</button>
-        {settings.timer && !settings.calmStats ? <span className="puzzle-timer" title="Active time this visit. Pauses while this page is hidden.">This visit <span>{Math.floor(visitSeconds / 60)}:{String(visitSeconds % 60).padStart(2, '0')}</span></span> : null}
+        <button type="button" onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }} className="zen-game-button zen-game-button--primary"><GameIcon name="new" />{t(challenge ? 'Replay challenge' : 'New Puzzle')}</button>
+        {settings.timer && !settings.calmStats ? <span className="puzzle-timer" title={t("Active time this visit. Pauses while this page is hidden.")}>{t("This visit")}<span>{Math.floor(visitSeconds / 60)}:{String(visitSeconds % 60).padStart(2, '0')}</span></span> : null}
       </GameToolbar>
 
       <div className="puzzle-sheet sudoku-sheet">
-      <div className="sudoku-context puzzle-heading"><button type="button" className="sudoku-difficulty" aria-label={`Change difficulty, currently ${state.difficulty}`} onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }}>{difficultyName(state.difficulty)}<span aria-hidden="true">⌄</span></button>{!settings.calmStats ? <span>{81 - filled} cells to fill <span className="puzzle-count">{filled} / 81</span></span> : null}</div>
-      {!settings.calmStats ? <progress className="puzzle-progress" value={filled} max={81} aria-label="Sudoku cells filled" /> : null}
+      <div className="sudoku-context puzzle-heading"><button type="button" className="sudoku-difficulty" aria-label={t('Change difficulty, currently {difficulty}', { difficulty: t(difficultyName(state.difficulty)) })} onClick={() => { setNewDifficulty(state.difficulty); setShowNewPuzzle(true) }}>{t(difficultyName(state.difficulty))}<span aria-hidden="true">⌄</span></button>{!settings.calmStats ? <span>{t('{count} cells to fill', { count: 81 - filled })}<span className="puzzle-count">{filled} / 81</span></span> : null}</div>
+      {!settings.calmStats ? <progress className="puzzle-progress" value={filled} max={81} aria-label={t("Sudoku cells filled")} /> : null}
       <div className={`sudoku-layout ${settings.handedness === 'left' ? 'sudoku-layout--left' : ''}`}>
         <div className="sudoku-playing-area">
           <div
             role="grid"
-            aria-label={`${difficultyName(state.difficulty)} Sudoku puzzle`}
+            aria-label={t('{difficulty} Sudoku puzzle', { difficulty: t(difficultyName(state.difficulty)) })}
             onKeyDown={onGridKeyDown}
             className={`sudoku-board flex aspect-square w-full flex-col ${settings.gamePieceScale === 'large' ? 'sudoku-board--large' : ''}`}
           >
@@ -311,7 +314,7 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
                     selected ? 'sudoku-selected-cell z-[1]' : '',
                     hintCell === index ? 'sudoku-hinted-cell' : '',
                   ].filter(Boolean).join(' ')
-                  const description = cellDescription(state, index, conflicts, hintCell)
+                  const description = cellDescription(state, index, conflicts, hintCell, t)
                   return (
                     <button
                       key={index}
@@ -339,60 +342,60 @@ export const SudokuScreen = ({ settings, onBack, onSaveAvailabilityChange, onSav
           </div>
         </div>
 
-        <section className="sudoku-controls" aria-label="Sudoku controls">
-          <div className="sudoku-selection"><p>Row {selectedRow + 1} <span aria-hidden="true">/</span> Column {selectedColumn + 1}</p><span>{puzzle.givens[selectedCell] ? 'Given number' : notesMode ? <><GameIcon name="notes" />Pencil notes</> : 'Your entry'}</span></div>
-          <div className={`sudoku-number-pad ${settings.gamePieceScale === 'large' ? 'sudoku-number-pad--large' : ''}`} role="group" aria-label="Number pad">
+        <section className="sudoku-controls" aria-label={t("Sudoku controls")}>
+          <div className="sudoku-selection"><p>{t('Row {row} / Column {column}', { row: selectedRow + 1, column: selectedColumn + 1 })}</p><span>{puzzle.givens[selectedCell] ? t('Given number') : notesMode ? <><GameIcon name="notes" />{t("Pencil notes")}</> : t('Your entry')}</span></div>
+          <div className={`sudoku-number-pad ${settings.gamePieceScale === 'large' ? 'sudoku-number-pad--large' : ''}`} role="group" aria-label={t("Number pad")}>
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
-              <button key={digit} type="button" onClick={() => updateCell(digit)} className={`zen-game-button sudoku-number-button ${placedDigits[digit - 1] ? 'sudoku-number-complete' : ''} ${notesMode && state.notes[selectedCell].includes(digit) || !notesMode && matchedValue === digit ? 'sudoku-number-current' : ''}`} aria-pressed={notesMode ? state.notes[selectedCell].includes(digit) : undefined} aria-label={`${notesMode ? 'Toggle note' : 'Enter'} ${digit}`} aria-description={`${Math.max(0, 9 - digitCounts[digit - 1])} remaining by count`}><span>{digit}</span>{!settings.calmStats ? <small aria-hidden="true">{placedDigits[digit - 1] ? '✓' : Math.max(0, 9 - digitCounts[digit - 1])}</small> : null}</button>
+              <button key={digit} type="button" onClick={() => updateCell(digit)} className={`zen-game-button sudoku-number-button ${placedDigits[digit - 1] ? 'sudoku-number-complete' : ''} ${notesMode && state.notes[selectedCell].includes(digit) || !notesMode && matchedValue === digit ? 'sudoku-number-current' : ''}`} aria-pressed={notesMode ? state.notes[selectedCell].includes(digit) : undefined} aria-label={t(notesMode ? 'Toggle note {digit}' : 'Enter {digit}', { digit })} aria-description={t('{count} remaining by count', { count: Math.max(0, 9 - digitCounts[digit - 1]) })}><span>{digit}</span>{!settings.calmStats ? <small aria-hidden="true">{placedDigits[digit - 1] ? '✓' : Math.max(0, 9 - digitCounts[digit - 1])}</small> : null}</button>
             ))}
-            <button type="button" onClick={eraseSelected} className="zen-game-button sudoku-erase" aria-label="Erase"><GameIcon name="erase" /><span>Erase</span></button>
+            <button type="button" onClick={eraseSelected} className="zen-game-button sudoku-erase" aria-label={t("Erase")}><GameIcon name="erase" /><span>{t("Erase")}</span></button>
           </div>
           <div className="sudoku-tools">
-            <button type="button" onClick={() => { setNotesMode((active) => !active); setMessage('') }} aria-pressed={notesMode} className={`zen-game-button ${notesMode ? 'sudoku-mode-on' : ''}`}><GameIcon name="notes" />Notes{notesMode ? ' on' : ''}</button>
-            <button type="button" onClick={() => { dispatch({ type: 'undo' }); setHintCell(null); setMessage('Undid the last change.') }} disabled={state.history.length === 0} className="zen-game-button"><GameIcon name="undo" />Undo</button>
-            <button type="button" onClick={requestHint} disabled={complete} className="zen-game-button"><GameIcon name="hint" />Hint</button>
+            <button type="button" onClick={() => { setNotesMode((active) => !active); setMessage('') }} aria-pressed={notesMode} className={`zen-game-button ${notesMode ? 'sudoku-mode-on' : ''}`}><GameIcon name="notes" />{t(notesMode ? 'Notes on' : 'Notes')}</button>
+            <button type="button" onClick={() => { dispatch({ type: 'undo' }); setHintCell(null); setMessage(t('Undid the last change.')) }} disabled={state.history.length === 0} className="zen-game-button"><GameIcon name="undo" />{t("Undo")}</button>
+            <button type="button" onClick={requestHint} disabled={complete} className="zen-game-button"><GameIcon name="hint" />{t("Hint")}</button>
           </div>
           <div className="sudoku-options">
-            <button type="button" onClick={() => { dispatch({ type: 'show-mistakes', value: !state.showMistakes }); setMessage('') }} aria-pressed={state.showMistakes} className="zen-game-button">Mistakes: {state.showMistakes ? 'On' : 'Off'}</button>
-            {!settings.calmStats ? <span className="sudoku-count-guide">Small key numbers = left by count</span> : null}
+            <button type="button" onClick={() => { dispatch({ type: 'show-mistakes', value: !state.showMistakes }); setMessage('') }} aria-pressed={state.showMistakes} className="zen-game-button">{t(state.showMistakes ? 'Mistakes: On' : 'Mistakes: Off')}</button>
+            {!settings.calmStats ? <span className="sudoku-count-guide">{t("Small key numbers = left by count")}</span> : null}
           </div>
-          <p className="sudoku-keyboard-guide">Arrow keys to move · 1–9 to enter<br />N for notes · Delete to erase · Ctrl/⌘ Z to undo</p>
+          <p className="sudoku-keyboard-guide">{t("Arrow keys to move · 1–9 to enter")}<br />{t("N for notes · Delete to erase · Ctrl/⌘ Z to undo")}</p>
         </section>
       </div>
-      <p className="sudoku-feedback" role="status" aria-live="polite">{message || (puzzle.givens[selectedCell] ? 'A starting clue. Choose an editable cell to add a number.' : notesMode ? 'Pencil mode: tap numbers to add or remove possibilities.' : 'Choose a number for the selected cell. Notes keeps your possibilities in pencil.')}</p>
+      <p className="sudoku-feedback" role="status" aria-live="polite">{message || (t(puzzle.givens[selectedCell] ? 'A starting clue. Choose an editable cell to add a number.' : notesMode ? 'Pencil mode: tap numbers to add or remove possibilities.' : 'Choose a number for the selected cell. Notes keeps your possibilities in pencil.'))}</p>
       </div>
 
       {showNewPuzzle ? (
-        <GameDialog title={challenge ? 'Replay this challenge?' : 'New Sudoku puzzle'} description={challenge ? 'The same dated puzzle and difficulty. Only this attempt is replaced.' : 'Choose a difficulty. Your current puzzle stays available until you start the new one.'} onDismiss={() => setShowNewPuzzle(false)}>
+        <GameDialog title={t(challenge ? 'Replay this challenge?' : 'New Sudoku puzzle')} description={t(challenge ? 'The same dated puzzle and difficulty. Only this attempt is replaced.' : 'Choose a difficulty. Your current puzzle stays available until you start the new one.')} onDismiss={() => setShowNewPuzzle(false)}>
           <div className="max-h-[60vh] space-y-4 overflow-y-auto">
             <section className="space-y-2">
-              <h3 className="font-bold">Difficulty</h3>
+              <h3 className="font-bold">{t("Difficulty")}</h3>
               <div className="sudoku-difficulty-choices">
                 {(challenge ? [state.difficulty] : difficulties).map((difficulty) => (
-                  <button key={difficulty} type="button" aria-label={difficultyName(difficulty)} aria-describedby={`sudoku-${difficulty}-description`} onClick={() => setNewDifficulty(difficulty)} aria-pressed={newDifficulty === difficulty} className={`zen-game-button sudoku-difficulty-choice ${newDifficulty === difficulty ? 'sudoku-mode-on' : ''}`}><span className={`sudoku-choice-art sudoku-choice-art--${difficulty}`} aria-hidden="true">{Array.from({length:9},(_,index)=><i key={index} />)}</span><span><strong>{difficultyName(difficulty)}</strong><small id={`sudoku-${difficulty}-description`}>{difficulty === 'easy' ? 'More starting clues. Settle into the grid.' : difficulty === 'medium' ? 'A little more room to work things out.' : 'Fewer starting clues. Take your time.'}</small></span><span className="sudoku-choice-check" aria-hidden="true">{newDifficulty === difficulty ? '✓' : '○'}</span></button>
+                  <button key={difficulty} type="button" aria-label={t(difficultyName(difficulty))} aria-describedby={`sudoku-${difficulty}-description`} onClick={() => setNewDifficulty(difficulty)} aria-pressed={newDifficulty === difficulty} className={`zen-game-button sudoku-difficulty-choice ${newDifficulty === difficulty ? 'sudoku-mode-on' : ''}`}><span className={`sudoku-choice-art sudoku-choice-art--${difficulty}`} aria-hidden="true">{Array.from({length:9},(_,index)=><i key={index} />)}</span><span><strong>{t(difficultyName(difficulty))}</strong><small id={`sudoku-${difficulty}-description`}>{t(difficulty === 'easy' ? 'More starting clues. Settle into the grid.' : difficulty === 'medium' ? 'A little more room to work things out.' : 'Fewer starting clues. Take your time.')}</small></span><span className="sudoku-choice-check" aria-hidden="true">{newDifficulty === difficulty ? '✓' : '○'}</span></button>
                 ))}
               </div>
-              <p className="sudoku-choice-note">Your progress is kept until you choose Start new puzzle.</p>
+              <p className="sudoku-choice-note">{t("Your progress is kept until you choose Start new puzzle.")}</p>
             </section>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">Keep current puzzle</button>
-            <button type="button" onClick={() => startNewPuzzle()} className="zen-game-button">Start new puzzle</button>
+            <button type="button" onClick={() => setShowNewPuzzle(false)} className="zen-game-button">{t("Keep current puzzle")}</button>
+            <button type="button" onClick={() => startNewPuzzle()} className="zen-game-button">{t("Start new puzzle")}</button>
           </div>
         </GameDialog>
       ) : null}
 
-      {showRules ? (<GameHelpExtras>{!settings.simpleMode && !challenge ? <section aria-label="Sudoku statistics">
-              <h3 className="font-bold">Statistics</h3>
-              {statistics ? <p>{statistics.gamesStarted} puzzles started · {statistics.gamesCompleted} completed · Easy {statistics.completionBreakdown.easy ?? 0}, Medium {statistics.completionBreakdown.medium ?? 0}, Hard {statistics.completionBreakdown.hard ?? 0}</p> : <p>Statistics are stored on this device.</p>}
+      {showRules ? (<GameHelpExtras>{!settings.simpleMode && !challenge ? <section aria-label={t("Sudoku statistics")}>
+              <h3 className="font-bold">{t("Statistics")}</h3>
+              {statistics ? <p>{t('{started} puzzles started · {completed} completed · Easy {easy}, Medium {medium}, Hard {hard}', { started: statistics.gamesStarted, completed: statistics.gamesCompleted, easy: statistics.completionBreakdown.easy ?? 0, medium: statistics.completionBreakdown.medium ?? 0, hard: statistics.completionBreakdown.hard ?? 0 })}</p> : <p>{t("Statistics are stored on this device.")}</p>}
             </section> : null}</GameHelpExtras>
       ) : null}
 
       {complete ? (
-        <GameDialog completion title="Beautifully solved." >
+        <GameDialog completion title={t("Beautifully solved.")} >
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => startNewPuzzle(state.difficulty)} className="zen-game-button">{challenge ? 'Replay challenge' : 'New Puzzle'}</button>
-            <button type="button" onClick={onBack} className="zen-game-button">{challenge ? challenge.backLabel ?? 'Back to Daily Table' : 'Back to Games'}</button>
+            <button type="button" onClick={() => startNewPuzzle(state.difficulty)} className="zen-game-button">{t(challenge ? 'Replay challenge' : 'New Puzzle')}</button>
+            <button type="button" onClick={onBack} className="zen-game-button">{t(challenge ? challenge.backLabel ?? 'Back to Daily Table' : 'Back to Games')}</button>
           </div>
         </GameDialog>
       ) : null}

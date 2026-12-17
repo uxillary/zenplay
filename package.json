@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "build:ml01": "node scripts/multilingual-preview.mjs build",
+    "preview:ml01": "node scripts/multilingual-preview.mjs",
+    "test:ml01": "node --experimental-strip-types scripts/verify-multilingual.mjs",
     "test:journeys": "node --experimental-strip-types scripts/verify-journeys.mjs",
     "generate:brand-icons": "node scripts/generate-brand-icons.mjs",
     "test:branding": "node --experimental-strip-types scripts/verify-branding.mjs",

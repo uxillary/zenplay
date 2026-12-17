@@ -1,3 +1,4 @@
+import { LocaleLink } from '../i18n/LocaleLink'
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { gameCatalogue, type GameSummary, type GameId } from '../app/gameCatalogue'
 import { shouldHandleLinkClick, utilityRoutes, type AppNavigation } from '../app/navigation'
@@ -22,6 +23,8 @@ import { SolitaireHelp } from '../components/help/SolitaireHelp'
 import { FreeCellHelp } from '../components/help/FreeCellHelp'
 import { SudokuHelp } from '../components/help/SudokuHelp'
 import { NonogramHelp } from '../components/help/NonogramHelp'
+import { useLocale } from '../i18n/localeContext'
+import { PilotShell } from '../i18n/PilotShell'
 
 const homeGameOrder: readonly GameId[] = ['solitaire', 'freecell', 'sudoku', 'mahjong', 'pairs', 'word-search', 'fifteen', 'noughts-crosses', 'flags', 'nonograms']
 
@@ -54,7 +57,8 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
   personalEntry?: ReactNode
   weeklyEntry?: ReactNode
 }) => {
-  const available = gameCatalogue.filter(game => game.status === 'available').sort((a, b) => homeGameOrder.indexOf(a.id) - homeGameOrder.indexOf(b.id))
+  const { t } = useLocale()
+  const available = gameCatalogue.map(game => ({ ...game, name: t(game.name), description: t(game.description) })).filter(game => game.status === 'available').sort((a, b) => homeGameOrder.indexOf(a.id) - homeGameOrder.indexOf(b.id))
   const recent = (room?.recent ?? []).map(id => available.find(game => game.id === id)!).filter(Boolean)
   const resumable = available.filter(game => game.supportsContinue && continueAvailability[game.id]).sort((a, b) => {
     const rank = (id: GameId) => { const index = room?.recent.indexOf(id) ?? -1; return index < 0 ? 8 : index }
@@ -67,38 +71,38 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
   return <div className={`zen-home zen-home--refined${returning ? ' zen-home--returning' : ''}`} data-brand-theme="classic">
     <div className="zp-home-content">
       <section className="zp-room-welcome" aria-labelledby="home-title">
-        <div className="zp-room-intro"><p className="zp-eyebrow"><RoomIcon name="leaf" />{returning ? 'Welcome back' : 'A good place to play'}</p>
-          <h1 id="home-title" data-screen-heading tabIndex={-1}>Your games room.</h1>
-          <p>{nextGame ? 'Pick up where you left off. Take your time.' : <>Familiar favourites. A quieter moment.<br />{available.length} free games, at your own pace.</>}</p>
-          <div className="zp-hero-actions"><a className="zp-primary-link" href={nextGame?.target ?? '#games'} onClick={nextGame ? launch(nextGame) : undefined}><RoomIcon name="play" />{nextGame ? `Continue ${nextGame.name}` : 'Find your game'}</a><a className="zp-hero-secondary" href={nextGame ? '#games' : '/discover/'}>{nextGame ? 'All games' : 'Learn to play'}<RoomIcon name="arrow" /></a></div>
-          <ul className="zp-room-promises" aria-label="The ZenPlay experience"><li><RoomIcon name="shield" />No adverts</li><li><RoomIcon name="offline" />Offline ready*</li><li><RoomIcon name="leaf" />No rush</li></ul>
-          <small className="zp-offline-note">*Once saved for offline use. <a href="/install/">How it works</a></small>
+        <div className="zp-room-intro"><p className="zp-eyebrow"><RoomIcon name="leaf" />{t(returning ? 'Welcome back' : 'A good place to play')}</p>
+          <h1 id="home-title" data-screen-heading tabIndex={-1}>{t("Your games room.")}</h1>
+          <p>{nextGame ? t('Pick up where you left off. Take your time.') : <>{t("Familiar favourites. A quieter moment.")}<br />{t('{count} free games, at your own pace.', { count: available.length })}</>}</p>
+          <div className="zp-hero-actions"><LocaleLink className="zp-primary-link" href={nextGame?.target ?? '#games'} onClick={nextGame ? launch(nextGame) : undefined}><RoomIcon name="play" />{nextGame ? t('Continue {game}', { game: nextGame.name }) : t('Find your game')}</LocaleLink><LocaleLink className="zp-hero-secondary" href={nextGame ? '#games' : '/discover/'}>{t(nextGame ? 'All games' : 'Learn to play')}<RoomIcon name="arrow" /></LocaleLink></div>
+          <ul className="zp-room-promises" aria-label={t("The ZenPlay experience")}><li><RoomIcon name="shield" />{t("No adverts")}</li><li><RoomIcon name="offline" />{t("Offline ready*")}</li><li><RoomIcon name="leaf" />{t("No rush")}</li></ul>
+          <small className="zp-offline-note">{t("*Once saved for offline use.")} <LocaleLink href="/install/">{t("How it works")}</LocaleLink></small>
         </div>
         <RoomScene />
       </section>
       {roomMessage ? <p className="zp-room-note" role="status">{roomMessage}</p> : null}
       {resumable.length ? <section className="zp-resume" aria-labelledby="continue-heading">
-        <div className="zp-section-title"><div><p className="zp-eyebrow">Just as you left them</p><h2 id="continue-heading">Continue playing</h2></div></div>
-        <div className="zp-resume-list">{resumable.map((game, index) => <a key={game.id} className={index === 0 ? 'zp-resume-game zp-primary-link' : 'zp-resume-game'} href={game.target} onClick={launch(game)}>
-          <img src={game.identity.icons.apple} alt="" width="48" height="48" /><span>Continue {game.name}</span><span aria-hidden="true">→</span>
-        </a>)}</div>
+        <div className="zp-section-title"><div><p className="zp-eyebrow">{t("Just as you left them")}</p><h2 id="continue-heading">{t("Continue playing")}</h2></div></div>
+        <div className="zp-resume-list">{resumable.map((game, index) => <LocaleLink key={game.id} className={index === 0 ? 'zp-resume-game zp-primary-link' : 'zp-resume-game'} href={game.target} onClick={launch(game)}>
+          <img src={game.identity.icons.apple} alt="" width="48" height="48" /><span>{t('Continue {game}', { game: game.name })}</span><span aria-hidden="true">→</span>
+        </LocaleLink>)}</div>
       </section> : null}
       <div className="zp-home-activity">
-      {dailyEntry ?? <aside className="zp-daily-entry"><div><p className="zp-eyebrow">A little each day</p><h2>The Daily Table</h2><p>Three puzzles, at your own pace.</p></div><a className="zp-daily-entry__link" href="/daily/">Take a seat <RoomIcon name="arrow" /></a></aside>}
+      {dailyEntry ?? <aside className="zp-daily-entry"><div><p className="zp-eyebrow">{t("A little each day")}</p><h2>{t("The Daily Table")}</h2><p>{t("Three puzzles, at your own pace.")}</p></div><LocaleLink className="zp-daily-entry__link" href="/daily/">{t("Take a seat")}<RoomIcon name="arrow" /></LocaleLink></aside>}
       {!favourites.length && !recent.length ? <HomeStartingChoices onSelect={onSelect} /> : <div className="zp-personal-shelf">
-        <section aria-labelledby="favourites-heading"><h2 id="favourites-heading">Your favourites</h2>
-          {favourites.length ? <div className="zp-shelf-links">{favourites.map(game => <a key={game.id} href={game.target} onClick={launch(game)}><span aria-hidden="true">★</span> {game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
-            : <><p><RoomIcon name="star" /> Star the games you love for a shortcut here.</p><a className="zp-shelf-start" href="#games">Choose a favourite <RoomIcon name="arrow" /></a></>}
+        <section aria-labelledby="favourites-heading"><h2 id="favourites-heading">{t("Your favourites")}</h2>
+          {favourites.length ? <div className="zp-shelf-links">{favourites.map(game => <LocaleLink key={game.id} href={game.target} onClick={launch(game)}><span aria-hidden="true">★</span> {game.name}{continueAvailability[game.id] ? <small> {t("· Saved")}</small> : null}</LocaleLink>)}</div>
+            : <><p><RoomIcon name="star" /> {t("Star the games you love for a shortcut here.")}</p><LocaleLink className="zp-shelf-start" href="#games">{t("Choose a favourite")}<RoomIcon name="arrow" /></LocaleLink></>}
         </section>
-        {recent.length ? <section aria-labelledby="recent-heading"><div className="zp-shelf-title"><h2 id="recent-heading">Recently played</h2>{onClearRecent ? <button type="button" onClick={onClearRecent}>Clear list</button> : null}</div>
-          {recent.length ? <div className="zp-shelf-links">{recent.slice(0, 3).map(game => <a key={game.id} href={game.target} onClick={launch(game)}>{game.name}{continueAvailability[game.id] ? <small> · Saved</small> : null}</a>)}</div>
-            : <p>Your recently opened games will appear here.</p>}
+        {recent.length ? <section aria-labelledby="recent-heading"><div className="zp-shelf-title"><h2 id="recent-heading">{t("Recently played")}</h2>{onClearRecent ? <button type="button" onClick={onClearRecent}>{t("Clear list")}</button> : null}</div>
+          {recent.length ? <div className="zp-shelf-links">{recent.slice(0, 3).map(game => <LocaleLink key={game.id} href={game.target} onClick={launch(game)}>{game.name}{continueAvailability[game.id] ? <small> {t("· Saved")}</small> : null}</LocaleLink>)}</div>
+            : <p>{t("Your recently opened games will appear here.")}</p>}
         </section> : null}
       </div>}
       </div>
-      {weeklyEntry ?? <aside className="zp-weekly-entry zp-weekly-entry--shell"><RoomIcon name="leaf" /><div><p className="zp-eyebrow">Weekly puzzle journeys</p><h2>A little further, at your pace.</h2><p>Four puzzles. One keepsake. No deadline.</p></div><a href="/journeys/">Explore <RoomIcon name="arrow" /></a></aside>}
+      {weeklyEntry ?? <aside className="zp-weekly-entry zp-weekly-entry--shell"><RoomIcon name="leaf" /><div><p className="zp-eyebrow">{t("Weekly puzzle journeys")}</p><h2>{t("A little further, at your pace.")}</h2><p>{t("Four puzzles. One keepsake. No deadline.")}</p></div><LocaleLink href="/journeys/">{t("Explore")}<RoomIcon name="arrow" /></LocaleLink></aside>}
       <section id="games" className="zp-library" aria-labelledby="games-heading" tabIndex={-1}>
-        <div className="zp-section-title"><div><p className="zp-eyebrow">Find your next favourite</p><h2 id="games-heading">All games</h2></div><span>Pick one. Make yourself at home.</span></div>
+        <div className="zp-section-title"><div><p className="zp-eyebrow">{t("Find your next favourite")}</p><h2 id="games-heading">{t("All games")}</h2></div><span>{t("Pick one. Make yourself at home.")}</span></div>
         <div className="zen-game-library">
     {available.map((game) => <GameCard key={game.id} game={game}
       href={game.target}
@@ -111,9 +115,9 @@ export const HomePage = ({ continueAvailability = {}, onSelect, room, statistics
         </div>
       </section>
       <PlayingJourney statistics={statistics}>{personalEntry}</PlayingJourney>
-      <aside className="zp-room-help" aria-label="Playing help"><details><summary>New to ZenPlay?</summary><p>Each game has Help &amp; rules. Unfinished supported games appear in Continue playing.</p></details><a href="/install/">Install &amp; offline play <span aria-hidden="true">↗</span></a></aside>
+      <aside className="zp-room-help" aria-label={t("Playing help")}><details><summary>{t("New to ZenPlay?")}</summary><p>{t("Each game has Help & rules. Unfinished supported games appear in Continue playing.")}</p></details><LocaleLink href="/install/">{t("Install & offline play")}<span aria-hidden="true">↗</span></LocaleLink></aside>
     </div>
-    <footer className="zp-home-footer"><span className="zp-footer-signature"><BrandLogo /><span>· A good place to play.</span></span><a href="/privacy/" className="underline">Privacy notice</a><span>{available.length} games. No adverts.</span></footer>
+    <footer className="zp-home-footer"><span className="zp-footer-signature"><BrandLogo /><span>{t("· A good place to play.")}</span></span><LocaleLink href="/privacy/" className="underline">{t("Privacy notice")}</LocaleLink><span>{t('{count} games. No adverts.', { count: available.length })}</span></footer>
   </div>
 }
 
@@ -173,6 +177,7 @@ export const NotFoundPage = () => <section className="space-y-4">
 
 // The renderer never imports the browser application, providers or game engines.
 export const PublicShell = ({ navigation }: { navigation: AppNavigation }) => {
+  if (navigation.language) return <PilotShell navigation={navigation} />
   const game = gameCatalogue.find(entry => navigation.screen === 'game' && entry.id === navigation.gameId)
   return <AppFrame navigation={navigation} workspace={Boolean(game)} solitaire={game?.id === 'solitaire'}>
     {navigation.screen === 'privacy' ? <PrivacyPage /> : navigation.screen === 'star-policy' ? <ProfileStarPolicyPage /> : ['discover', 'guide', 'article'].includes(navigation.screen) ? <EditorialPage navigation={navigation} /> : navigation.screen === 'home' ? <HomePage /> : game ? <PublicGamePage gameId={game.id} />

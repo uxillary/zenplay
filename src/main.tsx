@@ -25,6 +25,8 @@ import './games/freecell/freecell.css'
 import './journeys/journeys.css'
 import { Bootstrap } from './seo/Bootstrap'
 import { notFoundNavigation, parseAppPath } from './app/navigation'
+import { LocaleContext } from './i18n/localeContext'
+import { LocalePreviewBar } from './i18n/LocalePreviewBar'
 
 const root = document.getElementById('root')!
 // Local development must retain noindex through client-side navigation too.
@@ -32,7 +34,10 @@ if (import.meta.env.DEV) document.documentElement.dataset.indexing = 'noindex'
 const navigation = parseAppPath(root.dataset.page ?? window.location.pathname) ?? notFoundNavigation
 const application = (
   <StrictMode>
+    <LocaleContext.Provider value={navigation.language ?? 'en'}>
+    <LocalePreviewBar navigation={navigation} />
     <Bootstrap navigation={navigation} />
+    </LocaleContext.Provider>
   </StrictMode>
 )
 

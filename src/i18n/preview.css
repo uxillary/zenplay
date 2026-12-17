@@ -1,0 +1,6 @@
+/* Local ML01 chrome only. Existing game/card geometry is deliberately untouched. */
+.ml01-preview-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .7rem; padding:.45rem max(.75rem,env(safe-area-inset-left)); background:var(--zen-surface, #f1ede2); color:var(--zen-ink, #173d2c); border-bottom:1px solid currentColor; font-size:.8rem; }
+.ml01-preview-bar > span { margin-inline-end:auto; }
+.ml01-preview-bar select, .ml01-preview-bar button { color:inherit; background:var(--zen-paper, #fffdf7); border:1px solid currentColor; border-radius:.35rem; padding:.3rem .45rem; min-height:2rem; max-width:100%; }
+.ml01-preview-bar small { flex-basis:100%; }
+.ml01-english { font-size:.7rem; font-weight:400; white-space:normal; }

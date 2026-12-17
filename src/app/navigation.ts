@@ -1,9 +1,12 @@
 import { gameCatalogue } from './gameCatalogue.ts'
 import { articlePath, guidePath, supportingArticles } from '../editorial/catalogue.ts'
+import { localePreviewEnabled, pilotPaths, previewLanguages } from '../i18n/previewRoutes.ts'
+import type { Language } from '../i18n/languages.ts'
 
 export type AppScreen = 'home' | 'game' | 'discover' | 'guide' | 'article' | 'daily' | 'journeys' | 'achievements' | 'journal' | 'collections' | 'settings' | 'profile' | 'support' | 'install' | 'privacy' | 'star-policy' | 'not-found'
 
 export type AppNavigation = {
+  language?: Language
   screen: AppScreen
   gameId: string | null
   dailyDate?: string
@@ -42,6 +45,11 @@ export const pageRoutes: readonly { path: string; navigation: AppNavigation }[] 
   ...gameCatalogue.map(game => ({ path: guidePath(game.id), navigation: { screen: 'guide' as const, gameId: game.id } })),
   ...supportingArticles.map(article => ({ path: articlePath(article.id), navigation: { screen: 'article' as const, gameId: article.id } })),
   ...utilityRoutes.map(({ path, screen }) => ({ path, navigation: { screen, gameId: null } })),
+  ...(localePreviewEnabled ? previewLanguages.flatMap(language => pilotPaths.map(path => ({
+    path: `/${language}${path}`,
+    navigation: { screen: path === '/' ? 'home' as const : path.startsWith('/guides/') ? 'guide' as const : 'game' as const,
+      gameId: path === '/' ? null : 'sudoku', language },
+  }))) : []),
 ]
 
 export const canonicalPathForRequest = (pathname: string): string | null => pageRoutes.find(({ path }) =>
@@ -68,7 +76,7 @@ export const appPathForNavigation = (navigation: AppNavigation): string => {
     if (navigation.dailyVersion !== undefined) query.set('v', navigation.dailyVersion)
     return `/daily/${query.size ? `?${query}` : ''}`
   }
-  const route = pageRoutes.find((entry) => entry.navigation.screen === navigation.screen && entry.navigation.gameId === navigation.gameId)
+  const route = pageRoutes.find((entry) => entry.navigation.screen === navigation.screen && entry.navigation.gameId === navigation.gameId && entry.navigation.language === navigation.language)
   if (!route) throw new Error('Unknown ZenPlay navigation')
   return route.path
 }

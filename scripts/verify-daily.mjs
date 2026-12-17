@@ -11,7 +11,7 @@ import { createSolvedFifteenState, moveFifteenTile, isFifteenSolved, getFifteenM
 import { findSudokuPuzzle } from '../src/games/sudoku/model/puzzles.ts'
 import { findWordSearchPuzzle } from '../src/games/wordSearch/model/puzzles.ts'
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const server = await preview({ build: { outDir: process.env.ZENPLAY_TEST_BUILD_DIR || 'dist' }, preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 const browser = await openBrowser()
 const { evaluate, navigate, click, clickText, waitFor, viewport, send } = browser
@@ -31,7 +31,7 @@ const recordDone = definition => waitFor(async () => Boolean((await progress())?
 const dismiss = async () => {
   for(let i=0;i<8;i++) { if(!await evaluate(`!!document.querySelector('[aria-label="Dismiss achievement"]')`)) break; await click('[aria-label="Dismiss achievement"]', true) }
 }
-const capture = async name => { if (process.env.ZENPLAY_DAILY_CAPTURES === '0') return; await browser.screenshot(new URL(name, output), true); captures.push(name) }
+const capture = async name => { const selected = process.env.ZENPLAY_DAILY_CAPTURES; if (selected === '0' || selected && selected !== 'all' && !selected.split(',').includes(name)) return; await browser.screenshot(new URL(name, output), true); captures.push(name) }
 const layout = async width => {
   await viewport(width, 1000)
   const actual = await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('.zp-daily button:not(:disabled),.zp-daily a,.zp-daily input')].filter(e=>e.getClientRects().length).map(e=>({text:e.textContent,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))})`)
@@ -90,6 +90,7 @@ try {
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13})
   console.log('Daily browser: opening table')
   await tableReady()
+  assert.equal(await evaluate(`document.querySelectorAll('[data-daily-state="ready"]').length`),3)
   await waitFor(`document.activeElement===document.querySelector('.zp-daily-heading h1')`)
   assert.equal(await evaluate('location.pathname'),'/daily/')
   assert.match(await evaluate(`document.querySelector('meta[name="robots"]').content`),/noindex/)
@@ -108,6 +109,7 @@ try {
   const partial=await saved(pairs)
   await click('a[aria-label="Back to Daily Table"]',true);await tableReady()
   assert.match(await evaluate(`document.querySelector('[data-daily-game="pairs"] a').textContent`),/^Resume/)
+  assert.equal(await evaluate(`document.querySelector('[data-daily-game="pairs"]').dataset.dailyState`),'saved')
   await navigate(href(pairs));await waitFor(`!!document.querySelector('.pairs-grid')`)
   assert.equal((await saved(pairs)).sessionId,partial.sessionId)
   assert.deepEqual((await saved(pairs)).state,partial.state)
@@ -116,6 +118,7 @@ try {
   await click(`.pairs-card:nth-child(${pairState.cards.findIndex((card,index)=>index!==0&&card.pairId===firstPair)+1})`,true)
   for(const pair of [...new Set(pairState.cards.map(card=>card.pairId))].filter(pair=>pair!==firstPair))for(const card of pairState.cards.filter(card=>card.pairId===pair))await click(`.pairs-card:nth-child(${pairState.cards.indexOf(card)+1})`,true)
   await recordDone(pairs);await back();await dismiss()
+  assert.equal(await evaluate(`document.querySelector('[data-daily-game="pairs"]').dataset.dailyState`),'complete')
   assert.equal((await progress()).schemaVersion,4)
   assert.equal((await progress()).achievements['first-finish'].unlockedAt,old.achievements['first-finish'].unlockedAt)
   assert.equal((await progress()).entitlements['first-finish-mark'].unlockedAt,old.entitlements['first-finish-mark'].unlockedAt)

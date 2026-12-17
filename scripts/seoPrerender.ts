@@ -61,7 +61,7 @@ export const seoPrerender = (): Plugin => {
       sequential: true,
       async handler() {
         const output = resolve(config.root, config.build.outDir)
-        const { renderDocument } = await import(pathToFileURL(resolve(config.root, 'dist-ssr/render.js')).href) as { renderDocument: typeof renderDocumentType }
+        const { renderDocument } = await import(pathToFileURL(resolve(config.root, config.mode === 'ml01' ? 'dist-ssr/ml01/render.js' : 'dist-ssr/render.js')).href) as { renderDocument: typeof renderDocumentType }
         const template = await readFile(resolve(output, 'index.html'), 'utf8')
         const indexing = allowIndexing({ mode: config.mode, cloudflare: process.env.CF_PAGES, branch: process.env.CF_PAGES_BRANCH,
           productionBranch: process.env.ZENPLAY_PRODUCTION_BRANCH, forceNoindex: process.env.ZENPLAY_NOINDEX })

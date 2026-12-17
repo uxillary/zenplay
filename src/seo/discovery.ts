@@ -2,7 +2,7 @@ import { pageRoutes } from '../app/navigation.ts'
 import { canonicalOrigin, metadataForNavigation } from './publicContent.ts'
 import { languageAlternates } from '../i18n/languages.ts'
 
-export const indexableRoutes = pageRoutes.filter(({ navigation }) => !metadataForNavigation(navigation).noindex)
+export const indexableRoutes = pageRoutes.filter(({ navigation }) => !navigation.language && !metadataForNavigation(navigation).noindex)
 
 export const allowIndexing = ({ mode, cloudflare, branch, productionBranch, forceNoindex }: {
   mode: string; cloudflare?: string; branch?: string; productionBranch?: string; forceNoindex?: string
